@@ -1,0 +1,1677 @@
+- '
+
+  '
+- "# React Native 实战\n\n![封面](img/978-1-4842-4454-8_CoverFigure.jpg)\n\nISBN 978-1-4842-4453-1\
+  \  \n电子版 ISBN 978-1-4842-4454-8  \n[`doi.org/10.1007/978-1-4842-4454-8`](https://doi.org/10.1007/978-1-4842-4454-8)\n\
+  \n© 阿克沙特·保罗 与 阿布舍克·纳尔瓦亚 2019\n\n标准 Apress 商标名称、徽标和图像可能出现在本书中。我们并非在每次出现商标名称、徽标或图像时都使用商标符号，而是仅在编辑风格下并为了商标所有者的利益而使用这些名称、徽标和图像，无意侵犯商标。在本出版物中使用商品名称、商标、服务标记和类似术语，即使未被标识为商标，也不应被视为对是否受所有权约束的意见表达。\n\
+  \n尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版商均不对可能出现的任何错误或遗漏承担法律责任。出版商对本书所含内容不作任何明示或暗示的保证。\n\
+  \n本书通过 Springer Science+Business Media New York 在全球图书贸易中发行，地址：233 Spring Street,\
+  \ 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问\
+  \ www.springeronline.com。Apress Media, LLC 是加利福尼亚州的一家有限责任公司，其唯一成员（所有者）是 Springer\
+  \ Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是特拉华州的一家公司。\n\
+  \n## 引言\n\nReact 是截至 2019 年最流行的 JavaScript 框架之一。它一经推出便席卷了 Web 开发领域，此后在开发者社区中的受欢迎程度与日俱增。\n\
+  \nReact Native 在 2015 年首次推出时更进一步，帮助开发者利用 JavaScript 等 Web 技术的通用知识构建原生 iOS 应用。短短几年间，React\
+  \ Native 已成为原生移动开发的重要参与者，而其扩展支持苹果 iOS 和谷歌 Android 平台则是一项颠覆性的变革。这促使我们编写了本书的第二版，该版全面覆盖两个平台，以帮助您创建出色的\
+  \ React Native 应用。\n\n本书分为十个章节，每一章都教授构建 React Native 应用的一个独特方面。在此旅程结束时，我们相信您将成为\
+  \ React Native 的专家级开发者，并能够将您的应用发布到 Apple App Store 或 Google Play Store。我们从第 1 章对\
+  \ React 的介绍开始，您将学习核心的 React 概念，如虚拟 DOM、单向数据流、属性（props）和状态（state），并构建一个小型 React 应用。在第\
+  \ 2 章中，我们介绍如何搭建 React Native 环境并开始构建一个简单的 `Hello World` 程序。本章还涵盖 React Native 项目的结构以及如何调试应用程序。在第\
+  \ 3 章中，我们讨论诸如 MVC 的设计模式，以及 Flux 和 Redux 这类新的编程范式。在本章中，您将学习 Redux 的核心概念、如何将 Redux\
+  \ 与 React Native 结合使用，以及将其整合到 React Native 应用中的好处。第 4 章介绍如何借助 Flexbox 构建用户界面、使用\
+  \ React Navigation 进行导航，以及一些关键的 UI 组件，例如 TouchableHighlight、ListView、ScrollView\
+  \ 等。在第 5 章中，我们阐述如何实现设备功能，包括创建使用地理定位、MapView、原生提示框、WebView 和深度链接等特性的应用。\n\n第 6 章涵盖任何实际应用的关键特性：与后端服务器的通信。在本章中，您将学习如何使用各种可用的\
+  \ React Native 选项来向服务器发送请求以获取数据，并将数据发布回服务器。在第 7 章中，我们讨论如何访问没有对应 JavaScript 库的原生应用程序编程接口（API），即构建原生桥接（Native\
+  \ Bridge）。这项技能有助于我们充分利用原生 iOS 和 Android 开发的所有特性。第 8 章介绍如何使用 Jest 为我们的 React Native\
+  \ 应用编写测试，同时也引入了快照测试。本章还介绍了一种在 React Native 世界中常用的静态类型检查工具，名为 Flow。在第 9 章中，当您学会如何创建一个功能齐全的\
+  \ React Native 应用后，同样重要的是让用户测试它并将其推送到 Apple App Store 和 Google Play Store。本章描述了如何利用\
+  \ iOS 和 Android 可用的分发系统对 React Native 应用进行 Beta 测试。我们还介绍了如何为 iOS 和 Android 创建构建包，这对于向\
+  \ Apple App Store 和 Google Play Store 提交应用至关重要。在最后一章，即第 10 章中，您将了解一些流行的 React Native\
+  \ 库，以及接下来该往何处去、如何寻求帮助以及如何与出色的 React Native 社区保持联系。\n\n总而言之，我们希望在本书结束时，您能充满信心地使用\
+  \ React Native 构建您的下一个移动应用，并同时为 iOS 和 Android 平台发布它。祝一切顺利！\n\n## 致谢\n\n我们要感谢我们的家人，他们陪伴我们完成了这本书的写作，共同讨论问题，提供建设性反馈，并在我们紧张的日程中给予支持，没有他们，构思这本书是不可能实现的。\n\
+  \n此外，我们还要感谢 Louise Corrigan、James Markham 以及 Apress 的整个团队。特别感谢 Nancy Chen，她给了我们在本书写作过程中完全的创作自由，有时这花费了比预期更多的时间。写书是一段漫长而艰辛的旅程，但你们让这一切变得如此轻松。\n\
+  \n## 关于作者与关于技术审阅者\n\n### 关于作者\n\n### 关于技术审阅者\n\n\n\n"
+- "# 1. 学习基础：React 快速入门之旅\n\n> *千里之行，始于足下。*\n> \n> ——老子\n\n在开始 React Native 之旅前，你需要先对\
+  \ React（也称为 ReactJS 或 React.js）有所了解。本章将快速介绍 React 的核心概念，这有助于你后续学习 React Native。本章涵盖以下主题：\n\
+  \n- React 简介\n- 虚拟文档对象模型 (DOM)\n- 单向数据流\n- React 安装与配置\n- 创建第一个 React Hello World\
+  \ 应用\n- 组件简介\n- Props 和 State\n\n让我们开始吧！React 与大多数流行的 Web 技术有所不同，随着本章的深入，你将了解其原因。如果你在传统框架上投入了大量时间，React\
+  \ 的核心概念将为你开启一种新的思维方式；这种新思维有时被称为 *React 式思维*。你可能听过“一次编写，到处运行”的说法，但由于不同形态设备（Web、移动端、平板）的爆炸式增长，这种说法几乎不可能实现。而\
+  \ React 遵循着不同的指导原则：“一次学习，随处编写。”这看起来截然不同，且令人解放。我们从快速了解 React 开始第一章，这将为你学习 React Native\
+  \ 做好准备。如果你对 React 有基础了解，可以跳过本章，直接进入第二章。\n\n根据官方文档，React 是一个用于创建用户界面 (UI) 的 JavaScript\
+  \ (JS) 库（而非框架）。它由 Facebook 和 Instagram 的团队共同构建。React 于 2013 年首次面世，便迅速风靡全球，获得了社区的广泛认可，并成为\
+  \ Facebook 核心技术的受益者。根据官方文档，一些人认为 React 是模型-视图-控制器 (MVC) 框架中的 V（视图），因为 React 不对所使用的其他技术栈做任何假设。你可以使用任何你期望的技术，并可以用\
+  \ React 或 React Native 创建应用中的某个单独部分；你也可以通过渐进式地向已有应用中添加 React 来方便地进行修改。\n\n## 为什么选择\
+  \ React？\n\n在一个充斥着 JavaScript 库和框架的世界里，我们真的还需要另一个 JavaScript 库吗？几乎每个月都会有新的 JavaScript\
+  \ 框架出现。\n\nReact 之所以诞生，是因为其创建者面临着一个重大问题：如何构建数据频繁变化的大型应用。这个问题几乎出现在所有现实世界的应用中，而 React\
+  \ 正是为此从头创建的。如你所知，许多流行的框架是 MVC 或模型-视图-通配符 (MV\\*)，但有一点需要指出并重申：React 不是一个 MV\\* 框架。它只是一个用于构建可组合\
+  \ UI 的库，这些 UI 组件的数据会随时间变化。与流行的 JS 框架不同，React 不使用模板或超文本标记语言 (HTML) 指令。React 通过将 UI\
+  \ 分解成许多组件来构建 UI。仅此而已。这意味着 React 利用编程语言的全部特性来构建和渲染视图。\n\n以下是为你的下一个项目选择 React 的一些优势：\n\
+  \n- *React 广泛使用 JavaScript*：传统上，HTML 中的视图与 JavaScript 中的功能是分离的。使用 React，可以创建组件，并在一个整体部分中让\
+  \ JavaScript 深入了解你的 HTML。\n- *可扩展且可维护*：组件通过统一的标记及其视图逻辑构成，这实际上使 UI 易于扩展和维护。\n- *虚拟\
+  \ DOM*：React 应用速度极快。这归功于虚拟 DOM 及其差异对比算法。\n- *单向数据流*：双向数据绑定是一个好主意，但在实际应用中，它带来的痛苦多于好处。双向数据绑定的常见缺点之一是你无法得知数据是如何更新的。使用单向数据流，事情就简单了：你确切地知道数据在哪里发生变化，这使得维护和测试你的应用更加容易。\n\
+  \n要扎实掌握一项新技术，理解其核心概念是必要的。下一节将探讨 React 的一些独特概念，这将使你离理解这项惊人技术更近一步。\n\n## 虚拟 DOM\n\n\
+  在所有 Web 应用中，应用承受的最昂贵的操作之一就是改变 DOM。为了解决这个问题，React 维护了一个 DOM 的虚拟表示（如图 1-1 所示），称为虚拟\
+  \ DOM (VDOM)。配合差异对比算法，React 能够根据实际 DOM 计算数据，并仅更新 DOM 中发生改变的部分。因此，变更量更小，从而造就了闪电般快速的应用。在应用初期你可能感受不到，但随着你的项目变得日益复杂（这在现实应用中很常见），你将开始体验到为用户带来的流畅体验的好处。\n\
+  \n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig1_HTML.jpg](img/346704_2_En_1_Fig1_HTML.jpg)\n\
+  \n图 1-1\n\n虚拟 DOM 与差异对比算法的操作\n\n手动操作 DOM 是混乱的，并且追踪 DOM 的先前状态非常困难。如图 1-1 所示，React\
+  \ 通过保留 VDOM 的两个副本来解决这个问题。接着，在这两个 VDOM 上应用差异对比算法，该算法本质上会检查发生的变更，并返回一系列 DOM 操作。然后这些\
+  \ DOM 操作被应用到实际的浏览器 DOM 上。\n\n现在让我们从组件的角度来理解 VDOM 如何工作。在 React 中，每个组件都有一个状态（state）；这个状态是可观察的。每当状态发生变化时，React\
+  \ 就会知道这种变化需要重新渲染。当应用状态改变时，它会生成一个新的虚拟树；差异对比算法再次共享需要变更的 DOM 路径，如图 1-2 所示。这导致手动 DOM\
+  \ 操作被降至最低。\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig2_HTML.png](img/346704_2_En_1_Fig2_HTML.png)\n\
+  \n图 1-2\n\n使用虚拟 VDOM 的组件\n\nVDOM 的这一特性不仅重要，更是 React 的一个杀手级特性。DOM 访问速度极慢，而且坦率地说，在大多数应用中反复访问\
+  \ DOM 让情况变得更糟。为了使你的应用快速运行，你应该尽可能少地访问 DOM，而 VDOM 的实现很好地处理了这一点。对于小型且简单的应用，你可能不会注意到这一点，但一旦你的应用增长到包含成千上万个试图更新的\
+  \ DOM 元素时，React 将不会让你的性能受损。\n\n\n\n## 单向数据流\n\n`React` 本质上属于 `MVC` 模式中的 V 层，但在深入理解\
+  \ `React` 的单向数据流概念之前，必须先了解 `MVC` 框架所面临的挑战。`MVC` 框架最大的挑战之一就是视图管理。众所周知，`MVC` 框架中的视图组件本质上是\
+  \ `DOM` 的表现形式。当你编写与 `DOM` 交互的代码时，这很简单，但对于框架而言，要处理各种 `DOM` 操作则非常复杂。\n\n传统的 `MVC`\
+  \ 视图通常包含大量繁重的 UI，即使某个微小元素的数据发生变化，它也会重新渲染整个应用，如此循环往复。造成这种情况的原因是，大多数此类 `MVC` 框架都遵循双向数据绑定（见图\
+  \ 1-3）。\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig3_HTML.png](img/346704_2_En_1_Fig3_HTML.png)\
+  \  \n图 1-3 双向数据绑定\n\n在 `JavaScript` 中，内存中的数据发生变化时，它们会绑定到 UI 的视图上。这意味着，当内存中的 `JavaScript`\
+  \ 数据被修改时，UI 中的数据也会随之改变。反之，当用户通过点击按钮或任何其他事件在 UI（即 `DOM`）中修改数据时，内存中的数据也会相应更新，从而保持两者同步。理论上，这种方式运行完美，其理念也堪称完美。然而，在实际应用中，当你有一个相当复杂且大型的应用，并且多个视图代表某个模型中的数据时，问题就会出现。随着模型和视图的增多，这种双向数据绑定最终会变成一锅“意大利面条式”的代码，每一次数据变化都被“扔进锅里”，有时甚至会导致无限事件循环——一个视图更新模型，模型又更新另一个视图，如此反复，如图\
+  \ 1-4 所示。\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig4_HTML.png](img/346704_2_En_1_Fig4_HTML.png)\
+  \  \n图 1-4 不想要的意大利面条式关系\n\n该系统的另一个问题是，进行修改的成本非常高。当你让一位新开发者接手一个如此复杂的应用时，很难理解某个改动在这错综复杂的“意大利面条式”关系中会产生什么影响。\n\
+  \n`React` 采用单向数据流来保持简洁性，如图 1-5 所示。其基础是关注点分离（SoC）原则。这是计算机科学中的一项设计原则，它主张将应用或程序划分为不同的部分，每个部分只处理一个或特定的关注点。这项设计原则的价值在于，它能简化开发过程，从而创建出易于维护和可扩展的应用。这带来了模块化的代码，使得每个独立部分都可以被重用、独立开发和修改。这非常有道理，确实是智慧思考的体现。\n\
+  \n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig5_HTML.png](img/346704_2_En_1_Fig5_HTML.png)\
+  \  \n图 1-5 `React` Native 的单向数据流\n\n## 安装与设置\n\n为了理解实际示例，你首先需要设置好环境来运行你的 `React`\
+  \ 代码。因为 `React` 只是一个 node 模块，所以有很多不同的方式来设置一个 `React` 项目。我们可以使用 `npm` 或 `yarn` 将\
+  \ `React` 包含到现有项目中并开始使用。如果你正在开始一个新项目，我们建议使用 `create-react-app` 这个 `npm` 包。它是由 Facebook\
+  \ 创建的一个开箱即用的命令行界面（CLI），可以为 `React` 应用创建基本结构，并通过 `Babel` 和 `Webpack` 处理 ES7+ 的转译。你不需要关注配置，而可以专注于编写\
+  \ `React` 代码。你可以在其官方 `npm` 页面上找到关于此模块的更多详细信息。如果你有兴趣，也可以从这里查看它的 `github` 仓库来阅读文档：[`https://www.npmjs.com/package/create-react-app`](https://www.npmjs.com/package/create-react-app)。\n\
+  \n为了我们的目的，我们只需通过以下命令来为开发环境安装 `create-react-app`：\n\n```\nnpm install -g create-react-app\n\
+  ```\n\n此命令将全局安装 `create-react-app`。\n\n### 注意\n\n如果你想在同一台机器上使用多节点版本，我们可以使用 `nvm`：[`https://github.com/creationix/nvm`](https://github.com/creationix/nvm)\n\
+  \n现在我们已经全局安装了 `create-react-app`，请导航到你希望创建项目的目录并运行以下命令：\n\n```\ncreate-react-app\
+  \ <application-name>\n```\n\n其中 `application-name` 是你为应用指定的名称。我们需要遵循 `npm` 的命名规范，因此名称应该使用小写字母，并且不能以点号或下划线开头。\n\
+  \n现在我们已经准备好开始使用 `React` 了，但在创建第一个应用之前，我们建议你安装 `React Developer Tools`，这是一个非常有用的\
+  \ Chrome 扩展程序，它允许你在 Chrome 浏览器中检查 `React` 组件层级。这个工具可以帮助提高你的生产力。要安装此扩展，请在 Chrome\
+  \ 应用商店中搜索 `React Developer Tools`，或者在 Chrome 浏览器中打开以下链接：\n\n```\nhttps://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi\n\
+  ```\n\n### 创建一个 Hello World 应用\n\n现在让我们创建一个 Hello World 项目。此命令将安装必要的包并设置好我们的 `React`\
+  \ 项目。\n\n```\n> create-react-app hello-world\n```\n\n运行该命令会安装构建项目所需的依赖项，并生成初始项目结构。`Create\
+  \ React App` 会安装最新版本的 `React` 和 `React-DOM`，以及最新版本的 `react-scripts`——这是一个开发依赖项，用于管理所有其他开发依赖项，包括启动、测试和构建你的应用。`Create\
+  \ React App` 底层使用了 `Webpack` 和 `Babel`，但它只生成你开发 `React` 项目所需的文件。\n\n使用你的终端或命令提示符进入该目录，并通过以下命令来体验这个应用：\n\
+  \n```\ncd hello-world\nyarn start\n```\n\n它会在你的默认网页浏览器中自动打开 `http://localhost:3000/`，你就可以看到我们应用的第一页了。\n\
+  \n`yarn` 是一个类似于 `npm` 的包管理器。它由 Facebook 创建，并且是 `create-react-app` 默认集成的包管理器。你可以自行选择使用\
+  \ `yarn` 还是 `npm`。\n\n`yarn` 相对于 `npm` 的一个优势是：`npm` 始终需要互联网连接，而如果你在过去某个时间点安装过某个包，`yarn`\
+  \ 可以在离线状态下使用。`Yarn` 在包安装方面也非常快，这可以在日常开发中节省大量时间。\n\n\n\n## 组件简介\n\n组件是 React 应用开发中最小的单元，它们确实是\
+  \ React 最基础的部分。React 是一个用于构建用户界面的库，而组件是在 React 中创建任何用户界面的关键。你可以把它们想象成可以随处插入的小部件（就像\
+  \ Flutter 中的 widget）。这些组件定义了 DOM 元素如何创建，以及用户如何与之交互。组件的核心理念是完全封装，这使得它们易于测试和复用。\n\n\
+  创建可复用的组件是一门艺术，React 为你提供了许多特性和功能。我们很快就会深入探讨它们，但首先，让我们打开创建好的 hello world 应用。\n\n\
+  在项目文件夹中导航到 `App.js`。\n\n```\nimport React, { Component } from 'react';\nimport logo\
+  \ from './logo.svg';\nimport './App.css';\nclass App extends Component {\n  render()\
+  \ {\n    return (\n      <div className=\"App\">\n        <header className=\"App-header\"\
+  >\n          <img src={logo} className=\"App-logo\" alt=\"logo\" />\n          <h1\
+  \ className=\"App-title\">Welcome to React</h1>\n        </header>\n        <p className=\"\
+  App-intro\">\n          To get started, edit src/App.js and save to reload.\n  \
+  \      </p>\n      </div>\n    );\n  }\n}\nexport default App;\n```\n\n这就是主要的 `App`\
+  \ 组件。如你所见，它只是一个包含了一些 HTML 代码的 JavaScript 文件。如果你从事软件开发已经有一段时间了，你会知道将 HTML 和 JavaScript\
+  \ 代码分开是一种最佳实践。但看着这个例子，它似乎违背了这一基本的最佳实践。这种最佳实践存在的原因是为了降低耦合度并提高内聚性，这意味着我们将用户界面写在 HTML\
+  \ 中，将逻辑写在 JavaScript 中。这种方法面临的挑战是，我们只能通过 HTML 元素（如 ID、class 等）将行为附加到 HTML 上。像 jQuery\
+  \ 这样的库就是一个很好的例子。随着你的文件不断增长，管理和测试代码会变得困难。React 组件很好地解决了这个问题。\n\n它允许你使用 HTML 语法来创建\
+  \ JavaScript 对象。组件有两个目的：模板和显示逻辑。因此，标记和代码紧密地联系在一起。显示逻辑通常非常复杂，使用模板语言来表达它可能会变得非常困难。解决这个问题的最佳方法是从\
+  \ JavaScript 本身生成 HTML 和组件。React JSX 通过其类似 HTML 的语法创建 React 树节点，从而解决了这些问题。\n\n回到前面的代码片段，`App`\
+  \ 是一个继承自 React `Component` 类 API 的 JavaScript 类。组件可以通过两种方式创建：一种是使用 class，另一种是使用\
+  \ function。使用 function 创建的组件也被称为无状态组件。我们将在后面的章节详细讨论这一点。\n\n`App` 类有一个 `render` 函数（或方法）。顾名思义，它用于渲染我们的内容，即\
+  \ JSX 标记。`render` 始终是一个纯函数，这意味着它是不可变的。就像电影中的一帧，它代表了某个时间点上的用户界面。在 `render` 内部更新状态会再次调用\
+  \ `render` 函数，这又会触发 `render()`，如此无限循环。\n\n我们还在 App 组件中导入了层叠样式表（CSS）。Create React\
+  \ App 使用了 Webpack，它负责在最终的打包文件中导入 CSS。\n\n现在，让我们在项目文件夹中创建一个新组件 `Message.js`，并用以下代码更新它：\n\
+  \n```\nimport React, { Component } from 'react';\nclass Message extends Component\
+  \ {\n  render() {\n    return (\n      <div>\n        Hello to React World\n   \
+  \   </div>\n    );\n  }\n}\nexport default Message;\n```\n\n现在，我们可以将这个组件导入到主组件 `App.js`\
+  \ 文件中，并在 `render` 方法中使用以下代码渲染它：\n\n```\nimport React, { Component } from 'react';\n\
+  import Message from './Message';\nclass App extends Component {\n  render() {\n\
+  \    return (\n      <div className=\"App\">\n        <Message />\n      </div>\n\
+  \    );\n  }\n}\nexport default App;\n```\n\n现在，浏览 `http://localhost:3000/`，如图 1-6\
+  \ 所示。\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig6_HTML.jpg](img/346704_2_En_1_Fig6_HTML.jpg)\n\
+  \n图 1-6\n\n浏览默认消息\n\n在我们深入探讨这个组件之前，让我们使用函数式的方法创建一个组件：\n\n```\nimport React, { Component\
+  \ } from 'react';\nconst StatelessComponent = () => (\n  <div>\n    Hello to StatelessComponent\n\
+  \  </div>\n);\nexport default StatelessComponent;\n```\n\n如果你的状态不会改变，这是创建组件的推荐方式。它消除了与类相关的额外代码，如\
+  \ `extends` 和构造函数，并且使代码更易于测试。\n\n## 深入探究组件\n\n在本节中，我们将探讨组件的关键概念，这将帮助你轻松地使用它们。我们将学习\
+  \ `Props` 和 `State`，它们有助于管理数据或状态的流动。`Props` 和 `State` 对象有一个重要的区别。在类组件内部，`State`\
+  \ 对象可以被更改，而 `Props` 对象则不能。现在，让我们更深入地研究一下 `Props` 和 `State`。\n\n\n\n### 属性\n\n`Props`\
+  \ 是属性（Properties）的简称。`Props` 用于组件之间的通信，其数据流是不可变的。`Props` 沿着组件树从父组件向下传递到子组件，反之亦然。需要牢记的关键一点是，当从父组件引用时，`props`\
+  \ 不能被修改。\n\n让我们更新\"Hello World\"示例来使用 `props`。打开 `App.js` 并添加以下代码行：\n\n```\n这里我们正在初始化\
+  \ `Message` 组件，\n并传入一个名为 `text` 的 prop。让我们更新\n`Message`\n组件以显示该文本：\n```\n\n```\n\
+  import React, { Component } from 'react';\nclass Message extends Component {\nrender()\
+  \ {\nreturn (\n\n{this.props.text}\n\n);\n}\n}\nexport default Message;\n```\n\n\
+  如果刷新浏览器，你将在内部 HTML 中看到来自该属性的消息。\n\n随着应用的不断增长，你需要确保组件从一开始就被正确创建。对于属性而言，你可以通过一系列验证器来指定属性的类型。这能确保并验证接收到的数据类型。让我们通过更新\"\
+  Hello World\"示例来看看这一点。我们创建的 `Message` 组件接受 `prop` 类型的 `text`，因此该字符串将始终是渲染 `Message`\
+  \ 组件所必需的。让我们更新 `Message` 组件。\n\n```\nimport React, { Component } from 'react';\n\
+  import PropTypes from 'prop-types';\nclass Message extends Component {\nrender()\
+  \ {\nreturn (\n\n{this.props.text}\n\n);\n}\n}\nMessage.propTypes = {\ntext: PropTypes.string.isRequired\n\
+  };\nexport default Message;\n```\n\n现在进行测试，进入 `App.js` 并暂时从 `Message` 中移除 `prop`：\n\
+  \n```\n现在检查浏览器中的控制台日志，如图 1-7 所示。\n```\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig7_HTML.jpg](img/346704_2_En_1_Fig7_HTML.jpg)\n\
+  \n图 1-7 检查控制台日志\n\n`Prop` 验证是一个非常棒的模块，可以帮助开发者追踪错误。这里，`propType` 关键字表示一个由 prop 名称及其类型组成的哈希表。\n\
+  \n还有许多其他属性类型。请注意，你可以将 `isRequired` 添加到任何 `propType` 的末尾，以使其成为必需的属性。\n\n```\n// 一些特定的\
+  \ JS 原始类型\noptionalArray: PropTypes.array,\noptionalBool: PropTypes.bool,\noptionalFunc:\
+  \ PropTypes.func,\noptionalNumber: PropTypes.number,\noptionalObject: PropTypes.object,\n\
+  optionalString: PropTypes.string,\noptionalSymbol: PropTypes.symbol,\n// 如果某个 prop\
+  \ 的值是必需的\nnumberType: React.PropTypes.number.isRequired\n```\n\n属性中还有一种默认类型，通过关键字\
+  \ `getDefaultProps` 实现。例如，在同一个组件中，你可以为 `text` 属性指定默认类型：\n\n```\nstatic defaultProps\
+  \ = {\ntext: '默认的 Hello World'\n}\n```\n\n`defaultProps` 用于确保当父组件未指定值时，`this.props.text`\
+  \ 依然会有一个值。\n\n### 状态\n\n在上一节中，你了解了属性，它们是传入组件的静态值。而状态（State）则由组件自身维护和更新。`State` 用于让组件在其执行的任何渲染之间跟踪信息。当你调用\
+  \ `setState` 时，它会更新状态对象，然后重新渲染组件。我们可以将 `props` 视为用于组件初始化的变量，而 `state` 则像影响组件渲染的内部数据，被视为私有数据。\n\
+  \n让我们通过更新示例来理解这个概念，在项目文件夹中创建一个新组件 `Welcome.js`。\n\n```\nimport React, { Component\
+  \ } from 'react';\nimport PropTypes from 'prop-types';\nclass Welcome extends Component\
+  \ {\nconstructor(props) {\nsuper(props);\nthis.handleChange = this.handleChange.bind(this);\n\
+  this.state = { text: '' };\n}\nhandleChange(e) {\nthis.setState({ text: e.target.value\
+  \ });\n}\nrender() {\nreturn (\n\nWelcome {this.state.text}\n\n);\n}\n}\nWelcome.propTypes\
+  \ = {\ntext: PropTypes.string.isRequired\n};\nexport default Welcome;\n```\n\n用以下代码更新\
+  \ `App.js`：\n\n```\nimport React, { Component } from 'react';\nimport Message from\
+  \ './Message';\nimport Welcome from './Welcome';\nclass App extends Component {\n\
+  render() {\nreturn (\n\n);\n}\n}\nexport default App;\n```\n\n如果运行这段代码，你将在浏览器中看到如图\
+  \ 1-8 所示的结果。\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig8_HTML.jpg](img/346704_2_En_1_Fig8_HTML.jpg)\n\
+  \n图 1-8 使用状态显示的结果消息\n\n现在，当你往文本框中输入某个名称时，它会自动反映在标签中，如图 1-9 所示。\n\n![../images/346704_2_En_1_Chapter/346704_2_En_1_Fig9_HTML.jpg](img/346704_2_En_1_Fig9_HTML.jpg)\n\
+  \n图 1-9 自动填充标签\n\n让我们看看代码。在同一个组件中，你在 `constructor` 中初始化了状态，在此设置了消息的初始状态，并绑定了我们创建的\
+  \ `handleChange` 函数：\n\n```\nconstructor(props) {\nsuper(props);\nthis.handleChange\
+  \ = this.handleChange.bind(this);\nthis.state = { text: '' };\n}\n```\n\n与其他任何语言一样，JavaScript\
+  \ 类具有构造函数，这是一个在创建新对象时会被调用的函数。如果我们想更新构造函数，调用 `super` 是很重要的。调用此函数会调用我们父类的构造函数，并允许其进行自身的初始化。\n\
+  \n> **注意**  \n> 构造函数是唯一可以直接通过覆盖 `this.state` 字段来更改或设置状态的地方。在所有其他情况下，你必须使用 `this.setState`。\n\
+  \n接下来，与上一个示例不同，你使用 `this.state.text` 来访问此状态，该语句会打印消息状态的初始文本：\n\n```\n{this.state.text}\n\
+  ```\n\n现在，在你的消息语句上方显示一个文本框。当你输入文本框时，消息会利用状态的概念实时更新：\n\n```\n\n```\n\n让我们看看你向组件添加了什么。首先，你引入了一个名为\
+  \ `handleChange` 的函数：\n\n```\nhandleChange(e) {\nthis.setState({ text: e.target.value\
+  \ });\n}\n```\n\n这个新函数 `handleChange` 接收一个名为 `(e)` 的事件，并更新 `text` 状态的值。输入框有一个 `onChange`\
+  \ 事件，每当状态更新时，它都会调用你的自定义方法 `handleChange`。当你在文本框中输入时，你打印的消息会立即更新。\n\n## 总结\n\n本章快速带你了解了\
+  \ React。在开始下一章之前，让我们回顾一下目前所学的内容。我们介绍了 React 库及其发明背后的原因。然后你学习了如何安装和设置 React。你研究了该技术的基础知识，例如\
+  \ VDOM、单向数据流和 JSX。你还了解了组件的概念，并深入研究了组件，理解了如何将状态和属性与组件配合使用。\n\n既然你已经具备了在 React 生态系统中编码和工作所需的能力，你的旅程将从下一章开始，届时我们将开始使用\
+  \ React Native。\n\n---\n\n## 2. 最简单的程序：使用 React Native 实现“Hello World”\n\n*伟大的事物始于微小的开端。*\
+  \  \n—普罗米修斯\n\n在上一章中，你对 React 生态系统有了一个很好的概述。现在是时候动手实践 React Native 了。在本章中，你将通过安装先决条件来搭建开发环境，然后创建你的第一个\
+  \ React Native 应用程序。\n\n最好的学习方式是通过实际例子。我们将在本书中延续这一主题，你将通过跟随简单的示例，亲自编程来理解关键概念，从而学习\
+  \ React Native。\n\n本章探讨以下主题：\n\n- React Native 简介\n- React Native 的基本要素\n- React\
+  \ Native 的安装\n- 你的第一个应用程序\n- React Native 应用程序的结构解剖\n- 如何调试你的应用程序\n\n\n\n## 注意事项\n\
+  你可能会遇到不同项目使用不同 `Node` 版本的情况。因此，建议你安装 Node 版本管理器（`NVM`），以便在多个项目之间切换不同的 Node 版本。\n\
+  \n## 什么是 React Native？\nReact Native 是一个用于开发原生移动应用的开源平台；它主要由 Facebook 的一个团队开发。使用\
+  \ React Native 的酷炫之处在于，你的程序使用了像 JavaScript（`JSX`）、`CSS` 和 `HTML` 这样的标准 Web 技术，但你的应用却是完全原生的。换句话说，你的应用快速且流畅，并且与使用传统\
+  \ iOS 技术（如 `Objective-C` 和 `Swift`）构建的任何原生应用相当。然而，React Native 不会像那些使用 Web 技术构建\
+  \ iOS 应用的流行混合框架那样，在性能和整体体验上有所妥协。\n\nReact Native 旨在将 `React` 的强大功能（已在第 1 章中解释）带到移动开发中。用\
+  \ `React` 团队的话来说：“学习一次，随处编写。”使用 `React` 和 `React Native`，你将看到许多使用 `React` 为 Web\
+  \ 构建的组件如何能够轻松地移植到你的 `React Native` iOS 应用中，几乎无需或只需很少的修改。React Native 引入了一种高度功能化的\
+  \ UI 构建方法，这与传统的 iOS 开发方法截然不同。\n\n尽管 React Native 是由 Facebook 的开发人员构建的，但它是一个开源项目。代码可在\
+  \ [`https://github.com/facebook/react-native`](https://github.com/facebook/react-native)\
+  \ 获取。\n\n## 安装\n让我们快速进行一次性的 React Native 安装设置。React Native 是 JavaScript 和 Swift\
+  \ 代码的混合体，因此你需要一些工具来创建、运行和调试用 JavaScript 编写的原生应用。我们逐个进行说明。\n\n### 安装 Node 和 npm\n\
+  `Node.js` 是一个基于 Chrome JavaScript 运行时构建的开源平台；它提供了一种轻松构建快速、可扩展程序的方法。`Node.js` 允许你在终端中运行\
+  \ JavaScript，并有助于创建模块。如果你正在使用 `nvm`（这是推荐的使用 node 的方式），请输入：\n\n```\n> nvm install\
+  \ node\n```\n\n如果你不想使用 `nvm`，你也可以通过在终端中运行以下命令来安装 `Node.js`：`>brew install node`。\n\
+  \n`Homebrew` 是 Mac 的包管理器。如果你使用其他操作系统，也可以从 [`https://nodejs.org`](https://brew.sh/)\
+  \ 下载 Node 安装程序并手动安装。对于 Windows 操作系统，你可以访问 [`https://nodejs.org`](https://brew.sh/)\
+  \ 并使用向导安装 Node。\n\n`npm` 也会随 `node` 一起安装，它是 `Node.js` 的包管理器。如果你来自 iOS 开发领域，它类似于\
+  \ `CocoaPods`。\n\n通过在终端中运行以下命令来检查你的 `Node` 安装：\n\n```\n>> node –v\nv10.8.0\n>> npm\
+  \ –v\n6.2.0\n```\n\n### 安装 React Native 包\n要使用 React Native，从头开始使用 Facebook 的 `create-reactive-app`\
+  \ 启动项目是最好的开始方式。它是一个 `npm` 模块：\n\n```\nnpm install -g create-react-native-app\n```\n\
+  \n### 更新 React Native\nReact Native 和 iOS 都是快速发展的框架。建议每当有新版本发布时就进行更新。升级 React Native\
+  \ 很简单。首先安装 `react-native-git-upgrade` 模块：\n\n```\n$ npm install -g react-native-git-upgrade\n\
+  ```\n\n接下来，运行以下命令以开始升级到最新版本的过程：\n\n```\n$ react-native-git-upgrade\n```\n\n有关 React\
+  \ Native 升级的更多信息，你可以参考 Facebook 的官方文档，网址为 [`https://facebook.github.io/react-native/docs/upgrading`](https://facebook.github.io/react-native/docs/upgrading)。\n\
+  \n## 注意事项\n你应该极少（理想情况下从不）需要更新 `create-react-native-app` 的全局安装。\n\n## 你的第一个应用\n现在你已经对\
+  \ React Native 充满热情并完成了系统设置，是时候创建你的第一个应用了。为了简单起见，一开始只需跟着做。有时你可能会因为单调地输入代码而感到脱节，但暂时跟着做就足够了。请记住，模仿是一种强大的学习方式；我们正是通过它学会了大多数技能，比如说话、阅读和写作，同样，你也将通过它学会使用\
+  \ React Native 编程。随着学习的深入，这种方法将帮助你彻底理解为什么要编写某些代码。\n\n在本书中，你将创建一个应用，并把它从一个简单的 `Hello\
+  \ World` 导向一个全面的、可分发级别的应用，除了少数几个地方，我们需要暂时偏离主题去独立探索一个概念。因此，在开始设置之前，让我们先谈谈你计划解决的问题。在本书过程中创建的应用计划解决一些住房问题；它将是任何流行的房产搜索应用的一个非常原始的版本。我们称之为\
+  \ `HouseShare`。它将具有一些基本功能，如房源列表、创建条目、地理定位房产等。随着学习的深入，你将看到各种 React Native 特性如何与你的应用相匹配。\n\
+  \n内容很多，但在本章中，你只需使用 React Native 和一些 `Hello World` 代码为你的项目创建基本结构。\n\n### 创建基本骨架\n\
+  启动你的终端并输入以下命令：\n\n```\ncreate-react-native-app HouseShare\n...\n...\n...\n```\n\n\
+  成功！已在 `/Users/abhisheknalwaya/Documents/book/HouseShare` 创建了 `HouseShare`。在该目录内，你可以运行多个命令：\n\
+  \n-   启动开发服务器，以便你可以在手机上的 `Expo` 应用中打开你的 React Native 应用。\n-   启动开发服务器，并在 iOS 模拟器中加载你的应用。\n\
+  -   启动开发服务器，并在已连接的 Android 设备或模拟器上加载你的应用。\n-   启动测试运行器。\n-   移除该工具，并将构建依赖项、配置文件和脚本复制到应用目录中。如果这样做，将无法回退！\n\
+  \n```\nyarn run eject\n```\n\n-   移除该工具，并将构建依赖项、配置文件和脚本复制到应用目录中。如果这样做，将无法回退！\n\n\
+  ```\nyarn test\n```\n\n-   启动测试运行器。\n\n```\nyarn run android\n（需要 Android 构建工具）\n\
+  ```\n\n-   启动开发服务器，并在已连接的 Android 设备或模拟器上加载你的应用。\n\n```\nyarn run ios\n（仅限 Mac，需要\
+  \ Xcode）\n```\n\n-   启动开发服务器，并在 iOS 模拟器中加载你的应用。\n\n```\nyarn start\n```\n\n-   启动开发服务器，以便你可以在手机上的\
+  \ `Expo` 应用中打开你的 React Native 应用。\n\n我们建议你首先输入：\n\n```\ncd HouseShare\nyarn start\n\
+  ```\n\n尽情编程吧！\n\n到目前为止，我们已经多次提到 `Expo`，那么什么是 `Expo`？`Expo` 是一个围绕 React Native 构建的开源工具链，用于帮助构建\
+  \ iOS 和 Android 应用。`Expo` 是快速启动 React Native 开发的最快方式。因为它开箱即用地与 React Native 一同提供，所以你无需在机器上执行任何额外的设置。你需要做的唯一额外事情是，从\
+  \ Apple App Store（适用于 iOS）和 Google Play Store（适用于 Android）安装 `Expo` 应用。使用这个应用，你将能够在开发阶段测试并与你正在构建的应用进行交互。\n\
+  \n此代码使用 CLI 工具构建一个 React Native 项目，该项目已准备好进行构建和运行。此命令为你的 React Native iOS 项目创建基本的文件夹结构。\n\
+  \n```\n> cd HouseShare\n> yarn start\n```\n\n你应该会看到类似于图 2-1 的输出。\n\n这将为我们启动一个开发服务器，并在你的终端中打印一个二维码。\n\
+  \n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig1_HTML.jpg](img/346704_2_En_2_Fig1_HTML.jpg)\n\
+  \n**图 2-1** 构建 React Native 应用时的终端输出\n\n\n\n要使用此二维码，请下载适用于 iOS 或 Android 设备的 Expo\
+  \ 应用（[`https://expo.io/`](https://expo.io/)）。若你使用 Android，只需从 Expo 应用扫描终端中的二维码，应用将自动加载。若你使用\
+  \ iOS，请在终端中按“`s`”键，如图 2-2 所示。\n\n现在打开邮件，如图 2-3 所示：\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig3_HTML.jpg](img/346704_2_En_2_Fig3_HTML.jpg)\n\
+  \n**图 2-3** 邮件中收到的 Expo 链接\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig2_HTML.jpg](img/346704_2_En_2_Fig2_HTML.jpg)\n\
+  \n**图 2-2** 若你使用 iOS，请按 `s` 键\n\n> **注意**：你的移动设备需要连接到与电脑相同的无线网络，否则你将无法打开应用。\n\n\
+  如果设备上已安装 Expo 应用，点击链接后，它将在 Expo 应用中自动运行 React Native 应用，如图 2-4 所示。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig4_HTML.jpg](img/346704_2_En_2_Fig4_HTML.jpg)\n\
+  \n**图 2-4** 在 Expo 应用中打开的 React Native 应用\n\n这真是既快速又简单。无需安装 iOS 和 Android 软件开发工具包（SDK），我们就能使用\
+  \ Expo 在设备上运行应用。得益于一条简单的命令，项目的基本结构就已就绪，并且应用已在设备上加载。另请注意，终端必须始终保持打开状态。这是 React Native\
+  \ 的 Node 包管理器。如果你终止它，应用将停止工作。终端被打开以启动 React Native Packager 和一个服务器来处理前述请求。React\
+  \ Native Packager 负责读取和构建 JSX（稍后会介绍）及 JavaScript 代码。\n\n请在你偏好的任意编辑器中设置你的项目。React\
+  \ Native 不会强迫你使用，也没有偏好任何特定的编辑器，因此你可以继续使用你喜欢的编辑器。\n\n现在，让我们更新应用中的一些代码。在`App.js`中添加以下代码：\n\
+  \n```javascript\nimport React from 'react';\nimport { StyleSheet, Text, View } from\
+  \ 'react-native';\nexport default class App extends React.Component {\nrender()\
+  \ {\nreturn (\n\nHello World\n\n);\n}\n}\nconst styles = StyleSheet.create({\ncontainer:\
+  \ {\nflex: 1,\nbackgroundColor: '#fff',\nalignItems: 'center',\njustifyContent:\
+  \ 'center',\n},\n});\n```\n\n保存文件，然后检查设备上的 Expo 应用。它会自动重新加载页面，并显示如图 2-5 所示的屏幕。\n\
+  \n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig5_HTML.jpg](img/346704_2_En_2_Fig5_HTML.jpg)\n\
+  \n**图 2-5** 保存后，更新后的文本组件出现在屏幕上\n\n这速度真快！在几分之一秒内，你就能看到你应用的更改。你不需要编译代码或重启模拟器来查看 React\
+  \ Native 的更改。如果你之前做过原生 iOS 应用开发，按下刷新键就能看到更改，这简直像个奇迹。\n\n现在，让我们理解一下代码。文件顶部是以下几行：\n\
+  \n```javascript\nimport React from 'react';\nimport { StyleSheet, Text, View } from\
+  \ 'react-native';\n```\n\n这行代码加载了`React`模块，并将其赋值给一个可在代码中使用的`React`变量。React Native\
+  \ 使用了与`Node.js`相同的模块加载技术；这大致相当于 Swift 中的链接和导入库。你正在将多个对象属性赋值给一个变量；这被称为解构赋值。这个很酷的功能在\
+  \ ES6 之后的 JavaScript 版本中就已存在。虽然它并非强制使用，但非常有益；否则，每次在代码中使用组件时，你都必须使用其完全限定名称，例如`React.Stylesheet`，等等。这可以节省大量时间。\n\
+  \n接下来，你创建了一个视图：\n\n```javascript\nexport default class App extends React.Component\
+  \ {\nrender() {\nreturn (\n\nHello World\n\n);\n}\n}\n```\n\nReact 的基本构建块被称为组件。你可以使用`React.Component`方法来创建自定义组件类。这个类只有一个函数，即`render()`，它负责屏幕上显示的内容。你使用\
+  \ JavaScript 语法扩展（JSX）来渲染 UI。JSX 是一种看起来类似于 XML 的 JavaScript 语法扩展。\n\n现在，你定义应用的样式。这里你将使用\
+  \ Flexbox；它类似于 CSS 之于 HTML。现在，你可以输入这段代码。我们将在下一章解释样式。\n\n```javascript\nconst styles\
+  \ = StyleSheet.create({\ncontainer: {\nflex: 1,\nbackgroundColor: '#fff',\nalignItems:\
+  \ 'center',\njustifyContent: 'center',\n},\n});\n```\n\n可以看到，这种样式与 CSS 非常相似；你可以定义字体大小、对齐方式等。\n\
+  \n### 在模拟器上运行应用的先决条件\n\n使用 Expo iOS 或 Android 应用来测试你的应用存在一个缺点：你不能总是随身携带设备来测试应用。为此，iOS\
+  \ 和 Android 都提供了模拟器，可以设置在你的开发机器上。以下是设置它们的一些先决条件。\n\n#### iOS\n\n*   iOS 应用只能在安装了\
+  \ OSX 的 Apple Mac 上开发。你需要 OSX 版本 11 或更高版本。\n*   你需要 Xcode 9 或更高版本，它包含了 iOS SDK 和模拟器。React\
+  \ Native 仅支持 iOS7 或更高版本。Xcode 可以从 Apple App Store 下载。\n*   如果你已加入 Apple iOS Developer\
+  \ Program，那会很有帮助。如果你未加入 iOS Developer Program，你将无法执行以下操作：\n    *   在真实设备上测试应用。\n\
+  \    *   访问测试版 OS 版本。\n    *   使用 TestFlight 进行测试版测试。\n    *   将应用提交到 App Store。\n\
+  \n#### Android\n\n*   React Native 需要较新版本的 Java SE Development Kit（JDK）。\n*   下载并安装\
+  \ Android Studio。在提示选择安装类型时，选择“自定义”设置。确保选中以下所有复选框：\n    *   Android SDK\n    * \
+  \  Android SDK Platform\n    *   Performance (Intel ® HAXM)\n    *   Android Virtual\
+  \ Device\n*   通过从 Android Studio 中打开 AVD Manager 来安装 Android Virtual Devices（AVD）。你也可以使用`genymotion`。\n\
+  \n### 在模拟器上运行应用\n\n现在，让我们回到我们的应用并启动它（见图 2-6）：\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig6_HTML.jpg](img/346704_2_En_2_Fig6_HTML.jpg)\n\
+  \n**图 2-6** 在模拟器上运行演示应用\n\n```bash\nyarn start\n```\n\n这将在模拟器上安装 Expo 客户端并运行你的 React\
+  \ Native 应用。你也可以使用如`yarn ios`或`yarn android`之类的命令，直接启动已安装应用的模拟器，而不是在 Expo 模拟器应用中加载应用。\n\
+  \n### 它不是 UIWebView\n\n你使用的是 Web 技术，但你的应用并没有 Web 组件；它有一个原生组件。打开 Debug ➤ View Debugging\
+  \ ➤ Capture View Hierarchy（见图 2-7）。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig7_HTML.jpg](img/346704_2_En_2_Fig7_HTML.jpg)\n\
+  \n**图 2-7** 使用原生组件\n\n当你遍历`UIWindow`树时，你会看到代码中没有`UIWebView`，而“Hello World !!”是`RCTText`的调用，如图\
+  \ 2-8 所示。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig8_HTML.jpg](img/346704_2_En_2_Fig8_HTML.jpg)\n\
+  \n**图 2-8** “Hello World !!”是`RCTText`的调用\n\n\n\n## 启用实时重载\n\nReact Native 的另一个酷炫功能是实时重载。当你对代码做出更改时，它会立即在\
+  \ iOS 模拟器中重新加载应用程序的视图。默认情况下，此功能是开启的。要停用此选项，你需要摇晃设备，在 iOS 模拟器中打开的应用中访问开发者菜单，然后选择“禁用实时重载”选项。\n\
+  \n## React Native 有何不同？\n\n在你更深入地了解 React Native 的世界之前，你必须明白为什么需要另一个框架来构建移动应用。我们生活的世界已经充满了能够构建移动应用的框架和工具链。在\
+  \ React Native 诞生之前，使用 Web 技术构建移动应用可以通过两种策略实现：\n\n- **基于 WebView**：这些框架使用常见的 Web\
+  \ 技术，如 HTML 和 JavaScript，并使用 WebView 来加载应用程序。一个例子是流行的框架 Phonegap。\n- **使用 Web 技术的原生应用**：这些框架同样使用常见的\
+  \ Web 技术，如 HTML 和 JavaScript（准确地说，它们模仿使用 JavaScript 和 HTML）来创建原生应用。一个例子是流行的框架 Titanium\
+  \ Appcelerator。\n\n使用这些策略创建的应用存在性能问题。基于 WebView 的应用速度较慢，因为它们使用 DOM，而 DOM 操作代价高昂，这会导致性能问题。正如\
+  \ Flipboard 的一篇博客文章（参见 [`http://engineering.flipboard.com/2015/02/mobile-web/`](http://engineering.flipboard.com/2015/02/mobile-web/)）所述：“你无法使用\
+  \ DOM 构建一个 60fps 的滚动列表视图。”这是通过这种技术开发的应用的 fundamental 问题之一：虽然开发时间可能很快，但最终会带来迟钝的用户体验。\n\
+  \n另一种策略，即框架模仿 JavaScript 和 HTML，并将它们转换为原生代码，则面临着其他挑战。尽管最终的应用本质上是原生的，但在从 JavaScript\
+  \ 到原生的转换过程中存在一个基本问题：它运行在主线程上。在这些应用中，你始终直接与原生对象交互，这再次导致了缓慢迟钝的体验。\n\nReact Native\
+  \ 从根本上不同于这两种方法。它将所有布局放在单独的线程上运行，你的主线程可以自由更新 UI，这使得动画和 UI 渲染流畅，就像 100% 纯原生应用一样。React\
+  \ Native 使用 JavaScriptCore 框架来运行 JavaScript。在 iOS 7 中，Apple 为 JavaScriptCore 引入了原生的\
+  \ Objective-C API。这个框架允许 JavaScript 和 Objective-C 相互通信。这意味着你可以从 Objective-C 创建并调用\
+  \ JavaScript 函数，或者从 JavaScript 回调到 Objective-C。这一切都运行得非常完美。\n\nReact Native 在另一个方面也有所不同。正如你在\
+  \ Hello World 示例中所见，你像使用 React 一样用 JavaScript 编写一个组件，只是不使用 HTML `div`，而是使用像 `View`\
+  \ 和 `Text` 这样的标签。在 iOS 应用的情况下，一个 `View` 基本上就是一个 `UIView`。\n\n## 弹出 React Native\
+  \ 应用程序\n\n在我们开始探索应用程序结构之前，我们必须将应用程序从 Expo 项目中弹出（参见图 2-9）。除非必要，否则你不应该将应用从 Expo 环境中弹出。我们在这里这样做是为了理解\
+  \ `create-react-native` 是如何工作的。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig9_HTML.jpg](img/346704_2_En_2_Fig9_HTML.jpg)\n\
+  \n图 2-9\n弹出 Expo 应用程序\n\n```\nyarn eject\n```\n\n这将在仓库中为 iOS 和 Android 创建两个文件夹。如果你打开\
+  \ HouseShare 项目，它看起来像一个普通的 Xcode 项目。它有以下文件夹结构：\n\n```\n|ios\n|- HouseShare\n|- HouseShare.xcodeproj\n\
+  |- HouseShareTests\n|android\nnode_modules\nApp.js\nApp.test.js\nindex.js\npackage.json\n\
+  yarn.lock\n```\n\n> **注意**：此处定义的文件夹结构可能会随着框架的发展而更改或修改，但大部分功能保持不变。\n\n如果你在 Xcode\
+  \ 中打开该项目，它将具有不同的文件夹结构。Xcode 中的“文件夹”实际上是组，不一定像我们在 Finder 中看到的那样链接到文件夹。\n\n- **iOS**：`iOS`\
+  \ 文件夹包含两个文件夹和一个文件。如前所述，有一个 `HouseShare` 文件夹，其中包含所有 Objective-C 代码，例如 `AppDelegate`、`Images.xcassets`、`Info.plistLaunchScreen.xib`\
+  \ 和其他文件。另一个文件夹是 `HouseShareTests`，所有测试用例都位于此处。最后，还有你的 Xcode 项目文件 `HouseShare.xcodeproj`，用于加载到\
+  \ Xcode 中以构建应用程序。\n\n- **package.json**：此文件夹包含关于应用的元数据，当你运行 `npm install` 时，它将安装所有依赖项。如果你熟悉\
+  \ Ruby，它类似于 Gemfile。\n\n- **node_modules**：`package.json` 中提到的所有 Node 模块都将被下载到此文件夹。此文件夹还包含\
+  \ React Native 框架的代码。\n\n- **App.js**：这是你开始编程应用的文件。\n\n- **AppDelegate.m**：这是任何\
+  \ iOS 应用的起点。\n\n- **Android**：React Native 也支持 Android 开发。你所有的原生 Android 代码都位于此文件夹中。\n\
+  \n让我们从 `HouseShare/ios/HouseShare/AppDelegate.m` 打开 `AppDelegate.m` 文件：\n\n```\n\
+  #import \"AppDelegate.h\"\n#import \n#import \n@implementation AppDelegate\n- (BOOL)application:(UIApplication\
+  \ ∗)application didFinishLaunchingWithOptions:(NSDictionary ∗)launchOptions\n{\n\
+  NSURL ∗jsCodeLocation;\njsCodeLocation = [[RCTBundleURLProvider sharedSettings]\
+  \ jsBundleURLForBundleRoot:@\"index\" fallbackResource:nil];\nRCTRootView ∗rootView\
+  \ = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation\nmoduleName:@\"HouseShare\"\
+  \ninitialProperties:nil\nlaunchOptions:launchOptions];\nrootView.backgroundColor\
+  \ = [[UIColor alloc] initWithRed:1.0f green:1.0f blue:1.0f alpha:1];\nself.window\
+  \ = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen] bounds];\nUIViewController\
+  \ ∗rootViewController = [UIViewController new];\nrootViewController.view = rootView;\n\
+  self.window.rootViewController = rootViewController;\n[self.window makeKeyAndVisible];\n\
+  return YES;\n}\n@end\n```\n\n`RCTRootView` 是 React Native 提供的一个 Swift 类，它继承自 iOS\
+  \ 的 `UIView` 类。它接收你的 JavaScript 代码并执行它。它还会加载 `index 包` URL，该 URL 包含了你在 `App.js`\
+  \ 中编写的代码以及 React Native 框架添加的程序。\n\n> **注意**：弹出后，你需要使用 Xcode 来运行 iOS 应用，使用 Android\
+  \ Studio 来运行 Android 应用。\n\n要开始，在终端上运行 `yarn start`，如图 2-10 所示。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig10_HTML.jpg](img/346704_2_En_2_Fig10_HTML.jpg)\n\
+  \n图 2-10\n在不使用 Expo 的情况下启动应用程序\n\n现在打开 `HouseShare.xcodeproj`。这个 Xcode 项目文件将在 Xcode\
+  \ 中打开你的项目。接下来，让我们在 iOS 模拟器中加载你的应用程序。要构建你的应用程序并将其加载到模拟器中，只需点击左上角的运行按钮（或执行 Command\
+  \ + R），如图 2-11 所示。这将编译、构建并在 iOS 模拟器中启动你的项目。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig11_HTML.jpg](img/346704_2_En_2_Fig11_HTML.jpg)\n\
+  \n图 2-11\n使用 Xcode 构建应用程序\n\n这将打开模拟器，你可以看到应用正在运行。\n\n## 调试\n\n\n\n### 使用 React Native\
+  \ 进行调试\n\n使用 React Native 进行调试与调试 Web 应用的方法一致；简而言之，这非常简单。要访问调试选项，请通过从**硬件**菜单中选择**分享手势**来共享模拟器。这将打开一个菜单，提供多种调试选项，如图\
+  \ 2-12 所示。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig12_HTML.jpg](img/346704_2_En_2_Fig12_HTML.jpg)\n\
+  \n**图 2-12** React Native 应用程序的调试选项\n\n对于最终构建版本，您必须禁用此菜单，因为您的最终用户不应看到这些选项。要禁用它，请在\
+  \ Xcode 中打开项目，然后依次选择**Product** ➤ **Scheme** ➤ **Edit Scheme**（或按 `Command + <`）。接着从左侧菜单中选择**运行**,并将**构建配置**更改为**发布**。\n\
+  \n让我们回顾一下图 2-12 中显示的每个选项。\n\n#### 重新加载\n\n**重新加载**选项无需重新编译项目，即可使用最新的 React Native\
+  \ 代码刷新模拟器屏幕。这可以通过两种方式完成：从菜单中选择**重新加载**选项，或按 `Command + R`。这将重新加载 JavaScript 代码中的所有更改。在\
+  \ Swift 或 Objective-C 文件中进行的任何更改都不会生效，因为这些更改需要重新编译。此外，如果您添加了任何资源（如图像），则需要重新启动应用程序。\n\
+  \n#### 在 Chrome 中进行调试\n\n这是调试用 React Native 编写的 JavaScript 代码的最佳且最常用的选项之一。与 Web\
+  \ 应用一样，您可以在 Chrome 中调试 React Native 应用程序。当您点击**在 Chrome 中调试**时，它会在 Chrome 中打开 `http://localhost:8081/debugger-ui`（图\
+  \ 2-13）。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig13_HTML.jpg](img/346704_2_En_2_Fig13_HTML.jpg)\n\
+  \n**图 2-13** 在 Chrome 中进行调试\n\n安装 **React Developer Tools**，这是一个用于调试 React 应用程序和\
+  \ React Native 代码的 Chrome 扩展程序。它允许您在 Chrome 开发者工具中检查 React Native 组件层次结构。要安装它，请访问\
+  \ Chrome 网上应用店或访问 [`https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en`](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi%253Fhl%253Den.)。扩展程序安装完成后，在\
+  \ Chrome 浏览器中按 `Command + Option + J` 或选择**视图** ➤ **开发者** ➤ **开发者工具**，以访问开发者工具控制台。\n\
+  \n您将在 Chrome DevTools 中看到一个名为 **React** 的新标签页。这会显示已渲染到页面上的根 React 组件，以及它们最终渲染出的子组件。您还可以查看\
+  \ props、state、组件和事件监听器，如图 2-14 所示。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig14_HTML.jpg](img/346704_2_En_2_Fig14_HTML.jpg)\n\
+  \n**图 2-14** 在 Chrome DevTools 中进行调试\n\n查看图 2-15，您可以看到与 Xcode 中类似的层次结构：Hello World\
+  \ 被包裹在 `RCTText` 中，而后者又被包裹在 `RCTview` 中。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig15_HTML.jpg](img/346704_2_En_2_Fig15_HTML.jpg)\n\
+  \n**图 2-15** 在 Chrome DevTools 中使用 React 标签调试应用程序\n\n#### 在 Safari 中进行调试\n\n如果您没有\
+  \ Chrome，也可以使用 Safari 进行调试，但对于调试 React Native 应用程序，Chrome 是首选。\n\n#### 显示性能监视器\n\
+  \n许多应用程序会使用大量的动画和图形。这些动画的流畅度由每秒传输帧数 (FPS) 定义，这在游戏应用中被广泛使用。当您从菜单中选择**显示 FPS 监视器**时，它会在模拟器中显示应用程序的一些属性（见图\
+  \ 2-16）。尽管在您的 Hello World 应用程序中您可能发现这些属性用处不大，但对于动画密集型的应用程序来说，它们非常适合防止性能低下，因为性能低下会造成糟糕的用户体验。\n\
+  \n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig16_HTML.jpg](img/346704_2_En_2_Fig16_HTML.jpg)\n\
+  \n**图 2-16** 模拟器中的附加属性\n\n#### 检查元素\n\n您还可以从模拟器中检查 React Native 元素，这在一定程度上类似于在浏览器中检查元素，尽管您目前无法像在浏览器中那样实时更改属性的值。目前，您可以查看任何对象的样式表属性。点击\
+  \ **HelloReact!!** 文本（图 2-17），它将打开该元素的详细信息。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig17_HTML.jpg](img/346704_2_En_2_Fig17_HTML.jpg)\n\
+  \n**图 2-17** 点击文本查看元素详细信息\n\n该元素的详细信息显示在图 2-18 的左下角。\n\n![../images/346704_2_En_2_Chapter/346704_2_En_2_Fig18_HTML.jpg](img/346704_2_En_2_Fig18_HTML.jpg)\n\
+  \n**图 2-18** 字体详细信息\n\n您可以看到 Hello World 的字体大小为 25，并且是居中对齐的。\n\n## 总结\n\n在本章中，您了解了\
+  \ React Native。您学习了如何设置 React Native 开发环境，并编写了您的第一个应用程序。您还了解了 Expo 以及 React Native\
+  \ 应用程序的文件夹结构和调试方法。现在，您已经准备好探索使用 React Native 为您的 iOS 应用程序创建 UI。第 3 章将介绍 Flux 和 Redux，这是一对非常重要的设计模式，通常与\
+  \ React Native 应用程序一起使用。\n\n"
+- "# 3. 使用 Flux 与 Redux 以不同方式解决问题\n\n*简单是可靠的前提。*\n\n——迪杰斯特拉\n\nFlux 是由 Facebook 引入的一种应用程序架构，用于构建客户端应用程序。它通过使用单向数据流补充了\
+  \ React 的可组合视图组件范式。它更像是一种模式而非框架，人们可以立即开始使用 Flux 而无需过多的代码负担。Redux 是一个适用于 JavaScript\
+  \ 应用程序的可预测状态容器，这意味着它帮助我们编写在不同环境（客户端、服务器或本机）中行为一致的应用程序。它也使您的应用程序易于调试和测试。\n\n在我们深入探讨其细节之前，了解一种最流行且常用的\
+  \ MVC 模式很重要。然后我们可以了解我们使用 MVC 时面临的挑战，以及 Flux 和 Redux 如何解决这些挑战。\n\n本章涵盖以下主题：\n\n-\
+  \ MVC 模式\n- MVC 问题\n- Flux\n- Flux 深入探讨\n- Redux\n- Redux 核心概念\n- 将 Redux 与 React\
+  \ Native 结合使用\n- 使用 Redux 的好处\n\n## MVC 模式\n\n从历史上看，MVC 模式将代码分为三个不同的部分：模型、视图和控制器。此模式的主要目的是将信息的表示与用户交互隔离开来。让我们分别描述每一部分。\n\
+  \n- **模型：** 此元素管理应用程序的行为和数据。\n- **视图：** 这是模型在 UI 中的表示层。\n- **控制器：** 此元素接收用户输入并对模型进行必要的操作，从而导致视图层得到更新。\n\
+  \n\n\n### MVC 堪称传奇，是一种非常出色的代码组织方式。\n不过，当源码开始膨胀、变得复杂时，情况就会变得有些棘手。尽管 MVC 是一种非常流行的应用设计模式，但它自身也存在一系列问题。图\
+  \ 3-1 展示了 MVC 的工作原理。\n\n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig1_HTML.jpg](img/346704_2_En_3_Fig1_HTML.jpg)\n\
+  \n图 3-1\n简单的 MVC 模式\n\n图 3-1 展示了 MVC 最简单的实现方式，这种模式在小型应用中运行良好。但随着应用的成长，对新功能的需求也会增加，就需要有空间容纳更多的模型和视图。接下来，我们看看当模型和视图在实际应用中增加时会发生什么（图\
+  \ 3-2）。\n\n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig2_HTML.jpg](img/346704_2_En_3_Fig2_HTML.jpg)\n\
+  \n图 3-2\n大型应用的 MVC 模式\n\n哇！这简直是箭头的爆炸。欢迎来到真实世界，这里有许多模型和视图相互交互。一个控制器触发另一个模型，如此循环往复，就像意大利面条一样杂乱无章，最终常常陷入死循环。最糟糕的是，在这种情况下调试代码极其困难，最终导致系统变得脆弱。嗯，Facebook\
+  \ 也曾面临过这个模式带来的类似问题，并通过一种名为 Flux 的新模式解决了它。\n\nFlux 摒弃了 MVC，转而采用单向数据流。Flux 运行良好，因为单向数据流使得应用在成长和变得复杂时，易于理解和修改。之前我们发现，双向数据绑定会导致级联更新，即一个数据模型的变化会导致另一个数据模型的更新，这使得预测单个用户交互会产生什么变化变得非常困难。\n\
+  \nFlux 应用包含三个主要部分：调度器、存储和视图（这里我们使用 React 组件）。不应将它们与 MVC 模式中的模型、视图和控制器相提并论（图 3-3）。\n\
+  \n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig3_HTML.png](img/346704_2_En_3_Fig3_HTML.png)\n\
+  \n图 3-3\nReact 应用数据流\n\n尽管 Flux 应用中确实存在控制器，但它们是控制器视图，即位于层次结构顶层的视图，负责从存储中检索数据并将其转发给子级。\n\
+  \n如果我们审视 Flux 架构，最重要的部分是调度器。它是一个单例，负责引导数据流并确保更新不会级联（图 3-4）。\n\n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig4_HTML.jpg](img/346704_2_En_3_Fig4_HTML.jpg)\n\
+  \n图 3-4\nFlux 数据流\n\n随着应用的成长，调度器最终会变得更加关键，因为它负责通过按特定顺序调用已注册的回调来管理存储之间的依赖关系。当用户与\
+  \ React 视图交互时，该视图通过调度器发送一个动作（通常表示为一个带有一些字段的 JavaScript 对象），调度器会通知持有应用数据和业务逻辑的各种存储。当存储状态改变时，它们会通知视图有内容更新了。这与\
+  \ React 的声明式模型配合得尤其好，该模型允许存储发送更新，而无需指定如何在状态之间转换视图。\n\n以下是使用 Flux 的一些主要优点：\n\n* \
+  \  提高数据一致性。\n*   更容易定位 Bug。\n*   可以进行更有意义的单元测试。因为模块的所有状态都在同一个地方，我们可以独立地测试一个模块。\n\
+  *   包含可预测的代码。\n\n有了可预测的代码，好事自然会随之而来，如图 3-5 所示。\n\n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig5_HTML.jpg](img/346704_2_En_3_Fig5_HTML.jpg)\n\
+  \n图 3-5\n可预测的代码\n\n## Flux 的成功\n\nFacebook 最受欢迎的功能之一是其聊天功能。然而，它存在着大量 Bug，并且用户负面反馈率很高。Facebook\
+  \ 实现的新聊天系统使用了 Flux 模式，提供了无缝的体验。你可以在 Facebook 的一个 React 示例中查看聊天代码示例，地址是 [`https://github.com/facebook/flux/tree/master/examples`](https://github.com/facebook/flux/tree/master/examples)。\n\
+  \n## 深入探索 Flux\n\n既然我们已经知道了 Flux 是什么，接下来让我们深入探讨并理解诸如调度器、存储和动作这些概念。\n\n### 调度器\n\n\
+  调度器是管理 Flux 应用中所有数据流的中央枢纽。它本质上是存储中回调的注册表，本身没有真正的智能；实际上，它是一个用于将动作分发到各个存储的简单机制。每个存储都会注册自己并提供一个回调。当动作创建者向调度器提供一个新动作时，应用中的所有存储都会通过注册表中的回调接收到该动作。调度器还像一个交通控制器。即使在数据层仍在处理时收到一个动作，它也能确保运行该动作。有了调度器，你就知道你的动作从何开始，以及对数据层做了哪些更改。其间会产生级联效应。你确实可以完全掌控你的系统。\n\
+  \n### 调度器的必要性 [`dispatch()` 和 `waitFor()`]\n\n随着应用的成长，不同存储之间的依赖关系也会增加。例如，想象一种情况：存储\
+  \ A 需要存储 B 先更新自身，这样它自己才知道如何更新。我们需要调度器能够为存储 B 调用回调，并在继续处理存储 A 之前完成该回调。为了断言这种依赖关系，存储需要与调度器通信，以首先完成更新存储\
+  \ B 的动作。调度器通过 `waitFor()` 方法提供了此功能。`dispatch()` 方法提供了一种简单的同步迭代，依次调用回调。当在一个回调中遇到\
+  \ `waitFor()` 时，该回调的执行会暂停，并且 `waitFor()` 为我们提供了一个在依赖项上的新迭代周期。在整个依赖项集合都完成后，原始回调才会继续执行。\n\
+  \n此外，`waitFor()` 方法可以在同一个存储的回调中，针对不同的动作以不同的方式使用。在一种情况下，存储 A 可能需要等待存储 B。而在另一种情况下，它可能需要等待存储\
+  \ C。在特定于某个动作的代码块内部使用 `waitFor()`，使我们能够对这些依赖关系进行细粒度的控制。\n\n然而，如果存在循环依赖，问题就会出现；也就是说，如果存储\
+  \ A 需要等待存储 B，而存储 B 又需要等待存储 A。这可能会导致无限循环。Flux 仓库中当前提供的调度器通过抛出一个信息性错误来提醒开发者此问题已经发生，从而对此进行了防范。然后，开发者可以创建第三个存储来解决循环依赖问题。\n\
+  \n\n\n### 存储\n\n存储包含应用状态与逻辑。其角色类似于传统 MVC 中的模型，但管理的是多个对象的状态——它们不像 ORM（对象关系映射）模型那样代表单一数据记录。存储不仅管理一组\
+  \ ORM 风格的对象，更重要的是管理应用中特定领域的应用状态。\n\n如前所述，存储会向调度器注册自己，并提供回调函数。该回调接收动作作为参数。在存储注册的回调内部，通过基于动作`type`的`switch`语句来解析动作，并为存储内部方法提供适当的钩子。这使得动作能够通过调度器更新存储的状态。存储更新后，会广播声明状态已更改的事件，视图便可查询新状态并自行更新。\n\
+  \n#### 动作\n\n当新数据进入系统时（无论是用户与应用交互还是通过 Web API 调用），这些数据会被封装成一个动作——一个包含新数据字段和特定动作类型的对象字面量。我们通常会创建一组名为动作创建器的辅助方法库，这些方法不仅创建动作对象，还会将动作传递给调度器。\n\
+  \n不同动作通过`type`属性进行标识。当所有存储接收到动作时，通常会使用该属性来决定是否以及如何响应。在 Flux 应用中，存储和视图都自行控制；外部对象不会对它们施加作用。动作通过存储定义并注册的回调流入存储，而非通过\
+  \ setter 方法。\n\n让存储自行更新消除了 MVC 应用中常见的许多纠缠问题——在 MVC 中，模型之间的级联更新可能导致不稳定状态，并使精确测试变得非常困难。Flux\
+  \ 应用中的对象高度解耦，严格遵循迪米特法则——即系统中每个对象应尽可能少地了解其他对象。这使得软件更易于维护、适应、测试，也更方便新工程团队成员理解。\n\n\
+  ## Redux\n\n在了解 Flux 之后，我们接下来讨论另一种模式——Redux。Redux 可视为 Flux 架构的前身，同时也受到函数式编程语言 Elm\
+  \ 的启发。Redux 由 Dan Abramov 于 2015 年年中创建。当时 React 世界正经历重大变革，新事物层出不穷。但没有人能想到，一个仅有 2KB\
+  \ 的小型库会在我们与 React 应用交互和创建方式的层面引发如此剧变。\n\nRedux 建立在函数式编程概念之上。函数式编程的设计使我们能够编写更易于测试、调试和维护的清晰模块化代码。在函数式编程中，代码以作用域和逻辑相互隔离的小函数形式呈现，从而提高了可重用性。由于小段代码天然独立，几乎不存在耦合，这些微小函数可作为应用中的模块使用。在函数式\
+  \ JavaScript 中，你会频繁看到纯函数、匿名函数和高阶函数。Redux 大量使用了纯函数，因此深入理解这一概念至关重要。\n\n纯函数基于传入的参数返回值。它们不会修改或变更现有对象，而是返回新对象。这些函数不依赖于被调用时的状态，对于任何给定的参数，只会返回唯一且相同的结果。正因如此，它们非常可预测。由于纯函数不修改任何值，因此没有任何可观察的副作用。Redux\
+  \ 使用了称为 reducer 的纯函数。我们将在下一节详细学习 reducer 及其他 Redux 代码概念。\n\n### Redux 核心概念\n\nRedux\
+  \ 有三个核心支柱：动作、存储和 reducer（图 3-6）。这些术语听起来可能复杂，但实际上非常简单。\n\n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig6_HTML.png](img/346704_2_En_3_Fig6_HTML.png)\n\
+  \n图 3-6 Redux 数据流\n\n#### 动作\n\n动作是从应用（用户交互、API 调用、表单提交等）向存储发送数据的事件。存储始终通过动作获取信息。内部动作是简单的\
+  \ JavaScript 对象，包含`type`属性（通常为常量），描述动作类型以及发送到存储的信息负载。要将它们发送到存储，我们使用`store.dispatch()`。\n\
+  \n顾名思义，动作创建器是创建动作的函数。很容易混淆*动作*和*动作创建器*这两个术语，请尽量使用正确的术语。要在应用中任何位置调用这些动作创建器函数，我们使用`dispatch`。如前所述，`dispatch()`函数可以直接从存储中通过`store.dispatch()`访问，但更常见的是通过辅助工具（如\
+  \ react-redux 的`connect()`方法）来访问。你可以使用`bindActionCreators()`将多个动作创建器自动绑定到`dispatch()`函数。\n\
+  \n> **注意：** 动作创建器也可以是异步的，并具有副作用。这是一个高级主题，目前无需深入探讨。\n\n#### Reducer\n\nReducer 指定应用状态如何响应发送到存储的动作而发生变化。请记住，动作仅描述发生了什么，但不涉及应用状态的任何变化。理解\
+  \ reducer 的工作原理在使用 Redux 的应用中至关重要，因为它们负责大部分工作。我们通过一个简单示例来说明。\n\n```\nfunction appAuth(state,\
+  \ action) {\n  return Object.assign({}, state, {\n    authType: action.payload\n\
+  \  });\n}\n```\n\n\n\n### Redux 核心概念\n\n#### Reducer\n\n这是一个非常简单的 reducer，它接收当前状态（`state`）和一个动作（`action`）作为参数，然后返回下一个状态。在复杂应用中，我们将使用\
+  \ Redux 提供的`combineReducers()`工具。它将应用的所有 reducer 合并成一个单一的 index reducer。每个 reducer\
+  \ 负责应用状态的自己部分，并且每个 reducer 的`state`参数都不同。`combineReducers()`工具使文件结构更易于维护。\n\n####\
+  \ Store\n\n到目前为止，我们已经了解了 actions 代表发生了什么，而 reducers 根据这些 actions 更新状态。`store`是将它们整合在一起的对象。`store`保存应用状态，并提供了一些辅助方法来访问状态、分发\
+  \ actions 和注册监听器。整个状态由一个单一的`store`表示。任何 action 都会通过 reducers 返回一个新的状态。以下是几个辅助方法：\n\
+  \n*   `getState()`: 允许访问状态。\n*   `dispatch(action)`: 允许更新状态。\n*   `subscribe(listener)`:\
+  \ 注册监听器。\n*   `replaceReducer(nextReducer)`: 替换 store 当前用于计算状态的 reducer。\n\n###\
+  \ Redux 与 React Native\n\n为了理解 Redux 如何与 React Native 协同工作，让我们在 React Native 中创建一个简单的\
+  \ Todo 应用，包括了解 Redux 如何简化我们的工作。开始之前，请使用本章提供的源代码。在项目目录内，运行`yarn install`来安装两个新的包。\n\
+  \n```bash\nredux\nreact-redux\n```\n\nRedux 模块是必需的，这样你才能在应用中使用 Redux。安装这两个包后，`react-redux`将帮助你连接\
+  \ React Native 应用和 Redux。图 3-7 显示了我们的应用文件夹结构。\n\n![../images/346704_2_En_3_Chapter/346704_2_En_3_Fig7_HTML.jpg](img/346704_2_En_3_Fig7_HTML.jpg)\n\
+  \n*图 3-7 项目文件夹结构列表*\n\n你必须创建所有这些文件夹：`components`、`containers`、`reducers`、`store`，以及一个`TodoApp.js`文件。在这些文件夹中，我们将有更多的\
+  \ JavaScript 文件位于我们的 actions、stores、reducers 和 components 中。这样，我们的代码保持模块化，逻辑保持隔离。在这里，Redux\
+  \ 部分在 action、reducer 和 store 文件夹下管理，但我们需要使用它们的 components。\n\n因此，我们在这里有两个文件夹：`components`，包含纯粹的\
+  \ dumb 组件，这些是应用的展示组件，不知道应用中是否存在 Redux。第二，我们有与 Redux 交互的 smart 组件，它们位于`containers`文件夹中。\n\
+  \n首先，让我们创建一个 store。在`store`文件夹内创建一个`index.js`文件，并粘贴以下代码：\n\n```jsx\nimport { createStore\
+  \ } from 'redux'\nimport rootReducer from '../reducers'\nexport default store =\
+  \ createStore(rootReducer)\n```\n\n在这里，我们从`redux`导入了`createStore`。这里我们使用`rootReducer`合并了所有\
+  \ reducers，并导出它。稍后你将看到我们如何创建了两个计划与 store 一起使用的 reducers，通过`rootReducer`。\n\n接下来，通过在`App.js`中添加以下代码，将此\
+  \ store 导入到应用中：\n\n```jsx\nimport store from './src/store'\nimport { Provider }\
+  \ from 'react-redux'\nexport default class App extends React.Component {\nrender()\
+  \ {\nreturn (\n\n);\n}\n}\n```\n\n在这里，我们导入了 store，并且使用了来自`react-redux`的`Provider`。一旦我们将`Provider`和\
+  \ store 传入其中，它就可以在`TodoApp`中的任意层级被访问。很好！这样我们的 store 就设置好了。\n\n虽然我们的 store 已经设置好，但我们还需要一些\
+  \ UI 组件。如果你查看`containers`文件夹，我们会看到一个`addTodo`组件，它是一个简单的`TextInput`，将用于创建一个新的`todo`。因此，在这个文本输入字段上将会有某个\
+  \ action 触发它来创建一个新的`todo`。\n\n在我们创建 action 和 reducer 之前，我们必须思考这个应用中可能有哪些状态。根据我们的设计，应该有两个状态：一个用于`Todo`，一个用于可见性。因此，在`reducers`文件夹中，你会找到两个文件：一个用于`todo`\
+  \ reducer，另一个用于`visibilityFilter` reducer。\n\n```jsx\nconst visibilityFilter = (state\
+  \ = \"SHOW_ALL\", action) => {\nreturn state\n}\n```\n\n这里，可见性过滤器 reducer 接收状态`SHOW_ALL`，并根据\
+  \ action 给出预期结果并返回状态。在这种情况下，它负责显示所有`todo`记录。接下来，让我们看看`todo` reducer：\n\n```jsx\n\
+  const todos = (state = [], action) => {\nswitch (action.type) {\ncase 'ADD_TODO':\n\
+  return [\n...state, {\nid: action.id,\ntext: action.text,\ncompleted: false\n}\n\
+  ]\ncase 'TOGGLE_TODO':\nreturn state.map(todo =>\n(todo.id === action.id)\n? { ...todo,\
+  \ completed: !todo.completed } :\ntodo)\ndefault:\nreturn state\n}\n}\nexport default\
+  \ todos\n```\n\n这里我们有两个 actions——`ADD_TODO`和`TOGGLE_TODO`——它们分别负责在列表中添加新记录和通过各自的\
+  \ actions 标记记录完成。我们能够通过`action.type`确定 actions 的类型。\n\n此时，两个 reducer 是独立的，所以我们需要一种方法来合并它们，你可以在`reducers`文件夹中的第三个文件`index.js`中找到。让我们看看`reducers/index.js`内部的代码：\n\
+  \n```jsx\nimport { combineReducers } from 'redux'\nimport todos from './todos'\n\
+  import visibilityFilter from './visibilityFilter'\nexport default combineReducers({\n\
+  todos,\nvisibilityFilter\n})\n```\n\n这里我们使用了来自`redux`的`combineReducers`。这有助于保持逻辑部分分离，但以一种只拥有一个\
+  \ reducer 的方式使用它。\n\n### 与组件协同工作\n\n现在我们已经了解了 reducers，让我们看看到目前为止这些如何与我们的组件协同工作。打开`containers/AddTodo.js`文件。\n\
+  \n```jsx\nimport { connect } from 'react-redux '\nimport { addTodo } from '../actions'\n\
+  class AddTodo extends Component {\nstate = {\ntext:  ' '\n}\naddTodo = (text) =>\
+  \ {\n// redux store\nthis.props.dispatch(addTodo(text))\nthis.setState({ text: ''\
+  \ })\n}\nrender() {\nreturn (\n\nthis.setState({ text })}\nvalue={this.state.text}\n\
+  placeholder=\"E.g. Create New Video\"\nstyle={{ borderWidth: 1, borderColor: '#f2f2e1',\
+  \ backgroundColor: '#eaeaea', height: 50, flex: 1, padding: 5 }}\n/>\n this.addTodo(this.state.text)}>\n\
+  \n);\n}\n}\nexport default connect()(AddTodo);\n```\n\n首先，我们必须设置初始本地状态：\n\n```jsx\n\
+  state = {\ntext: ''\n}\n```\n\n这只是一个空字符串，用于保持文本输入为空。\n接下来，当用户输入时，我们必须从文本输入更新文本。这是通过`onChangeText`完成的，其中状态被更新为用户输入的文本。\n\
+  \n```jsx\nonChangeText={(text) => this.setState({ text })}\nvalue={this.state.text}\n\
+  ```\n\n一旦用户提交了`todo`，它必须更新到我们的 store。为此，我们使用来自`react-redux`的辅助方法`connect`。\n\n```jsx\n\
+  import { connect } from 'react-redux'\n```\n\n此外，`connect`辅助方法应传入将要连接到 Redux store\
+  \ 的组件。在这种情况下，使用`AddTodo`：\n\n```jsx\nexport default connect()(AddTodo);\n```\n\n\
+  我们还需要导入我们计划使用的 action；在这种情况下，它是`addTodo`：\n\n```jsx\nimport { addTodo } from '../actions'\n\
+  ```\n\n\n好的，作为高级文档工程师，我已根据您提供的规则和示例，对给定的文本进行了翻译。\n\n\n太好了！现在我们已经将 store 连接到了组件，让我们在\
+  \ `onPress` 事件中触发它，以便将 `todo` 添加到列表中：\n\n```markdown\n this.addTodo(this.state.text)}>\n\
+  ```\n\n因为这个组件已连接到 Redux store，我们可以将 action 分发到相应的 store：\n\n```\naddTodo = (text)\
+  \ => {\nthis.props.dispatch(addTodo(text))\nthis.setState({ text: '' })\n}\n```\n\
+  \n这会更新 `todo` 列表，并将文本输入状态重置为空字符串，以便稍后添加新值。为了显示数据，我们使用一个哑组件，其唯一目的是显示待办事项列表。这个组件与\
+  \ Redux 无关。你可以在 `component/TodoList.js` 中找到这个哑组件。\n\n最后，当我们运行应用程序时，会在模拟器中看到如图 3-8\
+  \ 所示的结果。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig1_HTML.jpg](img/346704_2_En_4_Fig1_HTML.jpg)\n\
+  \n**图 3-8** 在 iPhone 上显示待办事项列表\n\n如你所见，在应用程序中使用 Redux 需要一些工作，并且像任何新技术或新模式一样，开发者们总是会问这个问题：**为什么我要一开始就使用它？**\n\
+  \n使用 Redux 来理解和实现某些内容可能有点复杂，但一旦你理解了基本原理，它会带来许多好处，包括：\n\n*   **可预期的结果：** 使用 Redux，我们不会对单一数据源的位置感到困惑；它始终是\
+  \ store。\n*   **代码的可维护性和组织性：** 有了严格的结构和可预测的结果，维护代码变得更加容易。Redux 对代码的组织方式也有特定要求，这在应用程序变得庞大时，对维护源代码至关重要。\n\
+  *   **工具：** 借助开发者工具，开发者可以实时跟踪应用程序中发生的事情。\n*   **社区：** Redux 并非刚刚出现；它确实已经经受住了时间的考验。其社区蓬勃发展，你可以轻松获得对该库的支持和定期更新。\n\
+  *   **易于测试：** Redux 的函数在设计上是小型、纯粹且隔离的，这使它们成为编写测试的绝佳候选。Redux 应用程序自然而然地使测试变得容易。\n\n\
+  ## 总结\n\n在本章中，你了解了 Flux 模式、它有何不同之处，以及它如何以不同于传统 MVC 模式的方式解决一个基本问题。我们还更仔细地研究了 Flux\
+  \ 的核心概念。接下来，你了解了 Flux 的继任者 Redux，它的核心概念、优势，以及如何将其用于 React Native 应用程序，这些内容将在实际应用程序和后续章节中发挥作用。第\
+  \ 4 章将介绍如何在 React Native 应用中创建 UI 和导航。最后，你将学习如何在视图中使用动画。\n\n## 4. 画布、画笔与上色：使用用户界面\n\
+  \n*A user interface is the process of shifting from chaotic complexity to elegant\
+  \ simplicity.*\n\n—Akshat Paul\n\n第 3 章介绍了如何使用 Flux 和 Redux 进行 React Native 状态管理，并且你创建了第一个\
+  \ React Native 应用程序。现在你已有了项目骨架，让我们用惊艳的 UI 来填充它。本章涵盖以下主题：\n\n*   React Navigation\n\
+  *   Flexbox\n*   `TouchableHighlight`\n*   `ListView`\n*   `ScrollView`\n*   动画\n\
+  \n任何有经验的软件从业者都会同意：一个应用的成功取决于它不仅要运行无瑕，而且外观要出色。因此，出色的 UI 对应用的成功至关重要。布局系统是一个需要掌握的基本概念，才能创建出色的应用程序。让我们从理解如何在\
+  \ iOS 和 Android 应用中使用 React Native 进行导航开始。\n\n#### React Navigation\n\n`React Navigation`\
+  \ 是用于在 React Native 应用程序中处理路由的最流行的 JavaScript 库之一。iOS 和 Android 有不同处理导航的方式，而 `react-navigation`\
+  \ 则同时处理了两个平台。\n\n首先，我们需要安装 `react-navigation` npm 模块。让我们基于第 2 章创建的 HouseShare 应用程序进行构建：\n\
+  \n```\nyarn add react-navigation\n```\n\n让我们创建一个将通过 `react-navigation` 渲染的屏幕。我们将在根目录中创建一个名为\
+  \ `screens` 的新文件夹，并在该文件夹中创建一个 `HomeScreen.js` 文件。在 `HomeScreen.js` 中添加以下代码：\n\n\
+  ```\nimport React from 'react';\nimport { StyleSheet, Text, View, Button } from\
+  \ 'react-native';\nexport default class HomeScreen extends React.Component {\nrender()\
+  \ {\nreturn (\n\nHome Screen\n\n);\n}\n}\nconst styles = StyleSheet.create({\nhome:\
+  \ {\nflex: 1,\nalignItems: 'center',\njustifyContent: 'center',\n},\n});\n```\n\n\
+  我们刚刚创建了一个 `HomeScreen` React 组件，它显示居中排列的文本。由于此组件是从 `App.js` 导出的，而 `App.js` 是应用程序的入口点并且所有其他组件都是从它派生的，因此我们需要更新\
+  \ `App.js` 以包含 Navigation。让我们在 `App.js` 中导入 `HomeScreen` 组件并更新以下代码：\n\n```\nimport\
+  \ React from 'react';\nimport { StyleSheet, Text, View } from 'react-native';\n\
+  import { createStackNavigator } from 'react-navigation';\nimport HomeScreen from\
+  \ './screens/HomeScreen';\nconst AppNavigator = createStackNavigator({\nHome: {\n\
+  screen: HomeScreen\n},\n});\nexport default class App extends React.Component {\n\
+  render() {\nreturn ;\n}\n}\n```\n\n现在在模拟器中运行应用程序：\n\n```\n$ yarn start\n```\n\n\
+  图 4-1 展示了一个使用 `react-navigation` 渲染的 `HomeScreen`。我们使用了 `createStackNavigator`，它返回一个\
+  \ React 组件。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig1_HTML.jpg](img/346704_2_En_4_Fig1_HTML.jpg)\n\
+  \n**图 4-1** 已加载的 HomeScreen React 组件\n\n`createStackNavigator` 接收一个路由配置对象，由于它返回一个\
+  \ React 组件，我们可以在 `App` 组件中使用它。它为你的应用提供了一种在组件之间进行转换并管理导航历史、手势和动画的方式，这些在 Android 和\
+  \ iOS 中都是原生提供的。目前，我们只使用了 `HomeScreen` 组件。让我们再添加一个屏幕，并使用 `react-navigation` 路由到这个新屏幕。\n\
+  \n让我们在 `screens` 文件夹中创建 `AboutScreen.js` 组件，并添加以下代码：\n\n```\nimport React from 'react';\n\
+  import { StyleSheet, Text, View } from 'react-native';\nexport default AboutScreen\
+  \ = () => {\nreturn (\n\nAbout Screen\n\n);\n}\nconst styles = StyleSheet.create({\n\
+  about: {\nflex: 1,\nalignItems: 'center',\njustifyContent: 'center',\n},\n});\n\
+  ```\n\n这里我们创建了一个无状态的 React 组件，它显示居中排列的文本。现在我们更新 `StackNavigator` 将此屏幕添加到堆栈中。打开 `App.js`\
+  \ 并添加此路由：\n\n```\nconst AppNavigator = createStackNavigator({\nHome: {\nscreen:\
+  \ HomeScreen\n},\nAbout: {\nscreen: AboutScreen\n}},\n{\ninitialRouteName: 'Home',\n\
+  }\n);\nexport default class App extends React.Component {\nrender() {\nreturn ;\n\
+  }\n}\n```\n\n我们还定义了一个 `initialRouteName`，它将作为应用程序的第一个屏幕打开。现在让我们为 `HomeScreen` 添加一个按钮。这个按钮的目的是在点击时导航到\
+  \ `AboutScreen`。我们将通过使用 `react-navigation` 属性 `this.props.navigation.navigate('TargetRoute')`\
+  \ 来实现，该属性会自动注入到你的组件中。让我们用以下代码更新 `HomeScreen.js`：\n\n```\nimport React from 'react';\n\
+  import { StyleSheet, Text, View, Button } from 'react-native';\nexport default class\
+  \ HomeScreen extends React.Component {\nstatic navigationOptions = {\ntitle: 'Welcome',\n\
+  };\nrender() {\nconst { navigate } = this.props.navigation;\nreturn (\n\nHome Screen\n\
+  ```\n\n\n\n```jsx\nnavigate('About')\n}\n/>\n);\n}\n);\n}\nconst styles = StyleSheet.create({\n\
+  home: {\nflex: 1,\nalignItems: 'center',\njustifyContent: 'center',\n},\n});\n```\n\
+  \n接下来在模拟器中测试我们的应用：\n\n```bash\n$ yarn start\n```\n\n图 4-2 展示了两个屏幕以及用户如何在它们之间导航。\n\
+  \n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig2_HTML.jpg](img/346704_2_En_4_Fig2_HTML.jpg)\n\
+  \n**图 4-2** 使用 React Navigation 进行导航\n\n我们使用了 `createStackNavigator`，它创建了一个屏幕堆栈，可以通过顶部的返回按钮进行导航。它管理一个屏幕堆栈，为分层内容提供逐层深入界面。\n\
+  \n接下来自定义标题栏。你既可以在全局级别进行设置，也可以在屏幕级别进行设置。我们先从全局级别开始。用以下内容更新 `App.js`：\n\n```jsx\n\
+  }\n}\n}\n);\n```\n\n运行应用。图 4-3 展示了所有屏幕更新后的标题栏样式，但你也可以通过在组件中添加静态变量来覆盖特定屏幕的样式。\n\n\
+  ![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig3_HTML.jpg](img/346704_2_En_4_Fig3_HTML.jpg)\n\
+  \n**图 4-3** 标题栏样式已更新\n\n## `NavigatorIOS`\n\n如果你的应用仅面向 iOS，也可以使用 `NavigatorIOS`。它封装了\
+  \ UIKit 导航功能，并允许你为应用添加返回滑动特性。`NavigatorIOS` 管理一个视图控制器堆栈，为分层内容提供逐层深入界面。现在我们已经了解了\
+  \ `NavigatorIOS` 的功能，接下来在项目中实现它。\n\n**注意：** `NavigatorIOS` 有助于处理最基本的 iOS 路由。路由是一个对象，它描述了导航器中的每个视图。\n\
+  \n```jsx\nWe have done a little bit of styling in this section, which might be something\
+  \ new for you if you come from a grid-layout background. React Native uses Flexbox\
+  \ for styling, which is discussed in detail next.\n```\n\n## Flexbox\n\n在创建前面示例的布局时，你肯定已经注意到了样式中的\
+  \ `flex` 属性。这是因为 React Native 应用使用了 Flexbox 布局模型。\n\nReact Native Flexbox 布局模型的灵感源于\
+  \ CSS3 中的 CSS Flex Box 布局。React Native 团队专门为 iOS 重写了这一功能。Flexbox 的核心思想是能够创建布局，而无需担心不同的屏幕尺寸或设备方向。Flex\
+  \ 容器会扩展项目以填充可用空间，或者收缩项目以防止溢出。我们来学习一些 Flexbox 基础知识，以加快布局开发速度。首先，更新 `HomeScreen.js`\
+  \ 中的视图：\n\n```jsx\n// Houseshare/screens/HomeScreen.js\nexport default class HomeScreen\
+  \ extends React.Component {\nstatic navigationOptions = {\ntitle: 'House Share',\n\
+  };\nrender() {\nconst { navigate } = this.props.navigation;\nreturn (\n\n);\n}\n\
+  }\n```\n\n我们创建了一个包含样式容器的主视图，以及两个分别包含样式 `topBox` 和 `bottomBox` 的子视图。现在，让我们创建样式：\n\
+  \n```jsx\nvar styles = StyleSheet.create({\ncontainer: {\nflex: 1,\nflexDirection:\
+  \ 'column'\n},\ntopBox: {\nflex: 2,\nbackgroundColor: '#CCE5FF'\n},\nbottomBox:\
+  \ {\nflex: 1,\nbackgroundColor: '#FFFFCC'\n}\n});\n```\n\n返回模拟器，使用 Command + R 刷新视图。现在旋转模拟器，你会看到这些彩色方块的大小会自动调整。图\
+  \ 4-4 展示了竖屏模式下的模拟器。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig4_HTML.jpg](img/346704_2_En_4_Fig4_HTML.jpg)\n\
+  \n**图 4-4** 竖屏模式下的屏幕\n\n将模拟器切换到横屏模式（见图 4-5）。使用 Command + 右/左箭头键（⌘ + Left Arrow）即可轻松完成。你可以看到方块如何调整其大小，以及标题如何调整其宽度以使用所有可用空间。多亏了\
+  \ Flexbox，一项相当繁琐的任务变得简单了。\n\n\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig5_HTML.jpg](img/346704_2_En_4_Fig5_HTML.jpg)\n\
+  \n**图 4-5** 横屏模式下的界面\n\n现在，我们来回顾一下 Flex 属性 `Flex-direction` 和 `flex`。\n\n### flexDirection\n\
+  \nFlexbox 是一种单向布局概念。`flexDirection` 允许你定义子元素的排布方向。它可以取两个值：`row` 和 `column`。在前面的示例中，我们使用了\
+  \ `column`。现在改成 `row`：\n\n```\ncontainer: {\nflex: 1,\nflexDirection: 'row'\n}\n\
+  ```\n\n回到模拟器，按 `Command + R` 刷新视图（见图 4-6）。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig6_HTML.jpg](img/346704_2_En_4_Fig6_HTML.jpg)\n\
+  \n**图 4-6** 改变盒子的方向\n\n可以看到盒子的方向发生了变化。现在将 `flexDirection` 属性改为 `column`（见图 4-7）。\n\
+  \n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig7_HTML.jpg](img/346704_2_En_4_Fig7_HTML.jpg)\n\
+  \n**图 4-7** 将属性改为 `column`\n\n### Flex\n\n你一定在样式表中见过 `flex` 值；它可以取整数或小数，表示盒子的相对大小：\n\
+  \n```\ncontainer: {\nflex: 1,\nflexDirection: 'column'\n},\ntopBox: {\nflex: 2,\n\
+  backgroundColor: '#CCE5FF',\n},\nbottomBox: {\nflex: 1,\nbackgroundColor: '#FFFFCC'\n\
+  }\n```\n\n我们的视图表明：\n\n`flex` 定义了盒子的尺寸百分比。可以看到容器内有两个视图：`topBox` 和 `bottomBox`，它们的\
+  \ `flex` 值分别为 `2` 和 `1`（见图 4-8）。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig8_HTML.jpg](img/346704_2_En_4_Fig8_HTML.jpg)\n\
+  \n**图 4-8** 比例为 2:1 的容器\n\n现在，更新视图，在 `container` 视图中添加一个 `topBox` 视图：\n\n刷新视图。容器现在包含三个视图：`topBox`、`bottomBox`，以及另一个\
+  \ `topBox`（见图 4-9）。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig9_HTML.jpg](img/346704_2_En_4_Fig9_HTML.jpg)\n\
+  \n**图 4-9** 包含三个视图的容器\n\n这将视图划分为 2:1:2 的比例，因为它们的 `flex` 值之比为 2:1:2。\n\n为了更直观地理解其工作原理，我们修改\
+  \ `flex` 值，看看屏幕如何变化。将 `topBox` 的 `flex` 值改为 `1`。将 CSS 更新为：\n\n```\ncontainer: {\n\
+  flex: 1,\nflexDirection: 'column'\n},\ntopBox: {\nflex: 1,\nbackgroundColor: '#CCE5FF',\n\
+  },\nbottomBox: {\nflex: 1,\nbackgroundColor: '#FFFFCC'\n}\n```\n\n刷新视图即可看到变化，如图\
+  \ 4-10 所示。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig10_HTML.jpg](img/346704_2_En_4_Fig10_HTML.jpg)\n\
+  \n**图 4-10** 比例为 1:1:1 的视图\n\n可以看到，现在的屏幕被划分为 1:1:1 的比例，因为各视图的 `flex` 值之比为 1:1:1。使用\
+  \ Flexbox，可以轻松创建能根据屏幕尺寸和方向自动调整大小的布局。这里只是对 Flexbox 的简单介绍；我们会在本书后续章节中根据需求讲解更多属性。你也可以在\
+  \ [`https://facebook.github.io/react-native/docs/flexbox.html`](https://facebook.github.io/react-native/docs/flexbox.html)\
+  \ 找到更多选项。\n\n## 图片\n\nReact Native 内置了一个 `Image` 组件，可以帮助我们显示图片，包括网络图片、临时本地图片，以及来自本地磁盘（如相机胶卷）的图片。首先，我们来显示本地图片。\n\
+  \n从 `assets` 文件夹复制一张主页图片，并更新 `HomeScreen.js`：\n\n```\nimport React from 'react';\n\
+  import { StyleSheet, Text, View, Button, Image} from 'react-native';\nexport default\
+  \ class HomeScreen extends React.Component {\nstatic navigationOptions = {\ntitle:\
+  \ '房屋共享',\n};\nrender() {\nconst { navigate } = this.props.navigation;\nreturn (\n\
+  ```\n\n\n```javascript\n);\n}\n}\nconst styles = StyleSheet.create({\ncontainer:\
+  \ {\nflex: 1,\nflexDirection: 'column'\n},\ntopBox: {\nflex: 1,\nbackgroundColor:\
+  \ '#C0C0C0'\n},\nbottomBox: {\nflex: 2,\nbackgroundColor: '#fff'\n},\nhomeBanner:\
+  \ {\nbottom:0,\nflex: 1,\nalignSelf: 'stretch',\nwidth: undefined,\nheight: undefined,\n\
+  }\n});\n```\n\n现在运行模拟器。结果如图 4-11 所示。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig11_HTML.jpg](img/346704_2_En_4_Fig11_HTML.jpg)\n\
+  \n**图 4-11** 添加图片\n\n我们也可以指定任意服务器图片 URL 作为源，`Image` 组件会负责从网络加载它。针对不同的屏幕尺寸，你还可以通过在同一文件夹中使用\
+  \ `@2x` 和 `@3x` 后缀来提供不同分辨率的图片。本章稍后我们将从服务器加载一张图片。\n\n## TouchableHighlight\n\n触摸是与应用中视图交互的方式之一。`TouchableHighlight`\
+  \ 是 React Native 的一个组件，它帮助我们创建可点击的视图，并在触摸时给出适当的响应。为了通过示例理解 `TouchableHighlight`，我们继续构建应用，添加一个视图来列出住房选项。这需要通过点击展示的房屋图片来完成，点击后将重定向到另一个组件。\n\
+  \n让我们添加 `TouchableHighlight` 组件，使我们已添加的图片变为可点击视图。更新视图，移除 `View`，并在 `HomeScreen.js`\
+  \ 中添加 `TouchableHighlight`：\n\n```\nnavigate('HomeListScreen')}>\n```\n\n让我们回顾一下这里的操作；我们为“列出属性”部分的\
+  \ `TouchableHighlight` 组件添加了一个 `onPress` 属性。每当有人点击“列出属性”图片时，它会调用 `navigate('HomeListScreen')`。\n\
+  \n我们还在 `screens` 文件夹中创建了一个 `HomeListScreen.js` 页面：\n\n```\nimport React from 'react';\n\
+  import { Text, View} from 'react-native';\nexport default HomeListScreen = () =>\
+  \ {\nreturn (\n<View>\n<Text>Home List Screen</Text>\n</View>\n);\n}\n```\n\n最后，在\
+  \ `App.js` 中更新此页面：\n\n```\nimport HomeListScreen from './screens/HomeListScreen';\n\
+  const AppNavigator = createStackNavigator({\nHome: {\nscreen: HomeScreen\n},\nAbout:\
+  \ {\nscreen: AboutScreen\n},\nHomeListScreen: {\nscreen: HomeListScreen\n}\n},\n\
+  {\ninitialRouteName: 'Home',\nnavigationOptions: {\nheaderStyle: {\nbackgroundColor:\
+  \ '#48BBEC',\n},\nheaderTintColor: '#fff',\nheaderTitleStyle: {\nfontWeight: 'bold',\n\
+  }\n}\n}\n);\n```\n\n在模拟器中刷新应用，你将看到图片。当你点击该图片时，将显示图 4-12 所示的新页面。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig12_HTML.jpg](img/346704_2_En_4_Fig12_HTML.jpg)\n\
+  \n**图 4-12** 使用 `TouchableHighlight` 的可点击视图\n\n现在我们将从服务器加载图片，然后创建一个美观的属性视图。效果将类似图\
+  \ 4-13。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig13_HTML.jpg](img/346704_2_En_4_Fig13_HTML.jpg)\n\
+  \n**图 4-13** 属性名称和地址\n\n在根文件夹中创建一个 `components` 文件夹，并在 `components` 文件夹内创建 `HouseItem.js`：\n\
+  \n```\nimport React from 'react';\nimport { StyleSheet, Text, View, Image } from\
+  \ 'react-native';\nexport default HomeItem = (props) => {\nreturn (\n<View style={styles.row}>\n\
+  <Image style={styles.thumbnail} source={{uri: props.images}} />\n<View style={styles.rightBox}>\n\
+  <Text style={styles.name}>{props.name}</Text>\n<Text style={styles.address}>{props.address}</Text>\n\
+  </View>\n</View>\n);\n}\nconst styles = StyleSheet.create({\nrow: {\nflex: 1,\n\
+  flexDirection: 'row',\nalignItems: 'center',\nbackgroundColor: '#F5FCFF',\nborderWidth:\
+  \ 1,\nborderColor: '#d6d7da',\n},\nthumbnail: {\nwidth: 53,\nheight: 81,\n},\nrightBox:\
+  \ {\nflex: 1,\n},\nname: {\nfontSize: 20,\nmarginBottom: 8,\ntextAlign: 'center',\n\
+  },\naddress: {\ntextAlign: 'center',\n},\n});\n```\n\n现在打开 `HomeListScreen.js`：\n\
+  \n```\nHouseShare/screens/HomeScreen.js\nimport React from 'react';\nimport { Text,\
+  \ View} from 'react-native';\nimport HouseItem from '../components/HouseItem';\n\
+  export default HomeListScreen = () => {\nreturn (\n<View>\n<HouseItem name={'Mr.\
+  \ Johns Conch house'} address={'12th Street, Neverland'} images={'http://hmp.me/ol5'}\
+  \ />\n</View>\n);\n}\n```\n\n让我们在 iOS 模拟器中刷新应用以查看更改（参见图 4-14）。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig14_HTML.jpg](img/346704_2_En_4_Fig14_HTML.jpg)\n\
+  \n**图 4-14** 带属性名称和地址的缩略图\n\n## ListView\n\n在上一节中，我们填充了一个元素。在本节中，我们将使用 `ListView`\
+  \ 填充一个数据列表。在开始之前，让我们进一步了解在 React Native 中展示 `ListView` 组件的另一种方式。React Native 有两个组件：`FlatList`\
+  \ 和 `SectionList`。`FlatList` 是一个专为填充动态数据的垂直滚动列表而设计的组件。最简步骤是创建一个 `FlatList` 数据源，并用一个类似原生\
+  \ `TableView` 数据源的数据数组来填充它。`ListView` 看起来与 `TableView` 非常相似，但其实现实际上并未使用 `TableView`。相反，它在后台使用了\
+  \ `ScrollView`。诸如滑动删除、重新排序等功能无法直接通过 `ListView` 实现。\n\n我们将以房屋地址列表为例，展示移动设备上最常见的数据表示形式。通过我们的\
+  \ HouseShare 应用，我们将创建一个表格视图，显示属性列表，每个属性左侧都有一个缩略图。其余详细信息应显示在它旁边。\n\n为了在本章中保持简单，我们模拟数据而不是从外部服务拉取（稍后，你将学习如何从外部\
+  \ API 拉取相同的数据）。使用这些数据，我们将展示属性名称、地址和缩略图。在 `HouseListScreen.js` 中替换以下代码：\n\n```\n\
+  HouseShare/screens/HomeListScreen.js\nimport React from 'react';\nimport { Text,\
+  \ View, FlatList } from 'react-native';\nimport HouseItem from '../components/HouseItem';\n\
+  const MOCK_DATA = [\n{ name: 'Mr. Johns Conch house', address: '12th Street, Neverland',\
+  \ images:  'http://hmp.me/ol5'},\n{name: 'Mr. Pauls Mansion', address: '625, Sec-5,\
+  \  Ingsoc', images:  'http://hmp.me/ol6'},\n{name: 'Mr. Nalwayas Villa', address:\
+  \ '11, Heights, Oceania', images:  'http://hmp.me/ol7'},\n{name: 'Mr. Johns Conch\
+  \ house', address: '12th Street, Neverland', images:  'http://hmp.me/ol5'},\n{name:\
+  \ 'Mr. Pauls Mansion', address: '625, Sec-5,  Ingsoc', images: 'http://hmp.me/ol6'},\n\
+  {name: 'Mr. Nalwayas Villa', address: '11, Heights, Oceania', images: 'http://hmp.me/ol7'},\n\
+  {name: 'Mr. Johns Conch house', address: '12th Street, Neverland', images: 'http://hmp.me/ol5'},\n\
+  {name: 'Mr. Pauls Mansion', address: '625, Sec-5,  Ingsoc', images: 'http://hmp.me/ol6'},\n\
+  {name: 'Mr. Nalwayas Villa', address: '11, Heights, Oceania', images: 'http://hmp.me/ol7'}\n\
+  ];\nexport default HomeListScreen = () => {\nreturn (\n<View>\n<FlatList\ndata={MOCK_DATA}\n\
+  renderItem={({item}) => <HouseItem name={item.name} address={item.address} images={item.images}\
+  \ />}\nkeyExtractor={(item, index) => index.toString()}\n/>\n</View>\n);\n}\n```\n\
+  \n在模拟器中刷新应用以查看更新后的视图，如图 4-15 所示。\n\n![../images/346704_2_En_4_Chapter/346704_2_En_4_Fig15_HTML.jpg](img/346704_2_En_4_Fig15_HTML.jpg)\n\
+  \n**图 4-15** 可滚动的地址列表\n\n太好了！现在我们有了一个可以滚动的属性列表。让我们回顾一下实现：\n\n```\nimport { Text,\
+  \ View, FlatList } from 'react-native';\nimport HouseItem from '../components/HouseItem';\n\
+  ```\n\n我们再次指定了本节中将使用的所有组件。这里新增了一个组件 `FlatList`。\n\n接下来，我们创建了 `MOCK_DATA`，它是一个包含属性详细信息的哈希数组。\n\
+  ```\n\n\n```javascript\nvar MOCK_DATA =[\n{name: 'Mr. Johns Conch house', address:\
+  \ '12th Street, Neverland', images: {thumbnail: 'http://hmp.me/ol5'}},\n{name: 'Mr.\
+  \ Pauls Mansion', address: '625, Sec-5,  Ingsoc', images: {thumbnail: 'http://hmp.me/ol6'}},\n\
+  {name: 'Mr. Nalwayas Villa', address: '11, Heights, Oceania', images: {thumbnail:\
+  \ 'http://hmp.me/ol7'}},\n{name: 'Mr. Johns Conch house', address: '12th Street,\
+  \ Neverland', images: {thumbnail: 'http://hmp.me/ol5'}},\n{name: 'Mr. Pauls Mansion',\
+  \ address: '625, Sec-5,  Ingsoc', images: {thumbnail: 'http://hmp.me/ol6'}},\n{name:\
+  \ 'Mr. Nalwayas Villa', address: '11, Heights, Oceania', images: {thumbnail: 'http://hmp.me/ol7'}},\n\
+  {name: 'Mr. Johns Conch house', address: '12th Street, Neverland', images: {thumbnail:\
+  \ 'http://hmp.me/ol5'}},\n{name: 'Mr. Pauls Mansion', address: '625, Sec-5,  Ingsoc',\
+  \ images: {thumbnail: 'http://hmp.me/ol6'}},\n{name: 'Mr. Nalwayas Villa', address:\
+  \ '11, Heights, Oceania', images: {thumbnail: 'http://hmp.me/ol7'}}\n];\n```\n\n\
+  在这段代码中，我们添加了更多条目来创建一个 `FlatList` 视图。现在，让我们看看在组件中所做的更改：\n\n```\n }\nkeyExtractor={(item,\
+  \ index) => index.toString()}\n/>\n```\n\n我们在 `FlatList` 组件中传递了三个属性：`data`、`renderItem`\
+  \ 和 `keyExtractor`：\n\n*   `data` 是列表的数据源。\n*   `renderItem` 从数据源中提取一个条目，并返回一个格式化的组件进行渲染。\n\
+  *   `keyExtractor` 告诉列表使用这些 ID 作为 React 的 key 属性，而不是默认的 key 属性。\n\n### ScrollView\n\
+  \n虽然我们在 HouseShare 应用中并未使用 `ScrollView`，但它可以作为填充列表的另一种方式，就像我们使用 `ListView` 一样。`ScrollView`\
+  \ 是最通用且最有用的控件之一，因为它非常适合列出尺寸大于屏幕尺寸的内容。\n\n我们可以通过以下代码来添加一个基础的 `ScrollView`：\n\n```\n\
+  请滚动我\n```\n\n这是一个基础的 `ScrollView`；如果我们希望水平滚动，并且希望锁定该方向，可以通过以下方式实现：\n\n```\n`ScrollView`\
+  \ 还提供了许多其他选项；有关文档和示例，可以访问 [`facebook.github.io/react-native/docs/scrollview.html`](https://facebook.github.io/react-native/docs/scrollview.html)。\n\
+  \n### `<ScrollView>` 与 `<FlatList>` 对比\n\n`ScrollView` 易于使用，它会一次性渲染其所有 React 子组件，而\
+  \ `FlatList` 则采用懒加载方式，仅在项目即将出现时渲染，并移除滚动出屏幕较远的项目，以节省内存和处理时间。\n\n### 动画\n\n在创建良好的用户体验时，动画至关重要。如果你回想任何流行的移动应用，你很可能会在沉浸式用户体验的核心找到动画。React\
+  \ Native 提供了一个动画 API，可以轻松执行不同类型的动画。\n\n有许多不同的 `Animated` 方法可用于创建动画，包括以下这些：\n\n*\
+  \   `Animated.timing()`：基于时间范围的动画。\n*   `Animated.decay()`：动画以初始速度开始，并逐渐减速直至停止。\n\
+  *   `Animated.spring()`：这是一个简单的单弹簧物理模型，它追踪速度状态，以在 `toValue` 更新时创建流畅的运动，并且可以链式调用。\n\
+  *   `Animated.parallel()`：同时启动一组动画。\n*   `Animated.sequence()`：我们可以按顺序执行一组动画，等待每个动画完成后再开始下一个。\n\
+  \n让我们在 HouseShare 应用中添加一些动画。在 `components` 文件夹中创建一个 `FadeInView.js` 文件，并添加以下代码：\n\
+  \n```\nHouseShare/components/FadeInView.js\nimport React from 'react';\nimport {\
+  \ Animated, Text, View } from 'react-native';\nexport default class FadeInView extends\
+  \ React.Component {\nstate = {\nfadeAnim: new Animated.Value(0),\n}\ncomponentDidMount()\
+  \ {\nAnimated.timing(\nthis.state.fadeAnim,\n{\ntoValue: 1,\nduration: 4000,\n}\n\
+  ).start();\n}\nrender() {\nlet { fadeAnim } = this.state;\nreturn (\n<Animated.View\
+  \ style={{opacity: fadeAnim}}>\n{this.props.children}\n</Animated.View>\n);\n}\n\
+  }\n```\n\n我们定义了一个状态 `this.state.fadeAnim`，它代表不透明度值。我们将此状态的初始值定义为 0。然后，`View` 上的\
+  \ `opacity` 属性被映射到这个动画值。我们使用 `Animated.timing` 在 4000 毫秒内将不透明度从 0 增加到 1。接下来，我们使用任意\
+  \ `View` 包裹 `FadeInView`，它便能让该 `View` 在 4000 毫秒内实现淡入效果。让我们打开 `HomeItem.js`，并将根 `View`\
+  \ 替换为 `FadeInView`，如下所示：\n\n```\nHouseShare/components/HomeItem.js\nimport FadeInView\
+  \ from './FadeInView';\n\n<FadeInView>\n<Image style={styles.image} source={this.props.image}\
+  \ />\n<View style={styles.textContainer}>\n<Text style={styles.nameText}>{props.name}</Text>\n\
+  <Text style={styles.addressText}>{props.address}</Text>\n</View>\n</FadeInView>\n\
+  ```\n\n运行应用，你可以在首页列表中看到 `FadeIn` 动画。还有几种不同的配置可用，相关文档请访问 [`facebook.github.io/react-native/docs/animated#configuring-animations`](https://facebook.github.io/react-native/docs/animated#configuring-animations)。\n\
+  \n## 总结\n\n在本章中，我们学习了一些对于创建出色用户体验至关重要的基础知识。我们涵盖了以下内容：\n\n*   React Navigation\n\
+  *   用于实现应用内返回滑动手势的 NavigatorIOS\n*   Flexbox 布局模型\n*   `TouchableHighlight`，一个用于让视图正确响应触摸的包装器\n\
+  *   使用 `ListView` 实现垂直列表的高效滚动\n*   使用 `ScrollView` 列出比屏幕尺寸更大的内容\n*   使用 React Native\
+  \ 的动画 API 对 `View` 进行动画处理。\n\n下一章将介绍不同的设备功能，如 `MapView`、`AsyncStorage`、原生 Alert、`WebView`\
+  \ 和深度链接。\n\n## 5. 探索设备功能\n\n*软件会让你获得尊重，但硬件会赋予你力量。*\n—阿克沙特·保罗（Akshat Paul）\n\n移动设备不仅仅局限于拨打电话；它们是有史以来发明的最先进的消费技术产品之一。它们的真正力量在于智能手机拥有的各种功能。iOS\
+  \ 和 Android 平台允许我们使用各种设备特性，为用户打造更具吸引力的应用体验。本章将探讨以下设备功能：\n\n*   MapView 和 GeoLocation\n\
+  *   AsyncStorage\n*   原生 Alert\n*   WebView\n*   深度链接\n\n## MapView 和 GeoLocation\n\
+  \n在本节中，我们将学习如何在 React Native 应用中使用 iOS 和 Android 的位置服务。位置服务在许多流行应用中非常常用，尤其是在旅行、导航、拼车等领域。这一单一功能显著提升了用户体验，而额外的好处是它非常容易实现。\n\
+  \n不过，在学习 `GeoLocation` 之前，我们需要先了解 `MapView`，它本质上是为了在地图上显示位置而设计的。我们使用 `react-native-maps`\
+  \ npm 模块（[`www.npmjs.com/package/react-native-maps`](https://www.npmjs.com/package/react-native-maps)），这是一个用于\
+  \ iOS 和 Android 显示地图的组件。访问你的终端，创建一个应用来实现此功能：\n\n```\n$ expo init GeoLocationMaps\n\
+  ```\n\n这将使用 Expo CLI 创建一个 React Native 应用。接下来，使用 `yarn` 添加 `react-native-maps` npm\
+  \ 模块：\n\n```\n$ yarn add react-native-maps\n```\n\n`react-native-maps` ([`github.com/react-community/react-native-maps`](https://github.com/react-community/react-native-maps))\
+  \ 是用于地图视图的最佳模块之一。它包含了大量可用的自定义选项，帮助你设计可能的最佳地图体验。\n\n由于 `App.js` 是 React Native 应用的入口点，请在该文件中更新以下代码：\n\
+  \n\n\n`GeolocationMaps/App.js`\n\n```javascript\nimport React from 'react';\nimport\
+  \ { StyleSheet, Text, View } from 'react-native';\nimport MapView from 'react-native-maps';\n\
+  export default class App extends React.Component {\nconstructor(props) {\nsuper(props);\n\
+  this.state = {\nregion: {\nlatitude: 37.3230,\nlongitude: -122.0322,\nlatitudeDelta:\
+  \ 0.0922,\nlongitudeDelta: 0.0922,\n}\n};\n}\nrender() {\nreturn (\n\n);\n}\n}\n\
+  const styles = StyleSheet.create({\ncontainer: {\nflex: 1,\n},\n});\n```\n\n现在，通过执行以下命令构建您的应用程序，并打开\
+  \ iOS 或 Android 模拟器：\n\n```\n$ yarn start\n```\n\n您将看到如图 5-1 所示的地图。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig1_HTML.jpg](img/346704_2_En_5_Fig1_HTML.jpg)\n\
+  \n### 图 5-1. 地理位置 MapView\n\n### 审查 GeoLocationMap 代码\n\n现在，让我们理解我们在程序的这一部分完成了什么。\n\
+  \n```javascript\nimport React from 'react';\nimport { StyleSheet, Text, View } from\
+  \ 'react-native';\nimport MapView from 'react-native-maps';\n```\n\n我们从 `react-native-maps`\
+  \ 导入了 `MapView` 组件。接下来，我们使用 `MapView` 组件来绘制地图：\n\n```javascript\nexport default\
+  \ class App extends React.Component {\nconstructor(props) {\nsuper(props);\nthis.state\
+  \ = {\nregion: {\nlatitude: 37.3230,\nlongitude: -122.0322,\nlatitudeDelta: 0.0922,\n\
+  longitudeDelta: 0.0922,\n}\n};\n}\nrender() {\nreturn (\n\n);\n}\n}\n```\n\n在这里，我们为区域设置了初始状态，包含了特定的\
+  \ `latitude`、`longitude`、`latitudeDelta` 和 `longitudeDelta` 参数，这些参数稍后在我们使用 `MapView`\
+  \ 组件渲染函数时会被设置。在 `MapView` 组件中，我们使用了 `region` 状态，该状态提供了 `latitude`、`longitude`、`longitudeDelta`\
+  \ 和 `latitudeDelta`。这些值必须是数字（整数或浮点数），因为它们帮助我们在地图上绘制特定区域。最后，我们使用 Flex 添加了一些样式，并注册了我们的组件。\n\
+  \niOS 设备默认显示 Apple 地图。我们可以选择使用其他提供商，如 Google。使用以下代码将 `provider` 更新为 `google`：\n\n\
+  现在运行应用程序。您可以看到它加载的是 Google 地图，而不是 Apple 地图（图 5-2）。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig2_HTML.jpg](img/346704_2_En_5_Fig2_HTML.jpg)\n\
+  \n### 图 5-2. 使用 Google 地图的地理位置\n\n有大量的自定义选项可用。您可以查看 [`https://github.com/react-community/react-native-maps/blob/master/docs/mapview.md`](https://github.com/react-community/react-native-maps/blob/master/docs/mapview.md)\
+  \ 了解更多详情。\n\n### 在地图上添加标注\n\n标注提供了一种在地图上突出显示特定坐标的方法。对于任何使用地理定位功能的移动应用程序，通常会添加这个有价值的信息。让我们向我们的应用程序添加一个标注标记，并用新的状态标注更新初始状态，其中包含标记的\
+  \ `latitude` 和 `longitude` 参数。\n\n```javascript\nconstructor(props) {\nsuper(props);\n\
+  this.state = {\nregion: {\nlatitude: 37.3230,\nlongitude: -122.0322,\nlatitudeDelta:\
+  \ 0.0922,\nlongitudeDelta: 0.0922,\n},\ncoordinate: {\nlatitude: 37.3230,\nlongitude:\
+  \ -122.0322,\n},\n};\n}\n```\n\n现在使用名为 `coordinate` 的新属性更新 `MapView` 组件：\n\n刷新并观察变化。您将看到类似于图\
+  \ 5-3 所示的屏幕。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig3_HTML.jpg](img/346704_2_En_5_Fig3_HTML.jpg)\n\
+  \n### 图 5-3. 添加了参数的 MapView\n\n### 显示当前位置的纬度和经度\n\n在我们地理定位应用程序的最后一部分，我们将显示当前屏幕上的经纬度。在前一个例子中，我们有一个固定的位置；在这一部分，我们将实时移动到当前位置。这听起来令人兴奋，那么让我们开始构建它。有两种方法可以在地图上检查当前位置。一种是将\
+  \ `showsUserLocation={true}` 添加到 `MapView` 组件中。另一种方法是使用 `NSLocationWhenInUseUsageDescription`\
+  \ 地理定位。让我们尝试第一种方法。如果您在现有项目中使用地理定位，您需要在 iOS 的 `info.plist` 中更新 `NSLocationWhenInUseUsageDescription`，并在\
+  \ Android 的 `AndroidManifest.xml` 中添加 `<uses-permission android:name=\"android.permission.ACCESS_FINE_LOCATION\"\
+  \ />`。因为我们创建了一个 Expo 项目，它最初使用 `react-native init`，地理定位默认是启用的。\n\n使用以下代码更新 `App.js\
+  \ Marker` 组件：\n\n现在刷新应用程序以在 iOS 模拟器上加载它，您将看到类似于图 5-4 的画面。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig4_HTML.jpg](img/346704_2_En_5_Fig4_HTML.jpg)\n\
+  \n### 图 5-4. 访问位置提示\n\n如果我们允许此请求，地图将移动到我们在代码中指定的位置；本例中是位于加利福尼亚州库比蒂诺的苹果总部（图 5-5）。\n\
+  \n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig5_HTML.jpg](img/346704_2_En_5_Fig5_HTML.jpg)\n\
+  \n### 图 5-5. 移动到代码中指定的地图位置\n\n现在，让我们使用另一种方法来获取用户的当前位置，即使用 Geolocation API，该 API\
+  \ 是 Geolocation Web 规范（[`https://developer.mozilla.org/en-US/docs/Web/API/Geolocation`](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation)）的扩展。首先，将\
+  \ `MapView` 的 `ref` 更新为 `this.map`，以便我们可以使用它：\n\n```jsx\n<MapView\n  ref={ref =>\
+  \ { this.map = ref; }}\n  style={styles.container}\n  provider=\"google\"\n  showsUserLocation={true}\n\
+  \  followUserLocation={true}\n  loadingEnabled={true}\n  initialRegion={this.state.region}\n\
+  >\n```\n\n现在，在同一文件中添加 `navigator.geolocation.watchPosition`：\n\n```javascript\n\
+  componentDidMount() {\nnavigator.geolocation.watchPosition(\n(position) => {\nconsole.log(position);\n\
+  this.map.animateToRegion({\nlatitude: position.coords.latitude,\nlongitude: position.coords.longitude,\n\
+  latitudeDelta: 0.005,\nlongitudeDelta: 0.005\n});\n},\n(error) => console.log(error.message),\n\
+  { enableHighAccuracy: false, timeout: 200000, maximumAge: 1000 },\n);\n}\n```\n\n\
+  在这里，在 `componentDidMount` 中，我们从 `navigator.geolocation` 的 `watchPosition` 函数获取当前位置，该函数会持续检查位置，因为我们需要在用户移动时获取位置坐标。Google\
+  \ 地图地理定位 API 有一个 `watchPosition` 方法，它将在位置坐标发生变化时帮助我们获取它们。还有其他可用的函数，如 `getCurrentPosition`，它在应用程序刷新时只检查一次当前位置（图\
+  \ 5-6）。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig6_HTML.jpg](img/346704_2_En_5_Fig6_HTML.jpg)\n\
+  \n### 图 5-6. 显示当前位置的地图\n\n因为我们有控制台日志，我们可以看到出现在控制台中的位置，如图 5-7 所示。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig7_HTML.jpg](img/346704_2_En_5_Fig7_HTML.jpg)\n\
+  \n### 图 5-7. 控制台日志中显示的当前位置\n\n\n\n现在我们能看到当前位置。接下来，尝试修改位置。要修改位置，从模拟器菜单栏选择 **调试**\
+  \ ➤ **位置** ➤ **高速公路驾驶**（见图 5-8）。高速公路驾驶模式会持续改变模拟器位置。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig8_HTML.jpg](img/346704_2_En_5_Fig8_HTML.jpg)\n\
+  \n*图 5-8. 使用模拟器修改位置*\n\n我们可以看到，应用程序中的位置在动态变化。由于选择了高速公路驾驶模式，可以看到位置和地图沿高速公路持续移动（图\
+  \ 5-9）。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig9_HTML.jpg](img/346704_2_En_5_Fig9_HTML.jpg)\n\
+  \n*图 5-9. 位置变更为高速公路*\n\n## AsyncStorage\n\n`AsyncStorage` 是一个基于键/值对的存储系统。它易于实现，并且对应用程序全局可用。这个持久化系统简单且异步，也是推荐的数据存储方式。要创建一个\
+  \ `AsyncStorage` 示例应用，请执行以下命令：\n\n```\n$expo init AsyncStorage\n```\n\n在 `App.js`\
+  \ 中添加以下代码：\n\n```\nimport React from 'react';\nimport { StyleSheet, Text, View,\
+  \ TextInput, Button, AsyncStorage } from 'react-native';\nexport default class App\
+  \ extends React.Component {\nconstructor(props) {\nsuper(props);\nthis.state = {storedText:\
+  \ '', inputBoxText: ''}\n}\nasync componentDidMount() {\nthis.setState({storedText:\
+  \ await this.retrieveData()});\n}\nonPressSave = async () => {\ntry {\nawait AsyncStorage.setItem('@AsyncStorageExample:someKey',\
+  \ this.state.inputBoxText);\nthis.setState({storedText: this.state.inputBoxText})\n\
+  } catch (error) {\nconsole.log(\"Error in saving data\");\n}\n}\nretrieveData =\
+  \ async () => {\ntry {\nconst value = await AsyncStorage.getItem('@AsyncStorageExample:someKey');\n\
+  return value;\n} catch (error) {\nconsole.log(\"Error in Fetching Data\")\n}\n}\n\
+  render() {\nreturn (\nstyle={styles.textField}\nplaceholder=\"Type here!\"\nonChangeText={(text)\
+  \ => this.setState({inputBoxText: text})}\n/>\nonPress={this.onPressSave}\ntitle=\"\
+  Save\"\ncolor=\"blue\"\naccessibilityLabel=\"Click will save to database\"\n/>\n\
+  Text from local Storage:\n{this.state.storedText}\n);\n}\n}\nconst styles = StyleSheet.create({\n\
+  container: {\nflex: 1,\nbackgroundColor: '#fff',\nalignItems: 'center',\njustifyContent:\
+  \ 'center',\n},\nheader: {\nfontFamily: 'Georgia',\nfontSize: 20,\nfontWeight: 'bold',\n\
+  paddingTop: 40,\n},\ntext: {\nfontFamily: 'Georgia',\nfontSize: 18,\nfontStyle:\
+  \ 'italic',\npaddingTop: 10,\n},\ntextField: {\nheight: 40,\nwidth: 300,\nborderColor:\
+  \ '#C0C0C0',\nborderBottomWidth: 1,\n}\n});\n```\n\n现在构建我们的应用以查看结果。你可以在文本框中输入文本（如图\
+  \ 5-10 所示），然后点击**保存**。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig10_HTML.jpg](img/346704_2_En_5_Fig10_HTML.jpg)\n\
+  \n*图 5-10. 存储已更新*\n\n完成后，刷新页面，结果如图 5-11 所示。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig11_HTML.jpg](img/346704_2_En_5_Fig11_HTML.jpg)\n\
+  \n*图 5-11. 来自 AsyncStorage 机制的文本*\n\n这次，下方显示的“此文本来自本地存储”文本，正是通过我们实现的 `AsyncStorage`\
+  \ 机制获取的。\n\n### 审查 AsyncStorage 代码\n\n在本示例中，我们将 `AsyncStorage` 默认组件包含在了示例应用使用的组件列表中。接下来，让我们详细了解这段代码的具体工作原理。\n\
+  \n```\nimport React from 'react';\nimport { StyleSheet, Text, View, TextInput, Button,\
+  \ AsyncStorage } from 'react-native';\n```\n\n我们在 `App` 组件中使用了 `AsyncStorage` 这个\
+  \ React 组件。之前，我们还指定了一个将用于 `AsyncStorage` 的键。\n\n在 `App` 组件内部，我们设置了 `constructor`\
+  \ 和 `componentDidMount` 方法，并创建了 `onPressSave` 和 `retrieveData` 方法。让我们逐一讨论。\n\n```\n\
+  constructor(props) {\nsuper(props);\nthis.state = {storedText: '', inputBoxText:\
+  \ ''}\n}\n```\n\n在 `constructor` 中，我们为 `storedText` 和 `inputBoxText` 指定了空值，这些值将在状态发生变化时进行更新。\n\
+  \n```\nasync componentDidMount() {\nthis.setState({storedText: await this.retrieveData()});\n\
+  }\n```\n\n`componentDidMount` 仅在初始渲染时被调用，负责在更新存储并刷新应用后，显示“此文本来自本地存储”下方的文本。我们使用 `async`\
+  \ 和 `await` 来调用 `retrieveData`，这表示执行会等待直到该函数完全执行完毕。\n\n```\nretrieveData = async\
+  \ () => {\ntry {\nconst value = await AsyncStorage.getItem('@AsyncStorageExample:someKey');\n\
+  return value;\n} catch (error) {\nconsole.log(\"Error in Fetching Data\")\n}\n}\n\
+  ```\n\n方法 `retrieveData` 用于检索存储在本地存储中的值。调用 `AsyncStorage.getItem` 可获取存储在本地存储中的值。\n\
+  \n```\nonPressSave = async () => {\ntry {\nawait AsyncStorage.setItem('@AsyncStorageExample:someKey',\
+  \ this.state.inputBoxText);\nthis.setState({storedText: this.state.inputBoxText})\n\
+  } catch (error) {\nconsole.log(\"Error in saving data\");\n}\n}\n```\n\n更新存储会更新\
+  \ `AsyncStorage` 的值，这些值会持久保存。\n\n```\nrender() {\nreturn (\n\nthis.setState({inputBoxText:\
+  \ text})}\n/>\n\nText from local Storage:  \n{this.state.storedText}\n\n);\n}\n\
+  }\n```\n\n上述代码设置了 `AsyncStorageExample` 组件的各个部分。这里，我们可以更改文本输入字段来更新 `textInputMessage`\
+  \ 状态。我们还在 `TouchableHighlight` 组件上设置了一个 `onPress` 属性，该属性会调用 `updatedStorage` 方法并永久保存值。最后，通过访问消息的当前状态，我们显示已保存的消息。\n\
+  \n```\nconst styles = StyleSheet.create({\ncontainer: {\nflex: 1,\nbackgroundColor:\
+  \ '#fff',\nalignItems: 'center',\njustifyContent: 'center',\n},\nheader: {\nfontFamily:\
+  \ 'Georgia',\nfontSize: 20,\nfontWeight: 'bold',\npaddingTop: 40,\n},\ntext: {\n\
+  fontFamily: 'Georgia',\nfontSize: 18,\nfontStyle: 'italic',\npaddingTop: 10,\n},\n\
+  textField: {\nheight: 40,\nwidth: 300,\nborderColor: '#C0C0C0',\nborderBottomWidth:\
+  \ 1,\n}\n});\n```\n\n最后，我们使用一些自解释的 Flex 设置来配置 UI 样式，并注册了 `AsyncStorageExample` 组件。\n\
+  \n## Native Alert\n\n警报用于向应用用户提供重要信息。基本警报包含一个带有特定标题、消息和按钮的对话框。有时，警报框会出现在应用中，以显示重要的信息。警报的按钮可以是简单的“确定”以继续使用应用，也可以是“确定”、“取消”、“稍后询问我”等，这要求用户做出决定。点击按钮可以与执行一个\
+  \ `onPress` 回调相关联，以执行一段代码。默认情况下，警报对话框会有一个按钮。\n\n让我们创建一个项目来进一步了解 Native Alert：\n\n\
+  ```\n$ expo init NativeAlertApp\n```\n\nReact Native 提供了 `Alert` 组件，该组件同时适用于 iOS\
+  \ 和 Android。我们添加一个按钮，当点击它时会打开一个警报框。用以下代码更新 `App.js`：\n\n```\nimport React from 'react';\n\
+  import { StyleSheet, Text, View, Button, Alert } from 'react-native';\nexport default\
+  \ class App extends React.Component {\nonPressButton1() {\nAlert.alert(\n'Alert\
+  \ Title',\n'Alert Message',\n)\n}\nrender() {\nreturn (\n\n);\n}\n}\nconst styles\
+  \ = StyleSheet.create({\ncontainer: {\nflex: 1,\nbackgroundColor: '#fff',\nalignItems:\
+  \ 'center',\njustifyContent: 'center',\n},\n});\n```\n\n让我们构建此应用并在模拟器中测试。图 5-12\
+  \ 显示了结果。\n\n\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig12_HTML.jpg](img/346704_2_En_5_Fig12_HTML.jpg)\n\
+  \n**图 5-12.** 一个点击后会打开警告对话框的按钮\n\n轻触`Button 1`按钮可查看警告框，如图 5-13 的示例所示。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig13_HTML.jpg](img/346704_2_En_5_Fig13_HTML.jpg)\n\
+  \n**图 5-13.** 一个警告对话框\n\n### 回顾 NativeAlert 代码\n\n现在你已经创建了一个新的 `NativeAlert` 项目，接下来创建一个新的\
+  \ `NativeAlert` 组件：\n\n```\nexport default class App extends React.Component {\n\
+  onPressButton1() {\nAlert.alert(\n'Alert Title',\n'Alert Message',\n)\n}\nrender()\
+  \ {\nreturn (\n\n);\n}\n}\n```\n\n在组件 `NativeAlert` 中，我们使用了 `onPress` 回调。`Alert`\
+  \ 方法传入了字符串 `'Alert Title'` 和 `'Alert Message'`，从而生成一个包含标题、消息和一个按钮的警告对话框。`Alert`\
+  \ 提供了两种方法：`alert` 和 `prompt`，如下所示。`alert` 用于创建并显示一个警告框，而 `prompt` 则用于创建并显示一个用于输入文本的提示框。\n\
+  \n```\nstatic alert(title: string, message?: string, buttons?: Array, type?: string)\n\
+  static prompt(title: string, value?: string, buttons?: Array, callback?: Function)\n\
+  ```\n\n### 扩展 NativeAlert 示例\n\n现在，为了给应用程序添加更多按钮，请在 `App.js` 中用以下代码替换你的 `NativeAlert`\
+  \ 组件：\n\n```\nexport default class App extends React.Component {\nonPressButton1()\
+  \ {\nAlert.alert(\n'Alert Title',\n'Alert Message',\n)\n}\nonPressButton2() {\n\
+  Alert.alert(\n'Alert Title',\n'Alert Message with Buttons',\n[\n{text: 'Button 1',\
+  \ onPress: () => console.log('Button 1 pressed')},\n{text: 'Button 2', onPress:\
+  \ () => console.log('Button 2 pressed')},\n{text: 'Cancel', onPress: () => console.log('Cancel\
+  \ Pressed'), style: 'cancel'},\n],\n)\n}\nrender() {\nreturn (\n\n);\n}\n}\n```\n\
+  \n让我们刷新视图以查看图 5-14 中显示的变化。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig14_HTML.jpg](img/346704_2_En_5_Fig14_HTML.jpg)\n\
+  \n**图 5-14.** 屏幕上添加了两个按钮\n\n点击 `Button 2` 可查看图 5-15 所示的结果。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig15_HTML.jpg](img/346704_2_En_5_Fig15_HTML.jpg)\n\
+  \n**图 5-15.** 选择 `Button 1`、`Button 2` 或 `Cancel`\n\n轻触 `Button 2` 会触发一个 `onPress`\
+  \ 回调，该回调使用 `Alert` 的 `alert` 方法为我们的警告框设置标题、消息和按钮。在 `NativeAlert` 组件的这一部分中，我们设置了三个按钮。\n\
+  \n## WebView\n\n`WebView` 负责在原生视图中渲染 Web 内容。简单来说，`WebView` 是一个用于在你的 React Native\
+  \ 应用程序内加载网页 URL 的环境。`WebView` 允许你将 Web 内容作为应用的一部分进行显示，但它缺少功能完善的浏览器所具有的一些特性。让我们开始为此生成一个应用程序：\n\
+  \n```\n$ react-native init WebViewApp\n$yarn add react-native-webview\n$react-native\
+  \ link react-native-webview\n```\n\n现在使用以下其中一个命令来构建应用。第一个命令用于 iOS 模拟器，第二个命令用于 Android\
+  \ 模拟器。\n\n```\n$react-native  run-ios\n$react-native  run-android\n```\n\n接下来，打开\
+  \ `App.js` 并将其代码替换为以下代码：\n\n```\nimport React, {Component} from 'react';\nimport\
+  \ {StyleSheet, SafeAreaView} from 'react-native';\nimport { WebView } from \"react-native-webview\"\
+  ;\nexport default class App extends Component {\nrender() {\nreturn (\n    );\n\
+  }\n}\nconst styles = StyleSheet.create({\ncontainer: {\nflex: 1,\nbackgroundColor:\
+  \ '#F5FCFF',\n},\n});\n```\n\n让我们通过运行以下命令来构建应用程序：\n\n```\nreact-native  run-ios\n\
+  ```\n\n结果如图 5-16 所示。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig16_HTML.jpg](img/346704_2_En_5_Fig16_HTML.jpg)\n\
+  \n**图 5-16.** 包含一个 URL 的 `WebView`\n\n\n\n### 审查 WebView 代码\n\n在此示例中，我们创建了一个返回 `WebView`\
+  \ 的组件 `App`。以下代码创建了一个视图，并在 `WebView` 中加载了我们所需的 URL。\n\n```\nexport default class\
+  \ App extends Component {\nrender() {\nreturn (\n\n);\n}\n}\n```\n\n## 深度链接\n\n\
+  深度链接是一种技术，允许应用在响应外部事件时打开到特定的用户界面或资源。这里的“深度”指的是页面在应用页面层级结构中的深度。这是增强用户参与度的非常关键的特性，因为它也使应用响应更迅速，并能响应推送通知、电子邮件、网页链接等外部事件，导航到任意内容。\n\
+  \n实现深度链接有两种方法：使用 URL scheme 或通用链接。尽管 URL scheme 是实现深度链接的常用方法，但通用链接是苹果公司实现的新方式，可以轻松地将您的网页和应用绑定到同一个链接下。在我们的示例中，我们实现了\
+  \ URL scheme 来处理外部 URI。假设我们想要一个像 `myapp://article/4` 这样的 URI 来打开我们的应用，并直接链接到显示文章\
+  \ 1 的文章页面。\n\n我们使用的是 React Native CLI 而不是 Expo CLI，因为我们想要在 iOS 和 Android 代码中进行自定义。我们可以使用\
+  \ Expo 创建项目，然后也可以将其弹出。\n\n```\n$ react-native init DeepLinkApp\n$ yarn add react-navigation\n\
+  $ react-native link react-native-gesture-handler\n```\n\n创建项目后，我们将添加 React Navigation，然后使用\
+  \ `link` 命令链接 React Native 的手势处理。在根文件夹中创建一个 `src` 文件夹，并添加 `Article.js` 和 `Home.js`\
+  \ 文件。接下来，在 `Home.js` 中添加以下代码：\n\n```\nimport React from 'react';\nimport { Text\
+  \ } from 'react-native';\nclass Home extends React.Component {\nstatic navigationOptions\
+  \ = {\ntitle: 'Home',\n};\nrender() {\nreturn Hello from Home!;\n}\n}\nexport default\
+  \ Home;\n```\n\n我们创建了一个简单的 `React` 组件，它渲染了来自 `Home!` 的 `Text Hello`。接下来，我们在 `src`\
+  \ 文件夹中创建一个文件 `Article.js`，并添加以下代码：\n\n```\nimport React from 'react';\nimport {\
+  \ Text } from 'react-native';\nclass Article extends React.Component {\nstatic navigationOptions\
+  \ = {\ntitle: 'Article',\n};\nrender() {\nconst { id } = this.props.navigation.state.params;\n\
+  return Hello from Article {id}!;\n}\n}\nexport default Article;\n```\n\n我们现在已经创建了两个组件，`Home.js`\
+  \ 和 `Article.js`，并且可以将它们添加到 React Navigation 的路由中。打开 `App.js` 并更新以下代码：\n\n```\n\
+  import React, {Component} from 'react';\nimport {Platform, StyleSheet, Text, View}\
+  \ from 'react-native';\nimport { createAppContainer, createStackNavigator} from\
+  \ \"react-navigation\";\nimport Home from './src/Home';\nimport Article from './src/Article';\n\
+  const AppNavigator = createStackNavigator({\nHome: { screen: Home },\nArticle: {\
+  \ screen: Article, path: 'article/:id', },\n},\n{\ninitialRouteName: \"Home\"\n\
+  }\n);\nconst prefix = Platform.OS == 'android' ? 'myapp://myapp/' : 'myapp://';\n\
+  const App = createAppContainer(AppNavigator)\nconst MainApp = () => ;\nexport default\
+  \ MainApp;\n```\n\n至此，我们已经创建了 React Navigation 并为两个页面创建了路由。我们配置了 `navigation` 容器，使其能够从应用的传入\
+  \ URI 中提取路径。在 Android 上，URI 前缀通常除了 scheme 之外还包含一个主机，所以我们使用了 `myapp://myapp/`。\n\n\
+  现在我们需要为 iOS 和 Android 编写自定义代码。首先，通过点击 `DeepLinkApp.xcodeproj` 打开 iOS 文件夹中的 iOS 项目。从文件夹列表中选择项目标题，然后导航到“Info”选项卡，如图\
+  \ 5-17 所示。向下滚动到“URL Types”部分并添加一个。对于新的 URL 类型，将“Identifier”设置为 `mychat`，将“URL Scheme”设置为\
+  \ `mychat`。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig17_HTML.jpg](img/346704_2_En_5_Fig17_HTML.jpg)\n\
+  \n图 5-17. 使用 Xcode 实现深度链接\n\n打开根文件夹中的 `AppDelegate.m`，并在 `@end` 之前添加以下代码。\n\n```\n\
+  - (BOOL)application:(UIApplication ∗)application openURL:(NSURL ∗)url\nsourceApplication:(NSString\
+  \ ∗)sourceApplication annotation:(id)annotation\n{\nreturn [RCTLinkingManager application:application\
+  \ openURL:url\nsourceApplication:sourceApplication annotation:annotation];\n}\n\
+  ```\n\n现在让我们更新 Android 的代码。要在 Android 中配置外部链接，我们需要在清单文件中创建一个新的 `intent`。打开 `/src/main/AndroidManifest.xml`，在\
+  \ `MainActivity` 条目中添加一个新的 `intent-filter`，并使用 `VIEW` 类型的操作：\n\n让我们开始运行应用，首先在 iOS\
+  \ 上：\n\n```\n$react-native run-ios\n```\n\n结果如图 5-18 所示。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig18_HTML.jpg](img/346704_2_En_5_Fig18_HTML.jpg)\n\
+  \n图 5-18. 在 iOS 上运行应用\n\n要测试深度链接，请打开 Safari 浏览器并输入 `myapp://article/4`。这将自动打开应用并打开文章\
+  \ 4（图 5-19）。\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig19_HTML.jpg](img/346704_2_En_5_Fig19_HTML.jpg)\n\
+  \n图 5-19. 导航到深度链接页面\n\n您也可以通过在你的终端上运行以下命令来打开深度链接页面（图 5-20）：\n\n![../images/346704_2_En_5_Chapter/346704_2_En_5_Fig20_HTML.jpg](img/346704_2_En_5_Fig20_HTML.jpg)\n\
+  \n图 5-20. 导航到深度链接页面\n\n```\nxcrun simctl openurl booted myapp://article/3\n```\n\
+  \n## 总结\n\n本章涵盖了使用 React Native 的 iOS 和 Android 设备的多种功能。这些功能帮助我们在纯用户界面之外构建更强大的特性。我们学习了如何使用\
+  \ GeoLocation 和为你的应用加载地图、使用 AsyncStorage 持久化数据、使用原生 Alert 在应用中共享重要信息、使用 `WebView`\
+  \ 加载 HTML5 内容，以及最后的深度链接。\n\n第 6 章将讨论如何与后端服务器交互，因为不连接到后端并使用 API，任何现实应用都是不完整的。\n\n"
+- "# 6. 与服务器通信\n\n*沟通是解决一切问题的万能药。*\n\n——汤姆·彼得斯\n\n在通过许多示例学习了设备功能的强大之处后，是时候回到我们的 SmartHouse\
+  \ 应用了。到目前为止，你一直在应用本地填充一些虚拟数据，但没有应用能在不与服务器通信的情况下生存。本章介绍如何与网络 API 交互。你将探讨以下主题：\n\n\
+  - `XMLHttpRequest`\n- `WebSocket`\n- `Fetch`\n- 从服务器获取数据\n- 向服务器发送数据\n\n之前，你都是从应用内静态的虚拟数据对象中获取所有数据。任何生产级应用完全依赖静态数据工作的情况都非常罕见。幸运的是，React\
+  \ Native 提供了多种与网络 API 交互的方式。以下章节将介绍 React Native 中支持网络栈的方式。\n\n## XMLHttpRequest\n\
+  \n`XMLHttpRequest` 是一个提供在客户端和服务器之间传输数据能力的 API。它提供了一种无需完全刷新页面即可从 URL 检索数据的简便方法。在\
+  \ React Native 中，`XMLHttpRequest` API 应用在 iOS 网络 API 之上。以下是使用 `XMLHttpRequest` 的代码片段。\n\
+  \n```\nvar request = new XMLHttpRequest();\nrequest.onreadystatechange = (e) =>\
+  \ {\nif (request.readyState !== 4) {\nreturn;\n}\nif (request.status === 200) {\n\
+  console.log('success', request.responseText);\n} else {\nconsole.warn('error');\n\
+  }\n};\nrequest.open('GET', 'https://backendwebsite.com/endpointapi/');\nrequest.send();\n\
+  ```\n\n\n\n使用 `XMLHttpRequest` 相当繁琐。然而，由于它与浏览器 API 兼容，因此你可以直接从 `npm`（例如，Parse）使用第三方库。有关此\
+  \ API 的更多信息，请参阅其文档 [`https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest`](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest)。\n\
+  \n## WebSocket\n\n`WebSocket` 是一种协议，它通过单个传输控制协议（TCP）连接提供全双工通信通道。借助 `WebSocket` API，可以打开双向交互式通信。使用此\
+  \ API，你可以向服务器发送消息并接收事件驱动的响应，而无需反复轮询服务器以获取回复。以下是 `WebSocket` 的代码示例：\n\n```\nvar ws\
+  \ = new WebSocket('ws://example.com/path');\nws.on('open', function() {\n// connection\
+  \ opened\nws.send('example data');\n});\nws.on('message', function(e) {\n// a message\
+  \ received\nconsole.log(e.data);\n});\nws.on('error', function(e) {\n// an error\
+  \ occurred\nconsole.log(e.message);\n});\nws.on('close', function(e) {\n// connection\
+  \ closed\nconsole.log(e.code, e.reason);\n});\n```\n\n## Fetch\n\n`Fetch` 是一种流行的网络\
+  \ API。它由标准委员会创建，具有明确定义的请求、响应以及将它们绑定的过程。以下是使用 `fetch` 发送 `post` 请求的示例：\n\n```\nfetch('https://example.com/endpoint/',\
+  \ {\nmethod: 'POST',\nheaders: {\n'Accept': 'application/json',\n'Content-Type':\
+  \ 'application/json',\n},\nbody: JSON.stringify({\nfirstParam: 'yourValue',\nsecondParam:\
+  \ 'otherValue',\n})\n})\n```\n\n`Fetch` 返回一个 promise，因为网络操作是异步的，这意味着它不会等待执行，因此我们可以使用\
+  \ `then` 和 `catch` 块来解决。我们可以像这样获取响应和错误：\n\n```\nfetch('https:// example.com/endpoint')\n\
+  .then((response) => response.text())\n.then((responseText) => {\nconsole.log(responseText);\n\
+  })\n.catch((error) => {\nconsole.warn(error);\n});\n```\n\n现在你已了解如何与网络 API 交互，让我们使用其中一种选项\
+  \ `fetch` 来向服务器获取和发布数据。为简单起见，我们托管了一个简单的后端服务器，其中包含可供你的应用程序使用的 restful API。我们将使用以下\
+  \ URL 来向后端服务器获取和发布数据。如需快速测试，你可以使用 [`curl`](https://github.com/curl/curl) 来查看向这些\
+  \ URL 发出请求后得到的响应。\n\n使用此代码获取初始种子属性列表：\n\n```\n$curl 'http://www.akshatpaul.com/list-all-properties'\n\
+  [\n{\nname: \"Mr. Johns Conch house\",\naddress: \"12th Street, Neverland\",\nimages:\
+  \ {\nthumbnail: \"http://hmp.me/ol5\"\n}\n},\n{\nname: \"Mr. Pauls Mansion\",\n\
+  address: \"625, Sec-5, Ingsoc\",\nimages: {\nthumbnail: \"http://hmp.me/ol6\"\n\
+  }\n},\n{\nname: \"Mr. Nalwayas Villa\",\naddress: \"11, Heights, Oceania\",\nimages:\
+  \ {\nthumbnail: \"http://hmp.me/ol7\"\n}\n}\n]\n```\n\n要获取用户已保存的属性列表，请运行：\n\n```\n\
+  $curl 'http://www.akshatpaul.com/list-properties'\n```\n\n你可能会看到一些由本书其他读者创建的结果。\n\
+  \n要发布数据到服务器以保存属性，我们使用以下 API：\n\n```\nurl: 'http://www.akshatpaul.com/properties'\n\
+  ```\n\n### 从服务器获取数据\n\n首先，让我们从后端服务器获取一些数据，这些数据用于填充我们已添加到后端服务器中的属性列表。到目前为止，这些数据是从我们存储在客户端应用程序本身的\
+  \ JavaScript 对象表示法（JSON）中获取的。将以下代码插入到 `HomeListScreen.js` 组件中：\n\n```\nimport React\
+  \ from 'react';\nimport { FlatList }  from 'react-native';\nimport HouseItem from\
+  \ '../components/HouseItem';\nexport default class HomeListScreen extends React.Component\
+  \ {\nconstructor(props) {\nsuper(props);\nthis.state = {\ndataSource: null,\n}\n\
+  }\ncomponentDidMount() {\nreturn fetch(\"https://www.akshatpaul.com/list-properties\"\
+  )\n.then ((response) => response.json() )\n.then ((responseJson) => {\nthis.setState({\n\
+  dataSource: responseJson,\n})\n})\n.catch((error) => {\nconsole.log(error)\n});\n\
+  }\nrender(){\nreturn (\n<FlatList\ndata={this.state.dataSource}\nrenderItem={({item})\
+  \ => <HouseItem house={item} />}\nkeyExtractor={(item, index) => index.toString()}\n\
+  />\n);\n}\n}\n```\n\n现在，构建或刷新应用程序，并导航到所有属性列表。图 6-1 显示了它在 iOS 模拟器上加载的情况。\n\n![../images/346704_2_En_6_Chapter/346704_2_En_6_Fig1_HTML.jpg](img/346704_2_En_6_Fig1_HTML.jpg)\n\
+  \n**图 6-1.** 使用从服务器获取的静态数据填充应用程序\n\n所有这些数据都来自后端服务器。让我们通读这段代码。在这里，我们首先移除了不再需要的 `MOCK_DATA`。然后我们修改了组件类型：\n\
+  \n```\nexport default HomeListScreen = () => {\n...\n}\n到\nexport default class\
+  \ HomeListScreen extends React.Component {\n...\n}\n```\n\n之前我们创建了一个无状态组件，但由于我们希望使用生命周期方法并维护状态，因此我们将无状态组件修改为有状态组件。\n\
+  \n接下来，我们在 `HomeListScreen` 有状态组件中添加了以下代码：\n\n```\nconstructor(props) {\nsuper(props);\n\
+  this.state = {\ndataSource: null,\n}\n}\ncomponentDidMount() {\nreturn fetch(\"\
+  https://www.akshatpaul.com/list-properties\")\n.then ((response) => response.json()\
+  \ )\n.then ((responseJson) => {\nthis.setState({\ndataSource: responseJson,\n})\n\
+  })\n.catch((error) => {\nconsole.log(error)\n});\n}\n```\n\n在这里，我们创建了一个 `constructor`，将\
+  \ `dataSource` 属性的初始状态设置为 `null`。这个属性将存储我们从后端服务器拉取的数据。接下来，我们使用了一个生命周期方法 `componentDidMount()`。我们使用这个生命周期方法是因为我们假设只需要对后端\
+  \ API 进行一次 `get` 调用来获取属性列表。这个请求的结构很简单：我们使用 `fetch` 进行调用，它返回一个 promise。然后这个 promise\
+  \ 被解决，我们使用 `setState` 对象将响应 JSON 传递给 `dataSource`。最后，我们放置了 `catch()` 方法来记录任何错误。为了加载从后端服务器接收到的数据，除了将\
+  \ `MOCK_DATA` 替换为 `this.state.dataSource` 之外，我们没有对之前的组件做任何更改。\n\n```\nrender(){\n\
+  return (\n<FlatList\ndata={this.state.dataSource}\nrenderItem={({item}) => <HouseItem\
+  \ house={item} />}\nkeyExtractor={(item, index) => index.toString()}\n/>\n);\n}\n\
+  ```\n\n### 将数据保存到服务器\n\n在你的住房应用程序中，到目前为止，你能够从后端服务器获取数据。本节将向你展示如何将数据保存到后端 API。为此，我们将创建一个组件来添加新属性，并向后端\
+  \ API 发出请求以保存数据。为此，我们已经有一个可用的后端 API：\n\n```\nURL: http://www.akshatpaul.com/properties\n\
+  ```\n\n让我们首先在 `HomeScreen` 中添加一个按钮，该按钮将导航到 `Addproperty` 页面。添加以下代码以及样式：\n\n```\n\
+  import React from 'react';\nimport { StyleSheet, Text, View, Image, TouchableHighlight\
+  \ } from 'react-native';\nexport default class HomeScreen extends React.Component\
+  \ {\nstatic navigationOptions = {\ntitle: 'House Share',\n};\nrender() {\nconst\
+  \ { navigate } = this.props.navigation;\nreturn (\n<View style={styles.container}>\n\
+  <TouchableHighlight onPress={() => navigate('HomeListScreen')}>\n<Text>List All\
+  \ Properties</Text>\n</TouchableHighlight>\n<TouchableHighlight onPress={() => navigate('AddNewProperty')}\n\
+  underlayColor='#99d9f4'>\n<Text>Add New Property</Text>\n</TouchableHighlight>\n\
+  </View>\n);\n}\n}\n```\n\n\n```javascript\nconst styles = StyleSheet.create({\n\
+  \  container: {\n    flex: 1,\n    flexDirection: 'column'\n  },\n  topBox: {\n\
+  \    flex: 1,\n    backgroundColor: '#C0C0C0'\n  },\n  bottomBox: {\n    flex: 2,\n\
+  \    backgroundColor: '#fff'\n  },\n  homeBanner: {\n    bottom: 0,\n    flex: 1,\n\
+  \    alignSelf: 'stretch',\n    width: undefined,\n    height: undefined,\n  },\n\
+  \  button: {\n    flex: 1,\n    backgroundColor: '#48BBEC',\n    borderColor: '#48BBEC',\n\
+  \    borderWidth: 1,\n    borderRadius: 8,\n    alignSelf: 'stretch',\n    justifyContent:\
+  \ 'center',\n    margin: 10\n  },\n  buttonText: {\n    fontSize: 18,\n    color:\
+  \ 'white',\n    alignSelf: 'center'\n  }\n});\n```\n\n此处，我们使用以下代码及其样式添加了一个新按钮：\n\
+  \n```\n navigate('AddNewProperty')}\nunderlayColor='#99d9f4'>\n添加新房产\n\nbutton:\
+  \ {\nflex: 1,\nbackgroundColor: '#48BBEC',\nborderColor: '#48BBEC',\nborderWidth:\
+  \ 1,\nborderRadius: 8,\nalignSelf: 'stretch',\njustifyContent: 'center',\nmargin:\
+  \ 10\n},\nbuttonText: {\nfontSize: 18,\ncolor: 'white',\nalignSelf: 'center'\n}\n\
+  ```\n\n我们还必须在 `App.js createStackNavigator` 中添加相应的导航路由：\n\n```\nconst AppNavigator\
+  \ = createStackNavigator({\n.\n.\n.\nAddNewProperty: {\nscreen: AddNewProperty\n\
+  }\n.\n.\n};\n```\n\n让我们刷新页面，查看主页上的变化（图 6-2）。\n\n![../images/346704_2_En_6_Chapter/346704_2_En_6_Fig2_HTML.jpg](img/346704_2_En_6_Fig2_HTML.jpg)\n\
+  \n图 6-2. 主页上显示的\"添加新房产\"按钮\n\n如果点击\"添加新房产\"，它会跳转到一个空白的新页面。让我们在 `screens` 文件夹中创建一个新文件\
+  \ `AddNewProperty.js`，并在其中添加以下代码：\n\n```\nimport React from 'react';\nimport { StyleSheet,\
+  \ Text, View, TouchableHighlight, TextInput, AlertIOS } from 'react-native';\nimport\
+  \ HouseItem from '../components/HouseItem';\nexport default class AddNewProperty\
+  \ extends React.Component {\nconstructor(props) {\nsuper(props);\nthis.state = {\n\
+  name: \"\",\naddress: \"\"\n}\n}\nonPressButtonPOST() {\nfetch('https://www.akshatpaul.com/properties',\
+  \ {\nmethod: 'POST',\nheaders: {\nAccept: 'application/json',\n'Content-Type': 'application/json',\n\
+  },\nbody: JSON.stringify({\nproperty: {\nname: this.state.name,\naddress: this.state.address,\n\
+  }\n}),\n})\n.then((responseData) => {\nAlertIOS.alert(\n\"已创建\"\n)\n})\n.done();\n\
+  }\nrender(){\nreturn (\n\nthis.setState({name})} value={this.state.name}  />\n this.setState({address})}\
+  \ value={this.state.address} />\n\n添加房屋\n\n);\n}\n}\nvar styles = StyleSheet.create({\n\
+  container: {\nflex: 1,\nflexDirection: 'column',\njustifyContent: 'center',\nalignItems:\
+  \ 'center',\nbackgroundColor: '#F5FCFF',\n},\ntextBox: {\nwidth:300,\nheight:60,\n\
+  borderColor: 'gray',\nborderWidth: 1,\nalignSelf: 'center',\nmarginTop: 10,\n},\n\
+  button: {\nheight: 60,\nbackgroundColor: '#48BBEC',\nborderColor: '#48BBEC',\nborderWidth:\
+  \ 1,\nborderRadius: 8,\nalignSelf: 'stretch',\njustifyContent: 'center',\nmargin:\
+  \ 10\n},\nbuttonText: {\nfontSize: 18,\ncolor: 'white',\nalignSelf: 'center'\n}\n\
+  });\n```\n\n让我们逐步解析这段代码。我们创建了一个新组件 `AddNewProperty`，并添加了一个 `constructor`，其中包含两个初始化为空字符串的属性\
+  \ `name` 和 `address`：\n\n```\nconstructor(props) {\nsuper(props);\nthis.state =\
+  \ {\nname: \"\",\naddress: \"\"\n}\n}\n```\n\n接下来，我们创建了以下组件：\n\n```\n this.setState({name})}\
+  \ value={this.state.name}  />\n this.setState({address})} value={this.state.address}\
+  \ />\n\n添加房屋\n\n```\n\n这是一个包含两个输入字段（`name` 和 `address`）的简单表单，以及我们在末尾添加的样式。与 `constructor`\
+  \ 中一样，这两个属性的 `state` 被设置为空字符串。当用户填写表单时，我们通过 `setState` 更新 `state`，并将其传递给 `onPressButtonPost`\
+  \ 函数。请注意，我们在 render 中添加了 `bind`。因为在声明 React 组件时使用了 ES6，React 不再自动绑定。因此，我们必须通过在 render\
+  \ 中显式调用 `bind` 来解决这个问题。\n\n> **注意**  \n> 还有其他处理绑定问题的方式。以下是一些 React 中常用的方式：  \n>\
+  \ 1. 在 render 中绑定（我们在应用中使用的）：`onChange={this.handleChange.bind(this)}`  \n> 2. 在\
+  \ render 中使用箭头函数：`onPress={e => this.handleChange(e)}`  \n> 3. 在 `constructor` 中绑定：`constructor(props)\
+  \ { super(props); this.handleChange = this.handleChange.bind(this); }`  \n> 4. 在调用属性中使用箭头函数：`handleChange\
+  \ = () => { // 在 render 中调用此函数 // 此处的 this.whatever 可以正常工作 };`\n\n接着，我们创建了 `onPressButtonPost`\
+  \ 方法，该方法向后端 POST API 发送 `post` 请求。\n\n```\nonPressButtonPOST() {\nfetch('https://www.akshatpaul.com/properties',\
+  \ {\nmethod: 'POST',\nheaders: {\nAccept: 'application/json',\n'Content-Type': 'application/json',\n\
+  },\nbody: JSON.stringify({\nproperty: {\nname: this.state.name,\naddress: this.state.address,\n\
+  }\n}),\n})\n.then((responseData) => {\nAlertIOS.alert(\n\"已创建\"\n)\n})\n.done();\n\
+  }\n```\n\n这里，我们使用了已更新的 `name` 和 `address` 属性的值，并通过 `fetch` 发起了一个 `post` 请求。请求完成后，会弹出一个包含\"\
+  已创建\"消息的提示框。\n\n这个实现很简单。现在让我们在模拟器上测试代码。当从主页导航到添加新房产页面时，会看到如图 6-3 所示的表单。\n\n![../images/346704_2_En_6_Chapter/346704_2_En_6_Fig3_HTML.jpg](img/346704_2_En_6_Fig3_HTML.jpg)\n\
+  \n图 6-3. 提交记录的表单\n\n让我们填写一些值，提交到后端 API（图 6-4）。\n\n![../images/346704_2_En_6_Chapter/346704_2_En_6_Fig4_HTML.jpg](img/346704_2_En_6_Fig4_HTML.jpg)\n\
+  \n图 6-4. 添加新房屋的页面\n\n将数据提交到后端 API 后，会弹出一个包含\"已创建\"消息的提示框（图 6-5）。\n\n![../images/346704_2_En_6_Chapter/346704_2_En_6_Fig5_HTML.jpg](img/346704_2_En_6_Fig5_HTML.jpg)\n\
+  \n图 6-5. 提交成功后的提示\n\n如果你通过 `curl` 访问此 URL，将获得类似如下的用户添加属性 JSON 数据：\n\n```\n$curl\
+  \ 'http://www.akshatpaul.com/list-properties'\n[\n{\nname: \"保罗先生的豪宅\",\naddress:\
+  \ \"11, 金景, 旧金山\",\nimages: {\nthumbnail: \"http://hmp.me/ol7\"\n}\n}\n]\n```\n\n\
+  > **注意**  \n> 此 API 展示的是本书各位读者提交的数据。你的数据集可能有所不同。\n\n刷新应用，进入\"属性列表\"部分（图 6-6）。\n\n\
+  ![../images/346704_2_En_6_Chapter/346704_2_En_6_Fig6_HTML.jpg](img/346704_2_En_6_Fig6_HTML.jpg)\n\
+  \n图 6-6. 显示保罗先生豪宅地址的输出结果\n\n> **注意**  \n> 默认情况下，iOS 会阻止任何未使用安全套接层（SSL）加密的请求。如果需要从明文\
+  \ URL（以 `http` 开头的 URL）获取数据，则必须首先添加应用传输安全（ATS）例外。如果提前知道需要访问的域名，更安全的做法是仅为这些域名添加例外；如果域名在运行时才能确定，则可以完全禁用\
+  \ ATS。但请注意，自 2017 年 1 月起，Apple 的 App Store 审核要求对禁用 ATS 的行为提供合理理由。\n\n## 总结\n\n本章涵盖了\
+  \ React Native 团队从零开始重新实现的各种网络 API。你还了解了 `XMLHttpRequest`、`WebSocket` 和 `Fetch`\
+  \ 等不同选项。由于没有服务器调用的应用是不完整的，因此你将此功能集成到房屋应用中，并学习了如何从服务器获取数据、添加新记录以及将其保存到服务器。在第 7 章中，我们将探索\
+  \ iOS 和 Android 的原生桥接。通过使用原生桥接，我们可以从 JavaScript 访问原生 iOS 或 Android API。\n\n## 7.\
+  \ React Native 中的原生桥接\n\n\n## 掌握 React Native 原生模块\n\n*像专家一样学习规则，才能像艺术家一样打破它们。*\n\
+  \n——巴勃罗·毕加索\n\n到目前为止，您已经学会了如何使用 React Native 开箱即用的模块和 API 来构建应用程序。然而，有时应用程序需要访问原生的\
+  \ iOS 或 Android API，但对应的 React Native 模块尚不可用。或者，您可能需要在 React Native 应用程序中重用一些现有的定制\
+  \ Swift、Kotlin 或 Objective-C 代码。在这种情况下，我们需要创建所谓的**原生模块**，它可以让我们用平台的原生语言编写代码。本章将涵盖以下主题：\n\
+  \n*   什么是原生桥接\n*   原生桥接的前置条件\n*   iOS 的原生桥接\n*   Android 的原生桥接\n\n原生模块的概念有些高级，但根据我们的经验，每个达到生产质量的应用程序在某个阶段都需要您进行一些原生编程。因此，我们认为这是在您成为\
+  \ React Native 大师的旅程中需要掌握的一项基本技能。\n\n## 原生桥接\n\n为了更好地理解原生模块，我们将为 iOS 创建一个基于 Swift\
+  \ 的 `Counter` 示例，为 Android 创建一个基于 Java 的 `Counter` 示例，并在我们的 React 应用中使用它。这将是一个跨平台的示例，因此相同的\
+  \ React 代码将在 iOS 和 Android 上都能运行。\n\n由于本书的许多读者可能没有使用过 Swift 或 Java，我们尽量使这两种语言的使用保持基础，以便于理解。\n\
+  \n### 示例前置条件\n\n由于我们要用原生语言编写代码，您的计算机上应安装以下开发环境。\n\n*   用于在 iOS 上运行应用程序的 **Xcode**\n\
+  *   用于在 Android 上运行应用程序的 **Android Studio**\n*   **React Native**\n\n我们将首先使用 React\
+  \ Native CLI 创建一个 React Native 应用。我们也可以使用 Expo CLI，但那样的话，我们必须先弹出（eject）才能构建原生桥接。\n\
+  \n```\n$ react-native init CounterNativeModuleApp\n$ cd CounterNativeModuleApp\n\
+  ```\n\n这将创建 React Native 应用的基本结构。它还包含两个文件夹：`iOS` 和 `android`，分别包含 Objective-C 和\
+  \ Java 的原生代码。我们首先学习 iOS 中的桥接，然后使用同一个仓库为 Android 构建。\n\n## iOS 原生桥接\n\n我们将用 Swift\
+  \ 创建一个 `Counter` 类，它将有一个静态类变量 `count` 和两个方法：一个用于递增计数，另一个用于获取计数值。然后，我们将从 JavaScript\
+  \ 访问这个 Swift 类。让我们从打开 `ios` 文件夹中的 `CounterNativeModuleApp.xcodeproj` 文件开始。它应该会在\
+  \ Xcode 中打开您的 iOS 代码。\n\n通过导航到 **File** ➤ **New** ➤ **File** 并选择 **Swift** 来创建一个新文件，如图\
+  \ 7-1 所示。\n\n![在 Swift 中创建新文件](img/346704_2_En_7_Fig1_HTML.jpg)\n\n**图 7-1** 在 Swift\
+  \ 中创建新文件\n\n现在，将文件命名为 `Counter`，并记得在 **Group** 设置中选择 `CounterNativeModuleApp`，如图\
+  \ 7-2 所示。\n\n![在 Xcode 中选择正确的组](img/346704_2_En_7_Fig2_HTML.jpg)\n\n**图 7-2** 在\
+  \ Xcode 中选择正确的组\n\n由于我们用 Swift 编写代码，而仓库是用 Objective-C 生成的，因此我们需要一个桥接头文件（Bridging\
+  \ Header）来让它们相互通信。点击 **Create Bridging Header**（图 7-3）。\n\n![创建桥接头文件](img/346704_2_En_7_Fig3_HTML.jpg)\n\
+  \n**图 7-3** 创建桥接头文件\n\n我们可以看到，Xcode 创建了两个文件：`Counter.swift` 和 `CounterNativeModuleApp-Bridging-Header.h`。\n\
+  \n我们将在 `Counter.swift` 中编写 `Counter` 类，而 `CounterNativeModuleApp-Bridging-Header.h`\
+  \ 将包含头文件详细信息。请记住，在一个项目中我们只有一个桥接头文件，所以如果添加新文件，我们可以重用这个文件。\n\n在 `CounterNativeModuleApp-Bridging-Header.h`\
+  \ 文件中更新以下代码：\n\n```\n#import \"React/RCTBridgeModule.h\"\n```\n\n现在让我们添加一个 Swift\
+  \ 类：\n\n```\nimport Foundation\n@objc(Counter)\nclass Counter: NSObject {\n    @objc\n\
+  \    static var count = 0\n    @objc\n    func increment() {\n        Counter.count\
+  \ += 1\n        print(\"count is \\(Counter.count)\")\n    }\n}\n```\n\n在上面的代码中，我们创建了继承自\
+  \ `NSObject` 的 `Counter` 类。大多数 Objective-C 类层次结构的根类是 `NSObject`，子类从它继承基本的运行时系统接口，并能像\
+  \ Objective-C 对象那样运作。\n\n您可以看到我们在函数和类前面使用了 `@objc`。这将使该类、函数或对象对 Objective-C 可用。\n\
+  \n> **注意：** `@objc` 属性使您的 Swift API 在 Objective-C 和 Objective-C 运行时中可用。\n\n现在通过\
+  \ **File** ➤ **New** ➤ **File** 创建另一个新文件，并选择 **Objective-C File**。将文件命名为 `Counter`（图\
+  \ 7-4）。\n\n![创建 Objective-C 文件](img/346704_2_En_7_Fig4_HTML.jpg)\n\n**图 7-4** 创建\
+  \ Objective-C 文件\n\n这将创建一个 `Counter.m` 文件，它将 Swift 类暴露给 React Native：\n\n```\n#import\
+  \ \"React/RCTBridgeModule.h\"\n@interface RCT_EXTERN_MODULE(Counter, NSObject)\n\
+  RCT_EXTERN_METHOD(increment)\n@end\n```\n\n除非显式执行，否则 React Native 不会将 `Counter`\
+  \ 的任何函数暴露给 React JavaScript。为此，我们可以使用 `RCT_EXPORT_METHOD()` 宏。因此，我们必须将 `Counter`\
+  \ 类和 `increment` 方法暴露给我们的 JavaScript 代码。由于 Swift 对象会被转换为 JSON，因此存在类型转换。`RCT_EXPORT_METHOD`\
+  \ 支持所有标准的 JSON 对象类型：\n\n*   `字符串 (NSString)`\n*   `数字 (NSInteger, float, double,\
+  \ CGFloat, NSNumber)`\n*   `布尔值 (BOOL, NSNumber)`\n*   `数组 (NSArray)`，包含此列表中的任何类型\n\
+  *   `对象 (NSDictionary)`，包含字符串键和此列表中任何类型的值\n*   `函数 (RCTResponseSenderBlock)`\n\n\
+  现在让我们更新 JavaScript 代码，从 React 组件中访问这个 `Counter` 类。为此，打开 `App.js` 并用以下代码更新它：\n\n\
+  ```\nimport React, {Component} from 'react';\nimport {StyleSheet, Text, View, NativeModules,\
+  \ Button} from 'react-native';\n\nexport default class App extends Component {\n\
+  \    increment = () => {\n        NativeModules.Counter.increment();\n    }\n\n\
+  \    render() {\n        return (\n            <View style={styles.container}>\n\
+  \                <Button title=\"递增\" onPress={this.increment} />\n            </View>\n\
+  \        );\n    }\n}\n\nconst styles = StyleSheet.create({\n    container: {\n\
+  \        flex: 1,\n        justifyContent: 'center',\n        alignItems: 'center',\n\
+  \        backgroundColor: '#F5FCFF',\n    }\n});\n```\n\n我们需要从 `react-native` 导入\
+  \ `NativeModule`。可以使用 `NativeModules.Counter.increment()` 访问 `Counter` 的 `increment`\
+  \ 方法。我们创建了一个 `Button`，点击该按钮会调用 `increment` 方法。\n\n现在让我们从 Xcode 中按 **Command + R**\
+  \ 运行应用程序。确保 React Native 代码正在运行。如果没有运行，则运行 `npm start`。\n\n我们可以看到图 7-5 所示的递增按钮和底部的警告消息。暂时忽略该警告消息。我们将在本章后面讨论它。\n\
+  \n![在模拟器中运行的应用程序](img/346704_2_En_7_Fig5_HTML.jpg)\n\n**图 7-5** 在模拟器中运行的应用程序\n\n\
+  现在打开 Xcode 并检查控制台日志。尝试点击“递增”按钮三次，您将看到如图 7-6 所示的日志输出。\n\n![控制台日志中显示的递增](img/346704_2_En_7_Fig6_HTML.jpg)\n\
+  \n**图 7-6** 控制台日志中显示的递增\n\n\n\n我们可以看到，我们已经从 JavaScript React 组件中调用了一个 Swift 类方法。\n\
+  \n**注意：** 请记住，如果你修改了 iOS Swift 或 Objective-C 或 Android Java 中的任何代码，都需要重新构建项目。只有这样，更改才会生效。\n\
+  \n现在，让我们修复模拟器底部和浏览器控制台中显示的警告：\n\n```\nModule Counter requires main queue setup since\
+  \ it overrides 'init' but doesn't implement 'requiresMainQueueSetup'. In a future\
+  \ release React Native will default to initializing all native modules on a background\
+  \ thread unless explicitly opted-out of.\n```\n\n为了更好地理解这一点，让我们先了解 React Native\
+  \ 运行的线程：\n\n- **主线程：** UIKit 工作的线程。\n- **Shadow 队列：** 布局发生的队列。\n- **JavaScript 线程：**\
+  \ 你的 JavaScript 代码实际运行的线程。\n- 每个原生模块都有自己的 GCD（Grand Central Dispatch）队列，除非另有指定。\n\
+  \n现在，由于这个原生模块将在不同的线程上运行，而我们的主线程依赖于它，因此它显示了这个警告。要使此代码在 `MainQueue` 上运行，请打开 `Counter.swift`\
+  \ 并添加以下函数：\n\n```\n@objc\nstatic func requiresMainQueueSetup() -> Bool {\nreturn\
+  \ true\n}\n```\n\n现在重新运行应用程序。请记住，因为我们修改了 Swift 类，所以需要重新构建代码。你会看到应用程序现在运行时没有警告了，如图\
+  \ 7-7 所示。\n\n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig7_HTML.jpg](img/346704_2_En_7_Fig7_HTML.jpg)\n\
+  \n图 7-7 应用程序运行无警告\n\n现在，让我们将计数值添加到 React 屏幕中。为此，我们将在 `counter.swift` 中添加 `getCount`\
+  \ 函数，并从 JavaScript 代码中调用该方法。我们将把这个方法创建为一个回调函数。\n\n**注意：** React Native 桥接是异步的，因此将结果传递给\
+  \ JavaScript 的唯一方法是使用回调或发出事件。\n\n打开 `counter.swift` 并添加 `getCount` 方法：\n\n```\n\
+  import Foundation\n@objc(Counter)\nclass Counter: NSObject {\n@objc\nstatic var\
+  \ count = 0\n@objc\nfunc increment() {\nCounter.count += 1\nprint(\"count is \\\
+  (Counter.count)\")\n}\n@objc\nfunc getCount(_ callback: RCTResponseSenderBlock)\
+  \ {\ncallback([NSNull(), Counter.count])\n}\n@objc\nstatic func requiresMainQueueSetup()\
+  \ -> Bool {\nreturn true\n}\n```\n\n`getCount()` 方法接收一个回调参数，我们将从 JavaScript 代码中传递它。我们使用一个值数组调用了\
+  \ `callback`，这些值将在 JavaScript 中暴露。我们传递了 `NSNull()` 作为第一个元素，在回调中我们将其视为错误。\n\n我们需要将此方法暴露给\
+  \ `counter.m`：\n\n```\n#import \"React/RCTBridgeModule.h\"\n@interface RCT_EXTERN_MODULE(Counter,\
+  \ NSObject)\nRCT_EXTERN_METHOD(increment)\nRCT_EXTERN_METHOD(getCount: (RCTResponseSenderBlock)callback)\n\
+  @end\n```\n\n让我们更新 React 代码，从刚刚创建的 `getCount` 方法中获取计数值。用以下代码更新 `App.js`：\n\n```\n\
+  import React, {Component} from 'react';\nimport {StyleSheet, Text, View, NativeModules,\
+  \ Button} from 'react-native';\nexport default class App extends Component {\nconstructor(props)\
+  \ {\nsuper(props);\nthis.state = { count: 0 };\nthis.updateCount();\n}\nincrement\
+  \ = () => {\nNativeModules.Counter.increment();\nthis.updateCount();\n}\nupdateCount\
+  \ = () => {\nNativeModules.Counter.getCount( (error, count)=>{\nthis.setState({\
+  \ count: count});\n})\n}\nrender() {\nreturn (\n\nCounter from Native Code:\n{this.state.count}\n\
+  \n);\n}\n}\nconst styles = StyleSheet.create({\ncontainer: {\nflex: 1,\njustifyContent:\
+  \ 'center',\nalignItems: 'center',\nbackgroundColor: '#F5FCFF',\n}\n});\n```\n\n\
+  重新构建源代码并运行应用程序。然后你可以看到计数器值，当你点击“递增”时，它会增加计数，如图 7-8 所示。\n\n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig8_HTML.jpg](img/346704_2_En_7_Fig8_HTML.jpg)\n\
+  \n图 7-8 模拟器中的应用程序演示\n\n尝试通过按 `Command + R` 刷新页面。计数值将保持不变，不会重置为 0。但是，如果你重新构建代码，则该值将重置为\
+  \ 0。\n\n## Android 的原生桥接\n\n在本节中，我们将使相同的 JavaScript 代码适用于 Android。这次我们将用 Java 创建一个\
+  \ `Counter` 类，并向 JavaScript 暴露相同的函数 `increment` 和 `getCount`。\n\n打开 Android Studio（图\
+  \ 7-9），选择“打开一个现有的 Android Studio 项目”，然后选择 `CounterNativeModuleApp` 文件夹内的 `android`\
+  \ 文件夹。\n\n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig9_HTML.jpg](img/346704_2_En_7_Fig9_HTML.jpg)\n\
+  \n图 7-9 在 Android Studio 中打开 React Native 应用\n\n项目打开并下载完所有 gradle 依赖项（gradle 是 Java\
+  \ 的依赖管理器）后，我们将创建一个类 `Counter`。点击“菜单”→“文件”→“新建”→“Java 类”。将文件命名为 `Counter`，然后点击“确定”（图\
+  \ 7-10）。\n\n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig10_HTML.jpg](img/346704_2_En_7_Fig10_HTML.jpg)\n\
+  \n图 7-10 创建 Counter 类\n\n在 `Counter.java` 文件中添加以下代码：\n\n```\npackage com.counternativemoduleapp;\n\
+  import com.facebook.react.bridge.NativeModule;\nimport com.facebook.react.bridge.ReactApplicationContext;\n\
+  import com.facebook.react.bridge.ReactContext;\nimport com.facebook.react.bridge.ReactContextBaseJavaModule;\n\
+  import com.facebook.react.bridge.ReactMethod;\nimport com.facebook.react.bridge.Callback;\n\
+  public class Counter extends ReactContextBaseJavaModule {\nprivate static Integer\
+  \ count = 0;\npublic Counter(ReactApplicationContext reactContext) {\nsuper(reactContext);\n\
+  }\n@ReactMethod\npublic void increment() {\ncount++;\nSystem.out.println(count);\n\
+  }\n@ReactMethod\npublic void getCount(\nCallback successCallback) {\nsuccessCallback.invoke(null,\
+  \ count);\n}\n@Override\npublic String getName() {\nreturn \"Counter\";\n}\n}\n\
+  ```\n\n我们创建了原生模块 `Counter`，它是一个继承自 `ReactContextBaseJavaModule` 的 Java 类。`ReactContextBaseJavaModule`\
+  \ 要求必须调用 `getName` 函数；这一点始终应该实现。这个方法的目的是返回原生模块的字符串名称，该名称在 JavaScript 中代表这个类。这里我们将其命名为\
+  \ `Counter`，这样我们就可以通过 JavaScript 中的 `React.NativeModules.Counter` 来访问它。你也可以使用其他名称，而不是\
+  \ `Counter`。\n\n并非所有函数都会暴露给 JavaScript。要将函数暴露给 JavaScript，必须使用 `@ReactMethod` 注解\
+  \ Java 方法。桥接方法的返回类型始终是 `void`，因此我们创建了一个带有 `@ReactMethod` 的 `increment` 函数，在该函数中，我们需要增加静态变量\
+  \ `count` 的值，然后将该值打印到控制台：\n\n```\n@ReactMethod\npublic void increment() {\ncount++;\n\
+  System.out.println(count);\n}\n```\n\n我们还创建了一个 `getCount` 函数，它有一个 `callback` 参数。它返回一个\
+  \ `callback` 并传递 `count` 的值。\n\n```\n@ReactMethod\npublic void getCount(\nCallback\
+  \ successCallback) {\nsuccessCallback.invoke(null, count);\n}\n```\n\n下一步是注册模块，因为如果模块未注册，它将无法从\
+  \ JavaScript 中使用。要创建文件，请点击“菜单”→“文件”→“新建”→“Java 类”。将文件命名为 `CustomCounterPackage`，然后点击“确定”（图\
+  \ 7-11）。\n\n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig11_HTML.jpg](img/346704_2_En_7_Fig11_HTML.jpg)\n\
+  \n图 7-11 创建新的 Java 类\n\n现在在 `CustomCounterPackage` 中添加以下代码：\n\n\n\n```java\npackage\
+  \ com.counternativemoduleapp;\nimport com.facebook.react.ReactPackage;\nimport com.facebook.react.bridge.NativeModule;\n\
+  import com.facebook.react.bridge.ReactApplicationContext;\nimport com.facebook.react.uimanager.ViewManager;\n\
+  import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\
+  public class CustomCounterPackage implements ReactPackage  {\n@Override\npublic\
+  \ List createViewManagers(ReactApplicationContext reactContext) {\nreturn Collections.emptyList();\n\
+  }\n@Override\npublic List createNativeModules(\nReactApplicationContext reactContext)\
+  \ {\nList modules = new ArrayList();\nmodules.add(new Counter(reactContext));\n\
+  return modules;\n}\n}\n```\n\n我们需要重写 `createNativeModules` 函数，并将 `Counter` 对象添加到\
+  \ modules 数组中。如果未在此处添加，则它将在 JavaScript 中不可用。\n\n需要在 `MainApplication.java` 文件的 `getPackages`\
+  \ 方法中提供一个 `CustomCounterPackage` 包。此文件位于 React Native 应用目录的 `android` 文件夹中。请更新 `android/app/src/main/java/com/CounterNativeModuleApp\
+  \ /MainApplication.java` 中的以下代码：\n\n```java\npackage com.counternativemoduleapp;\n\
+  import android.app.Application;\nimport com.facebook.react.ReactApplication;\nimport\
+  \ com.facebook.react.ReactNativeHost;\nimport com.facebook.react.ReactPackage;\n\
+  import com.facebook.react.shell.MainReactPackage;\nimport com.facebook.soloader.SoLoader;\n\
+  import java.util.Arrays;\nimport java.util.List;\nimport com.counternativemoduleapp.CustomCounterPackage;\n\
+  public class MainApplication extends Application implements ReactApplication {\n\
+  private final ReactNativeHost mReactNativeHost = new ReactNativeHost(this) {\n@Override\n\
+  public boolean getUseDeveloperSupport() {\nreturn BuildConfig.DEBUG;\n}\n@Override\n\
+  protected List getPackages() {\nreturn Arrays.asList(\nnew MainReactPackage(),\n\
+  new CustomCounterPackage()\n);\n}\n@Override\nprotected String getJSMainModuleName()\
+  \ {\nreturn \"index\";\n}\n};\n@Override\npublic ReactNativeHost getReactNativeHost()\
+  \ {\nreturn mReactNativeHost;\n}\n@Override\npublic void onCreate() {\nsuper.onCreate();\n\
+  SoLoader.init(this, /* native exopackage */ false);\n}\n}\n```\n\n我们不需要更改在 iOS 中编写的任何\
+  \ JavaScript 代码，因为我们已经暴露了相同的类名和函数。如果您之前跳过了 iOS 部分，则需要从 `App.js` 复制 React JavaScript\
+  \ 代码。\n\n现在，通过 Android Studio 或 `react-native run-android` 命令（图 7-12）运行应用。\n\n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig12_HTML.jpg](img/346704_2_En_7_Fig12_HTML.jpg)\n\
+  \n图 7-12\n从 Android Studio 运行应用程序\n\n这将启动 Android 模拟器并运行应用（图 7-13）。如果列表中没有模拟器，则需要点击“创建新虚拟设备”来下载一些。\n\
+  \n![../images/346704_2_En_7_Chapter/346704_2_En_7_Fig13_HTML.jpg](img/346704_2_En_7_Fig13_HTML.jpg)\n\
+  \n图 7-13\n在 Android 模拟器中运行的应用\n\n当我们点击“增加”按钮时，可以看到计数器发生变化，因为 JavaScript 代码正在调用 Java\
+  \ 代码。\n\n## 总结\n\n本章涵盖了 iOS 和 Android 的原生桥接。您在 Swift 和 Java 中创建了一个类，并通过 NativeBridge\
+  \ 在 JavaScript 代码中访问了这些类。\n\n在第 8 章中，您将学习 React Native 中的测试，包括使用 Flow 进行类型检查、将 Jest\
+  \ 与 React Native 结合使用，以及了解如何使用快照测试。\n\n## 8. 测试\n\n*测试不是目的，目的是责任。*\n\n—Kent Beck\n\
+  \n我们认同 Kent Beck 的观点，即测试代码是你的责任。然而，与传统的 iOS 和 Android 原生代码相比，React Native 使得为你的应用编写测试变得非常简单。本章涵盖以下主题：\n\
+  \n*   使用 Flow 进行静态类型检查\n*   Jest 与 React Native\n*   快照测试\n\n#### Flow\n\nFlow 是一个\
+  \ JavaScript 静态类型检查器。使用 Flow 并非必须，但它确实可以提高你的开发效率。类型检查允许你通过对项目代码库运行测试来尽早发现潜在问题。简而言之，我们认为\
+  \ Flow 是开发者的生产力模块。\n\n要为 React Native 应用设置 Flow，首先打开终端并安装以下 `npm` 模块：\n\n```bash\n\
+  $ npm install -g flow-bin\n```\n\n这将全局安装 `flow` 模块。导航到你的 React Native 应用文件夹，并从根目录执行以下命令：\n\
+  \n```bash\n$ flow init\n```\n\n这将创建一个 `.flowconfig` 文件，该文件将存放所有 Flow 配置。\n\n现在，使用以下命令检查您的应用是否有任何错误：\n\
+  \n```bash\n$ flow check\nFound 0 errors\n```\n\n通常，在任何项目开始时，您都不会发现错误。然而，随着日常开发的进行，您可以立即发现问题并解决它们。\n\
+  \n### 使用 Flow 的好处\n\n尽管 Flow 是任何 React Native 应用的一个很好的补充，但它并不是强制性的。然而，我们建议您将其包含在您的\
+  \ React Native 项目中，以体验以下好处：\n\n*   您可以更快地编码，无需每次运行源代码来查找问题或错误。\n*   它对于多个团队成员并行工作的大型项目尤其有帮助。重构可能变得非常棘手，而\
+  \ Flow 帮助您只专注于您的更改，并消除了破坏源代码其他部分的后顾之忧。\n*   Flow 帮助开发人员理解地道的 JavaScript。它理解常见 JavaScript\
+  \ 模式并提供反馈，这有助于开发人员创建优雅的解决方案。\n*   Flow 提供实时反馈，从而节省大量时间并提高代码质量。\n*   Flow 提供简单的集成。如之前所见，将\
+  \ Flow 集成到您的项目中只需几分钟。\n\n#### Jest\n\nJest 是一个基于 Jasmine 构建的单元测试框架。React Native\
+  \ 支持使用 Jest 测试组件（它也是 Facebook 用于 React Native 的推荐框架）。除了 React Native，您还可以将 Jest\
+  \ 用于使用 TypeScript、Node、Angular、Web React、Vue 等构建的其他 JavaScript 项目。\n\nJest 测试框架的主要特性包括：\n\
+  \n*   *快照测试*：Jest 允许您创建跟踪大型对象的测试。这有助于您编写更好的 UI 元素测试用例。\n*   *零配置*：Jest 开箱即用，无需配置。\n\
+  *   *快速且隔离*：测试通过在其自己的进程中运行来实现并行化，这有助于最大化性能。Jest 会先运行之前失败的测试，并根据测试执行所花费的时间重新组织运行顺序。\n\
+  *   *简单的 API*：Jest 利用开发人员熟悉的简单约定。Jest 涵盖了整个工具包，并提供了维护良好的更新文档。\n*   *代码覆盖率*：无需额外设置即可获取内置的代码覆盖率报告。\n\
+  \n### Jest 与 React Native\n\n从 0.38 版本开始，Jest 已包含在 React Native 框架中。不过，您并非必须使用 Jest。相反，您也可以使用\
+  \ Mocha 测试框架。当您最初设置项目时，可以使用以下命令创建一个新项目：\n\n```bash\n$ react-native init jestBasics\n\
+  ```\n\n您将获得预加载的 Jest，并且已经存在以下 `package.json` 代码：\n\n```json\n\"scripts\": {\n...\n\
+  \"test\": \"jest\"\n...\n},\n\"devDependencies\": {\n...\n\"jest\": \"24.1.0\",\n\
+  \"react-test-renderer\": \"16.6.3\"\n...\n},\n\"jest\": {\n...\n\"preset\": \"react-native\"\
+  \n...\n}\n```\n\n将创建一个文件夹 `__tests__`，目前该文件夹只包含一个文件 `App.js`。\n\n\n\n```  \n/**\
+  \  \n * @format  \n * @lint-ignore-every XPLATJSCOPYRIGHT1  \n */  \nimport 'react-native';\
+  \  \nimport React from 'react';  \nimport App from '../App';  \n// 注意：测试渲染器必须在 react-native\
+  \ 之后引入。  \nimport renderer from 'react-test-renderer';  \nit('正确渲染', () => {  \n\
+  renderer.create();  \n});  \n```  \n\n如果运行 `yarn test` 或 `npm test`，你的测试就会执行。由于目前还没有太多内容，你应该会得到以下结果：\n\
+  \n```  \n$ yarn test  \nyarn run v1.9.4  \n$ jest  \nPASS  __tests__/App.js  \n\
+  ✓ 正确渲染 (2650ms)  \n测试套件: 1 个通过，共 1 个  \n测试用例: 1 个通过，共 1 个  \n快照: 0 个总计  \n用时: 5.756s\
+  \  \n已运行所有测试套件。  \n```  \n\n如果你使用 React Native CLI 生成项目，情况是这样的，但 Expo 呢？在之前的章节中，我们使用\
+  \ Expo 来加速开发流程。使用 Expo 时，设置过程略有不同，因为 Expo CLI 并未内置 Jest。为此，你需要手动设置 Jest，并添加 `include\
+  \ jest-expo`，但这并不复杂。你可以在之前章节创建的现有 Expo 应用中尝试，或者创建一个新的。\n\n导航到你的项目文件夹，并使用以下命令将 `jest-expo`\
+  \ 添加到你的项目中：\n\n```  \n$ yarn add jest-expo --dev 或 $ npm i jest-expo --save-dev\
+  \  \n```  \n\n打开 `package.json` 并添加以下代码：\n\n```  \n\"scripts\": {  \n\"test\": \"\
+  node_modules/.bin/jest\"  \n},  \n\"jest\": {  \n\"preset\": \"jest-expo\"  \n}\
+  \  \n```  \n\n另外，创建一个 `__test__` 文件夹，并添加至少一个包含以下示例测试的测试文件：\n\n```  \nit('工作正常',\
+  \ () => {  \nexpect(1).toBe(1);  \n});  \n```  \n\n打开终端并运行以下代码：\n\n```  \n$ yarn\
+  \ test OR npm test  \nyarn test  \nyarn run v1.9.4  \n$ node_modules/.bin/jest \
+  \ \nPASS  __tests__/Example-test.js  \n✓ 工作正常 (3ms)  \n测试套件: 1 个通过，共 1 个  \n测试用例:\
+  \ 1 个通过，共 1 个  \n快照: 0 个总计  \n用时: 2.288s  \n已运行所有测试套件。  \n完成时间 3.75s。  \n```  \n\
+  \n## 使用 Jest 进行快照测试  \n\n快照是 UI 开发中一个非常有用的技术，有助于确保在开发过程中 UI 不会发生意外更改。使用 Jest，我们可以捕获\
+  \ React 树的快照，这有助于我们比较后续更改中是否出现了重大变更。移动应用的快照测试用例会渲染一个 UI 组件，拍摄快照，然后通过将快照与测试用例一起存储，与过去的参考点进行比较。如果测试失败，则意味着两个快照因\
+  \ UI 出现意外更改而不匹配。当满意的 UI 组件就绪时，应更新快照至新版本。\n\n让我们添加第一个快照测试并检查报告。在相同的 `App.js` 文件中添加以下测试。为便于理解，我们使用一个名为\
+  \ `jestBasics` 的 React Native CLI 创建的项目。\n\n```  \ntest(\"组件正确渲染\", () => {  \n\
+  const tree = renderer.create().toJSON();  \nexpect(tree).toMatchSnapshot();  \n\
+  });  \n```  \n\n使用以下命令再次运行 Jest 报告：\n\n```  \nnpm test  \n> jestBasics@0.0.1 test\
+  \ /Users/akshatpaul/myapps/react-native-second-edition/chapter8/jestBasics  \n>\
+  \ jest  \nPASS  __tests__/App.js  \n✓ 正确渲染 (132ms)  \n✓ 组件正确渲染 (5ms)  \n› 已写入 1\
+  \ 个快照。  \n快照摘要  \n› 从 1 个测试套件写入 1 个快照。  \n测试套件: 1 个通过，共 1 个  \n测试用例: 2 个通过，共 2 个\
+  \  \n快照: 1 个已写入，共 1 个  \n用时: 1.114s，估计 2s  \n已运行所有测试套件。  \n```  \n\n太棒了！我们的测试通过了，并为组件的渲染输出创建了一个快照。该快照保存在\
+  \ `__test__` 文件夹内的一个新文件夹 `__snapshots__` 中。你会找到一个快照文件 `App.js.snap`。如果你想查看快照内容，可以打开该文件。\n\
+  \n```  \n// Jest 快照 v1, https://goo.gl/fbAQLP  \nexports['组件正确渲染 1'] = '  \n\n欢迎使用\
+  \ React Native！  \n\n首先，编辑 App.js  \n\n按 Cmd+R 重新加载，  \n按 Cmd+D 或摇动设备打开开发者菜单  \n\
+  \n';  \n```  \n\n不要修改此快照。相反，对你的 `App.js` 组件做一些更改，观察快照如何变化以及报告如何失败。让我们对样式进行以下更改：\n\
+  \n```  \nconst styles = StyleSheet.create({  \ncontainer: {  \nflex: 1,  \njustifyContent:\
+  \ 'center',  \nalignItems: 'flex-start',  \nbackgroundColor: '#F5FCFF',  \n},  \n\
+  welcome: {  \nfontSize: 10,  \ntextAlign: 'center',  \nmargin: 10,  \n},  \ninstructions:\
+  \ {  \ntextAlign: 'center',  \ncolor: '#333333',  \nmarginBottom: 5,  \n},  \n});\
+  \  \n```  \n\n这里我们只对 `alignItems` 做了一个小改动，将其设置从 `center` 改为 `flex-start`。再次运行报告，看测试是否失败：\n\
+  \n```  \nnpm test  \n> jestBasics@0.0.1 test /Users/akshatpaul/myapps/react-native-second-edition/chapter8/jestBasics\
+  \  \n> jest  \nFAIL  __tests__/App.js  \n✓ 正确渲染 (135ms)  \n× 组件正确渲染 (9ms)  \n● 组件正确渲染\
+  \  \n\nexpect(value).toMatchSnapshot()  \n\n接收到的值与存储的快照 \"组件正确渲染 1\" 不匹配。  \n\n\
+  # - 快照  \n+ 接收到的值  \n\n@@ -1,9 +1,9 @@  \n).toJSON();  \n\n19 |  \n> 20 |   expect(tree).toMatchSnapshot();\
+  \  \n|                ^  \n21 | });  \n22 |  \n\n在 Object.toMatchSnapshot (__tests__/App.js:20:16)\
+  \  \n\n› 1 个快照失败。  \n快照摘要  \n› 从 1 个测试套件中有 1 个快照失败。检查你的代码更改或运行 'npm test -#- -u'\
+  \ 来更新它们。  \n测试套件: 1 个失败，共 1 个  \n测试用例: 1 个失败，1 个通过，共 2 个  \n快照: 1 个失败，共 1 个  \n\
+  用时: 0.886s，估计 1s  \n已运行所有测试套件。  \nnpm 错误！测试失败。详情请参见上文。  \n```  \n\n完美！我们的测试失败了，这表明如果某个开发人员进行了更改（例如，可能妨碍其他人构建\
+  \ UI），那么在开发大型 React Native 应用程序时，使用 Jest 进行快照测试确实很有帮助。\n\n## 总结  \n\n测试是任何移动应用开发中的关键组成部分。在本章中，你学习了如何使用\
+  \ Flow 来保持代码类型检查，以帮助及早发现代码问题并在它们变成错误之前解决。接下来，你学习了如何使用 Jest 进行测试，以及如何为 React Native\
+  \ CLI 应用和使用 Expo CLI 生成的应用进行设置。最后，我们介绍了使用 Jest 进行快照测试的强大技术，这使得构建和维护 UI 变得更加容易。\n\
+  \n第 9 章分别涵盖了 iOS 和 Android 应用提交至 Apple App Store 和 Google Play Store 的内容。\n\n---\n\
+  \n"
+- "# 9. 为发布做好准备  \n\n*启动某件事的最后百分之十所需的精力和前百分之九十一样多。*  \n——罗伯·卡林  \n\n这是一句有力的引言，但事实往往证明它非常正确。然而，对于使用\
+  \ React Native 启动我们的应用来说，这只是小菜一碟。本章涵盖了如何为 iOS 和 Android 创建构建版本以分发你的 React Native\
+  \ 应用。我们还介绍了一些第三方平台，它们可以使分发过程完全无压力。以下是本章涵盖的主题：\n\n*   Apple 和 Google Play 分发系统\n\
+  *   为 iOS 或 Android 创建构建版本\n*   测试版测试\n\n## Apple 开发者账户  \n\n要为 iOS 设备创建用于测试的构建版本，或者将应用分发给\
+  \ Apple App Store 上的实际用户，你必须首先创建并支付 Apple 开发者账户的费用。个人开发者账户费用约为 99 美元，非常适合独立开发者，或者即使是小型组织中的开发者也是如此。但是，如果你的公司政策要求你是团队成员，那么你的公司可以申请企业账户。表\
+  \ 9-1 列出了差异，以便你确定最适合你的组织的方式。\n\n**表 9-1.** 选择你的选项  \n\n| | 仅 Apple ID | Apple 开发者计划\
+  \ | 企业计划 |  \n|---|---|---|---|  \n| Xcode 开发者工具 | ✓ | ✓ | ✓ |  \n| Xcode 测试版 |\
+  \ ✓ | ✓ | ✓ |  \n| 在设备上测试 | ✓ | ✓ | ✓ |  \n| 开发者论坛 | ✓ | ✓ | ✓ |  \n| 操作系统测试版 |\
+  \ × | ✓ | ✓ |\n\n\n\n### iOS 开发相关配置\n\n### 开发者账户对比\n\n| 功能 | 免费账户 | 个人开发者账户 | 企业开发者账户\
+  \ |\n|------|----------|----------------|----------------|\n| 高级应用功能 | × | ✓ | ✓\
+  \ |\n| 代码级支持 | × | ✓ | ✓ |\n| 在苹果应用商店之外分发 | × | ✓ | ✓ |\n| 应用商店分发 | × | ✓ | × |\n\
+  | App Store Connect | × | ✓ | × |\n| Safari 扩展 | × | ✓ | × |\n| 提供自定义应用 | × | ✓\
+  \ | × |\n| 向员工分发自定义应用 | × | ✓ | × |\n| 向员工分发专有应用 | × | × | ✓ |\n| 费用 | 免费 | 99 美元（每年）\
+  \ | 299 美元（每年） |\n\n### 创建 Apple 开发者账户\n\n要创建您的 Apple 开发者账户，请访问 [`https://developer.apple.com/`](https://developer.apple.com/)。\n\
+  \n## Google Play Console\n\n对于 Android 系统，在开发或测试阶段您无需拥有 Google Play 的付费账户。但是，当您最终需要发布应用（即将其发布到\
+  \ Google Play Store）时，需要支付一次性注册费用 US$25。不过，只有在章节末尾您希望将应用发布到 Play Store 时才需要此项操作。要了解更多关于\
+  \ Google Play Console 的信息，请访问 [`https://play.google.com/apps/publish/`](https://play.google.com/apps/publish/)。\n\
+  \n## iOS 构建流程\n\n为了做好准备，我们必须设置 Apple 开发者资料。Apple 有一套特定的方式来设置证书、标识符和配置文件。不用担心；我们将通过为\
+  \ React Native 应用设置这些来了解它们。一旦您拥有了付费的开发者账户，请登录 [`https://developer.apple.com/`](https://developer.apple.com/)。您将看到两个选项，如图\
+  \ 9-1 所示。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig1_HTML.jpg](img/346704_2_En_9_Fig1_HTML.jpg)\n\
+  \n**图 9-1.** Apple Developer console\n\n第一个选项是 `Certificates, Identifiers & Profiles`，第二个是\
+  \ `App Store Connect`。App Store 是我们上传应用构建版本来提交给 Apple 审核以发布应用到 App Store，以及使用 TestFlight\
+  \ 进行 Beta 测试的地方。\n\n打开 `Certificates, Identifiers & Profiles` 页面，在左侧选择 `Development`，然后点击右侧的加号（+）按钮，开始开发和分发证书的流程（图\
+  \ 9-2）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig2_HTML.jpg](img/346704_2_En_9_Fig2_HTML.jpg)\n\
+  \n**图 9-2.** 开始开发和分发流程\n\n然后您将可以选择创建开发证书或分发证书（图 9-3）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig3_HTML.jpg](img/346704_2_En_9_Fig3_HTML.jpg)\n\
+  \n**图 9-3.** 选择开发和分发证书\n\n两者我们都需要，因为我们计划将应用发布到 App Store，并且两者的流程是相同的。选择 `iOS App\
+  \ Development` 并继续下一步。那里会有如何在 Mac 机上生成证书的说明，然后上传该证书。为此，您需要使用钥匙串工具。\n\n### 创建 CSR\
+  \ 文件\n\n在 Mac 的 `Applications` 文件夹中，打开 `Utilities` 文件夹并启动 `Keychain Access`。从 `Keychain\
+  \ Access` 下拉菜单中，选择 `Keychain Access ➤ Certificate Assistant ➤ Request a Certificate\
+  \ from a Certificate Authority`。在 `Certificate Information` 窗口中，输入以下信息：\n\n1.  在\
+  \ `User Email Address` 字段中，输入您的电子邮件地址。\n2.  在 `Common Name` 字段中，为您的私钥创建一个名称（例如 `John\
+  \ Doe Dev Key`）。\n3.  `CA Email Address` 字段应留空。\n4.  在 `Request is` 组中，选择 `Saved\
+  \ to disk`。\n\n在 `Keychain Access` 中点击 `Continue` 以完成 CSR 生成过程。完成后，点击 `Continue`，您将在开发者门户中看到上传\
+  \ CSR 文件的选项（图 9-4）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig4_HTML.jpg](img/346704_2_En_9_Fig4_HTML.jpg)\n\
+  \n**图 9-4.** Apple Developer portal 上的证书上传页面\n\nCSR 文件上传后，点击 `Continue`。在最后一步，您将可以选择下载证书。双击它，它将加载到您的钥匙串中。\n\
+  \n接下来，按照相同的步骤设置分发证书。成功完成后，您可以在 `Keychain ➤ My Certifications` 中检查已安装的证书。\n\n接下来，我们要创建一个对每个应用都唯一的\
+  \ App ID。在 `Identifiers` 下，选择 `App IDs`，然后点击加号（+）按钮（图 9-5）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig5_HTML.jpg](img/346704_2_En_9_Fig5_HTML.jpg)\n\
+  \n**图 9-5.** Developer portal 上的 App ID 列表页面\n\n这将打开图 9-6 所示的屏幕。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig6_HTML.jpg](img/346704_2_En_9_Fig6_HTML.jpg)\n\
+  \n**图 9-6.** 在 Apple Developer portal 中注册 App ID\n\n请注意 `Bundle ID`，因为它与我们在 App\
+  \ ID 中必须使用的 ID 相同。稍后当打开代码创建应用构建版本时，我们会用到它。在我们的示例中，它被命名为 `com.sampleRN.app`，但您可以使用任何您想要的名字。点击\
+  \ `Continue`，您的 App ID 将列在 `App IDs` 部分中（图 9-7）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig7_HTML.jpg](img/346704_2_En_9_Fig7_HTML.jpg)\n\
+  \n**图 9-7.** Apple Developer portal 中显示的 App ID\n\n接着，我们为 `sampleReactNative` 应用创建一个开发和分发配置文件。向下滚动到\
+  \ `Provisioning Profiles` 部分，选择 `Development`，然后点击加号（+）按钮（图 9-8）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig8_HTML.jpg](img/346704_2_En_9_Fig8_HTML.jpg)\n\
+  \n**图 9-8.** Apple Developer portal 中的 iOS Provisioning Profiles 列表页面\n\n从下拉列表中选择相应的\
+  \ App ID。在我们的案例中，它是我们在上一节为 `sampleReactNative` 应用创建的 App ID（图 9-9）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig9_HTML.jpg](img/346704_2_En_9_Fig9_HTML.jpg)\n\
+  \n**图 9-9.** Apple Developer portal 上的 \"添加 iOS Provisioning Profiles\" 页面\n\n点击\
+  \ `Continue`。您的 `Development Provisioning` 配置文件将被生成。双击它，它将自动加载到您的 Xcode 中。在继续下一节之前，请使用相同的过程为\
+  \ `sampleReactNative` 应用创建一个 `Distribution Provisioning` 配置文件。\n\n至此，所有基本设置已完成。在下一节中，您将学习如何为应用创建构建版本，并使用\
+  \ TestFlight 在团队成员之间分发。\n\n### 生成 iOS .ipa（iPhone 应用归档文件）\n\n在创建构建版本并将其托管到 TestFlight\
+  \ 进行测试之前，我们应先将源代码加载到 Xcode 中。从 React Native 源代码的根目录，导航到相应的文件夹并点击 Xcode 项目文件（图 9-10）。\n\
+  \n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig10_HTML.jpg](img/346704_2_En_9_Fig10_HTML.jpg)\n\
+  \n**图 9-10.** iOS 项目的文件夹结构\n\n双击它以在 Xcode 中加载您的应用。\n\n点击应用的 `General` 选项卡，添加图 9-11\
+  \ 所示的设置。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig11_HTML.jpg](img/346704_2_En_9_Fig11_HTML.jpg)\n\
+  \n**图 9-11.** 项目的 Xcode General 选项卡设置\n\n\n\n使用您之前创建的应用 ID 作为`Bundle Identifier`。此标识符必须与开发者控制台中提及的保持一致，并且对于您创建的每个应用程序都是唯一的。它在\
+  \ Apple 系统中本质上是您应用的唯一标识符。\n\n接下来，让我们为示例应用添加一些应用图标和一个启动屏幕。保持启动屏幕简单即可，仅使用初始化 React\
+  \ Native 应用时自带的文本。但是，我们必须添加所有类型的图标，以便构建成功并提交给 Apple，用于 App Store 发布和通过 TestFlight\
+  \ 进行测试。\n\n要向您的应用添加图标，请在 Xcode 中选择项目目录中的`Images.xcassets` ➤ `AppIcon`文件夹（图 9-12）。\n\
+  \n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig12_HTML.jpg](img/346704_2_En_9_Fig12_HTML.jpg)\n\
+  \n**图 9-12.** Xcode 中的图标图像集屏幕\n\n此处显示的图标代表您应用在不同位置使用的同一个图标；简而言之，它们以各种尺寸代表您的应用图标。我们不会在这里讨论如何创建这些图标，因为那是设计师的专业领域。对于我们的工作，我们可以使用一些应用——我们建议为您的\
+  \ Macintosh 下载`Icon Set Creator`——来为 iOS 设备生成所有尺寸的图标（图 9-13）。有许多在线网站可以帮助您完成同样的任务。\n\
+  \n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig13_HTML.jpg](img/346704_2_En_9_Fig13_HTML.jpg)\n\
+  \n**图 9-13.** 在 Mac 上创建图标集的应用\n\n接下来，将您的图标拖放到`AppIcon`窗格中，如图 9-14 所示。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig14_HTML.jpg](img/346704_2_En_9_Fig14_HTML.jpg)\n\
+  \n**图 9-14.** Xcode 中的图标图像集屏幕\n\n完成此操作后，您将看到所有图标已自动设置好，您已准备好进行下一步，即设置您的启动屏幕。\n选择`LaunchScreen.xib`来添加或修改您应用的启动屏幕。在我们的示例应用中，我们将保留相同的默认启动屏幕，因为它不会破坏我们的构建或阻止我们上传它。但是，对于打算发布到\
+  \ App Store 的实际应用，最好有一个合适的启动屏幕。\n\n接下来，让我们创建构建，这实际上是通过使用`Archive`命令来完成的。在创建构建之前，请选择`Generic\
+  \ iOS Device`作为目标，如图 9-15 所示。将此设置从模拟器更改为`Generic iOS Device`的原因是，如果不进行此更改，您的`Archive`命令将被禁用。在\
+  \ Xcode 菜单栏上，选择`Product` ➤ `Archive`，构建过程将开始。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig15_HTML.jpg](img/346704_2_En_9_Fig15_HTML.jpg)\n\
+  \n**图 9-15.** Xcode 归档生成\n\n构建成功后，您将获得如图 9-16 所示的窗口，其中列出了所有您的归档。如果由于某种原因此窗口未出现，即使在成功构建后，或者您误关闭了它，您可以重新打开它。这就是\
+  \ Xcode Organizer。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig16_HTML.jpg](img/346704_2_En_9_Fig16_HTML.jpg)\n\
+  \n**图 9-16.** Xcode Organizer\n\n点击`Distribute App`，系统会为您提供一些选项。选择`iOS App Store`，经过几步操作后，您的`ipa`文件将准备好上传到\
+  \ App Store Connect（图 9-17）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig17_HTML.jpg](img/346704_2_En_9_Fig17_HTML.jpg)\n\
+  \n**图 9-17.** Xcode Organizer 详细信息屏幕\n\n在点击`Upload`之前，您需要先在 App Store Connect 上创建应用程序。\n\
+  前往 [`developer.apple.com/account`](https://developer.apple.com/account) 并选择 App\
+  \ Store Connect 图标，或访问 [`appstoreconnect.apple.com/`](https://appstoreconnect.apple.com/)。那里有几个选项。选择`My\
+  \ Apps`，如图 9-18 所示。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig18_HTML.jpg](img/346704_2_En_9_Fig18_HTML.jpg)\n\
+  \n**图 9-18.** App Store Connect 首页\n\n在`My Apps`中，您将看到所有 iOS 应用程序。点击加号（`+`）按钮，选择`New\
+  \ App`来为我们的 React Native 应用程序创建新的 App Store 应用（图 9-19）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig19_HTML.jpg](img/346704_2_En_9_Fig19_HTML.jpg)\n\
+  \n**图 9-19.** App Store Connect 创建新应用\n\n选择后，将显示如图 9-20 所示的表单。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig20_HTML.jpg](img/346704_2_En_9_Fig20_HTML.jpg)\n\
+  \n**图 9-20.** App Store Connect 创建新应用的表单\n\n为您的应用填写适当的详细信息。您可以从下拉列表中选择合适的`Bundle\
+  \ ID`。必须添加一个`SKU`，它可以与`Bundle ID`不同。此`SKU`对 App Store 用户不可见。对于用户访问权限，如果您已经创建了任何特定的用户组，您可以选择它。如果没有，请选择`Full\
+  \ Access`，特别是如果这是您的第一个应用程序。\n\n点击`Create`，您的空应用将在 App Store Connect 上创建。返回 Xcode，从我们上次停下的地方继续。点击`Upload`，您的应用程序构建将很快上传到\
+  \ App Store Connect（图 9-21）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig21_HTML.jpg](img/346704_2_En_9_Fig21_HTML.jpg)\n\
+  \n**图 9-21.** Organizer 成功屏幕\n\n稍后您可以在 App Store Connect 上检查您的应用程序构建。从 App Store\
+  \ Connect，您可以将您的应用程序提交给 Apple 进行审核。在您的应用程序成功通过审核且没有问题或错误后，您的应用将在两到五天内上线 Apple App\
+  \ Store 供用户使用。\n在为您最终用户发布应用程序之前，必须对其进行彻底测试。此过程称为 beta 测试，可以通过 TestFlight 实现。\n\n\
+  ### 生成 Android .apk（Android 应用程序包）\n\n与 Apple 一样，Google 期望所有 Android 应用在安装到设备上用于测试或在\
+  \ Google Play Store 发布之前，都使用证书进行签名。\n\n要开始此过程，首先导航到您安装 Java Development Kit（JDK）的文件夹。对于\
+  \ Macintosh，如果您不确定 JDK 安装在哪里，请在终端中键入以下命令：\n\n```\n$ /usr/libexec/java_home\n```\n\
+  \n这将打印出`jdk`文件夹的路径。导航到该目录并键入以下命令：\n\n```\n$ sudo keytool -genkey -v -keystore my-release-key.keystore\
+  \ -alias my-key-alias -keyalg RSA -keysize 2048 -validity 10000\n```\n\n执行此命令时，它会询问几个问题并要求为您的密钥设置密码。请记住此密码，因为稍后在为您的\
+  \ React Native 应用程序应用这些设置时会用到它。\n\n将`my-release-key.keystore`文件复制到 React Native\
+  \ 应用程序文件夹中的`android/app`目录下（图 9-22）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig22_HTML.jpg](img/346704_2_En_9_Fig22_HTML.jpg)\n\
+  \n**图 9-22.** 应用的 Android 文件夹结构\n\n> **注意**\n> 务必确保您的密钥保持私密，切勿提交到项目目录中。\n\n接下来，我们需要在两个文件中添加一些配置。首先打开`android/gradle.properties`并添加以下设置：\n\
+  \n\n\n```env\nMYAPP_RELEASE_STORE_FILE=my-release-key.keystore\nMYAPP_RELEASE_KEY_ALIAS=my-key-alias\n\
+  MYAPP_RELEASE_STORE_PASSWORD=∗∗∗∗∗\nMYAPP_RELEASE_KEY_PASSWORD=∗∗∗∗∗\n```\n\n如前所述，请提供您在生成密钥时设置的密码。\n\
+  \n接下来，打开`android/app/build.gradle`。在`signingConfigs` → `release`部分，添加以下`config`：\n\
+  \n```gradle\nsigningConfigs {\nrelease {\nif (project.hasProperty('MYAPP_RELEASE_STORE_FILE'))\
+  \ {\nstoreFile file(MYAPP_RELEASE_STORE_FILE)\nstorePassword MYAPP_RELEASE_STORE_PASSWORD\n\
+  keyAlias MYAPP_RELEASE_KEY_ALIAS\nkeyPassword MYAPP_RELEASE_KEY_PASSWORD\n}\n}\n\
+  }\n```\n\n在同一文件的`buildTypes` → `release`部分，添加以下`config`：\n\n```gradle\nbuildTypes\
+  \ {\nrelease {\n...\nsigningConfig signingConfigs.release\n}\n}\n```\n\n最后，要生成 APK，请转到\
+  \ React Native 应用程序中的`android`文件夹，并执行以下命令：\n\n```shell\n$ gradlew assembleRelease\n\
+  ```\n\n这将生成 APK 构建文件，您可以在`android/app/build/outputs/apk/release/app-release.apk`找到它。此\
+  \ APK 可以分发给用户并提交到 Google Play 商店。\n\n## 使用 TestFlight 进行 Beta 测试\n\n`TestFlight`是您在设置\
+  \ Apple 开发者账户时附带的工具。它允许您邀请用户测试您的应用程序，为您提供反馈，并提供有价值的测试信息（如崩溃等）。每个构建版本的有效期为 90 天，您可以邀请最多\
+  \ 25 名内部测试人员（无需 App Store 审核）和最多 10,000 名外部测试人员（仅在 App Store 审核后适用）。\n\n让我们也为我们的示例\
+  \ React Native 应用程序设置 TestFlight。过程非常简单。在 App Store Connect 中，选择您的应用程序并点击 TestFlight\
+  \ 选项卡（图 9-23）。\n\n![../images/346704_2_En_9_Chapter/346704_2_En_9_Fig23_HTML.jpg](img/346704_2_En_9_Fig23_HTML.jpg)\n\
+  \n**图 9-23**  \nApp Store Connect TestFlight 选项卡\n\n您将看到最近上传的构建版本可用。它会提示缺少合规信息。在“App\
+  \ Information”下，从菜单窗格中选择“Test Information”。再次点击“Missing Compliance”消息，然后点击“Start\
+  \ Internal Testing”。您可以邀请最多 25 名用户参与内部测试。要添加用户，请返回 App Store Connect 主屏幕，选择“Users\
+  \ and Access”。从那里，您可以添加测试用户，并在需要时将它们分组。\n\n您的测试人员需要从 Apple App Store 安装 TestFlight\
+  \ 应用程序才能访问构建版本，该构建版本将单独安装在您的 iOS 设备上。\n\nTestFlight 是一个不错的选择，但仅限于 iOS 设备测试。除了 TestFlight，我们还推荐\
+  \ TestFairy 和 HockeyApp 作为替代方案，它们可以同时用于 iOS 和 Android。TestFairy 是付费工具，而 HockeyApp\
+  \ 完全免费（在撰写本文时）。\n\n## 总结\n\n在本章中，我们终于到达了移动应用开发周期的终点：创建可供用户测试并提交到 Apple App Store\
+  \ 或 Google Play Store 的构建版本。您学习了两个系统的签名流程：Apple 的签名流程有特定步骤，而 Google Android 的流程相对较快。但两者都旨在防止用户权限和设备被滥用。您还了解了使用\
+  \ TestFlight 进行 Beta 测试以及其他一些流行选项。\n\n"
+- '# 10. 生态系统：扩展 React Native
+
+
+  *文明的进步在于扩展我们无需思考即可执行的操作数量。*
+
+
+  ——阿尔弗雷德·诺思·怀特黑德
+
+
+  如果您已经走到这一步，您可以自豪地说自己已成为一名 React Native 开发者。在本最后一章中，您将学习如何使用一些非常有用、稳定且流行的库来加速 React
+  Native 开发。这些库旨在让您的工作更轻松，并帮助您更快地创建应用程序。本章涵盖以下主题：
+
+
+
+
+  ## 热门的 React Native 库
+
+
+  -   热门的 React Native 库
+
+  -   社区、帮助以及后续发展
+
+
+  ## 热门的 React Native 库
+
+
+  自诞生之日起，React Native 生态系统便取得了飞跃式的发展。React Native 社区充满活力且极具生产力：每周都有新事物涌现，以解决开发中的复杂问题。当你读到这一章及我们完成本书时，想必又有了许多新的进展（本章稍后会分享如何持续关注社区动态）。然而，本章提供了一个按类别整理的精选库列表，旨在帮助你提高
+  React Native 开发效率。
+
+
+  ### 用户界面
+
+
+  #### Styled-components
+
+
+  `Styled-components` 允许你编写真实的 CSS 代码来为组件设置样式。它消除了组件与样式之间的映射关系：将组件作为底层样式构建块使操作变得简单。参见
+  [`https://github.com/styled-components/styled-components`](https://github.com/styled-components/styled-components)。
+
+
+  #### Lottie-react-native
+
+
+  Lottie 是一个面向 Android 和 iOS 的移动端库，它能够解析通过 bodymovin（一个用于导出网页动画的 After Effects 扩展）导出为
+  JSON 格式的 Adobe After Effects 动画，并在移动平台上原生渲染。在此访问 `Lottie` 移动端库：[`https://github.com/react-native-community/lottie-react-native`](https://github.com/react-native-community/lottie-react-native)。
+
+
+  #### React-native-vector-icons
+
+
+  这个库非常适合用于按钮、Logo、导航栏和标签栏。它易于扩展、设计样式并集成到你的项目中。它为 React Native 提供了可自定义的图标，支持 `NavBar`/`TabBar`/`Toolbar`、图片源以及完整的样式设置。参见
+  [`https://github.com/oblador/react-native-vector-icons`](https://github.com/oblador/react-native-vector-icons)。
+
+
+  ### 表单
+
+
+  #### Formik
+
+
+  Formik 是一个简单的库，它能帮你解决 React 中表单处理的三个复杂部分：获取表单状态中的值、验证和错误消息，以及处理表单提交。参见 [`https://github.com/jaredpalmer/formik`](https://github.com/jaredpalmer/formik)。
+
+
+  #### Redux-form
+
+
+  `Redux-form` 是在 Redux 中管理表单状态最便捷的方式。要使用此模块，你需要对 Redux 状态容器和高阶组件有一定的了解。参见 [`https://github.com/erikras/redux-form/`](https://github.com/erikras/redux-form/)。
+
+
+  ### 类型检查与代码规范
+
+
+  #### ESLint
+
+
+  ESLint 是一个开源项目，其最终目标是为 JavaScript 提供一个可插拔的代码规范检查工具。有许多来自流行项目的现成 ESLint 配置可供你的应用程序导入，同时你也可以根据自己的需求创建新的自定义代码规范规则。参见
+  [`https://eslint.org/`](https://eslint.org/)。
+
+
+  #### Prop-types
+
+
+  `Prop-types` 是一个帮助在运行时对 React props 及类似对象进行类型检查的库。参见 [`https://www.npmjs.com/package/prop-types`](https://www.npmjs.com/package/prop-types)。
+
+
+  #### Flow
+
+
+  Flow 是一个 JavaScript 的静态类型检查器，它可以帮助你尽早发现代码中的问题，而无需猜测和手动检查。`Flow` 在你编码和修改时提供实时反馈。参见
+  [`https://flow.org/`](https://flow.org/)。
+
+
+  ### 测试
+
+
+  #### Jest
+
+
+  Jest 是一个测试框架，易于使用并与你的 React Native 应用程序集成。React Native 0.38 及以上版本已内置 Jest。Jest 还支持快照测试，这是管理
+  UI 变更的一种绝佳方式。参见 [`https://jestjs.io/`](https://jestjs.io/)。
+
+
+  #### Enzyme
+
+
+  Enzyme 是由 Airbnb 创建并开源的测试工具。它支持大量功能，如浅渲染、完整 DOM 渲染和静态渲染标记。它是 Jest 的优秀补充。Enzyme 的
+  API 直观且灵活，因为它们模仿了用于 DOM 操作的 jQuery API。参见 [`https://github.com/airbnb/enzyme`](https://github.com/airbnb/enzyme)。
+
+
+  #### Chai
+
+
+  Chai 是一个基于测试驱动开发和行为驱动开发的断言测试库。与 Enzyme 一样，Chai 也能增强其他测试框架。参见 [`https://www.chaijs.com/`](https://www.chaijs.com/)。
+
+
+  #### Mocha
+
+
+  Mocha 是一个 JavaScript 测试框架，它让异步测试变得简单。Mocha 串行执行测试并提供准确的报告，同时能将未捕获的异常映射到正确的测试用例。参见
+  [`https://mochajs.org/`](https://mochajs.org/)。
+
+
+  ### 与 API 和后端交互
+
+
+  #### Axios
+
+
+  Axios 是一个 JavaScript 的 HTTP 客户端，用于向 REST 端点发起 HTTP 请求并执行 CRUD 操作。Axios 支持 Promise
+  API，能够拦截请求和响应，帮助转换请求和响应数据，并拥有更多其他功能。参见 [`https://github.com/axios/axios`](https://github.com/axios/axios)。
+
+
+  #### Apollo
+
+
+  如果你计划使用 GraphQL，你最终会用到 Apollo。它是 GraphQL 的一种实现，有助于在云端管理数据。Apollo 包含两个用于客户端和服务器的开源库，以及一些开发者工具，这些工具提供了在生产环境中自信运行图形
+  API 所需的一切。参见 [`https://www.apollographql.com/docs/react/recipes/react-native.html`](https://www.apollographql.com/docs/react/recipes/react-native.html)。
+
+
+  #### React-native-firebase
+
+
+  `React-native-firebase` 是一组官方 React Native 模块的集合，用于连接 Firebase 服务；每个模块都是一个轻量级的 JavaScript
+  层，连接 iOS 和 Android 的原生 Firebase SDK。参见 [`https://github.com/invertase/react-native-firebase`](https://github.com/invertase/react-native-firebase)。
+
+
+  ### 路由
+
+
+  #### React Router
+
+
+  React Router 是一组导航组件，它们以声明方式与你的应用程序组合。无论你是希望你的 Web 应用拥有可添加书签的 URL，还是在 React Native
+  中拥有一种可组合的导航方式，React Router 都能完美胜任。参见 [`https://reacttraining.com/react-router`](https://reacttraining.com/react-router)。
+
+
+  #### React Navigation
+
+
+  React Navigation 诞生于 React Native 社区对一种易于扩展且易用的导航解决方案的需求，该方案完全用 JavaScript 编写（因此你可以阅读并理解所有源代码），并构建于强大的原生基础之上。参见
+  [`https://reactnavigation.org/`](https://reactnavigation.org/)。
+
+
+  ### 工具类
+
+
+  #### Lodash
+
+
+  Lodash 是一个 JavaScript 库，它使用函数式编程范式为常见编程任务提供实用函数。Lodash 是任何应用程序中最常用的库之一，在 JavaScript
+  世界中非常流行。参见 [`https://lodash.com/docs/4.17.11`](https://lodash.com/docs/4.17.11)。
+
+
+  #### Ramda
+
+
+  Ramda 是一个专门为函数式编程风格设计的库，它使得创建函数管道变得容易，并且从不修改用户数据。参见 [`https://ramdajs.com/`](https://ramdajs.com/)。
+
+
+  #### Moment
+
+
+  `Moment.js` 在处理 JavaScript 中的日期方面非常出色，这在开发应用程序时总会遇到。参见 [`https://momentjs.com/`](https://momentjs.com/)。
+
+
+  #### Reselect
+
+
+  Reselect 是一个与 Redux 配合使用的简单“选择器”库。它具有关键特性，例如选择器可以计算派生数据，从而使 Redux 能够存储尽可能最小的状态。选择器非常高效；除非其参数之一发生变化，否则选择器不会重新计算。它们也是可组合的，并且可以作为其他选择器的输入。参见
+  [`https://github.com/reduxjs/reselect`](https://github.com/reduxjs/reselect)。
+
+
+  #### Validate.js
+
+
+  验证是任何应用程序的一部分。`Validate.js` 通过提供一种声明式的方式来验证 JavaScript 对象，从而服务于这个目的。使用 `Validate.js`，验证约束可以在
+  JSON 中声明，并在客户端和服务器之间共享。参见 [`https://validatejs.org/`](https://validatejs.org/)。
+
+
+
+
+  ### React-native-device-info
+
+
+  这是一个简洁的库，顾名思义，它为 iOS 和 Android 平台的 `React Native` 提供设备信息。它拥有一系列丰富的 API，可深入提供应用运行所在设备的详细信息。参见
+  [`github.com/rebeccahughes/react-native-device-info`](https://github.com/rebeccahughes/react-native-device-info)。
+
+
+  ## 获取帮助的途径
+
+
+  本节提供一些关于如何在 React Native 社区中获取帮助的建议。
+
+
+  ### React Native 仓库
+
+
+  React Native 仓库由 Facebook 的全职 React Native 核心团队维护，但同时也有一个庞大的社区在不断贡献，以保持该框架的稳定性。如果你在框架中发现任何问题，都可以在
+  GitHub 仓库中提交 issue，并且在那里也可以找到以往问题的解决方案。参见 [`github.com/facebook/react-native/issues`](https://github.com/facebook/react-native/issues)。要报告框架中的
+  bug，你可以使用 [`github.com/facebook/react-native/issues/new?template=bug_report.md`](https://github.com/facebook/react-native/issues/new?template=bug_report.md)
+  提供的 bug 报告模板。
+
+
+  ### Stack Overflow
+
+
+  Stack Overflow 是一个 React Native 社区成员互相帮助的地方。你可以在这里快速提问并得到解答。同时，在你迈向 React Native（或任何其他技术）专家的旅程中，你也可以帮助其他开发者。通过回答各种问题，你在
+  Stack Overflow 上的积分会提高，这也是激励人们帮助他人的一种方式。许多开发者甚至以他们的 Stack Overflow 统计数据为荣。请参阅 [`stackoverflow.com/questions/tagged/react-native?sort=frequent`](https://stackoverflow.com/questions/tagged/react-native?sort=frequent)
+  以查看现有的 React Native 问题列表。要提出带有 React Native 标签的问题，请访问 [`stackoverflow.com/questions/ask?tags=react-native`](https://stackoverflow.com/questions/ask?tags=react-native)。
+
+
+  ### 关注 React Native 的最新动态
+
+
+  你还应通过 [`github.com/facebook/react-native-website`](https://github.com/facebook/react-native-website)
+  上的官方文档，随时了解 React Native 的最新动态。React Native 的官方博客维护在 [`facebook.github.io/react-native/blog/`](https://facebook.github.io/react-native/blog/)，它会让你随时了解新消息。你也可以关注
+  React Native 的官方 Twitter 账号，该账号会同步更新 React Native 和 Reactjs 的信息。参见 [`twitter.com/reactjs`](https://twitter.com/reactjs)。
+
+
+  ### React Native 社区
+
+
+  有时，如果在 GitHub issues 或 Stack Overflow 上未能快速得到答案，最好能立即与更广泛的社区取得联系。为此，你可以加入 React
+  Discord 频道，与同行开发者交流。顺便说一句，你不一定非得有问题才去；你随时可以分享你的发现，或许还有你的下一个开源 React Native 项目。这是一个获得关注的好方法。参见
+  [`discordapp.com/invite/0ZcbPKXt5bZjGY5n`](https://discordapp.com/invite/0ZcbPKXt5bZjGY5n)。
+
+
+  与 React Native 开发者社区互动的另一种方式是加入各种在线群组和论坛。以下是一些推荐加入的社区：
+
+
+  - **React Native Spectrum：** [`spectrum.chat/react-native`](https://spectrum.chat/react-native)
+
+  - **React Native Facebook 群组：** [`www.facebook.com/groups/react.native.community`](https://www.facebook.com/groups/react.native.community)
+
+  - **Expo 论坛：** [`forums.expo.io/`](https://forums.expo.io/)
+
+
+  ## 知识拓展
+
+
+  除了官方的 React Native 博客，社区成员在其他博客上发布的一些精彩文章也能进一步提升你的知识水平。这里推荐两篇：
+
+
+
+
+  ### React Native 资源与社区
+
+
+  - *DevTo 社区：* [`https://dev.to/t/reactnative`](https://dev.to/t/reactnative)
+
+  - *Medium 上的 React Native：* [`https://medium.com/tag/react-native`](https://medium.com/tag/react-native)
+
+
+  ### 讨论与提案
+
+
+  React Native 虽然非常强大，但仍然是一个年轻的框架，其核心团队一直在寻找优秀的提案、改进和讨论。请参与这项解决问题的努力，并为这个蓬勃发展的社区做出贡献。您可以通过关注
+  [`https://github.com/react-native-community/discussions-and-proposals`](https://github.com/react-native-community/discussions-and-proposals)
+  上的官方渠道来实现这一点。
+
+
+  ## 总结
+
+
+  现在我们已经到达了本书的结尾，也是最后一个总结。在本章中，我们提供了关于各种 React Native 库的信息，这些库可以加快我们的开发时间，并让我们能够访问
+  React Native 社区长期以来构建的巨大特性宝库。您还学习了如何通过从正确的来源获取信息来了解这个快速发展的框架的最新动态。虽然在本书的学习过程中您已经学到了很多，但要想真正掌握这个主题，您必须不断练习和创建应用程序。没有什么比在真实场景中自学更能成为技术专家的方法了。您可以通过创建一个尚不存在的模块，或者为现有的开源
+  React Native 仓库做出贡献，来回馈开发者社区。我们和您一样对 React Native 感到兴奋，并期待看到您的工作在移动开发和 React Native
+  世界中留下印记。
+
+
+  '
+- "# 索引\n\n### A\n\n- `Alert` 方法\n- Android 虚拟设备 (AVD)\n- 动画\n- Apple 开发者账号\n  - 使用\
+  \ TestFlight 进行 Beta 测试\n  - 生成 Android APK\n  - 生成 iOS IPA\n- `App Store Connect`\n\
+  \  - 图标\n  - 设置\n  - Xcode 归档生成\n  - Xcode Organizer\n  - Xcode 项目文件\n- iOS 构建过程\n\
+  \  - 添加配置文件\n  - App ID\n  - 在 Apple Developer 门户上传的证书\n  - 创建开发和分发过程\n  - Keychain\
+  \ Access\n  - 选择开发\n  - 填充选项列表\n- `AsyncStorage`\n\n### B\n\n- Beta 测试\n\n### C\n\
+  \n- `catch()` 方法\n- 通信\n  - `fetch`\n  - 服务器\n    - 获取数据\n    - 保存数据（*参见* 数据保存，服务器）\n\
+  \  - `WebSocket`\n  - `XMLHttpRequest`\n- `componentDidMount()` 方法\n\n### D, E\n\
+  \n- 数据保存，服务器\n  - `AddNewProperty`\n  - `AddProperty` 页面\n  - 警报框消息\n  - 后端 API\n\
+  \  - 属性列表\n  - 导航路由\n  - POST 请求\n  - `setState`\n  - 模拟器\n- React Native 调试\n \
+  \ - 在 Chrome 中\n  - FPS 监视器\n  - 检查元素\n  - 重新加载选项\n  - 在 Safari 中\n- 深度链接\n  - Android\n\
+  \  - 定义\n  - iOS\n  - 导航容器\n  - React 组件\n  - Safari 浏览器\n  - 通用链接\n  - URL 方案\n\
+  - 设备功能\n  - `AsyncStorage`\n    - `addMessage` 方法\n    - `getInitialState`\n   \
+  \ - `retrieveData`\n    - `updatedStorage` 方法\n    - 更新存储\n  - `GeoLocation`\n \
+  \   - 注释\n    - Google Maps\n    - 纬度和经度\n    - `MapView` 组件\n  - `NativeAlert`\n\
+  \    - 添加按钮\n    - `alert` 和 `prompt` 方法\n    - `Button`\n    - 新组件\n  - `WebView`\n\
+  \    - 代码审查\n    - 带 URL\n\n### F\n\n- `fetch`\n  - 属性列表\n  - 网络 API\n- Flexbox\n\
+  \  - `flexDirection`\n  - `flex` 值\n  - 横屏模式屏幕\n  - `NavigatorIOS`\n  - 竖屏模式屏幕\n\
+  \  - 样式\n- Flux\n  - 动作\n  - 优势\n  - 数据流\n  - 定义\n  - 调度器\n  - `dispatch()` 方法\n\
+  \  - 可预测的代码\n  - 存储器\n  - `waitFor()` 方法\n- Freeway Drive\n\n### G\n\n- `GeoLocation`\n\
+  - `getCount()` 方法\n- `getCurrentPosition` 函数\n\n### H, I\n\n- `_handleListProperty`\
+  \ 函数\n\n### J, K\n\n- Java Development Kit (JDK)\n- JavaScript Object Notation (JSON)\n\
+  - Jest\n  - 定义\n  - 特性\n  - React Native 框架\n  - 快照测试\n\n### L\n\n- `ListView`\n\
+  - Lodash\n\n### M\n\n- `MapView` 组件\n- Mocha\n- 模型-视图-控制器 (MVC) 框架\n- MVC 模式\n\n\
+  ### N, O, P, Q\n\n- `NativeAlert` 组件\n- 原生桥\n  - 对于 Android\n    - 创建 `Counter`\
+  \ 类\n    - 创建 Java 类\n    - `CustomCounterPackage`\n    - 打开应用\n    - 运行应用\n   \
+  \ - 开发设置\n  - iOS\n    - `Counter` 类\n    - `Counter.swift`\n    - 创建桥接头文件\n   \
+  \ - 在 Swift 中创建文件\n    - 创建 Objective-C 文件\n    - `getCount` 方法\n    - `NativeModules.Counter.increment()`\n\
+  \    - 打开 Xcode\n    - `RCT_EXPORT_METHOD()`\n    - 选择正确的组\n    - 线程\n- `NSLocationWhenInUseUsageDescription`\n\
+  \n### R\n\n- Ramda\n- `RCT_EXPORT_METHOD()`\n- React\n  - 优势\n  - 组件\n  - HTML 属性\n\
+  \  - 属性类型\n  - 状态\n  - 创建 Hello World 项目\n  - 安装\n  - MVC\n  - 单向数据流\n  - 问题\n \
+  \ - 意大利面条式关系\n  - 双向数据绑定\n  - VDOM\n    - 组件\n    - 工作原理\n- React Native\n  - 社区\n\
+  \  - 创建基本项目结构\n    - CLI 工具\n    - Expo 应用\n    - 终端输出\n  - 调试\n    - 在 Chrome 中\n\
+  \    - FPS 监视器\n    - 检查元素\n    - 重新加载选项\n    - 在 Safari 中\n  - Hello World 应用程序\n\
+  \    - 解构\n    - iOS 模拟器\n    - `render` 函数\n    - Xcode 编辑器\n  - HouseShare 项目\n\
+  \    - Android\n    - `AppDelegate.m`\n    - `index.ios.js`\n    - iOS 文件夹\n   \
+  \ - `node_modules`\n    - `package.json`\n    - `RCTRootView`\n  - 安装\n    - CLI\
+  \ 模块\n    - Node 和 npm\n  - JavaScriptCore 框架\n  - 热加载\n  - 先决条件\n  - `RCTText`\n\
+  \  - 仓库\n  - 在模拟器上运行应用\n  - Stack Overflow\n  - `TouchableHighlight`\n  - Web 技术\n\
+  \  - 基于 `WebView`\n- React Native 应用程序\n- React Native CLI\n- `react-native-firebase`\n\
+  - React Native 库\n  - 表单\n  - 路由\n  - 测试\n  - 类型检查，代码检查\n  - UI\n  - 工具\n- `react-native-maps`\n\
+  - `react-native-maps` npm 模块\n- React Navigation\n  - `createStackNavigator`\n \
+  \ - 创建 HomeScreen React 组件\n  - 创建屏幕\n  - 定义\n- 归约器\n- Redux\n  - 动作\n  - 优势\n \
+  \ - 数据流\n  - 定义\n  - 函数式编程\n  - 与 React Native 结合\n    - 组件\n    - 文件夹结构\n    -\
+  \ 归约器代码\n    - todo 归约器\n    - visibilityFilter 归约器\n  - 归约器\n  - 存储器\n- Reflux\n\
+  \  - 填充选项列表\n\n### S\n\n- `ScrollView`\n  - 动画\n  - 代码\n- 关注点分离 (SoC)\n- 服务器\n \
+  \ - 获取数据\n    - `HomeListScreen`\n    - iOS 模拟器\n    - `MOCK_DATA`\n    - `setState`\
+  \ 对象\n    - iOS 模拟器\n  - 保存数据（*参见* 数据保存，服务器）\n- 快照测试\n- Stack Overflow\n- 静态类型检查\n\
+  \  - `flow`\n    - `flow`，优势\n- `Swift` 类方法\n\n### T\n\n- TestFlight\n- `TouchableHighlight`\n\
+  \n### U\n\n- 用户界面\n  - 添加图片\n  - Flexbox（*参见* Flexbox）\n  - `ListView` 组件\n  - `ScrollView`\n\
+  \  - `TouchableHighlight`\n\n### V\n\n- 虚拟 DOM (VDOM)\n  - 组件\n  - 工作原理\n\n### W\n\
+  \n- `watchPosition` 方法\n- `WebSocket`\n- `WebView`\n\n### X, Y, Z\n\n- `XMLHttpRequest`\n"

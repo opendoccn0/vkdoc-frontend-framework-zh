@@ -1,0 +1,2190 @@
+- '
+
+  '
+- '# 第一部分：核心概念
+
+
+  ## 1. TypeScript 快速入门
+
+
+  你很可能需要向同事介绍 TypeScript。以下是具体的介绍方法。
+
+
+  在日常工作中，领导要求我向一群经验丰富的软件开发者介绍 TypeScript、Angular 和 Node。这些人大多属于**高级**或更高级别，其中几位的工作年限甚至超过了我。尽管他们累计拥有超过
+  200 年的开发经验，但从未使用过这些技术。本章就是我向他们展示的内容：面向经验丰富的开发者的 TypeScript 入门指南。
+
+
+  ### TypeScript 演练场
+
+
+  为了帮助你更好地理解即将看到的概念，建议在浏览器中打开[`www.typescriptlang.org/play/`](http://www.typescriptlang.org/play/)。该网站允许你在一个文本区域输入
+  TypeScript 代码，并立即看到对应的 JavaScript 代码。同时，当 TypeScript 出现错误时，它还会提供有用的反馈信息。我发现这在理解
+  TypeScript 转译过程中发生了什么时非常方便。
+
+
+  ##### 类型！
+
+
+  关于 TypeScript，首先要了解的是——惊喜吧——它是有类型的。它支持你预期中的基本类型，例如字符串和数字。你可以像最上面的示例那样显式地指定类型。或者，你也可以省略类型，直接提供一个值。如果你为变量提供了值，TypeScript
+  会自动推断其类型。
+
+
+  ```
+
+  // 显式类型声明
+
+  let isDone: boolean = false;
+
+  let decimal: number = 6;
+
+  let hex: number = 0xf00d;
+
+  let binary: number = 0b1010;
+
+  let octal: number = 0o744;
+
+  // 隐式类型声明
+
+  let isDone = false;
+
+  let decimal = 6;
+
+  let hex = 0xf00d;
+
+  let binary = 0b1010;
+
+  let octal = 0o744;
+
+  ```
+
+
+  但是，不要被误导。类型推断仍然意味着变量拥有类型；你只是不需要手动设置它而已。试图将一个数字赋值给一个字符串变量仍然会报错。
+
+
+  ##### 字符串
+
+
+  TypeScript 支持字符串。你可以使用单引号或双引号来表示字符串常量，但应保持风格一致。许多团队倾向于其中一种方式，并使用工具来强制执行这一偏好。
+
+
+  第三种引号是反引号，用于创建模板字符串。下面代码中的 `sentence` 变量是一个三行字符串——没错，模板字符串可以包含换行符。`${ }` 内部的表达式会被求值，并将结果值替换整个
+  `${ }` 结构。
+
+
+  ```
+
+  let color: string = ''red'';
+
+  let fullName = "Bob Bobbington";
+
+  let age = 37;
+
+  let sentence = `Hello, my name is ${ fullName }.
+
+  I''ll be ${ age + 1 } years old next month.`;
+
+  console.log(sentence);
+
+  // 输出:
+
+  "Hello, my name is Bob Bobbington.
+
+  I''ll be 38 years old next month."
+
+  ```
+
+
+  有趣的是，模板字符串在现代 JavaScript 中的表示方式是一样的！在使用更早版本的 JavaScript 时，它会被转换成一个传统的字符串赋值，并带有预期的拼接操作。
+
+
+  ##### 数组
+
+
+  TypeScript 支持数组。这里我们创建了一个数字数组的列表，类型后面跟的方括号表明了这一点。当然，这并非必要，因为等号右侧的值已经清楚地表明它是一个数字数组。大多数情况下，你只需要在未同时提供值时显式设置类型。
+
+
+  ```
+
+  let list: number[] = [1, 2, 3];
+
+  let list = [1, 2, 3];
+
+  ```
+
+
+  ##### 枚举
+
+
+  枚举（`Enum`）允许你定义一组人类可读的值，这些值代表了变量可以包含的仅有的合法值。在这个例子中，我定义了一个名为 `Color` 的枚举，它包含三个值：`Red`、`Green`
+  和 `Blue`。该类型的常量或变量只允许取这三个值中的一个。如你所见，要使用赋值操作右侧的值，你需要指定枚举名，后面跟一个点，然后是枚举值。尝试设置一个不存在的值会导致错误。
+
+
+  ```
+
+  enum Color {
+
+  Red,
+
+  Green,
+
+  Blue,
+
+  }
+
+  const green: Color = Color.Green;
+
+  const purple = Color.Purple; // 错误！
+
+  ```
+
+
+
+
+  ##### 字符串字面量类型
+
+
+  TypeScript 中的字符串字面量类型允许你指定一个类型，该类型只能包含一组特定的字符串值。这提供了一种定义类型的方法，使其只能是几个不同字符串中的某一个。这类似于枚举，但用于字符串。语法很简单：你定义一个类型，使其等于一个或多个由竖线（`|`）分隔的字符串字面量。
+
+
+  当你希望确保一个变量或函数参数只接受某些特定的字符串值时，这种结构就非常有用。通过在编译时捕获潜在错误，这有助于编写更安全的代码。你可以将其视为创建了一种用于字符串的枚举类型，确保值来自指定列表。
+
+
+  考虑这个例子，我们有一个`Fruit`类型，它可以是`"Apple"`、`"Banana"`或`"Cherry"`。尝试将一个其他字符串值赋给`Fruit`类型的变量会导致
+  TypeScript 错误。
+
+
+  ```
+
+  type Fruit = "Apple" | "Banana" | "Cherry";
+
+  let myFruit: Fruit;
+
+  myFruit = "Apple"; // 这是有效的
+
+  myFruit = "Banana"; // 这也是有效的
+
+  myFruit = "Pear"; // 错误！''Pear'' 不能赋值给类型 ''Fruit''
+
+  ```
+
+
+  同样，我们可以使用字符串字面量类型来限制函数接受的参数：
+
+
+  ```
+
+  type Direction = "Up" | "Down" | "Left" | "Right";
+
+  function move(direction: Direction) {
+
+  // 函数体
+
+  }
+
+  move("Up"); // 这是有效的
+
+  move("Down"); // 这也是有效的
+
+  move("North"); // 错误！类型为 ''"North"'' 的参数不能赋值给类型 ''Direction'' 的参数
+
+  ```
+
+
+  在这个例子中，`move`函数只接受`"Up"`、`"Down"`、`"Left"`或`"Right"`作为有效的方向。尝试调用`move("North")`会导致
+  TypeScript 错误，因为“North”不是有效的`Direction`。这通过确保只传递期望的值，有助于创建更健壮、更不易出错的代码。
+
+
+  字符串字面量类型和枚举有一些相似之处，它们都将变量可能的值限制在一个预定义的集合内。然而，它们也有一些关键区别。对于枚举，其值是数字的（除非你手动为枚举成员分配字符串值），而对于字符串字面量类型，其值当然是字符串。这种差异在实际值很重要的情况下变得显著，例如当值用于比较或显示给用户时。
+
+
+  例如，在 Angular 模板中，字符串字面量类型可能比枚举更方便。这是因为 Angular 模板本质上是 HTML 块，是一种基于文本的格式。当你在 Angular
+  模板中将一个属性绑定到枚举值时，会使用底层的数值，这通常不是你想要的。另一方面，当你绑定到字符串字面量类型时，会使用字符串值，这在像 HTML 这样的基于文本的上下文中通常更有用。
+
+
+  例如，考虑一个显示状态消息的组件。如果我们使用枚举来表示状态，就需要创建一个从枚举值到对应状态消息的映射。但使用字符串字面量类型，我们可以直接在模板中使用状态值，这使得代码更直接、更容易理解。
+
+
+  示例如下：
+
+
+  ```
+
+  type Status = "Loading" | "Success" | "Error";
+
+  @Component({
+
+  selector: "my-app",
+
+  template: `{{ status }}`,
+
+  })
+
+  export class AppComponent {
+
+  status: Status = "Loading";
+
+  }
+
+  ```
+
+
+  在这个例子中，`status`属性是一个字符串字面量类型，可以是“Loading”、“Success”或“Error”。`status`属性的值可以直接在模板中使用，与使用枚举相比，这简化了代码。
+
+
+  ##### 接口
+
+
+  接口作为纯 TypeScript 构造被支持，并且不会编译成任何形式的 JavaScript。你可以在 TypeScript Playground 中尝试定义一个接口。但不要因此就认为它们没有用。
+
+
+  接口可以用来强制规定传入函数的数据的形状，或者在从对象字面量初始化一个强类型对象时提供帮助。这里定义的接口由四个字符串值组成，并要求任何定义为`Member`的对象必须包含电子邮件地址、名字和姓氏。电话号码是可选的，由字段名末尾的问号表示。
+
+
+  使用接口处理数据对象将有助于 TypeScript 编译器在初始化对象时帮助你防止常见的拼写错误，而无需在不严格需要的地方构建完整的类。
+
+
+  ```
+
+  interface Member {
+
+  email: string;
+
+  firstName: string;
+
+  lastName: string;
+
+  phone?: string; // 问号表示这是可选的
+
+  }
+
+  ```
+
+
+  ##### 对象和数组字面量
+
+
+  例如，假设我们想要初始化一个`Member`对象的数组。将类型显式指定为`Member[]`会让 TypeScript 编译器知道检查提供的每个对象字面量是否符合`Member`接口定义。注意我没有提供电话号码，因为该字段在接口中被标记为可选的。
+
+
+  ```
+
+  const allMembers: Member[] = [
+
+  { email: "1234@company.com", firstName: "Mike", lastName: "Smith" },
+
+  { email: "2345@company.com", firstName: "Bob", lastName: "Johnson" },
+
+  { email: "3456@company.com", firstName: "Debbie", lastName: "Jones" },
+
+  { email: "4567@company.com", firstName: "Carol", lastName: "Brown" },
+
+  ];
+
+  ```
+
+
+  如果`Member`被定义为一个类，我们需要使用它的构造函数来定义新的`Member`对象，这将需要更多的代码，并且最终的可读性远不如这种方法。
+
+
+  ### TypeScript 中的类
+
+
+  TypeScript 也提供了具体的类。以下是一个假设的、与上述`Member`接口相同的类实现。如你所见，代码量大增，并且绝不比简单地使用接口更具可读性。
+
+
+  ```
+
+  class MemberImpl implements Member {
+
+  email: string;
+
+  firstName: string;
+
+  lastName: string;
+
+  phone?: string;
+
+  constructor(email: string, firstName: string, lastName: string, phone: string =
+  "") {
+
+  this.email = email;
+
+  this.firstName = firstName;
+
+  this.lastName = lastName;
+
+  this.phone = phone;
+
+  }
+
+  }
+
+  ```
+
+
+  我的一般建议是，除非并且直到你有需要添加到类中的代码，否则不要使用类。即使如此，我认为在向数据对象添加代码之前也应当三思。诸如验证之类的代码应该在单独的实用工具类中完成。让你的数据对象保持干净，但这又是另一个话题了。
+
+
+  ### TypeScript 中的泛型
+
+
+  与许多其他现代语言一样，TypeScript 支持泛型。这允许你创建通用的代码，无论传递给它的类型是什么，其操作方式都是相同的。这里展示了一个潜在的接口，表示一个对象栈，包含三个函数：`pop`、`push`和`length`。
+
+
+  ```
+
+  interface Stack<T> {
+
+  pop(): T;
+
+  push(item: T);
+
+  length(): number;
+
+  }
+
+  ```
+
+
+  注意接口定义中的尖括号内包含一个`T`。这声明了该接口是一个泛型，其中`T`表示编译时的类型。使用`T`是一种常见的约定，但它可以是任何未使用的标识符。函数`pop()`返回该类型的单个对象；`push()`接受一个相同类型的`item`参数。函数`length()`返回一个数字。
+
+
+  接下来，你可以看到创建了两个`Stack`类型的变量，每个变量传递了不同的类型。你可能猜到，不能向它的任何函数传递错误类型的参数。
+
+
+  ```
+
+  let numbers: Stack<number>;
+
+  let names: Stack<string>;
+
+  names.push("Mike"); // 正确
+
+  names.push(5); // 错误
+
+  ```
+
+
+
+
+  ### TypeScript 中的箭头函数
+
+
+  TypeScript 支持箭头函数，它可以替代你习惯使用的匿名函数。在如下示例中，我们调用窗口的 `setTimeout` 函数延迟五秒，然后弹出一个提示框。
+
+
+  ```
+
+  window.setTimeout(function () {
+
+  alert("已经过去五秒钟了！");
+
+  }, 5000);
+
+  window.setTimeout(() => {
+
+  alert("已经过去五秒钟了！");
+
+  }, 5000);
+
+  window.ondblclick = (ev: MouseEvent) => {
+
+  // `this` 指向当前类
+
+  this.mouseX = ev.clientX;
+
+  this.mouseY = ev.clientY;
+
+  };
+
+  ```
+
+
+  乍一看，你可能会想这有什么大不了的。我们只是去掉了 `function` 关键字，并添加了一个等号和一个大于号（也就是箭头）。这总共只节省了三个字符，何必费这个劲呢，对吧？
+
+
+  在我看来，箭头函数最重要的方面是，箭头右侧的匿名函数**不会**重新定义 `this` 变量。如果你曾经被 JavaScript 在函数内部重新定义 `this`
+  的行为坑过，你就会非常欣赏这种特性。现在，你可以在类内部编写事件处理器，只需在事件处理器的箭头函数中通过 `this` 对象来引用，就能正确地访问类变量了。
+
+
+  ### TypeScript 中的 Promise
+
+
+  TypeScript 支持 Promise，因此你无需依赖 Bluebird 等外部库。
+
+
+  Promise 是一种保证，即函数将在未来的某个未知时刻完成。最经典的例子就是 HTTP 调用。当你发起一个 HTTP 请求时，你正在等待远程服务器返回数据。如果你等待这个回复，你的代码就会卡住，无法做其他任何事情，包括响应用户交互。因此，许多异步函数返回的是一个
+  Promise，而不是实际的结果。当函数最终完成时，我们就说这个 Promise 被“兑现”了。如果出现错误，则称 Promise 被“拒绝”。你在代码中处理这一点的方式很直接，但如果你之前没见过，可能会觉得有点奇怪。
+
+
+  ```
+
+  function getMyIpAddress(): Promise {
+
+  return fetch("https://api.ipify.org/?format=json")
+
+  .then((response) => response.json())
+
+  .catch((error) => console.log(error));
+
+  }
+
+  getMyIpAddress()
+
+  .then((ip) => console.log(`你的 IP 地址是: ${JSON.stringify(ip)}`))
+
+  .catch((error) => console.log(error));
+
+  ```
+
+
+  这里我们看到一个简单的函数实现，用于获取浏览器运行时的公网 IP 地址。请注意，我们在这里组合了多个概念。该函数返回一个类型为 `string` 的 Promise。调用函数调用了
+  `fetch`，它同样返回一个 Promise。然而，它还在返回的 Promise 上调用了另外两个函数。`then` 函数接受一个函数，该函数将在 Promise
+  本身被兑现时调用。在这个例子中，我传入了一个箭头函数，它将响应转换为 `json` 并返回该值。这里我使用了一个快捷方式：如果箭头函数只返回单个表达式的结果，你可以同时省略
+  `return` 关键字和分号。
+
+
+  在 `then` 函数内部，我只是简单地记录了我命名为 `ip` 的响应对象。你可以用箭头函数做到这一点。其签名只指定了参数的数量（有时还有类型），但你可以随意命名它们。另外请注意，我调用了
+  `JSON.stringify(ip)` 来将 `ip` 对象转换为可读的文本。否则，输出只会是 `[object object]`，这对任何人都没有帮助。
+
+
+  `then` 函数本身返回一个 Promise，我用它来调用它的 `catch` 函数。`catch` 函数也接受一个函数，该函数在出现错误时被调用。这里我提供了另一个箭头函数，它接收错误对象并将其记录。
+
+
+  本质上，这里发生的事情是请求了提供的 URL。在未来的某个时刻，将发生以下两种情况之一：
+
+
+  * HTTP 调用成功，此时 Promise 被“兑现”，然后传递给 `then()` 的函数被调用。
+
+  * 或者 HTTP 调用失败，Promise 被“拒绝”，然后传递给 `catch()` 的函数被调用。
+
+
+  最后，也请注意，`getMyIpAddress()` 函数本身返回一个 Promise，因此调用它的方式看起来非常相似。这是你将在 TypeScript 中经常看到的一种常见模式。
+
+
+  ### Promise：async/await
+
+
+  另一种处理 Promise 的模式是使用 `async` 和 `await`。任何用关键字 `async` 标记的函数都可以对 Promise 调用 `await`，这使得代码看起来更像命令式，希望也更容易阅读。
+
+
+  在这个例子中，我使用 `async` 和 `await` 重写了 `getMyIpAddress()` 及其调用方。不再有 `.then()` 或 `.catch()`。相反，其功能看起来和读起来完全像一个没有任何异步调用的函数。然而，这纯粹是一种错觉，如果你将那段代码粘贴到
+  TypeScript Playground 中就能看到。
+
+
+  ```
+
+  async function getMyIpAddress(): Promise {
+
+  const response = await fetch("https://api.ipify.org/?format=json");
+
+  const data = await response.json();
+
+  return data.ip;
+
+  }
+
+  async function run(): Promise {
+
+  try {
+
+  const ip = await getMyIpAddress();
+
+  console.log(`你的 IP 地址是: ${ip}`);
+
+  } catch (error) {
+
+  console.log(error);
+
+  }
+
+  }
+
+  run();
+
+  ```
+
+
+  正如我之前所说，每个含有 `await` 关键字的函数都必须标记为 `async`。这是因为 `await` 关键字只能在 `async` 函数内部使用。在这段代码中，由于
+  `getMyIpAddress` 函数包含一个 `await` 语句，它需要被声明为 `async`。
+
+
+  为了确保代码顺利运行，我将执行过程包装在另一个名为 `run` 的函数中。这个函数充当执行代码的入口点。通过将其标记为 `async`，我们可以在 `run`
+  内部使用 `await` 关键字来暂停执行，并等待异步操作完成，例如 `getMyIpAddress` 函数。
+
+
+  当 `run` 被调用时，它会触发其内部代码的执行。`run` 中的 `await getMyIpAddress()` 行会导致函数暂停，等待 `getMyIpAddress`
+  函数兑现并返回 IP 地址。一旦获取到 IP 地址，它就会被存储在 `ip` 变量中，然后代码继续执行到下一行，将 IP 地址记录到控制台。
+
+
+  通过将执行过程包装在 `run` 函数中并将其标记为 `async`，我们确保可以在函数内部使用 `await` 关键字，从而使我们能够优雅地处理异步操作。
+
+
+  当使用 `await` 关键字调用 `fetch` 函数时，`getMyIpAddress` 函数会立即退出。
+
+
+  当 `fetch` 成功兑现时，Promise 的结果会被设置为 `response` 常量的值，然后代码继续执行下一行。如果 Promise 被拒绝，错误将作为异常抛出，并在上层被捕获。
+
+
+  同样，对 `getMyIpAddress` 的调用也以相同的方式工作。执行会在那一行暂停（但应用程序会照常运行）。当 `getMyIpAddress` 返回的
+  Promise 被兑现时，其响应会被设置为常量 `ip` 的值，然后从该点继续执行。任何抛出的异常都将在 `catch` 块中被捕获。
+
+
+  使用 `async` 和 `await` 的好处在于，你的代码看起来更传统，但你永远不应忘记，在魔法的背后仍然是 Promise。
+
+
+
+
+  ### 有的值比其它值更平等
+
+
+  值什么时候相等？答案可能会让你惊讶。虽然这个问题并非 TypeScript 专属，但许多 JavaScript 和 TypeScript 新手都曾在此碰壁。请看下面的例子。
+
+
+  ```
+
+  console.log("1" == 1); // true
+
+  console.log("" == 0); // true
+
+  console.log("1" == [1]); // true
+
+  ```
+
+
+  如果你预想这些结果都是 `false`，那么这篇解释就是为你准备的。如果你在 TypeScript 练习场中跟着操作，你会注意到它警告你不要这样做。
+
+
+  问题在于，JavaScript 会进行类型强制转换以进行比较，即使这并非你所愿或所预期。解决方案是使用 `===` 代替 `==`，它表示不使用强制转换。因此，下面每一行都返回预期的
+  `false` 值。
+
+
+  ```
+
+  console.log("1" === 1); // false
+
+  console.log("" === 0); // false
+
+  console.log("1" === [1]); // false
+
+  ```
+
+
+  建议你在比较时使用 `===`，大多数团队也会使用工具来确保这一点。
+
+
+  ## 那 `var` 呢？
+
+
+  你可能注意到了，我在任何示例中都没有使用 `var` 关键字。TypeScript，以及较新版本的 JavaScript，分别引入了两种新的声明变量（和常量）的方式：`let`
+  和 `const`。
+
+
+  需要注意的重要区别是，用 `var` 声明的对象是“函数作用域”的，而用 `let` 声明的对象是“块级作用域”的。请看这个例子。
+
+
+  ```
+
+  for (var i = 0; i < 100; i++) {
+
+  if (i % 3 === 0) {
+
+  console.log("FIZZ");
+
+  }
+
+  if (i % 5 === 0) {
+
+  console.log("BUZZ");
+
+  }
+
+  if (i % 5 && i % 3) {
+
+  console.log(i);
+
+  }
+
+  }
+
+  console.log(i); // 100
+
+  ```
+
+
+  在这个例子中，你可能会认为最后一行使用 `i` 是不合法的，因为它被定义为 `for` 循环的一部分。但由于 `var` 是函数作用域的，它可以在其出现的函数中的任何位置被定义，即使声明得非常深层嵌套。
+
+
+  如果我们用 `let` 代替 `var`，生成的 JavaScript 代码将是相同的，但 TypeScript 编译器会将 `console.log` 中使用
+  `i` 标记为错误。建议在你的 TypeScript 代码中使用 `let` 而不是 `var`。
+
+
+  另一个新关键字 `const` 的工作方式与 `let` 完全相同，即定义的对象将是块级作用域的。但是，使用 `const` 你必须提供一个值。而且，一旦声明，其值就永远不能改变。
+
+
+  ```
+
+  const myName = "Mike";
+
+  myName = "Bob"; // 错误 - 不能重新定义
+
+  ```
+
+
+  此规则仅适用于命名对象本身，而不适用于其任何成员（在复杂对象或数组的情况下）。例如，你可以操作数组的成员。你还可以向对象添加、更改或删除属性。你只是不能重新赋值。
+
+
+  ```
+
+  const mike: Member = { email: "1234@company.com", firstName: "Mike", lastName: "Smith"
+  };
+
+  mike.email = "mike";
+
+  // 这些没问题
+
+  const allMembers: Member[] = [];
+
+  allMembers.push(mike);
+
+  // 错误 - 不能重新定义常量
+
+  allMembers = [];
+
+  mike = { email: "2345@company.com", firstName: "Bob", lastName: "Johnson" };
+
+  ```
+
+
+  ### 总结
+
+
+  正如我们在本章中所探讨的，TypeScript 提供了一套丰富而强大的功能，增强了 JavaScript 的开发体验，确保了类型安全，并促使代码更可靠、更易维护。从简单类型、数组、枚举、接口、类，到字符串字面量类型，TypeScript
+  为我们提供了编写清晰、自文档化代码的工具，其中的实体及其预期行为都被明确定义。
+
+
+  ### 深入探索 TypeScript
+
+
+  我们仅仅触及了 TypeScript 能力的皮毛。凭借其其他特性，如泛型、装饰器以及映射类型和条件类型等高级类型操作能力，TypeScript 有能力彻底改变你编写
+  JavaScript 代码的方式。
+
+
+  此外，TypeScript 与 JavaScript 的兼容性意味着你可以按自己的节奏开始受益。你可以从注释现有的 JavaScript 代码开始，随着你对 TypeScript
+  特性的熟悉而逐步采用，甚至可以直接用 TypeScript 启动一个新项目。
+
+
+  TypeScript 的真正力量不仅来自其功能，更来自它如何促进更好的编码实践，鼓励清晰、精确和可预测性，这反过来又带来了更健壮、更易维护的软件。
+
+
+  ### 学习并掌握 TypeScript
+
+
+  记住，学习之旅并非止步于此。如果你想深入研究并真正掌握 TypeScript，大量的信息和资源正等着你。官方 TypeScript 网站 [`www.typescriptlang.org`](http://www.typescriptlang.org)
+  是一个很好的起点。它提供了详细的文档、示例和指南，可以帮助你理解 TypeScript 的细微差别，并在你的项目中有效地应用它。
+
+
+  ### 结论
+
+
+  最终，TypeScript 是 JavaScript 开发世界中一个强大的盟友。拥抱 TypeScript 就是拥抱一个健壮、可扩展、抗错误的代码的未来。进入
+  TypeScript 的旅程可能新颖且充满挑战，但回报值得付出努力。所以，继续探索，继续学习，最重要的是，享受 TypeScript 的旅程。
+
+
+  '
+- "# Angular 温和入门\n\n本章旨在提供一个对 Angular 的温和介绍，为你的团队提供有效驾驭该平台所需的基础知识。这不是一份掌握 Angular\
+  \ 的详尽指南，而是对其独特习语和模式（即构成其语法和结构精髓的那些特殊的“Angular 风格”）的介绍。\n\n我们将逐步了解 Angular 的基本元素，以清晰易懂的方式呈现核心概念。这将使你的团队成员在理解\
+  \ Angular 基本原理的基础上，自信地深入代码。这种初步理解至关重要，它将作为他们继续构建知识和专长的基础。\n\n要完成本章中的示例，请在浏览器中打开\
+  \ [Stackblitz](https://stackblitz.com/fork/angular)。这将为你提供一个即时沙盒，让你可以跟着操作。一旦打开，你应该会在中央面板中看到以下代码，该文件名为\
+  \ `main.ts`。\n\n原始 URL: [`https://stackblitz.com/fork/angular`](https://stackblitz.com/fork/angular)\n\
+  \n```\nimport 'zone.js/dist/zone';\nimport { Component } from '@angular/core';\n\
+  import { CommonModule } from '@angular/common';\nimport { bootstrapApplication }\
+  \ from '@angular/platform-browser';\n@Component({\nselector: 'my-app',\nstandalone:\
+  \ true,\nimports: [CommonModule],\ntemplate: `\n欢迎使用 {{ name }}!\n\n了解更多 Angular\
+  \ 信息\n\n`,\n})\nexport class App {\nname = 'Angular';\n}\nbootstrapApplication(App);\n\
+  ```\n\n### Angular 的关注点分离概念\n\n我们首先来谈谈 Angular 的关注点分离概念。在这个示例应用中，你可能看不到太多的分离，但它确实存在。随着你创建更大的应用，你肯定会用到它。\n\
+  \n就个人而言，除非是最简单的组件，否则我不建议你将所有这些代码都合并到一个文件中。话虽如此，也有许多支持者主张将所有组件代码放在一个文件中。找到你自己的平衡点；它可能介于“总是”和“绝不”这样做之间。\n\
+  \n### 理解组件\n\n在 Angular 中，UI 功能被封装在组件中。一个组件可以代表从一段文本、一个按钮、一个表单，甚至整个页面的任何东西。组件可以包含其他组件，并且它们可以通过定义明确的接口相互通信。\n\
+  \n你使用 `@Component` 装饰器来指定一个 TypeScript 类是一个组件。装饰器通过注释或修改类或类成员来提供附加信息。\n\n在这种情况下，组件装饰器向\
+  \ Angular 提供了关于该类将如何行为的额外元数据。\n\n\n\n#### 理解属性\n\n`selector`属性告诉 Angular，使用 HTML\
+  \ 标签 `<my-app>` 来暴露该组件。\n\n`standalone`属性告诉 Angular，该组件不驻留在单独的 `NgModule` 中。独立组件最初是在\
+  \ Angular 15.2 中作为开发者预览版引入的。\n\n`imports`属性表示该组件中的代码使用了 `\"CommonModule\"` 中的功能。我们将在本章后面用到其中一些功能，因此导入它是很重要的。\n\
+  \n`template`属性直接包含 HTML 标记。\n\n#### 理解组件类\n\n组件代码的可执行部分位于类定义中。该类只包含一行代码，意味着它没有做太多事情。\n\
+  \n尽管所有内容都在一个文件中，但这正是我所说的“关注点分离”。代码、标记和样式彼此分离。\n\n#### 理解标记\n\n看一下标记。这是一个 TypeScript\
+  \ 模板字符串字面量，包含纯 HTML 内容。\n\n```\nHello from {{name}}!\n\nLearn more about Angular\n\
+  ```\n\n注意，第一行包含一个常见的 HTML 标签 `<h1>`。\n\n该标签内部有一个名为 `name` 的属性，其值设置为 `{{ name }}`。这是一个\
+  \ Angular “单向”绑定表达式。在页面渲染阶段，Angular 看到该表达式，并知道将 `name` 属性的值设置为组件上变量 `name` 的运行时值。如果使用不同的变量名，可能就不会那么令人困惑了。\n\
+  \n现在，更改组件代码中的 `name` 变量，并为其赋予不同的值。我将其改成了这样。\n\n```\nexport class App {\n  name =\
+  \ 'Mike';\n}\n```\n\n查看图 2-1，即右侧窗格中显示的结果。您提供的值应该会代替原始值显示出来。\n\n![](img/600283_1_En_2_Fig1_HTML.jpg)\n\
+  \n给定程序代码的输出。它包含以下文本：Hello from Mike!\n\n图 2-1\n\n程序的输出，显示“Hello from Mike!”\n\n\
+  #### 问候组件\n\n让我们创建一个简单的组件，用它来封装之前的信息，以便将来重复使用。在左侧面板中，找到 `src` 文件夹并右键单击它。将出现一个菜单，提供多个选项。选择标记为“Angular\
+  \ Generator”的选项，然后选择“Component”，如图 2-2 所示。\n\n![](img/600283_1_En_2_Fig2_HTML.jpg)\n\
+  \n一个标题为“项目”的屏幕截图包含以下选项：Info。Files。在 Files 中，main.tts 选项被选中。\n\n图 2-2\n\nStackblitz\
+  \ 的文件布局\n\n将您的新组件命名为 `Hello`。Stackblitz 将创建一个名为 `hello` 的新文件夹，其中包含三个文件。\n\n在这里，您将能够看到真正的关注点分离，尽管对于这个简单的示例，我更倾向于将它们整合在一起。再次强调，您最终会找到自己的平衡点。没有对错之分。\n\
+  \n打开文件 `hello.component.ts` 并查看其实现。您首先可能注意到的是，其标记定义在另一个文件中。它还有一个我们之前没见过的 `styleUrls`\
+  \ 数组。这是定义 Angular 组件更传统的方式，清晰地将命令式组件代码与声明式标记和样式分离开来。该组件本身相当平淡，尚未包含任何代码。\n\n它还缺少一些关键的东西，至少对我们这里的目的是如此。这个新组件既未被标记为独立组件，也不是更大\
+  \ `NgModule` 的一部分。由于独立组件可以说是 Angular 的未来，让我们通过紧跟在 `selector` 之后添加一个 `standalone`\
+  \ 属性来修正它。您的 `@Component` 装饰器现在应该如下所示：\n\n```\n@Component({\n  selector: 'app-hello',\n\
+  \  standalone: true,\n  templateUrl: './hello.component.html',\n  styleUrls: ['./hello.component.css']\n\
+  })\n```\n\n组件类的构造函数和 `ngOnInit` 函数都是空的。您可以保留它们，不会造成任何问题。在构造函数上方，添加一行代码：\n\n```\n\
+  @Input() name: string = '';\n```\n\n`@Input` 是另一种装饰器，它指定 `name` 是一个字符串属性，可以在使用此组件的任何客户端标记中提供。我们现在就来操作。\n\
+  \n如果您看到 `@Input` 被红色下划线标记，这意味着 StackBlitz 没有为您导入它。见图 2-3。如果单击 `@Input` 并仔细查看该行的开头，您应该会看到一个小灯泡图标。单击它，StackBlitz\
+  \ 通常会主动为您完成正确操作。在这种情况下，其默认选项是帮我们添加导入。\n\n![](img/600283_1_En_2_Fig3_HTML.jpg)\n\n\
+  一个屏幕截图包含自动导入功能。突出显示了来自 angular 和 core 选项的更新导入。\n\n图 2-3\n\n显示自动导入功能的屏幕截图\n\n或者，您可以手动将其添加到来自\
+  \ `'@angular/core'` 的现有导入行中，如下所示：\n\n```\nimport {\n  Component,\n  Input,\n  OnInit,\n\
+  } from '@angular/core';\n```\n\n无论哪种方式，您最终都应该在文件顶部出现这样一行。\n\n现在，让我们让这个组件做些有趣的事情。打开标记文件\
+  \ `hello.component.html`。删除其内容并添加一行：\n\n```\nHello from {{ name }}!\n```\n\n如果这看起来很眼熟，那它类似于我们在\
+  \ `main.ts` 中已经看到的内容。\n\n#### 组件复用\n\n像这样创建一个组件的真正威力在于，您可以在任何地方复用该组件，只需替换其 `name`\
+  \ 属性，它就会一致地渲染。\n\n回到 `main.ts`，我们需要导入新组件以便使用它。找到 `imports` 属性。注意其值是一个数组。将 `HelloComponent`\
+  \ 添加到数组中，紧跟在 `CommonModule` 之后。现在它应该如下所示：\n\n```\nimports: [CommonModule, HelloComponent],\n\
+  ```\n\n如果您操作正确，StackBlitz 会自动在文件顶部导入 `HelloComponent`，并且您会在文件顶部与其他导入语句一起看到这一行。\n\
+  \n```\nimport { HelloComponent } from './hello/hello.component';\n```\n\n如果那一行不存在，请单击灯泡自动添加它，或者在另一个\
+  \ import 语句之后手动添加。\n\n### Import 与 Imports 的区别\n\nTypeScript `import` 语句用于将其他 TypeScript\
+  \ 或 JavaScript 模块中的类、函数、类型和其他导出项导入到当前文件中。这些导入允许您在 TypeScript 代码中使用外部功能。\n\n另一方面，从\
+  \ Angular 15.2 开始，`@Component` 装饰器现在包含一个 `imports` 数组。这个数组与 TypeScript 的 `import`\
+  \ 语句无关。相反，它是 Angular 特有的，用于为独立组件提供编译上下文。它包含独立组件模板中使用的所有其他组件、指令、管道和 `NgModule`。\n\
+  \n因此，虽然两者都涉及“import”一词，但它们的用途不同。\n\n现在 `HelloComponent` 已可用于该组件，请用几个 `<hello>` 标签及其不同名称替换\
+  \ `<h1>` 标签及其内容。也许像这样。\n\n现在输出应类似于图 2-4 中的内容。此外，我们无需关心 `<hello>` 标签在后台是如何工作的。我们可以直接复用它。\n\
+  \n![](img/600283_1_En_2_Fig4_HTML.jpg)\n\n四行文本。描述了带有不同名称的问候组件。文本内容如下：Hello from\
+  \ Mike! Hello from Greg! Hello from Jonathan! Hello from Neil!\n\n图 2-4\n\n多个具有不同名称的问候组件\n\
+  \n\n\n#### `ngFor`\n\n但如果你有一堆名字呢？将组件上的 `name` 变量更改为一个名为 `names` 的数组。\n\n```\nnames\
+  \ = ['Mike', 'Greg', 'Jonathan', 'Neil'];\n```\n\n以这种方式复用组件的好处在于，你完全不需要修改 `hello`\
+  \ 组件。你只需更改调用代码，使用 `ngFor` 即可。`ngFor` 是一个 Angular 指令，用于根据引用数组中元素的数量，创建 `hello` 组件的多个实例。\n\
+  \n使用 `ngFor` 时，将其作为属性添加到你想要复制的元素上。引号内的值是循环表达式。它由关键字 `let` 后跟将在该元素及其所有子元素中使用的变量名、关键字\
+  \ `of`，以及组件上要遍历的数组名称组成。\n\n删除单个的 `app-hello` 标签，用一个带有 `ngFor` 表达式的单个标签替换它们，如下所示：\n\
+  \n```\n星号是必需的，它向 Angular 指示该指令将以某种方式操作 DOM（即页面的文档对象模型）。请注意，使用这种绑定时，花括号内的表达式始终会被转换为字符串。当你尝试绑定到期望布尔值或数字的属性时，这可能会成为一个问题。\n\
+  \n### 属性绑定\n\n还有另一种与 HTML 属性配合使用的绑定语法。如果你想要将属性的值设置为你组件上的某个值，请在属性名称外使用方括号。这也是一种单向数据绑定，但属性绑定不会将值转换为字符串，而是保留其数据类型。例如，如果我们在\
+  \ TypeScript 代码中绑定一个布尔值，那么在传递给 HTML 元素属性时，它仍将保持为布尔值。\n\n```\n通常，如果你处理的是需要保留其类型的值（如布尔值或数字），则应使用属性绑定。如果你处理的是字符串值或特别需要字符串值，则插值更为合适。稍后我将详细说明这一点。\n\
+  \n### HTML 事件绑定\n\n你还可以绑定到 HTML 事件。任何事件都可以成为触发组件上函数执行的触发器。最简单的说明方式是创建一个按钮并提供一个点击处理程序。通过将事件名称（此处为\
+  \ `click`）用括号括起来来实现。然后在引号内调用你想要执行的组件函数。你可以向函数传递参数，这在 `*ngFor` 内创建事件绑定时很常见，可以将当前的循环变量传递给事件处理程序。\n\
+  \n在本例中，只需调用 `toggle()`。让我们去掉那个 `<a>` 标签，并用以下代码替换它：\n\n```\nClick Me\n```\n\n回到组件类内部，我们需要实现\
+  \ `toggle` 函数。在应用组件中，紧接在 `names` 数组之后添加以下代码。\n\n```\nisToggled = false;\ntoggle()\
+  \ {\nthis.isToggled = !this.isToggled;\n}\n```\n\n现在，当你点击切换按钮时，`isToggled` 变量的值将在\
+  \ `true` 和 `false` 之间来回切换。\n\n#### `ngIf`\n\n如果不做点什么，`isToggled` 变量就是无用的。在组件模板中添加一行新代码。这就是\
+  \ `ngIf` 的用武之地。它用于根据表达式条件性地向 DOM 添加或删除元素。如果表达式计算结果为真值，则元素会被添加到 DOM；如果为假值，则元素会被移除。这使得\
+  \ `ngIf` 在根据 TypeScript 代码中的条件控制元素可见性方面非常有用。请记住，与 `ngFor` 一样，作为结构型指令，`ngIf` 在模板中使用时需在指令前加上星号（`*`），如下所示：`*ngIf=\"\
+  condition\"`。\n\n在本例中，让我们添加一个段落标签，给它一个 `ngIf` 指令，并将其条件设置为 `isToggled`。你应该会看到如图 2-5\
+  \ 所示的输出。\n\n![](img/600283_1_En_2_Fig5_HTML.jpg)\n\n屏幕截图包含以下文本：来自 Neil 的问候！点击我按钮位于文本下方。\n\
+  \n**图 2-5**  \n来自 Neil 的问候！但缺少新段落\n\n```\nI am toggled on!!!\n```\n\n现在，当你点击按钮时，该段落将出现和消失，如图\
+  \ 2-6 所示。\n\n![](img/600283_1_En_2_Fig6_HTML.jpg)\n\n屏幕截图包含以下文本：来自 Neil 的问候！点击我按钮位于文本下方。I\
+  \ am toggled on !!! 位于点击我按钮下方。\n\n**图 2-6**  \n来自 Neil 的问候！但新段落可见\n\n这些是你使用 Angular\
+  \ 需要了解的基础知识。\n\n### 总结\n\n到目前为止，我们涵盖的概念构成了 Angular 开发的基石。它们是您开始创建动态、健壮的 Angular\
+  \ 应用程序所需的基本构建块。然而，Angular 是一个拥有众多功能和最佳实践的庞大框架。如需更详细和全面的信息，[Angular 官方文档](https://angular.io)\
+  \ 是一个宝贵的资源。原始网址是 [`https://angular.io`](https://angular.io)。它提供了关于 Angular 各种功能的深入指导，从基础到高级主题。请放心，这只是个开始。在本书的剩余部分，我们将更深入地探讨\
+  \ Angular，探索更复杂的概念和功能，构建更复杂的应用程序，并掌握这个强大的框架。\n\n## 3. Angular CLI 快速参考\n\nAngular\
+  \ 生态系统中一个最强大的工具是 Angular 命令行界面（CLI），也被称为 `ng` CLI。Angular CLI 是 Angular 开发者不可或缺的工具，它提供了一套全面的命令，可以简化和精简创建、搭建和管理\
+  \ Angular 应用程序的过程。CLI 抽象掉了设置新 Angular 项目时带来的许多复杂性和样板代码，使您可以专注于编写应用程序逻辑。Angular CLI\
+  \ 还支持各种自定义任务，在许多项目场景中减少了手动配置和设置的需求。\n\n### 安装 NodeJS 和 NPM\n\n安装 Angular CLI 最直接的方式是通过\
+  \ `npm`，即 Node 包管理器，它是 Node.js 的默认包管理器。这意味着您需要先安装 NodeJS 和 `npm`。大多数系统可能默认不包含它们，所以我们假设您没有安装。如果您已经安装了，可以跳过本节。\n\
+  \n#### 对于 Windows 和 macOS\n\n对于 Windows、macOS 和 Linux，您可以直接从 Node.js 官方网站 ([`https://nodejs.org/`](https://nodejs.org/))\
+  \ 下载 Node.js 和 `npm`。该网站为各种平台提供了预构建的安装程序：\n\n*   访问 Node.js 下载页面 [这里](https://nodejs.org/en/download/)\
+  \ ([`https://nodejs.org/en/download/`](https://nodejs.org/en/download/))。\n*   为您的平台（Windows\
+  \ 或 macOS）选择合适的安装程序。\n*   下载并运行安装程序，它将在您的系统上同时安装 Node.js 和 `npm`。\n\n#### 对于 Linux\n\
+  \n*   大多数 Linux 发行版在其软件包仓库中都有 Node.js 可用，其中也包含 `npm`。您可以使用发行版的包管理器安装 Node.js 和 `npm`。例如，在\
+  \ Ubuntu 或 Debian 上，您可以在终端中使用以下命令：\n\n```\nsudo apt update\nsudo apt install nodejs\
+  \ npm\n```\n\n*   或者，您也可以从 Node.js 网站下载并运行 Node.js 安装程序，流程与 Windows 和 macOS 类似。\n\
+  \n#### 替代方案：Node 版本管理器\n\nNode 版本管理器（NVM）是一个有用的工具，用于管理多个活动的 Node.js 版本。它允许您轻松地安装、卸载和切换不同版本的\
+  \ Node.js。虽然 NVM 是一个强大的工具，但其使用的详细说明超出了本书的范围。\n\nNVM 存在于各种平台。\n\n\n\n- 对于 macOS 和\
+  \ Linux，你可以在[此处](https://github.com/nvm-sh/nvm)找到 NVM 仓库（[`https://github.com/nvm-sh/nvm`](https://github.com/nvm-sh/nvm)）。\n\
+  - 对于 Windows，有一个名为“nvm-windows”的类似工具。你可以在[此处](https://github.com/coreybutler/nvm-windows)找到它（[`https://github.com/coreybutler/nvm-windows`](https://github.com/coreybutler/nvm-windows)）。\n\
+  \n尽管我们不会在本书中深入探讨 NVM，但它值得探索，因为它可以显著简化你的 Node.js 开发流程。\n\n### 安装 Angular CLI\n\n\
+  安装好 Node.js 和 npm 后，你可以通过在你的终端或命令提示符中运行以下命令，在系统上全局安装 Angular CLI：\n\n```\nnpm install\
+  \ -g @angular/cli\n```\n\n### 获取帮助\n\n安装完成后，只需几个按键即可获取帮助。\n\n```\nng help\n```\n\
+  \n此命令可用于获取通用帮助或特定 `ng` 命令的帮助。\n\n### 启动一个新的 Angular 项目\n\n此命令会创建一个新的目录和一个新的 Angular\
+  \ 应用，例如 `ng new [name]`。\n\n```\nng new\n```\n\n一些常用的选项包括：\n\n- `--dry-run` (布尔值)\
+  \ (默认值: `false`) – 运行过程但不做任何更改。\n- `--skip-install` (布尔值) (默认值: `false`) – 跳过安装依赖包。\n\
+  - `--skip-git` (布尔值) (默认值: `false`) – 跳过初始化 git 仓库。\n- `--standalone` (布尔值) (默认值:\
+  \ `false`) – 基于独立 API 创建应用，不使用 NgModules。\n- `--style` (字符串) (默认值: `css`) – 样式文件的默认扩展名。你的选择有\
+  \ `css`、`scss`、`sass` 或 `less`。\n- `--prefix` (字符串) (默认值: `app`) – 用于所有组件选择器的前缀。\n\
+  - `--routing` (布尔值) (默认值: `false`) – 生成路由模块。\n\n如果你运行 `ng new` 而不带任何参数，Angular CLI\
+  \ 将会引导你完成所有步骤。\n\n### 生成项目资产\n\n此命令通过一个简单的命令创建（生成）组件、路由、服务、接口、管道等。\n\n```\nng generate\n\
+  ```\n\n默认情况下，CLI 还会为所有这些生成简单的测试文件。\n\n可用的原理图（schematics）：\n\n- `appShell`\n- `application`\n\
+  - `class`\n- `component`\n- `directive`\n- `enum`\n- `guard`\n- `interceptor`\n\
+  - `interface`\n- `library`\n- `module`\n- `pipe`\n- `service`\n- `serviceWorker`\n\
+  - `webWorker`\n\n#### 原理图的常用标志\n\n这些标志通常与大多数原理图一起使用：\n\n- `--flat` (布尔值)：指示是否创建目录的标志。默认情况下，`ng`\
+  \ CLI 会为大多数蓝图创建一个单独的文件夹，即使只有一个文件。如果你知道自己不会创建多个文件（模板、测试等），可以将此标志设置为 `true`，CLI 就不会创建单独的文件夹。\n\
+  - `--spec` (布尔值)：指定是否生成 spec 文件。将此标志设置为 `false` 可阻止 CLI 为你生成测试文件。请谨慎使用。很少有理由不为你的代码编写单元测试。\n\
+  - `--app` (字符串)：指定要使用的应用名称。\n- `--standalone` (布尔值)：指定是否在无需现有 NgModule 的情况下创建组件或指令。\n\
+  - `--module` (字符串)：允许指定声明模块。默认情况下，生成的项目将附加到“最近包含的模块”。CLI 会向上遍历文件夹树寻找模块。在此处指定不同的模块将覆盖该行为。\n\
+  \n这些蓝图还有许多其他选项可用，可以进一步自定义其行为。\n\n### 启动开发 Web 服务器\n\n构建并提供你的应用服务，并在文件更改时重新构建。\n\n\
+  ```\nng serve\n```\n\n当运行 `ng serve` 时，编译后的输出是从内存中提供的，而不是从磁盘中。这意味着正在服务的应用程序并不位于磁盘上的\
+  \ `dist` 文件夹中。默认情况下，`ng serve` 会在 `http://localhost:4200` 上提供你的应用服务。但是，它不会为你打开网页浏览器。你可以通过以下选项覆盖这些设置：\n\
+  \n- `--host` (字符串)：允许你更改服务的主机。\n- `--port` (数字)：允许你覆盖服务的端口。\n- `--open`：让 CLI 自动打开你的默认浏览器。\n\
+  \n还有许多其他选项可用，但这三个可能是你最想覆盖的最常见的默认设置。\n\n### 检查你的编码风格\n\n在现有项目中检查代码。此命令可用于确保代码风格符合行业标准做法，并有助于保持团队代码风格的一致性。\n\
+  \n```\nng lint\n```\n\n`ng lint` 最酷的选项之一是 `--fix=true`。顾名思义，此选项会尝试修复它发现的任何 lint\
+  \ 错误。它可以做出的一些常见修复包括间距问题、缺少分号、一致的引用类型（单引号或双引号）。我建议你仅在未提交修改的 git 仓库上运行此选项，这样如果它破坏了某些内容，可以很容易地撤销。\n\
+  \n### 运行单元测试\n\n在现有项目中运行单元测试。\n\n```\nng test\n```\n\n`ng` CLI 默认会设置你的测试，除非你覆盖该行为。你无需花费宝贵的时间来配置测试。如果你使用\
+  \ `ng` CLI，它们将会自动配置。\n\n### 构建你的项目\n\n构建你的应用并将其放置到输出路径（默认为 `dist/`）。\n\n```\nng\
+  \ build\n```\n\n### 其他命令\n\n以下是一些不那么常用但这里列出以供参考的命令：\n\n- `ng doc <keyword>`：为给定的关键字打开官方的\
+  \ Angular 文档。\n- `ng e2e <options...>`：在现有项目中运行端到端（集成）测试。\n- `ng version <options...>`：输出\
+  \ Angular CLI 版本。\n- `ng xi18n <options...>`：从源代码中提取国际化（i18n）消息。\n\n### 总结\n\n总之，Angular\
+  \ CLI 是一个强大且多功能的工具，它使开发者能够自动化和简化从项目创建到测试和部署的广泛任务。它不仅提高了生产力，还确保了代码质量和风格的一致性。有关利用\
+  \ Angular CLI 全部潜力的更全面指导与见解，你可以参阅 [Angular CLI](https://cli.angular.io/) 的官方文档（原始\
+  \ URL：[`https://cli.angular.io/`](https://cli.angular.io/)）。\n\n4. 一个简单的 Angular\
+  \ 组件\n\n\n\n"
+- "# 用 Angular 组件拥抱简洁\n\n化繁为简往往能带来强大的效果，Angular 组件也不例外。只需借助少量的 HTML 和 CSS，我们就能构建可复用的组件，它们可以成为任何项目的基石。本章将指导你创建一个通用的“加载”指示器组件。\n\
+  \n在 Web 开发领域，最常见的需求之一就是从远程服务获取数据时的可视化提示。加载指示器正是为此而生，它巧妙地向用户传达：请求正在处理中，应用正在努力为你检索数据。Angular\
+  \ 强大的框架使得创建这样一个组件变得异常简单。\n\n那么，让我们深入探讨如何使用 Angular 构建一个可复用的加载指示器，展示组件创建过程是多么简单而高效。你可能会发现，Angular\
+  \ 的简洁与强大让它成为一件令人愉悦的工具，甚至能将最平凡的任务转变为引人入胜的挑战。\n\n随着我们深入这个旅程，我建议你在自己偏好的代码编辑器中跟着操作。编程之美在于它可以在多种平台上进行——无论是\
+  \ Atom、Sublime、WebStorm，还是任何你顺手的工具。不过，为了本指南的演示，我将使用 Visual Studio Code (VS Code)\
+  \ 和我们在上一章安装的 Angular CLI。VS Code 提供了直观且用户友好的界面，而 Angular CLI 则让创建、管理和构建 Angular\
+  \ 应用变得轻而易举。请记住，目标不仅是阅读和理解，更是亲自动手编写代码。实践是最好的学习方法。\n\n### 创建新的 Angular 应用\n\n在开始创建我们的“加载”组件之前，我们需要一个\
+  \ Angular 应用来承载它。这正是上一章安装的 Angular CLI 的用武之地。CLI（命令行界面）是一个强大的工具，它允许我们直接从命令行搭建和管理\
+  \ Angular 应用。\n\n我们将从创建一个新的 Angular 应用开始。打开终端，导航到你想要创建项目的目录，然后输入以下命令：\n\n```\nng\
+  \ new --standalone\n```\n\n此命令要求 Angular CLI 创建一个新的应用，并使用 Angular 15.2 引入的 `standalone`\
+  \ 格式。运行此命令后，根据出现的提示设置路由并选择样式表格式。对于本书的示例代码，使用 Angular Router 和 CSS 作为样式就足够了。流程完成后，你将拥有一个全新的\
+  \ Angular 应用，随时可以进行开发。\n\n在进行下一步之前，请打开 `app.component.html` 文件并清空其内容。Angular 生成了很多默认内容，但这会妨碍并混淆后续操作。如果你想保留类似\
+  \ `<h1>My Great App!</h1>` 这样的内容，那也没问题。\n\n使用命令 `cd <app-name>` 进入新项目的目录。现在，我们已经准备就绪，可以开始创建“加载”组件了。\n\
+  \n#### 创建组件\n\n为了创建组件，我使用了 Angular CLI。我喜欢在 VS Code 中使用集成的终端，但你可以使用任何你习惯的方式。无论你使用什么工具，请确保你当前位于刚刚创建的应用的根目录下。\n\
+  \n```bash\nnpx ng generate component Loading --skip-tests --dry-run\nCREATE src/app/loading/loading.component.scss\
+  \ (0 bytes)\nCREATE src/app/loading/loading.component.html (22 bytes)\nCREATE src/app/loading/loading.component.ts\
+  \ (301 bytes)\n```\n\n此命令要求 Angular CLI 生成一个名为“Loading”的新组件，不生成测试文件（稍后我将解释原因），并且仅向我展示命令将要执行的操作（`--dry-run`）。\n\
+  \n在让 CLI 为我生成任何内容之前，我几乎总是先进行一次预演。这样，我就能看到它将创建什么文件以及它们将被放在哪里。在某些项目中，我喜欢以不同于默认文件夹的方式组织组件。在创建之前看到文件路径，让我有机会纠正它们，只需在组件名称前添加路径前缀即可。\n\
+  \n在这种情况下，我觉得组件放在 `app` 下的自有文件夹中就可以，因此我可以在没有 `--dry-run` 标志的情况下重新运行命令。\n\n```bash\n\
+  npx ng generate component Loading --skip-tests\nCREATE src/app/loading/loading.component.scss\
+  \ (0 bytes)\nCREATE src/app/loading/loading.component.html (22 bytes)\nCREATE src/app/loading/loading.component.ts\
+  \ (301 bytes)\n```\n\n关于 `npx` 前缀的说明：我需要在命令中添加它，因为我的 `ng` 没有全局安装。使用 `npx` 会调用项目中\
+  \ `node_modules` 文件夹内安装的 Angular CLI。如果你的 Angular CLI 是全局安装的，可以省略 `npx` 前缀。\n\n\
+  #### 组件代码\n\n这是最简单的一部分，因为实际上没有什么逻辑可言。我只是在创建一个没有任何其他行为的可视化组件。\n\n在 `loading.component.ts`\
+  \ 文件中，生成的代码如下所示：\n\n```typescript\nimport { Component } from \"@angular/core\";\n\
+  import { CommonModule } from \"@angular/common\";\n@Component({\n  selector: \"\
+  app-loading\",\n  standalone: true,\n  imports: [CommonModule],\n  templateUrl:\
+  \ \"./loading.component.html\",\n  styleUrls: [\"./loading.component.css\"],\n})\n\
+  export class LoadingComponent {}\n```\n\n正如我所说，这里内容不多。两个导入语句之后是 `@Component` 装饰器，它定义了组件的实现方式。`selector`\
+  \ 定义了自定义组件的 HTML 标签，这是组件在页面上放置的方式。\n\n你还可以看到 `standalone` 设置为 `true`，这意味着我们不需要 `NgModule`\
+  \ 就能使用该组件。接下来是 `imports` 数组，我们在“Angular 温和介绍”中已经见过。最后指定了 `templateUrl` 和 `styleUrls`。这两行代码告诉\
+  \ Angular 编译器（以及我们）在哪里可以分别找到组件的标记和样式。\n\n接下来是类的主体，它应该是空的。我们现在通过添加两个变量来修复这个问题。\n\n\
+  ```typescript\nimport { Component, Input } from \"@angular/core\";\nimport { CommonModule\
+  \ } from \"@angular/common\";\n@Component({\n  selector: \"app-loading\",\n  standalone:\
+  \ true,\n  imports: [CommonModule],\n  templateUrl: \"./loading.component.html\"\
+  ,\n  styleUrls: [\"./loading.component.css\"],\n})\nexport class LoadingComponent\
+  \ {\n  @Input() label = \"\";\n  @Input() shown = false;\n}\n```\n\n`@Input` 装饰器告诉\
+  \ Angular 将这两个变量暴露为自定义 HTML 标签上的属性：\n\n- `label` 将绑定到 HTML 中的一些文本，这样我们就能明确告知用户正在加载什么。如果你不需要这个功能，完全可以去掉它。\n\
+  - `shown` 允许宿主根据需要显示或隐藏组件。如下所示：\n\n```html\n<app-loading label=\"请稍候，我们正在完成您的请求\"\
+  \ [shown]=\"isLoading\">\n</app-loading>\n```\n\n通过这个示例标记，我硬编码了加载消息，但将 `shown` 属性绑定到了宿主组件的一个变量上。每当宿主组件中的\
+  \ `isLoading` 为 `true` 时，加载组件就会可见；否则它将隐藏。这就是宿主需要关心的全部内容。加载组件内部如何实现可见性，与宿主无关。\n\n\
+  #### 标记\n\n现在让我们看一下标记。这也很简单，几乎微不足道。\n\n```html\n<div class=\"wrapper\" [class.shown]=\"\
+  shown\">\n  <span>请稍候，我们正在完成您的请求</span>\n  <span>{{label}}</span>\n</div>\n```\n\
+  \n该组件由一个带有 `wrapper` 类的 `<div>` 组成，如图 4-1 所示。我们将在下一节关于样式的内容中了解更多。在这个 `<div>` 内部，还有三个元素。\n\
+  \n\n\n### 来自 Pixabay.com 的加载 GIF\n\n![加载 GIF](img/600283_1_En_4_Fig1_HTML.jpg)\n\
+  \n一张来自 Pixabay 网站的 GIF 图片。\n\n**图 4-1** 来自 Pixabay.com 的加载 GIF\n\n- 一个指向动画 GIF 的`<img>`标签。你可以使用任何你喜欢的动画\
+  \ GIF。我在 pixabay.com 上找到了一个合适的（稍后我会在书中详细说明）。供参考，这是我使用的图片：[Pixabay 图片](https://pixabay.com/gifs/load-loading-process-wait-delay-37)\
+  \ 或 [`https://pixabay.com/gifs/load-loading-process-wait-delay-37`](https://pixabay.com/gifs/load-loading-process-wait-delay-37)。\n\
+  - 该图片放置在加载组件文件夹内的`images`文件夹中。构建时，它会被复制到正确的位置并适当地引用。\n- 一个由`<h1>`标签表示标题，包含一条硬编码给用户的消息。\n\
+  - 最后一部分内容是一个`<p>`标签，其文本绑定到组件的`@Input() label`字段。无论宿主组件传递什么作为`label`属性，都将在此处显示。\n\
+  \n### 样式设置\n\n真正的魔法发生在组件的样式表中。我将展示整个样式表，然后解释相关部分。\n\n```\nh1 {\nline-height: 30px;\n\
+  font-size: 24px;\n}\n.loader {\nwidth: 150px;\nheight: 150px;\ndisplay: inline-block;\n\
+  background-image: url(images/loading.gif);\nbackground-repeat: no-repeat;\nbackground-size:\
+  \ contain;\n}\n.hidden {\ndisplay: none;\n}\n.wrapper {\ntext-align: center;\nfont-weight:\
+  \ 400;\nline-height: 18px;\npadding: 60px 20px 20px 20px;\nbackground-color: #ffffff;\n\
+  z-index: 9000;\nwidth: 480px;\nheight: 326px;\nposition: absolute;\ntop: 50%;\n\
+  left: 50%;\ntransform: translate(-50%, -50%);\noutline: 9999px solid rgba(217, 217,\
+  \ 217, 0.75);\n}\n```\n\n#### `h1`\n\n第一条规则针对`<h1>`标签，非常简单。它只是将`font-size`设置为 30px，`line-height`设置为稍低的值。这些值不会根本性地改变组件。它们纯粹是美观上的，你可以更改它们以反映你个人的风格。值得注意的是，加载组件将继承其宿主的字体选择，无论那是什么。\n\
+  \n#### `.div.loader`\n\n带有`.loader`类的元素的宽度和高度均为 150 像素，并显示为`inline-block`。它们的背景图像设置为`images/loading.gif`，不重复，背景大小设置为`contain`。这就是动画\
+  \ GIF。Angular 为我们做的一个小“魔法”是，它会确保 CSS 文件中引用的图像在构建时被复制到正确的位置，并且 CSS 引用也会相应更新。\n\n\
+  #### `.hidden`\n\n组件的可见性由该类驱动。根据`shown`属性的值，包装的`<div>`元素会设置或不设置此类。为什么我不将`hidden`类放在宿主上而让宿主直接处理它呢？我之所以想使用`shown`，是为了我可以随意更改可见性实现，而无需更改任何宿主代码。例如，我可以添加一些\
+  \ CSS 动画或实现其他复杂代码，而宿主组件甚至不会知道。它们将继续像现在一样设置`[shown]`。\n\n#### `.wrapper`\n\n这是重点部分，为了方便，我将再次展示代码并逐一解释。\n\
+  \n```\ntext-align: center;\nfont-weight: 400;\nline-height: 18px;\npadding: 60px\
+  \ 20px 20px 20px;\nbackground-color: #ffffff;\nz-index: 9000;\n```\n\n你可以看到一些决定组件外观的规则。第一行表示包装器内的所有内容都将居中，包括文本和图像。接下来的三行将文本`font-weight`设置为\
+  \ 400（正常），默认`line-height`为 18px，以及一些提供空白空间的内边距。它的背景颜色是白色，用`#ffffff`表示。\n\n`z-index`值为\
+  \ 9000 是一个相对的深度位置。数值较大的元素会显示在`z-index`值较小的元素“之上”或“前面”。将加载组件的`z-index`设置为 9000，可以大大提高没有其他元素出现在其前面的可能性。如果你发现情况并非如此，可以设置一个更高的值。浏览器似乎没有标准的“最大值”，但大多数现代浏览器应该允许值达到(2³¹\
+  \ - 1)。\n\n```\nwidth: 480px;\nheight: 326px;\n```\n\n这两个值只是为组件设置了固定的宽度和高度。我们可以更巧妙些，根据窗口或视口大小来指定值，但我想让这部分保持简单。可以随意尝试不同的值。这就是版本控制的作用，对吧？\n\
+  \n```\nposition: absolute;\ntop: 50%;\nleft: 50%;\ntransform: translate(-50%, -50%);\n\
+  ```\n\n下一个代码块有助于定位加载组件。将元素定位在`top: 50%`和`left: 50%`，结合`transform: translate(-50%,\
+  \ -50%)`属性，是水平和垂直居中元素的常用方法。设置`top: 50%`和`left: 50%`会将元素左上角定位在其父容器的正中心。然而，仅凭这一点并不能完美地居中元素，因为它会偏移自身宽度和高度的一半。这时，`translate(-50%,\
+  \ -50%)`就发挥作用了。它将元素沿水平方向和垂直方向向后移动自身宽度和高度的 50%。这使得无论元素大小如何，都能完美居中。通过结合这些定位和变换属性，你可以实现一种一致且可靠的方式来水平和垂直居中元素。\n\
+  \n```\noutline: 9999px solid rgba(217, 217, 217, 0.75);\n```\n\n我觉得巧妙的是最后一行：`outline`。组件的`outline`被定义为一个\
+  \ 75%不透明度（即 25%透明）、实心灰色、宽度为 9999px 的线条。这最终会用轮廓线覆盖整个宿主组件，使其无法被选中。这就是整个组件！\n\n#####\
+  \ 使用\n\n我之前暗示过它的用法，但在你自己的项目中使用它需要三件事。\n\n- 包含源文件。\n- 在宿主组件的`imports`数组中导入该组件。\n\
+  - 提供一些 HTML 标记来调用它，如下所示。\n\n```\n<app-loading [shown]=\"isLoading\" [label]=\"loadingText\"\
+  > 加载中... </app-loading>\n```\n\n在此示例代码中，我使用 Angular 的属性绑定语法，将`label`和`shown`属性分别绑定到宿主组件的`loadingText`和`isLoading`变量。宿主组件上这些变量的变化将导致\
+  \ Angular 根据需要重新渲染加载组件。\n\n如果你正在跟着做，你应该能够直接将组件放到`app.component.html`页面中，如下所示：\n\n\
+  ```\n<h1>我的超赞应用！</h1>\n<button (click)=\"load()\">切换加载</button>\n<app-loading [shown]=\"\
+  isLoading\" label=\"加载中... 请稍候。\"></app-loading>\n```\n\n除了显示文本“我的超赞应用！”的`<h1>`元素外，你可以看到我添加了一个标签为“切换加载”的`<button>`元素，以及一个`<app-loading>`组件，当`isLoading`变量为`true`时，它会显示一条加载消息。\n\
+  \n要设置那个`isLoading`变量，你只需在`app.component.ts`中添加那个`load()`函数。一个可能的实现可以是：\n\n```\n\
+  load() {\nthis.isLoading = true;\nsetTimeout(() => {\nthis.isLoading = false;\n\
+  }, 2500);\n}\n```\n\n`load()`函数会将`isLoading`属性设置为`true`，这将触发加载组件的显示。经过 2500 毫秒的延迟后，`isLoading`属性将被设置为`false`，从而隐藏加载组件。\n\
+  \n##### 结果\n\n通过在命令行输入`ng serve`或`npm start`启动 Angular 服务器。你应该会得到类似图 4-2 的结果。\n\n\
+  ![切换按钮](img/600283_1_En_4_Fig2_HTML.jpg)\n\n一张截图包含以下文本：“我的超赞应用”。一个切换按钮位于给定文本下方。\n\
+  \n**图 4-2** 加载切换按钮\n\n\n\n### 点击按钮后，您将看到该组件运行效果，如图 4-3 所示。\n\n![](img/600283_1_En_4_Fig3_HTML.jpg)\n\
+  \n加载页面的屏幕截图。页面包含以下文字：\"请稍候，正在处理您的请求。正在加载数据。\"\n\n**图 4-3** 可见的加载指示器\n\n### 本章小结\n\
+  \n在本章中，我们打破了 Angular 组件必须复杂的观念。我们证明了只需极简的 HTML 和 CSS，完全可以构建出一个可复用的\"加载\"组件。该组件功能简单却高效，可轻松集成到应用中的任何部分，在数据加载时提升用户体验。\n\
+  \n此外，经过进一步调整和优化，我们还能将该组件升级为独立实体。这种与特定项目依赖解耦的独立组件，可以成为您开发工具包中的多面手，随时用于您开发的任何 Angular\
+  \ 项目。\n\n那么，我们可以在哪些地方使用这样的组件呢？这正是下一章要探讨的内容。我们将深入研究\"加载\"组件的实际应用场景，了解它如何提升应用的交互性和响应速度。请继续关注，让我们一同踏上这段学习与探索之旅。一如既往，欢迎您就如何进一步改进和优化该组件提出想法和建议。\n\
+  \n## 5. [Angular] 星系守护者\n\n随着我们对 Angular 的深入探索，我们发现了更多强大的工具，它们不仅能增强应用的功能，还能保障其安全运行。路由守卫就是其中之一。路由守卫充当着看门人的角色，决定是否允许导航到所请求的路由。\n\
+  \n本章我们将介绍路由守卫，并回顾一个简单的实现案例。那么，让我们深入了解这些路由守护者吧！\n\n### 理解 Angular 路由守卫\n\nAngular\
+  \ 路由守卫是告诉 Angular 路由器允许或拒绝导航到所请求路由的函数。它们充当安全检查点，控制用户能否导航到或离开特定路由。路由守卫是为 Angular\
+  \ 应用增加额外保护和控制层的强大工具。\n\nAngular 提供了多种内置守卫类型，如 `CanActivate`、`CanDeactivate`、`CanLoad`\
+  \ 和 `Resolve`，每种类型在导航生命周期中都有特定用途。这些守卫可用于实现复杂场景，例如用户身份验证、基于角色的访问控制和表单更改确认。\n\n####\
+  \ 守卫的价值主张\n\nAngular 路由守卫具有以下优势：\n\n- **用户访问控制**：可根据用户角色或权限控制哪些用户可以访问特定路由。\n- **数据保护**：当用户导航离开时，可保护页面上的数据不丢失。\n\
+  - **加载优化**：可在满足特定条件之前阻止惰性加载模块。\n- **数据预取**：使用 `Resolve` 守卫可提前获取特定路由所需的数据。我们稍后会详细讨论解析器。\n\
+  \n本章我将重点介绍 `CanActivate`。下一章会讲解 `Resolver` 守卫。\n\n#### 守卫的实践应用\n\n为了解 Angular 路由守卫在实际应用中的工作方式，我们来创建一个守卫，用于检查路由中的日期参数是否有效且不是过去时间。\n\
+  \n```typescript\nexport const dateGuard: CanActivateFn = (route, state) => {\n \
+  \ const dateParam = route.params['date'];\n  const date = new Date(dateParam);\n\
+  \  if (!isNaN(date.getTime()) && date > new Date()) {\n    return true;\n  } else\
+  \ {\n    alert('日期无效或已过期！');\n    return false;\n  }\n}\n```\n\n请注意，`dateGuard`\
+  \ 是一个函数而非类。这是一个函数式路由守卫的示例。\n\n它接受两个参数：`route`（`ActivatedRouteSnapshot` 的实例）和 `state`（`RouterStateSnapshot`\
+  \ 的实例）。该函数可以返回 `Observable`、`Promise`、`boolean` 或 `UrlTree`。\n\n- 如果所有守卫都返回 `true`，继续导航。\n\
+  - 如果任意守卫返回 `false`，取消导航。\n- 如果任意守卫返回 `UrlTree`，取消当前导航，并开始一个新的导航，目标为守卫返回的 `UrlTree`。\n\
+  \n上述代码中的 `dateGuard` 是 `CanActivateFn` 函数定义的简单实现。该函数验证 \"date\" 路由参数是否有效且不是过去时间。如果日期无效或已过期，则向用户显示提示，并且不允许导航到该路由。\n\
+  \n然后在路由配置中将该守卫应用于路由：\n\n```typescript\nimport { dateGuard } from \"./date.guard\"\
+  ;\n\nconst routes: Routes = [\n  {\n    path: \"event/:date\",\n    component: EventComponent,\n\
+  \    canActivate: [dateGuard],\n  },\n];\n```\n\n在这个例子中，只有当路由中的 \"date\" 参数是有效日期且不是过去时，`EventComponent`\
+  \ 才会被激活。\n\n#### 超越参数验证\n\n虽然前面的示例侧重于参数验证，但 Angular 路由守卫还可用于复杂的应用安全场景，例如用户身份验证和基于角色的访问控制。在这些场景中，守卫会检查用户的身份验证状态或角色，以确定是否应允许其导航到特定路由。\n\
+  \n尽管守卫的内部逻辑和复杂程度可能有所不同，但其基本机制始终如一：分析情况（例如检查参数或用户的身份验证状态），然后决定是否允许导航。\n\n以下是身份验证守卫的基本实现：\n\
+  \n```typescript\nexport const authGuard: CanActivateFn = (route, state) => {\n \
+  \ const authService = inject(AuthService);\n  if (authService.isAuthenticated())\
+  \ {\n    return true;\n  } else {\n    console.log(\"未通过身份验证，正在重定向...\");\n    authService.redirectToLogin();\n\
+  \    return false;\n  }\n}\n```\n\n在这个示例中，守卫通过调用 `AuthService` 的 `isAuthenticated()`\
+  \ 方法检查用户是否已通过身份验证。如果用户已通过身份验证，则返回 true，导航继续。如果未通过，则将用户重定向到登录页面并返回 false，停止导航。\n\n\
+  或者，我们可以让守卫返回一个指向登录页面的 `UrlTree`，这将导致 Angular 路由器将用户重定向到该页面。\n\n##### `inject` 函数\n\
+  \n您可能注意到了前面代码中另一个新函数。这值得简要讨论一下。\n\nAngular 中传统的构造器注入是一种将依赖项直接提供给类构造器的方法。类所需的依赖项声明为构造器参数，Angular\
+  \ 的依赖注入系统会在创建类时负责实例化并提供这些依赖项。以下是一个简单示例：\n\n```typescript\n@Injectable()\nexport\
+  \ class Car {\n  constructor(private engine: Engine) {}\n}\n```\n\n在这种传统方法中，依赖注入系统根据构造器中的类型注解识别\
+  \ `Engine` 依赖项，并注入适当的实例。\n\n另一方面，`inject` 函数提供了一种在注入上下文中获取依赖项的替代方法。它不仅可以在构造器中使用，还可以在字段初始值设定项和特定的工厂函数（称为*注入上下文*）中使用。以下是使用\
+  \ `inject` 函数的方法：\n\n```typescript\n@Injectable({ providedIn: \"root\" })\nexport\
+  \ class Car {\n  radio: Radio = inject(Radio);\n  spareTire = inject(Tire);\n  //\
+  \ 不再需要空构造器\n}\n```\n\n传统构造器注入与使用 `inject` 函数的主要区别包括：\n\n\n\n### 超越构造函数注入\n\n-  \
+  \ **超越构造函数的使用场景**：与依赖项仅通过构造函数参数注入的构造函数注入不同，`inject` 允许在属性初始化等环节手动注入依赖项。\n-   **显式注入**：`inject`\
+  \ 函数提供了一种更显式的依赖请求方式，使你可以选择在需要的位置注入依赖，而不仅仅局限于构造阶段。\n\n##### 注入上下文\n\n注入上下文是指可以安全使用\
+  \ `inject` 函数的特定场景或位置。严格遵守注入上下文至关重要，因为在非注入上下文中调用 `inject` 函数会引发错误。该上下文确保依赖项的提供是一致且恰当的，从而维护应用程序架构的完整性。例如，在\
+  \ `ngOnInit` 这类生命周期钩子中调用 `inject` 是不允许的，因为这被视为在有效的注入上下文之外。这种上下文感知机制保证了依赖项仅在合适的时机被注入，从而避免了应用程序中潜在的冲突或意外行为。\n\
+  \n总之，`inject` 函数为构造函数注入提供了一种灵活且强大的替代方案，在控制力、代码简洁性和错误管理方面具有明显优势。深入理解并严格遵守注入上下文，对于在应用程序设计中有效使用该函数至关重要。\n\
+  \n### 总结\n\nAngular 路由守卫是 Angular 开发者不可或缺的工具，它为控制应用程序内的访问和导航提供了强大能力。通过利用其功能，开发者可以确保在正确的时间将正确的数据展示给正确的用户，从而增强数据安全性和用户体验。在下一章中，我们将深入探讨更复杂的守卫用例，并研究如何在守卫阻止导航时处理重定向。\n\
+  \n"
+- "# 解决或失败：加载数据的错误处理策略\n\n### Angular 路由守卫与解析器\n\nAngular 提供了一种强大的机制来控制对应用程序中路由的访问——路由守卫。这些类似哨兵的实体能够有效地确保在激活路由之前满足特定条件。你正在思考用户是否已通过身份验证？路由守卫可以验证这一点。如果用户未通过身份验证，或不归属于相应的授权组，则对受保护路由的访问将被拒绝。路由守卫体现了单一职责原则，易于为单元测试进行模拟，并显著提升了应用程序的安全性。但这引出了一个问题——路由解析器在其中的作用是什么？\n\
+  \n让我们来探索路由解析器。与路由守卫类似，路由解析器也扮演着网关的角色，但存在细微的差别。解析器的目的并非阻止用户访问页面，而是确保在路由完全激活之前满足某些前置条件。通常，解析器会在页面渲染前预加载所需数据。\n\
+  \n考虑一个场景：你有一个向用户显示订单状态的页面。路由可能类似于：`/orderstatus/:orderId`。路由守卫会验证登录用户是否与所请求的订单相关联。这是直观的部分，但路由解析器呢？你是否还应该确保在页面显示之前预加载订单详情？答案并非绝对，正如我们将看到的——它取决于具体情况。让我们深入探究这些关键概念。\n\
+  \n### 你在加载什么数据？\n\n在上一个场景中，你需要加载订单详情：订单中包含哪些商品，哪些已发货或处于缺货状态，以及已发货商品的物流追踪信息。你的系统可能还需要加载其他信息。也许商品描述和支付信息来自其他系统，而你希望一并显示它们。你需要问自己的问题是：哪些数据项至关重要，以至于没有它们你甚至不愿意显示页面？如果无法加载这些数据项，又该怎么办？\n\
+  \n第一个问题的答案实际上是一个应用程序设计决策。你是希望在订单状态页面出现之前，确保所有订单详情都已成功加载？还是可以接受页面部分渲染，并允许订单详情在其数据返回时逐个呈现？如果加载订单状态通常耗时不到一秒钟，那么等待它加载完成可能是可以接受的。\n\
+  \n### 如果出现错误怎么办？\n\n根据你选择的模式，你需要决定如果一项或多项数据无法加载时该怎么做。服务可能宕机，网络可能不稳定等等。具体原因并不重要。关键是，你该怎么做？\n\
+  \n#### 遇到错误就放弃\n\n如果你使用路由解析器，并且它遇到未处理的异常，则路由将无法解析，你的页面将根本无法渲染。这显然不理想，你应该立即放弃这个想法。\n\
+  \n你可以捕获并记录错误，将正在加载的数据设置为空对象或默认对象，然后让解析器成功完成。如果这样做，你需要考虑渲染后的页面会是什么样子。它对于试图加载页面的人来说还有用吗？如果答案是肯定的，那么这或许是一个可接受的解决方案。实际上，你可以根据正在加载数据的重要性，逐案做出这一选择。如果数据并非“关键任务”，那么就让页面加载吧。\n\
+  \n#### 重定向到错误页面\n\n另一方面，也许你的数据至关重要，以至于在所有数据可用之前，页面连一丝内容都不应出现。如果任何一块数据的缺失导致页面毫无用处，请考虑重定向到一个包含错误说明的页面。你还可以在错误页面上提供一个链接，允许用户重试。毕竟，这可能只是一次临时故障。\n\
+  \n以下是一些示例代码，展示了在解析器中遇到任何错误时重定向到错误页面的一种方法。这种方法的主要优势在于页面本身无需修改，甚至无需知道解析器的存在。如果组件被加载，你可以确信数据已准备就绪。因此，我在此展示的是解析器本身的代码，而没有展示页面组件。\n\
+  \n下面展示的解析器是 Angular 函数式解析器的一个示例。基于类的解析器已被弃用，并将在不久的将来从 Angular 中移除。\n\n```typescript\n\
+  export const dataResolverResolver: ResolveFn = (route, state) => {\n  const dataService\
+  \ = inject(DataService);\n  const router = inject(Router);\n  dataService.getData().pipe(\n\
+  \    map((data) => {\n      // 此处我们将对数据进行一些操作\n    }),\n    catchError((error) =>\
+  \ {\n      router.navigateByUrl(\"/error\");\n      throw error;\n    })\n  );\n\
+  \  return true;\n};\n```\n\n#### 或许不要使用解析器\n\n回到订单状态的场景，假设实际上只有一条数据的缺失会让整个页面毫无价值。即便如此，如果页面在没有这条数据的情况下渲染，而是显示一个内联错误信息，最终会造成什么实质性损害呢？\n\
+  \n请允许我提出另一个选项。考虑完全不使用路由解析器。\n\n\n\n##### 加载指示器\n\n我相信你肯定见过这种常见模式：页面完整渲染出来，但却没有数据。在获取订单详情期间，页面会显示某种形式的“加载”指示器，并且页面处于不可交互状态。一旦详细信息加载完毕，指示器就会消失，用户此时便可以与页面进行交互。这是一种我们都很熟悉的常见模式。\n\
+  \n下面是实现这种模式的示例代码，使用了上一章中的加载指示器。\n\n`getData()` 函数是异步的，以便它能够使用 Promise。我通常会在整个代码中使用\
+  \ RxJS，但我不想让它干扰我们在这里讨论的内容。\n\n```\nexport class LoadingExampleComponent implements\
+  \ OnInit {\n  errorText = \"\";\n  isLoading = false;\n  data = \"\";\n  // 备选服务注入方式\n\
+  \  // dataService = inject(DataService);\n  constructor(private dataService: DataService)\
+  \ {}\n  ngOnInit() {\n    this.getData();\n  }\n  async getData() {\n    this.errorText\
+  \ = \"\";\n    this.isLoading = true;\n    try {\n      this.data = await firstValueFrom(this.dataService.getData());\n\
+  \    } catch (error: any) {\n      this.errorText = error.message;\n    } finally\
+  \ {\n      this.isLoading = false;\n    }\n  }\n}\n```\n\n这是与之配套的标记代码。错误消息的 `<p>`\
+  \ 标签（包括重试链接）仅在该字符串不为空时才会显示。\n\n```\n来自服务的数据：{{ data }}\n错误：{{ errorText }}。您可以重试，或返回主页。\n\
+  ```\n\n### 骨架屏文本\n\n另一种模式是使用骨架屏文本来渲染页面，即用灰色文本条代替最终将显示详细内容的位置。页面是完全可交互的，给人以性能更快的印象，同时其他细节内容正在加载。当数据成功加载后，它会替换掉骨架屏文本。任何加载失败的数据都可以被替换为错误消息和一个重试链接。\n\
+  \n对于这个演示，我从 [npmjs](https://www.npmjs.com/package/ngx-skeleton-loader) ([`www.npmjs.com/package/ngx-skeleton-loader`](http://www.npmjs.com/package/ngx-skeleton-loader))\
+  \ 选择了 `ngx-skeleton-loader`。\n\n以下是实现此模式的示例代码。代码大部分相同，只有非常少量的 UI 更改。我发现这种模式要清晰得多，因为错误消息和骨架屏文本的可见性完全由视图层（即\
+  \ HTML）管理。\n\n与之前的示例相比，这里的标记代码更多，主要是因为包含了骨架屏文本。显示错误和重试链接的方法与之前相同。然而，一旦数据或错误消息有值，骨架屏文本就会立即隐藏。\n\
+  \n```\n错误\n{{ errorText }}\n```\n\n这两种备选模式都可以通过单击按钮或在 `ngOnInit` 期间启动数据加载来处理，并调用路由解析器（Route\
+  \ Resolver）会调用的相同数据服务。这种策略保持了良好的关注点分离，并允许在测试期间模拟服务。\n\n##### 演示\n\n以下是我使用前面的代码创建的一个演示，用于并排展示这三种选项。该演示由三个\
+  \ Angular 页面组件组成，每个组件都尝试从同一个通用服务加载一些数据，如图 6-1 所示。该服务只需等待 3.5 秒然后抛出一个错误，如图 6-2 所示。\n\
+  \n加载中\n\n![](img/600283_1_En_6_Fig1_HTML.jpg)\n\n一张标题为“resolve or die”的截图包含三个部分。每个部分都尝试加载数据。\n\
+  \n**图 6-1** 加载文本\n\n错误状态\n\n![](img/600283_1_En_6_Fig2_HTML.jpg)\n\n一张标题为“resolve\
+  \ or die”的截图包含三个部分。每个部分都尝试加载数据。它们都有一个弹出消息，即错误。\n\n**图 6-2** 错误状态\n\n如果您希望查看完整的演示代码，请参阅本书配套\
+  \ extras 中的 GitHub 仓库。\n\n请注意，我使用了不同的“加载”指示器，因为我们在上一章中编写的那一个会占据整个页面。如果您愿意，可以将其替换为那个指示器作为练习。\n\
+  \n### 总结\n\n我写这篇文章是为了回应我在最近一个项目中遇到的实际情况。主页面需要加载四块不同的数据，它们都来自不同的来源。实现中使用了路由解析器（Route\
+  \ Resolver）来确保所有数据在页面出现之前都已加载完成。在测试期间，其中一个服务宕机了，并在 30 秒后超时。这意味着用户只能一直盯着白屏，直到该服务放弃连接。显然，这种体验并不理想，并促使我研究了其他（更好的？）方案。\n\
+  \n作为该研究的一部分，我总结出了一些决定如何最佳加载异步数据的指南：\n\n- 如果您的页面在所有数据加载完毕之前/除非所有数据都加载完毕，否则绝对不能显示，请使用解析器。\n\
+  - 不要忽略解析器中的错误，否则您的页面将无法渲染，用户将陷入困境。\n- 将用户重定向到一个错误页面，并可选择提供一个重试按钮。\n- 如果您的页面即使有部分数据也仍然有些用处，请在\
+  \ `ngOnInit` 中异步加载数据。\n- 使用骨架屏文本或加载指示器。\n\n亲自尝试所有选项，看看每个选项的行为表现，然后选择最适合您项目的选项。\n\
+  \n"
+- "# 支持 `[(ngModel)]` 的自定义 Angular 复选框\n\n最近，我需要在一个 Angular 应用中为复选框添加一些自定义样式。我找到了一个能实现我想要功能的简单示例，它完全用\
+  \ CSS 和 HTML 实现，并且不包含任何命令式代码。对这个发现感到欣喜之余，我将 CSS 复制到了我的页面中，经过少量调整后它就能正常工作了。然后我思考，如果把它变成一个可以复用的自定义组件需要做些什么。事实证明，这比我想象的要难，但并非不可克服。解决方案在此描述。\n\
+  \n#### 自定义样式的复选框\n\n我正在尝试复制的 UI 设计要求一个自定义样式的复选框。这个复选框在选中时需要显示一个绿色方框内带有粗体白色对勾，在未选中时显示一个空的灰色方框。此外，设计还要求复选框控件本身比正常尺寸大，并且对标签的间距有特定要求。\n\
+  \n#### CSS\n\n我将首先展示最终的 CSS，以防您想跟着一起做，但我不会详细描述这些样式。本文的重点是展示 Angular 组件。如果您想要更完整的样式说明，这是我获取\
+  \ HTML 和 CSS 的来源：W3School ([`www.w3schools.com`](http://www.w3schools.com))。我对他们的\
+  \ CSS 做了一些调整，但改动不大。\n\n\n```css\n:host {\n  display: block;\n  /* 容器 */\n  .cb-container\
+  \ {\n    display: inline-block;\n    position: relative;\n    padding-left: 30px;\n\
+  \    margin-bottom: 12px;\n    cursor: pointer;\n    -webkit-user-select: none;\n\
+  \    -moz-user-select: none;\n    -ms-user-select: none;\n    user-select: none;\n\
+  \    line-height: 22px;\n  }\n  /* 隐藏浏览器默认复选框 */\n  .cb-container input {\n    position:\
+  \ absolute;\n    opacity: 0;\n    cursor: pointer;\n    height: 0;\n    width: 0;\n\
+  \  }\n  /* 创建自定义复选框 */\n  .checkmark {\n    position: absolute;\n    top: 0;\n \
+  \   left: 0;\n    height: 20px;\n    width: 20px;\n    background-color: #ffffff;\n\
+  \    border: 1px solid #00aa00;\n    border-radius: 2px;\n  }\n  /* 鼠标悬停时添加灰色背景\
+  \ */\n  .cb-container:hover input ~ .checkmark {\n    background-color: #ffffff;\n\
+  \  }\n  /* 复选框选中时添加绿色背景 */\n  .cb-container input:checked ~ .checkmark {\n    background-color:\
+  \ #00aa00;\n    border-color: #00aa00;\n  }\n  /* 创建选中标记/指示器（未选中时隐藏） */\n  .checkmark:after\
+  \ {\n    content: \"\";\n    position: absolute;\n    display: none;\n  }\n  /*\
+  \ 选中时显示选中标记 */\n  .cb-container input:checked ~ .checkmark:after {\n    display:\
+  \ block;\n  }\n  /* 设置选中标记/指示器的样式 */\n  .cb-container .checkmark:after {\n    left:\
+  \ 6px;\n    top: 0px;\n    width: 7px;\n    height: 17px;\n    border: solid white;\n\
+  \    border-width: 0 4px 4px 0;\n    -webkit-transform: rotate(45deg);\n    -ms-transform:\
+  \ rotate(45deg);\n    transform: rotate(45deg);\n  }\n  .cb-container.disabled {\n\
+  \    cursor: not-allowed;\n    pointer-events: none;\n    opacity: 0.5;\n  }\n}\n\
+  ```\n\n`my-checkbox.component.css`\n\n##### 组件\n\n复选框样式达到预期效果后，我的下一个想法是将其打包为 Angular\
+  \ 组件，以便在其他页面复用。随后我意识到，UX 设计要求复选框标签必须始终位于右侧，且尺寸和距复选框的距离保持一致。这时，它越来越像一个自定义组件了。既然考虑自定义组件，我应该让它支持\
+  \ `[(ngModel)]`。\n\n以下是我预想的自定义复选框组件的使用方式。\n\n这意味着我需要一种方法：传入标签字符串、设置禁用属性的布尔值，以及复选框值的双向绑定。前两项相当简单，第三项则需要一些自定义\
+  \ Angular 代码。\n\n#### 创建组件\n\n首要任务是借助 Angular CLI 创建组件。\n\n```\nng generate component\
+  \ MyCheckbox --standalone --skip-tests=true\nCREATE src/app/my-checkbox/my-checkbox.component.css\
+  \ (0 bytes)\nCREATE src/app/my-checkbox/my-checkbox.component.html (26 bytes)\n\
+  CREATE src/app/my-checkbox/my-checkbox.component.ts (316 bytes)\n```\n\n该组件没有业务逻辑可言，因此我跳过了测试。日后或许会后悔，但目前这样就行。此命令创建了上述三个文件。自\
+  \ Angular 15.2 以来，我一直以“独立”模式创建组件，不依赖 `NgModule`。任何需要引入 `MyCheckboxComponent` 的其他页面或组件，都必须直接导入它，稍后您就会看到。\n\
+  \n##### 添加 HTML 模板\n\n接下来，我需要为新创建的组件添加简单的 HTML。HTML 代码如下：\n\n```html\n<label class=\"\
+  cb-container\">\n  {{ text }}\n  <input type=\"checkbox\"\n         [checked]=\"\
+  isChecked\"\n         (change)=\"onChanged($event)\"\n         (blur)=\"onTouched()\"\
+  \n         [disabled]=\"disabled\"/>\n  <span class=\"checkmark\"></span>\n</label>\n\
+  ```\n\n`<label>` 元素作为复选框的容器。它包裹着输入框，意味着用户可以点击标签来勾选或取消勾选复选框。标签内部有一个文本占位符，将被组件中的值替换。类型为\
+  \ `checkbox` 的 `<input>` 元素代表复选框本身。它包含一些重要属性：\n\n- `checked` 属性根据组件中的值决定复选框是否被选中。\n\
+  - `change` 事件处理器在复选框值变化时触发组件中的方法。我们很快会用到它。\n- `blur` 事件在复选框失去焦点时触发 Angular 组件中的方法。您很快就会看到它的重要性。\n\
+  - `disabled` 属性顾名思义：根据组件中的值禁用复选框。不出所料，如果设置为“真值”，复选框将被禁用。带有 `checkmark` 类的 `<span>`\
+  \ 元素代表复选框的可视化指示器。\n\n##### 组件字段\n\nHTML 模板完成后，下一步是创建所引用的字段和函数。我在组件类的顶部添加了两个字段，并在构造函数之后添加了事件处理器。\n\
+  \n```typescript\n@Input() text = '';\n@Input() disabled = false;\n```\n\n两个字段都使用了\
+  \ Angular 的 `@Input` 装饰器进行注解，这使得它们的值可以从父组件通过标准 HTML 语法进行指定。\n\n```typescript\nonChanged($event:\
+  \ Event) {\n  const isChecked = ($event.target as HTMLInputElement)?.checked;\n\
+  \  this.isChecked = isChecked;\n}\n```\n\n每当 `<input>` 发生变化时（即复选框被勾选或清除），`onChanged`\
+  \ 函数就会被调用。`$event` 参数是一个标准的 HTML DOM `Event` 对象。在此函数中，我根据复选框的实际状态手动将 `isChecked`\
+  \ 字段设置为 `true` 或 `false`。我有点过于谨慎，将事件目标转换为 `HTMLInputElement`，并在获取 `checked` 属性之前确保其值为“真”。也许有点多虑，但确实有效。\n\
+  \n#### 没有值访问器\n\n至此，我们有了一个可以嵌入任何其他组件的自定义复选框。\n\n```html\n<app-my-checkbox text=\"\
+  你喜欢猫吗？\" disabled=\"false\"></app-my-checkbox>\n```\n\n它可以工作，但存在两个问题：\n\n- 宿主容器在运行时无法获取复选框的状态。\n\
+  - 无法使用 `[(ngModel)]` 属性。如果使用，运行时将收到一个讨厌的错误，提示组件上没有“值访问器（No Value Accessor）”。\n\n\
+  幸运的是，这两个问题有共同的解决方案。自定义组件需要实现 Angular 的 `ControlValueAccessor` 接口。\n\n#### ControlValueAccessor\n\
+  \n如果您查阅该接口，会发现它包含四个函数，每个函数都需要在组件中实现。我们将逐一分析这些函数。\n\n##### writeValue()\n\n每当宿主组件更改值时，Angular\
+  \ 会调用此函数。您只需要处理传入的值。这里，我只是简单地存储该值，由于内部数据绑定，这会同时更改复选框的状态。\n\n```typescript\nwriteValue(obj:\
+  \ boolean): void {\n  this.isChecked = obj;\n}\n```\n\n##### registerOnChange()\n\
+  \nAngular 会调用此函数，以提供一个回调函数，组件在发生更改时需要调用该回调函数。\n\n```typescript\nonChange = (_) =>\
+  \ {}; // 空操作\nregisterOnChange(fn: any): void {\n  // 将内部函数替换为提供的函数\n  this.onChange\
+  \ = fn;\n}\n```\n\n我遵循的模式是在组件上创建一个默认的 `onChange` 函数，该函数不做任何操作。然后当 Angular 调用 `registerOnChange`\
+  \ 时，组件的 `onChange` 函数被替换为提供的回调函数。\n\n然而，这只是故事的一半。自定义组件需要调用这个回调，这发生在绑定到复选框的 `onChanged`\
+  \ 函数中。为此，组件直接调用内部的 `onChange` 函数，该函数应该是 Angular 注册的回调。如果没有注册回调，则会调用默认的空操作函数。这避免了“是否为空”的检查。\n\
+  \n```typescript\nonChanged($event: Event) {\n  const isChecked = ($event.target\
+  \ as HTMLInputElement)?.checked;\n  this.isChecked = isChecked;\n  this.onChange(isChecked);\n\
+  }\n```\n\n##### registerOnTouched()\n\n这个函数稍微隐晦一些，对于复选框控件来说似乎不是必需的。根据官方文档：\n\n>\
+  \ 在实现自己的值访问器中的 `registerOnTouched` 时，请保存给定的函数，以便在控件应被视为失去焦点或“被触碰”时，你的类能调用它。\n\n\n\
+  ### 自定义表单控件实现\n\n这不应与移动设备中“已触摸”的概念混淆。相反，它指的是表单被触摸或修改过。在这个自定义组件中，我连接了复选框的`blur`事件。其模式与`registerOnChange()`相同。\n\
+  \n```\nonBlur = (_) => {}; // 空操作\nregisterOnTouched(fn: any): void {\n// 调用父组件注册的\
+  \ onTouched 函数（如果存在）。\n// 这让父组件知道复选框失去了焦点。\nthis.onBlur = fn;\n}\n```\n\n#### `setDisabledState()`\n\
+  \n这个函数的作用正如你所想：当自定义组件应被禁用时，表单 API 会调用它。在此例中，我根据提供的布尔值设置了一个内部的`isDisabled`字段。然后通过数据绑定将该值反映到组件上，从而适当地启用或禁用复选框。\n\
+  \n```\nsetDisabledState?(isDisabled: boolean): void {\nthis.disabled = isDisabled;\n\
+  }\n```\n\n对于复选框来说，这一切都非常直接。你也可以想象一个更复杂的控件，它可能包含多个可以分别禁用的输入元素。Angular 表单将自定义组件视为单一控件。当它禁用该控件时，可能需要根据不同的规则禁用内部的各个元素。具体如何在你的控件中处理这一点取决于你。我添加了一些\
+  \ CSS，以便在禁用时将透明度设置为 50%。\n\n#### 注册 Provider\n\n还有最后一步才能让所有部分协同工作。自定义组件内部的代码已经完成，但\
+  \ Angular 对此仍一无所知。自 Angular 发布以来，解决方案已经发生了变化，我发现了多个已经失效的解决方案。此示例已在 Angular 8 到 16\
+  \ 上测试过。\n\n注册自定义组件的最后一步是让组件在其`@Component`装饰器的`providers`数组内提供`NG_VALUE_ACCESSOR`，如下所示：\n\
+  \n```\nproviders: [\n{\nprovide: NG_VALUE_ACCESSOR,\nuseExisting: forwardRef(()\
+  \ => MyCheckboxComponent),\nmulti: true,\n},\n];\n```\n\n这段代码向 Angular 表明，该组件使用一个已存在的组件提供了自己的`NG_VALUE_ACCESSOR`。这里存在一个“第\
+  \ 22 条军规”式的问题，即组件此时尚未定义。Angular 通过使用`forwardRef`函数来允许这样做。基本上，它告诉依赖注入系统，所提供的组件尚未定义，但将在运行时可用。`forwardRef`函数的参数是一个返回自定义组件类的箭头函数。\n\
+  \n最后一个属性`multi: true`表示可能会向应用程序提供多个`NG_VALUE_ACCESSOR`，可能来自多个地方。记住将其设置为`true`即可。\n\
+  \n### 总结\n\n至此，自定义复选框组件已准备好放入应用程序的任何其他页面或组件中。由于它是在自定义模块中定义的，任何想要使用它的其他组件都需要将该模块导入到其自身的模块（或应用程序的模块）中。\n\
+  \n如前所示，这是在另一个组件中使用此自定义组件的完整示例。\n\n如你所见，这需要付出一些努力，但结果是`[(ngModel)]`现在可以简单地“直接工作”，这正是我们的目标。最后，由于该组件被\
+  \ Angular 识别为表单控件，它还可以添加到响应式表单中，并附带自定义验证规则（如果你需要的话）。\n\n##### 完整组件\n\n为方便起见，以下是完整的组件：\n\
+  \n```\nimport { Component, Input, forwardRef } from \"@angular/core\";\nimport {\
+  \ ControlValueAccessor, NG_VALUE_ACCESSOR } from \"@angular/forms\";\n\n@Component({\n\
+  selector: \"app-my-checkbox\",\ntemplateUrl: \"./my-checkbox.component.html\",\n\
+  styleUrls: [\"./my-checkbox.component.css\"],\nstandalone: true,\nproviders: [\n\
+  {\nprovide: NG_VALUE_ACCESSOR,\nuseExisting: forwardRef(() => MyCheckboxComponent),\n\
+  multi: true,\n},\n],\n})\nexport class MyCheckboxComponent implements ControlValueAccessor\
+  \ {\n// 可绑定的属性\n@Input() text = \"\";\n@Input() disabled = false;\n\n// 内部属性\nisChecked\
+  \ = false;\nonChange = (_: unknown) => {};\nonBlur = (_: unknown) => {};\n\nwriteValue(obj:\
+  \ boolean): void {\nthis.isChecked = obj;\n}\nregisterOnChange(fn: any): void {\n\
+  this.onChange = fn;\n}\nregisterOnTouched(fn: any): void {\nthis.onBlur = fn;\n\
+  }\nsetDisabledState?(isDisabled: boolean): void {\nthis.disabled = isDisabled;\n\
+  }\nonChanged($event: Event) {\nconst isChecked = ($event.target as HTMLInputElement)?.checked;\n\
+  this.isChecked = isChecked;\nthis.onChange(isChecked);\n}\n}\n```\n\n文件名：`my-checkbox.component.ts`\n\
+  \n### 模板部分\n\n```\n<label class=\"checkbox\">\n<input\ntype=\"checkbox\"\n[checked]=\"\
+  isChecked\"\n(change)=\"onChanged($event)\"\n(blur)=\"onBlur()\"\n[disabled]=\"\
+  disabled\"\n/>\n{{ text }}\n</label>\n```\n\n文件名：`my-checkbox.component.html`\n\n\
+  你已经在章节开头看到了 CSS 代码，因此此处不再赘述。\n\n### 本章小结\n\n在本章中，我们经历了一次在 Angular 应用中创建和自定义复选框的旅程，将一个普通的\
+  \ HTML 和 CSS 示例转变为一个可复用的 Angular 组件。\n\n展望未来，请牢记我们在此学到的原则——可复用组件可以显著提升开发者体验和用户界面。\n\
+  \n展望未来，我鼓励你尝试将此自定义复选框组件添加到模板驱动表单或响应式表单中。祝你编码愉快！\n\n### 更多信息\n\n-   Angular 关于`ControlValueAccessor`的文档：[Angular\
+  \ 文档](https://angular.io/api/forms/ControlValueAccessor)（`https://angular.io/api/forms/ControlValueAccessor`）\n\
+  -   W3School 自定义复选框教程：[W3Schools 教程](https://www.w3schools.com/howto/howto_css_custom_checkbox.asp)（`www.w3schools.com/howto/howto_css_custom_checkbox.asp`）\n\
+  -   HTML DOM 事件对象：[HTML DOM 事件](https://www.w3schools.com/jsref/dom_obj_event.asp)（`www.w3schools.com/jsref/dom_obj_event.asp`）\n\
+  \n"
+- "# 升级 Angular\n\n维护应用程序与最新 Angular 版本的兼容性，是任何使用这个强大平台的团队的关键职责。Angular 遵循六个月的发版周期，这使得持续更新项目成为必要。在撰写本文时，Angular\
+  \ 12 及更早版本已不再受支持。这意味着这些版本不再接收来自 Angular 团队的官方补丁、错误修复或安全更新。在关键项目中使用这些不受支持的版本，可能会使你的应用程序暴露于潜在的安全漏洞，并因未解决的错误而降低代码库的整体质量。\n\
+  \n更新你的 Angular 版本不仅能减轻这些风险，还能带来诸多好处。这些好处包括获得最新的特性和改进、性能增强以及最新的安全更新。掌握 Angular 技术的前沿可以简化你的开发流程，促进更好的代码实践，并创建更加健壮和安全的应用程序。\n\
+  \n然而，保持与 Angular 更新的同步看似艰巨，尤其是担心升级过程会破坏现有功能。幸运的是，Angular 团队在简化升级过程方面取得了重大进展，提供了全面的指南和工具来帮助开发者安全高效地迁移项目。通过紧跟这些更新，你将确保你的应用程序保持健壮、安全，并与不断发展的\
+  \ Angular 生态系统中的最佳实践保持一致。\n\n\n\n### 紧跟版本步伐\n\n在 Angular 版本间顺利过渡的关键在于定期、及时地更新。如果你的项目版本严重滞后，更新过程将变得异常复杂。例如，直接将项目从\
+  \ Angular 5 升级到 Angular 16 可能是一项复杂且颇具风险的操作。最佳实践是让你的项目保持最新，或者最多滞后于最新发布版本两个版本（即 n-2）。\n\
+  \nAngular 团队将向后兼容性放在首位，这意味着大多数更新不会引入破坏性变更。当确实需要此类变更时，Angular 团队通常会提前两到三个版本发出警告。他们会利用这段时间来强调即将发生的变更，通常会将即将淘汰的功能标记为\
+  \ **已弃用** (deprecated)，但在计划移除之前仍保持其可用性。这一流程为开发者提供了逐步调整代码库的时间，降低了突然进行潜在有害变更的风险。\n\
+  \n因此，采用定期更新的策略有助于确保这些过渡不会让你措手不及。随着 Angular 版本的发布而定期更新，能使每次升级都成为一项小任务，而非艰巨工程。这种方法使你的团队能够持续将最新的功能、修复和改进纳入项目，从而提升应用程序的整体性能和稳定性。\n\
+  \n只要不让你的项目落后太多，紧跟 Angular 的更新就是一项可控的任务。通过这样做，你可以利用最新的改进，同时确保你的应用程序保持健壮、安全并符合现代开发最佳实践。\n\
+  \n### 动手实践\n\n你可以使用本章概述的完全相同步骤来升级你自己的 Angular 项目。请记住，无论你迁移的具体版本是什么，操作流程都将是相似的。我们将演示从版本\
+  \ 12 到 16（跨越了四个主要版本）的升级——如果不进行广泛而细致的测试，这可能是你在一系列操作中希望尝试的最大胆的一步。\n\n请记住，每个版本的变更都可能带来影响你项目的潜在变化。因此，尽管不同版本的步骤相似，但考虑升级的范围并规划充分的测试以确保无缝过渡仍然很重要。将本指南作为蓝本，根据你项目的具体需求进行调整，并始终将每次升级过程中的仔细测试放在首位。\n\
+  \n### 官方升级指南\n\n你知道吗，Angular 提供了官方升级指南？如果你还没有访问过该网站，请查看 [Angular 升级指南](https://update.angular.io/)\
+  \ 或直接访问原始 URL：[`https://update.angular.io/`](https://update.angular.io/)\n\n###\
+  \ 我的项目\n\n我将要升级的应用程序是我所著关于 Ionic 和 Angular 开发的书籍和课程中的展示项目。这是一个 Ionic 应用程序，采用响应式设计开发，可在桌面和移动平台上流畅运行。\n\
+  \n此前，我已将应用程序更新到 Angular 12，然后暂停了一段时间的开发。现在，Angular 16 是当前版本（截至撰写本文时），我希望进一步更新应用程序以利用\
+  \ Angular 的最新功能。\n\n在升级之前，你可以通过此链接访问其公共 GitHub 仓库来了解该应用：[`https://github.com/walkingriver/at10dance-angular`](https://github.com/walkingriver/at10dance-angular)。\n\
+  \n为了保持应用程序与 Angular 不断发展演进的特性同步，我决定将其升级到 Angular 16。这能确保应用程序继续高效运行，并充分利用 Angular\
+  \ 的前沿特性。\n\n###### Angular 12.x 到 12.y\n\n我做的第一件事是确保项目使用的是 Angular 12 的最新版本。\n\n\
+  需要特别注意的是，Angular CLI 在更新过程中期望在干净的仓库上工作，这意味着你的项目中不应有未提交的更改。这背后的原因很简单：如果在升级过程中出现问题，如果你的所有更改都已提交，那么恢复到干净状态会容易得多。\n\
+  \n另一个关键点是：在开始升级之前，确保你所有的 `npm` 包都已安装。Angular CLI 会检查你的 `node_modules` 以识别需要更新的内容。如果你没有安装所有包，它将无法清晰了解所需的更新。这可能会导致更新不完整或版本不匹配，继而引发后续错误。\n\
+  \n本质上，一个干净且最新的仓库是成功、轻松升级的前提条件。在启动任何升级之前，始终确保你的代码库已完全提交，并且你的 `npm` 包已正确安装。\n\n在确认仓库干净之后，我运行了以下命令：\n\
+  \n```\nng update @angular/cli@12 @angular/core@12\n```\n\n该命令是要求 Angular CLI 将项目中的\
+  \ `@angular/cli` 和 `@angular/core` 包更新到版本 12。\n\n这是 Angular 更新过程中常见的第一步，因为通常你会希望确保\
+  \ CLI 和核心框架的版本保持一致，然后再处理项目中的其他依赖项。\n\n```\nThe installed local Angular CLI version\
+  \ is older than the latest stable version.\nInstalling a temporary version to perform\
+  \ the update.\n✔ Package successfully installed.\nWorkspace extension with invalid\
+  \ name (defaultProject) found.\nUsing package manager: npm\nCollecting installed\
+  \ dependencies...\nFound 42 dependencies.\nFetching dependency metadata from registry...\n\
+  Updating package.json with dependency @angular-devkit/build-angular @ \"12.2.18\"\
+  \ (was \"12.2.13\")...\nUpdating package.json with dependency @angular/cli @ \"\
+  12.2.18\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/compiler\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/compiler-cli\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/language-service\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/common\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/core\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/forms\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/platform-browser\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/platform-browser-dynamic\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency @angular/router\
+  \ @ \"12.2.17\" (was \"12.2.13\")...\nUpdating package.json with dependency typescript\
+  \ @ \"4.3.5\" (was \"4.3.3\")...\nUPDATE package.json (1841 bytes)\n✔ Packages successfully\
+  \ installed.\n```\n\n我明确指示 CLI 更新到 `@angular/cli` 和 `@angular/core` 的版本 12，这会将它们升级到该主版本的最新次要版本/修订版。\n\
+  \n接着，我提交了更改。正如我所说，Angular 不会在未清理的工作仓库上进行更新。\n\n```\ngit commit -am \"Updated Angular\
+  \ to latest 12.x\"\n```\n\n由于这是一个很小的次要版本升级，所以没有太多变化。Angular 的 schematics（代码生成器）没有检测到需要进行的代码更改。这种情况并非总是如此，我相信我们后面会看到。在这个时间点，以及每次升级之后，测试你的应用程序以确保一切按预期运行是个好主意。如果你有自动化测试，这一步将会容易得多。\n\
+  \n\n\n###### Angular 12 到 Angular 13\n\n从 Angular 12 升级到 Angular 13 时，将经历一次重大转变。此时，`Ivy`（Angular\
+  \ 最新的渲染管道和视图引擎）将成为强制性的选择。`Ivy` 自 Angular 9 起被引入作为默认渲染引擎，在包体积、调试、构建时间和类型检查方面带来了改进。虽然从第\
+  \ 9 版到第 12 版它是可选的，为开发者提供了充足的过渡时间，但直到 Angular 13，旧的 View Engine 才被完全淘汰。\n\n因此，当你从\
+  \ Angular 12 跃升至 13 时，也就意味着你承诺使用 `Ivy`。关键是要明白，在 Angular 12 之后，将无法再回退到 View Engine。这一转变既带来了机遇，也伴随着责任。你可以获得\
+  \ `Ivy` 带来的进步，但同时也需要确保代码库与这个新引擎兼容。\n\n升级到 Angular 13 意味着全心全意地拥抱 `Ivy`，因此，你应该彻底测试你的应用程序，以确保它在新的渲染引擎下按预期运行。\n\
+  \n#### 将项目升级到 Angular 13\n\n我使用以下命令将项目升级到 Angular 13：\n\n```\nng update @angular/cli@13\
+  \ @angular/core@13\n```\n\n此时，我遇到了第一个障碍。在更新的包安装阶段出现了错误。\n\n```\nThe installed Angular\
+  \ CLI version is outdated.\nInstalling a temporary Angular CLI versioned 13.3.11\
+  \ to perform the update.\n✔ Package successfully installed.\nUsing package manager:\
+  \ 'npm'\nCollecting installed dependencies...\nFound 42 dependencies.\nFetching\
+  \ dependency metadata from registry...\nUpdating package.json with dependency @angular-devkit/build-angular\
+  \ @ \"13.3.11\" (was \"12.2.18\")...\nUpdating package.json with dependency @angular/cli\
+  \ @ \"13.3.11\" (was \"12.2.18\")...\nUpdating package.json with dependency @angular/compiler\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/compiler-cli\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/language-service\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency typescript\
+  \ @ \"4.6.4\" (was \"4.3.5\")...\nUpdating package.json with dependency @angular/common\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/core\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/forms\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/platform-browser\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/platform-browser-dynamic\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUpdating package.json with dependency @angular/router\
+  \ @ \"13.4.0\" (was \"12.2.17\")...\nUPDATE package.json (1832 bytes)\nnpm ERR!\
+  \ code ERESOLVE\nnpm ERR! ERESOLVE could not resolve\nnpm ERR!\nnpm ERR! While resolving:\
+  \ at10dance@0.0.1\nnpm ERR! Found: @angular-devkit/build-angular@12.2.18\nnpm ERR!\
+  \ node_modules/@angular-devkit/build-angular\nnpm ERR! dev @angular-devkit/build-angular@\"\
+  ~13.3.11\" from the root project\nnpm ERR! peer @angular-devkit/build-angular@\"\
+  >=0.800.0\" from @ionic/angular-toolkit@2.2.0\nnpm ERR! node_modules/@ionic/angular-toolkit\n\
+  npm ERR! dev @ionic/angular-toolkit@\"².1.1\" from the root project\nnpm ERR!\n\
+  npm ERR! Could not resolve dependency:\nnpm ERR! dev @angular-devkit/build-angular@\"\
+  ~13.3.11\" from the root project\nnpm ERR!\nnpm ERR! Conflicting peer dependency:\
+  \ @angular/compiler-cli@13.4.0\nnpm ERR! node_modules/@angular/compiler-cli\nnpm\
+  \ ERR! peer @angular/compiler-cli@\"¹³.0.0 || ¹³.3.0-rc.0\" from @angular-devkit/build-angular@13.3.11\n\
+  npm ERR! node_modules/@angular-devkit/build-angular\nnpm ERR! dev @angular-devkit/build-angular@\"\
+  ~13.3.11\" from the root project\nnpm ERR!\nnpm ERR! Fix the upstream dependency\
+  \ conflict, or retry\nnpm ERR! this command with --force or --legacy-peer-deps\n\
+  npm ERR! to accept an incorrect (and potentially broken) dependency resolution.\n\
+  ```\n\n让我们解析一下，看看能做些什么。似乎存在一些依赖问题。此时，我甚至无法运行简单的 `npm install` 而不遇到这些错误。\n\n我通过使用\
+  \ `npm install --legacy-peer-deps` 暂时绕过了这些错误。`--legacy-peer-deps` 标志是 `npm` 的一个特性，它会回退到\
+  \ npm 6 版本的旧式同级依赖算法。在 npm v7 中，同级依赖的处理方式被更改为自动安装它们（而在 npm v6 及更早版本中，默认情况下不会安装）。这意味着，在\
+  \ npm v7 中，如果存在不兼容的同级依赖，安装将失败。\n\n`--legacy-peer-deps` 命令通过忽略同级依赖来规避这个问题，即使存在不兼容版本，也允许安装过程继续。当你试图解决冲突时，这个标志可以作为临时解决方案，但它不是长期修复方法。\n\
+  \n为什么能起作用？本质上，这个命令之所以有效，是因为它绕过了 npm 7 采用的更严格的同级依赖解析规则，并恢复了 npm 6 的处理方式。这意味着它不会因为不兼容的同级依赖而中断安装过程。\n\
+  \n然而，值得注意的是，不建议将此标志作为长期解决方案使用。它实际上会静默掉错误和警告，而这些错误和警告的存在是有原因的：帮助维护项目的兼容性和稳定性。如果依赖项彼此依赖某些特性或行为，忽略同级依赖可能会导致不可预测的行为、微妙的错误，甚至直接导致应用程序崩溃。\n\
+  \n通常，最好解决冲突的根本原因。这可能包括将依赖项更新到彼此兼容的版本、寻找某些依赖项的替代方案，或者联系包维护者以解决兼容性问题。始终将 `--legacy-peer-deps`\
+  \ 选项视为最后的手段，并且即便如此，也仅用于短期修复。\n\n#### 升级 Ionic 和其他依赖项\n\n看来我还有一些较旧版本的 Ionic 和 Capacitor\
+  \ 也需要处理。虽然我原本打算在本文中忽略它们，但升级其他关键依赖项绝对是一个应该处理的情况，所以我现在就处理。我的猜测是，一旦这些依赖项更新，许多其他的依赖问题也会随之解决。\n\
+  \n幸运的是，Ionic 可以通过 Angular CLI 进行更新。我知道 Ionic 已经到了第 7 版，但我会等到 Angular 更新到 16 再升级。\n\
+  \n```\nng update @ionic/angular@6\n```\n\n此时，我的信心并不高。你或许也有同感，想知道自己的项目升级起来会有多糟糕。正如每次重大升级时都应该做的那样，我决定运行应用程序来看看效果。幸运的是，除了一些我注意到的拼写错误外，它运行正常。\n\
+  \n###### Angular 13 到 Angular 14\n\n在松了一口气之后，我提交了仓库的变更，然后让 CLI 将 Angular 从 13 升级到\
+  \ 14。希望不会再有意外情况，但如果出现了，我也会随时处理。\n\n```\nng update @angular/cli@14 @angular/core@14\n\
+  ```\n\n谢天谢地，这个命令完成了，没有出现任何依赖问题。然而，正如你将看到的，这是第一次需要 Angular 对项目本身进行更改的更新。\n\n\n\n\
+  ```text\n当前安装的 Angular CLI 版本已过时。\n正在安装临时版本的 Angular CLI 14.2.12 以执行更新。\n✔ 软件包安装成功。\n\
+  使用的包管理器：npm\n正在收集已安装的依赖项...\n发现 42 个依赖项。\n正在从注册表获取依赖项元数据...\n正在使用依赖项 @angular-devkit/build-angular\
+  \ @ \"14.2.12\"（原为 \"13.3.11\"）更新 package.json...\n正在使用依赖项 @angular/cli @ \"14.2.12\"\
+  （原为 \"13.3.11\"）更新 package.json...\n正在使用依赖项 @angular/compiler @ \"14.3.0\"（原为 \"\
+  13.4.0\"）更新 package.json...\n正在使用依赖项 @angular/compiler-cli @ \"14.3.0\"（原为 \"13.4.0\"\
+  ）更新 package.json...\n正在使用依赖项 @angular/language-service @ \"14.3.0\"（原为 \"13.4.0\"\
+  ）更新 package.json...\n正在使用依赖项 @angular/common @ \"14.3.0\"（原为 \"13.4.0\"）更新 package.json...\n\
+  正在使用依赖项 @angular/core @ \"14.3.0\"（原为 \"13.4.0\"）更新 package.json...\n正在使用依赖项 @angular/forms\
+  \ @ \"14.3.0\"（原为 \"13.4.0\"）更新 package.json...\n正在使用依赖项 @angular/platform-browser\
+  \ @ \"14.3.0\"（原为 \"13.4.0\"）更新 package.json...\n正在使用依赖项 @angular/platform-browser-dynamic\
+  \ @ \"14.3.0\"（原为 \"13.4.0\"）更新 package.json...\n正在使用依赖项 @angular/router @ \"14.3.0\"\
+  （原为 \"13.4.0\"）更新 package.json...\nUPDATE package.json (1824 字节)\n✔ 软件包安装成功。\n**正在执行\
+  \ '@angular/cli' 包的迁移**\n❯ 从工作区配置中移除 'defaultProject' 选项。\n将根据当前工作目录确定要使用的项目。\n\
+  UPDATE angular.json (5630 字节)\n迁移完成。\n❯ 从浏览器和服务端构建器中移除 'showCircularDependencies'\
+  \ 选项。\n迁移完成。\n❯ 将工作区配置中的 'defaultCollection' 选项替换为 'schematicCollections'。\nUPDATE\
+  \ angular.json (5647 字节)\n迁移完成。\n❯ 将 Angular 包的 'dependencies' 和 'devDependencies'\
+  \ 版本前缀改为 '^' 而非 '~'。\nUPDATE package.json (1824 字节)\n✔ 软件包安装成功。\n迁移完成。\n❯ 移除库项目辅助入口点中的\
+  \ 'package.json' 文件。\n迁移完成。\n❯ 将 TypeScript 编译目标更新为 'ES2020'。\nUPDATE tsconfig.json\
+  \ (516 字节)\n迁移完成。\n**正在执行 '@angular/core' 包的迁移**\n❯ 从 Angular 13 版本开始，`entryComponents`\
+  \ 不再必要。\nUPDATE src/app/app.module.ts (584 字节)\n迁移完成。\n❯ 在 Angular 14 版本中，`Routes`\
+  \ 的 `pathMatch` 属性已被更新为两个有效选项的严格联合类型：`'full'|'prefix'`。\n`Routes` 和 `Route` 变量需要显式类型，以便\
+  \ TypeScript 不会将该属性推断为更宽松的 `string` 类型。\n迁移完成。\n❯ 从 Angular 14 版本开始，Forms 模型类接受一个类型参数，并且必须选择退出现有用法以保持向后兼容性。\n\
+  迁移完成。\n```\n\n这些信息大多只是提示。你可以自行阅读这些消息，但我想指出以下几点：\n\n-   将 `tsconfig.json` 中的目标从 `es2015`\
+  \ 更改为 `es2020`：`tsconfig.json` 文件中的 `target` 选项告诉 TypeScript 编译器，在将你的 TypeScript\
+  \ 代码转译成 JavaScript 时，应使用哪个 ECMAScript（定义 JavaScript 的标准）版本。通过将目标从 `es2015` 更改为 `es2020`，Angular\
+  \ 正在将你的项目更新为使用 ECMAScript 2020 规范中更现代的 JavaScript 特性。这可能包括可选链、空值合并等特性。这与 Angular\
+  \ 停止支持 Internet Explorer 的做法一致。\n\n-   从 `app.module.ts` 中移除 `entryComponents` 数组：在\
+  \ Angular 9 之前的版本中，`NgModule` 装饰器中的 `entryComponents` 数组用于定义在 HTML 模板中找不到的组件（即动态加载的组件）。随着\
+  \ Angular 9 中 Ivy 编译器的引入，这个数组不再必要，因为 Ivy 可以根据需要编译和缓存这些组件，因此 Angular 会在更新过程中将其移除。\n\
+  \n-   向 `angular.json` 中添加 `defaultProject: \"app\"`：`angular.json` 文件中的 `defaultProject`\
+  \ 选项用于指定，当 CLI 命令中未提供项目名称时，默认构建、提供等操作应针对哪个项目。通过设置 `defaultProject: \"app\"`，Angular\
+  \ 指定 `app` 项目应为默认项目。这在包含多个项目的工作区中尤其有用，因为它允许你运行 `ng serve` 或 `ng build` 等命令，而无需指定项目名称。\n\
+  \n和之前一样，我再次确认了应用程序运行正常。然后，我提交了代码并检查了应用程序的行为。\n\n###### Angular 14 到 Angular 15\n\
+  \n接下来，我从 Angular 14 升级到 Angular 15。\n\n\n\n```shell\nng update @angular/cli@15 @angular/core@15\n\
+  已安装的 Angular CLI 版本已过时。正在安装一个临时的 Angular CLI 版本 15.2.9 以执行更新。\n✔ 软件包安装成功。\n使用包管理器：npm\n\
+  正在收集已安装的依赖项...\n找到 42 个依赖项。\n正在从注册表中获取依赖项元数据...\n正在更新 package.json 中的依赖项 @angular-devkit/build-angular\
+  \ @ \"15.2.9\"（原为 \"14.2.12\"）...\n正在更新 package.json 中的依赖项 @angular/cli @ \"15.2.9\"\
+  （原为 \"14.2.12\"）...\n正在更新 package.json 中的依赖项 @angular/compiler @ \"15.2.9\"（原为 \"\
+  14.3.0\"）...\n正在更新 package.json 中的依赖项 @angular/compiler-cli @ \"15.2.9\"（原为 \"14.3.0\"\
+  ）...\n正在更新 package.json 中的依赖项 @angular/language-service @ \"15.2.9\"（原为 \"14.3.0\"\
+  ）...\n正在更新 package.json 中的依赖项 typescript @ \"4.9.5\"（原为 \"4.6.4\"）...\n正在更新 package.json\
+  \ 中的依赖项 @angular/common @ \"15.2.9\"（原为 \"14.3.0\"）...\n正在更新 package.json 中的依赖项\
+  \ @angular/core @ \"15.2.9\"（原为 \"14.3.0\"）...\n正在更新 package.json 中的依赖项 @angular/forms\
+  \ @ \"15.2.9\"（原为 \"14.3.0\"）...\n正在更新 package.json 中的依赖项 @angular/platform-browser\
+  \ @ \"15.2.9\"（原为 \"14.3.0\"）...\n正在更新 package.json 中的依赖项 @angular/platform-browser-dynamic\
+  \ @ \"15.2.9\"（原为 \"14.3.0\"）...\n正在更新 package.json 中的依赖项 @angular/router @ \"15.2.9\"\
+  （原为 \"14.3.0\"）...\nUPDATE package.json (1822 bytes)\n✔ 软件包安装成功。\n**正在执行 '@angular/cli'\
+  \ 包的迁移：**\n❯ 移除与 Angular CLI 默认配置匹配的 Browserslist 配置文件。\n迁移完成（未做任何更改）。\n❯ 移除已导出的\
+  \ `@angular/platform-server` `renderModule` 方法。\n`renderModule` 方法现在已由 Angular CLI\
+  \ 导出。\n迁移完成（未做任何更改）。\n❯ 在 Karma 构建器主文件中移除不再需要的 require 调用。\nUPDATE src/test.ts (459\
+  \ bytes)\n迁移完成（已修改 1 个文件）。\n❯ 更新 TypeScript 编译器的 `target` 并设置 `useDefineForClassFields`。\n\
+  这些更改仅用于 IDE 目的，因为 TypeScript 编译器选项 `target` 和 `useDefineForClassFields` 分别由 Angular\
+  \ CLI 设置为 `ES2022` 和 `false`。\n要控制 ECMA 版本和功能，请使用 Browerslist 配置。\nUPDATE tsconfig.json\
+  \ (584 bytes)\n迁移完成（已修改 1 个文件）。\n❯ 从 'angular.json' 中移除官方构建器不再支持的选项。\n迁移完成（未做任何更改）。\n\
+  **正在执行 '@angular/core' 包的迁移：**\n❯ 在 Angular 版本 15 中，已移除 Router 中已弃用的 `relativeLinkResolution`\
+  \ 配置参数。\n此迁移会移除 Router 配置对象中所有 `relativeLinkResolution` 字段。\nUPDATE src/app/app-routing.module.ts\
+  \ (788 bytes)\n迁移完成（已修改 1 个文件）。\n❯ 自 Angular v15 起，`RouterLink` 包含了 `RouterLinkWithHref`\
+  \ 指令的逻辑。\n此迁移将所有 `RouterLinkWithHref` 引用替换为 `RouterLink`。\n迁移完成（未做任何更改）。\n```\n\n\
+  看起来很多，但仔细查看更改后发现，实际上改动并不多。有一点值得指出，它对 `tsconfig.json` 进行了修改：在 `compilerOptions` 部分的末尾添加了\
+  \ `\"useDefineForClassFields\": false`。TypeScript 中的 `\"useDefineForClassFields\"\
+  : false` 设置确保了类字段在构造函数调用之后才进行初始化。这对于那些在构造函数中使用依赖注入，并利用这些注入的依赖项来初始化类字段的 Angular 组件来说至关重要。\n\
+  \n例如，考虑一个使用 `ActivatedRoute` 服务中的值来初始化类字段的 Angular 组件：\n\n```typescript\n@Component({\n\
+  selector: \"my-component\",\ntemplate: `{{ name }}`,\n})\nexport class MyComponent\
+  \ {\nname = this.getName();\nconstructor(private route: ActivatedRoute) {}\ngetName():\
+  \ string {\nreturn this.route.snapshot.paramMap.get(\"name\");\n}\n}\n```\n\n如果使用\
+  \ `\"useDefineForClassFields\": true`，TypeScript 会尝试在 `route` 被定义之前初始化 `name`，从而导致错误。通过将\
+  \ `\"useDefineForClassFields\"` 设置为 `false`，TypeScript 会在构造函数调用后初始化 `name`，确保在调用\
+  \ `getName()` 时 `route` 已被定义。如果 Angular 团队没有做出这个决定，许多现有的 Angular 应用在升级到 Angular\
+  \ 15 及其更新的 TypeScript 版本时将会出错。之后，我再次检查了应用程序的行为。当我感到满意后，便提交了代码并继续前进。\n\n### 从 Angular\
+  \ 15 升级到 Angular 16\n\n最后，我让 CLI 从 Angular 15 升级到 Angular 16。\n\n```shell\nng update\
+  \ @angular/cli@16 @angular/core@16\n已安装的 Angular CLI 版本已过时。\n正在安装一个临时的 Angular CLI\
+  \ 版本 16.1.4 以执行更新。\n✔ 软件包安装成功。\n使用包管理器：npm\n正在收集已安装的依赖项...\n找到 42 个依赖项。\n正在从注册表中获取依赖项元数据...\n\
+  正在更新 package.json 中的依赖项 @angular-devkit/build-angular @ \"16.1.4\"（原为 \"15.2.9\"\
+  ）...\n正在更新 package.json 中的依赖项 @angular/cli @ \"16.1.4\"（原为 \"15.2.9\"）...\n正在更新\
+  \ package.json 中的依赖项 @angular/compiler @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json\
+  \ 中的依赖项 @angular/compiler-cli @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json\
+  \ 中的依赖项 @angular/language-service @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json\
+  \ 中的依赖项 @angular/common @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json 中的依赖项\
+  \ @angular/core @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json 中的依赖项 @angular/forms\
+  \ @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json 中的依赖项 @angular/platform-browser\
+  \ @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json 中的依赖项 @angular/platform-browser-dynamic\
+  \ @ \"16.1.5\"（原为 \"15.2.9\"）...\n正在更新 package.json 中的依赖项 @angular/router @ \"16.1.5\"\
+  （原为 \"15.2.9\"）...\n正在更新 package.json 中的依赖项 zone.js @ \"0.13.1\"（原为 \"0.11.4\"）...\n\
+  UPDATE package.json (1822 bytes)\n✔ 软件包安装成功。\n**正在执行 '@angular/cli' 包的迁移：**\n❯ 从工作区配置中移除\
+  \ 'defaultProject' 选项。\n要使用的项目将由当前工作目录决定。\n迁移完成（未做任何更改）。\n❯ 将工作区配置中已移除的 'defaultCollection'\
+  \ 选项替换为 'schematicCollections'。\n迁移完成（未做任何更改）。\n❯ 更新 '@angular-devkit/build-angular:server'\
+  \ 构建器配置，以对非优化构建禁用 'buildOptimizer'。\n迁移完成（未做任何更改）。\n**正在执行 '@angular/core' 包的迁移：**\n\
+  ❯ 在 Angular 版本 15.2 中，守卫和解析器接口（如 CanActivate、Resolve 等）已被弃用。\n此迁移会移除包含这些接口的导入和 'implements'\
+  \ 子句。\n迁移完成（未做任何更改）。\n❯ 从 Angular v16 开始，`@Component` 的 `moduleId` 属性已被弃用，因为它不再有任何作用。\n\
+  迁移完成（未做任何更改）。\n```\n\n它没有对我的项目代码或配置做任何修改，这可以理解。虽然 Angular 16 增加了许多功能，但并没有移除或改变任何重要内容。不过，我确实想指出一件非常重要的事情，它在未来一两个版本中将会是一个问题。具体来说，是这样一条信息：\n\
+  \n```\n❯ 在 Angular 版本 15.2 中，守卫和解析器接口（如 CanActivate、Resolve 等）已被弃用。\n```\n\nAngular\
+  \ 中从基于类的守卫和解析器接口向函数式接口的转变，是行业内转向函数式编程的更广泛趋势的一部分，函数式编程具有以下几个优势：\n\n-   **可测试性**：函数式代码通常更容易测试，因为它不依赖于外部状态。每个函数都是自包含的，接收输入并产生输出，没有副作用。\n\
+  \n\n*   **简洁性**：函数式接口通常比基于类的接口更简单、更直接。它们不需要使用 `new` 关键字来创建实例，也不存在 `this` 上下文，而 `this`\
+  \ 往往是一个混乱的根源。\n*   **摇树优化**：函数式代码更易于进行摇树优化，这是现代打包工具用于消除未使用代码并减少最终打包体积的一种过程。这有助于打造更小巧、更快速的应用程序。\n\
+  \n在 Angular 的背景下，守卫和解析器转向函数式接口意味着你现在可以使用简单的函数而非类来定义它们。这能让你的代码更简洁、更易理解，并且可能更高效。然而，需要注意的是，虽然基于类的接口已被弃用，但为了确保向后兼容，它们在一段时间内仍会继续工作。你应该尽早规划迁移到新的函数式接口，以便利用其优势，并跟上\
+  \ Angular 的发展步伐。我将在后续章节中对此进行更多讨论。\n\n### 关于 Angular CLI 的说明\n\n你可能已经注意到，每次 Angular\
+  \ 更新都以一条关于已安装 CLI 版本过时的消息开始。我全局安装的版本是 16.1.4，这是目前可用的最新版本。更新过程中显示此消息，是因为 Angular\
+  \ CLI 检测到当前安装的 CLI 版本与目标 Angular 版本之间存在版本不匹配。归根结底，这并不重要。Angular CLI 和 `ng update`\
+  \ 会做正确的事情。\n\n### 总结\n\n在本章中，我们探讨了定期更新 Angular 项目的重要性、其带来的好处，以及忽视更新可能存在的潜在陷阱。出于以下原因，定期更新你的\
+  \ Angular 项目至关重要：\n\n*   **安全性**：过时的版本可能存在未解决的安全漏洞，使你的应用程序面临潜在威胁。\n*   **支持**：截至撰写本文时，Angular\
+  \ 12 及更早版本已不再受支持。这意味着如果你的应用程序运行在不受支持的版本上，你在寻求 bug 或问题帮助时可能会遇到困难。\n*   **获取新功能**：每个新版本的\
+  \ Angular 都会带来大量改进、增强和新功能，这些可以使你的开发过程更顺畅，并使你的应用程序更高效、性能更佳。\n*   **性能提升**：较新版本的 Angular\
+  \ 通常包含优化和性能增强，这可以改善应用程序的整体性能和用户体验。\n\n然而，如果你的项目更新严重滞后，可能会存在以下潜在陷阱：\n\n*   **复杂的升级过程**：一次性跨多个主版本升级可能会变得复杂且耗时，通常需要大量测试和调试。\n\
+  *   **已弃用的特性**：旧版本可能依赖于新版中已弃用的特性或 API。当这些被移除时，可能会导致应用程序发生破坏性变更。\n*   **包兼容性问题**：较新的\
+  \ Angular 版本可能与某些包的旧版本存在不兼容问题，这可能导致版本冲突，并使更新过程变得复杂。\n\n通过定期更新你的 Angular 应用程序（理想情况下保持最新，或落后不超过\
+  \ n-2 个版本），你可以减轻这些挑战。Angular 采用迭代更新方式，版本之间的破坏性变更很少，这使得更新成为一项可管理的任务。通过策略性的版本控制和频繁的测试，你可以利用最新的\
+  \ Angular 功能，同时保持项目的安全性和高性能。在导航更新过程时，请记住始终保持仓库清洁、确保 npm 包已安装，并且拥有兼容的 Angular CLI\
+  \ 版本。虽然有解决包冲突的变通方法，例如 `npm install --legacy-peer-deps` 命令，但这些并非长期解决方案，及时解决这些问题至关重要。\n\
+  \n最后，使用与你的 Angular 版本兼容的关联技术的适当版本（就像我对 Ionic 所做的那样），可以确保你的应用程序运行更顺畅。始终建议参考官方文档以了解这些规格的最新情况。保持\
+  \ Angular 项目更新是维护一个安全、高效且高性能应用程序的重要组成部分，这个应用程序能够随着不断变化的 Web 开发生态系统持续发展和演进。虽然你的升级体验可能与我的不同，但我希望这些信息对你有所帮助。祝你一切顺利。\n\
+  \n## 9. 独立组件\n\n独立组件在 Angular 15.2 中作为开发者预览版引入，它标志着在简化开发过程方面迈出了重要一步。它们消除了对 `NgModule`\
+  \ 的需求，简化了开发者体验，使代码更加简洁清晰。这种新方法允许开发者直接在组件中指定依赖关系，而无需通过 `NgModule` 进行导航。\n\n#### SCAM\
+  \ 模式\n\n在独立组件出现之前，许多 Angular 开发者转向了一种被称为 SCAM 的模式。Angular 中的 SCAM 模式代表单一组件 Angular\
+  \ 模块（Single Component Angular Module）。这是一种设计模式，其中每个 Angular 组件都与它自己的 Angular 模块配对。SCAM\
+  \ 模式是为了应对与传统 Angular 模块组织相关的一些复杂性和挑战而出现的。在典型的 Angular 应用程序中，组件、指令和管道通常被分组到共享模块或特性模块中。虽然这种方法有其优点，但它可能导致在理解依赖关系、促进可重用性和优化性能方面面临挑战。SCAM\
+  \ 模式通过提供一种清晰简洁的方式来组织组件及其依赖关系，从而解决了这些挑战。它与现代开发实践以及迈向更模块化和可维护代码的趋势相一致。\n\n### 独立组件简介\n\
+  \nAngular 中的独立组件是一项较新的发展，旨在通过减少对 `NgModule` 的依赖来简化 Angular 应用程序的结构。虽然 SCAM 模式提供了一种将组件与其依赖项封装在一起的方法，但独立组件通过完全消除额外的模块需求，将这一概念推向了更远的层次。另一个使独立组件特别有吸引力的特点是它们能够增量式地采用。现有应用程序可以在没有任何破坏性变更的情况下拥抱这种新风格，从而提供平滑的过渡路径。此外，独立组件与现有的基于\
+  \ `NgModule` 的库和依赖项兼容，允许开发者充分利用现有的 Angular 生态系统。独立组件的引入还带来了路由和懒加载的增强。更新后的路由 API\
+  \ 旨在与独立组件无缝协作，简化常见的懒加载场景，并消除对 `NgModule` 的需求。这不仅使代码更整洁，还提升了应用程序的性能。\n\n\n\n####\
+  \ 移除 `app.module.ts`\n\n### 引导 Angular 应用\n\n使用独立组件后，引导 Angular 应用也变得更加直接。开发者现在无需任何\
+  \ `NgModule`，直接使用独立组件作为根组件即可完成应用引导。这进一步简化了应用结构，减少了样板代码。\n\n库作者也会发现独立组件的优势。他们可以导出独立组件、指令和管道，在构建和分发库时拥有更大的灵活性。这种模式对于创建协同工作的指令集特别有用，例如轮播组件等逻辑单元。\n\
+  \n独立组件还引入了新的依赖注入配置方式。环境注入器和独立注入器这两个概念提供了对依赖管理更精细的控制和灵活性。这种新的配置模式支持更高级的使用场景，并确保独立组件真正实现自包含，防止实现细节\"\
+  泄漏\"到应用的其他部分。\n\n### 将 Angular 应用升级为独立组件模式\n\n如果你希望将基于 `NgModule` 的应用迁移到独立组件模式，Angular\
+  \ CLI 提供了迁移方案来帮你完成大部分工作，我将在此演示具体过程。不过，我们很快会发现它并非万无一失。\n\n我将继续上一章节的应用升级工作，将整个应用迁移到独立组件模式。我会展示具体步骤，但仅展示部分关键代码来帮助说明迁移过程。\n\
+  \n#### 迁移准备\n\n如果你想在自己的应用中跟着操作，请确保项目使用的是 Angular 15.2.0 或更高版本。我上一章刚将项目升级到 16，所以版本要求已满足。请确保项目构建无编译错误，且没有未提交的更改。另外，最好从干净的分支开始，我将在此处执行此操作以保存所有工作。\n\
+  \n```\n❯ git checkout -b standalone-migration\n已切换到新分支 'standalone-migration'\n\
+  ```\n\n#### 运行迁移脚本\n\n我通过运行以下命令启动迁移，该命令提供了一些选项。这是一个多步骤过程，我将展示每个步骤及部分变更内容。我选择了第一个选项，将所有组件、指令和管道转换为独立模式。\n\
+  \n```\n❯ ng generate @angular/core:standalone\n? 选择迁移类型: (使用方向键)\n❯ 将所有组件、指令和管道转换为独立模式\n\
+  移除不必要的 NgModule 类\n使用独立 API 引导应用\n? 项目中需要迁移的路径是？(./)\n锥形示意图。自动迁移步骤已完成！锥形示意图。\n重要！请手动验证应用构建和运行是否符合预期。\n\
+  更多信息请参见 https://angular.io/guide/standalone-migration\n更新 src/app/home/home.page.ts\
+  \ (402 字节)\n更新 src/app/student-info/student-info.page.ts (2390 字节)\n更新 src/app/roster/roster.page.ts\
+  \ (3071 字节)\n更新 src/app/home/home.module.ts (423 字节)\n更新 src/app/student-info/student-info.module.ts\
+  \ (521 字节)\n更新 src/app/roster/roster.module.ts (437 字节)\n更新 src/app/app.component.spec.ts\
+  \ (2218 字节)\n更新 src/app/home/home.page.spec.ts (636 字节)\n更新 src/app/roster/roster.page.spec.ts\
+  \ (650 字节)\n更新 src/app/student-info/student-info.page.spec.ts (686 字节)\n```\n\n\
+  ##### 审查变更\n\n让我们来看看其中一个 Angular 组件，了解迁移脚本做了什么。我将仅展示名单页面组件的语义性变更。\n\n**迁移前：**\n\n\
+  ```\n@Component({\n  selector: 'app-student-info',\n  templateUrl: './student-info.page.html',\n\
+  \  styleUrls: ['./student-info.page.scss'],\n})\n```\n\n**迁移后：**\n\n```\n@Component({\n\
+  \  selector: 'app-student-info',\n  templateUrl: './student-info.page.html',\n \
+  \ styleUrls: ['./student-info.page.scss'],\n  standalone: true,\n  imports: [\n\
+  \    NgIf,\n    IonicModule,\n    FormsModule,\n    AsyncPipe,\n    JsonPipe,\n\
+  \  ],\n})\n```\n\n起初，你可能会疑惑增加*更多*代码怎么会是好事。请记住我们将移除整个 `NgModule`，所以暂时请相信这个过程。\n\n\
+  迁移为组件的元数据添加了 `standalone: true` 属性，将其标记为独立组件。同时还添加了 `imports` 数组，列出了该组件依赖的模块和指令等依赖项。独立组件需要告知\
+  \ Angular 它们计划使用的其他组件和模块。这样做的好处是，通过在此处显式添加这些导入，Angular 的 tree-shaking 能够更智能地移除未使用的组件，从而可能减小打包体积。其中一些原本会在页面的\
+  \ `ngModule` 或 `app.module.ts` 中导入，但这些文件很快都会被删除。\n\n之后，我运行了应用和测试以确保一切正常。我可能过于谨慎，但在进行下一步之前，我还将更改提交到了\
+  \ Git 仓库。\n\n### 第二步：移除不必要的 `NgModule` 类\n\n接下来，我需要移除不必要的 `NgModule` 类。使用独立组件后，我不再需要任何单独的组件模块，也不需要它们的单独路由模块。但是，我需要确保每个页面的路由已迁移到应用路由模块。\n\
+  \n我一向乐观，尝试再次运行迁移脚本，这次选择第二个选项。\n\n```\n❯ ng generate @angular/core:standalone\n?\
+  \ 选择迁移类型:\n将所有组件、指令和管道转换为独立模式\n❯ 移除不必要的 NgModule 类\n使用独立 API 引导应用\n? 项目中需要迁移的路径是？./\n\
+  锥形示意图。自动迁移步骤已完成！锥形示意图。\n重要！请手动验证应用构建和运行是否符合预期。\n更多信息请参见 https://angular.io/guide/standalone-migration\n\
+  无需任何操作。\n```\n\n这出乎我的意料，直到我仔细思考后才明白原因。正如我之前所说，我倾向于在 Angular 应用中使用 SCAM 模式，这个应用也不例外。显然，Angular\
+  \ CLI 的迁移功能不知道如何处理这种模式，这多少有些令人失望。\n\n这意味着我必须手动处理。正如我之前提到的，我需要将每个页面的路由迁移到 `app-routing.module.ts`\
+  \ 中，然后直接删除每个组件的模块。\n\n##### 路由\n\n让我们看看应用路由在迁移前后的变化。\n\n**迁移前：**\n\n```\n{\n  path:\
+  \ 'home',\n  loadChildren: () =>\n    import('./home/home.module').then((m) => m.HomePageModule),\n\
+  },\n{\n  path: 'student-info',\n  loadChildren: () =>\n    import('./student-info/student-info.module').then(\n\
+  \      (m) => m.StudentInfoPageModule\n    ),\n},\n{\n  path: 'roster',\n  loadChildren:\
+  \ () =>\n    import('./roster/roster.module').then((m) => m.RosterPageModule),\n\
+  },\n```\n\n**迁移后：**\n\n```\n{\n  path: 'home',\n  loadComponent: () => import('./home/home.page').then((m)\
+  \ => m.HomePage),\n},\n{\n  path: 'student-info',\n  children: [\n    {\n      path:\
+  \ ':id',\n      loadComponent: () => import('./student-info/student-info.page').then((m)\
+  \ => m.StudentInfoPage),\n    }\n  ]\n},\n{\n  path: 'roster',\n  loadComponent:\
+  \ () => import('./roster/roster.page').then((m) => m.RosterPage),\n},\n```\n\n最初，我使用\
+  \ `loadChildren` 方法来懒加载整个模块。替换为独立组件后，这不再必要，甚至变得不可行。因此，我改用 `loadComponent` 字段，其语法基本相同。通过文件名直接导入组件，这会返回一个\
+  \ Promise。组件加载完成后，你可以在回调中以类型安全的方式获取组件本身。\n\n这是一个细微的改变，但显著提升了代码的可读性，确保未来的开发者能够轻松理解。\n\
+  \n完成这些更改后，我删除了所有现有组件的模块，并重新运行了应用。\n\n\n\n### Ionic 6.x 警告\n\n这是一本关于 `Angular` 的书，而不是\
+  \ `Ionic`。不过，鉴于所讨论的应用使用了 `Ionic` 组件，我确实想指出我需要做的一项额外更改。\n\n`Ionic 6` 通过使用 `environment`\
+  \ 注入器来支持独立组件。如果没有它，使用 `Ionic` 和独立组件的 `Angular` 应用将无法工作。其症状是应用除了白屏外不会渲染任何内容。\n\n\
+  方便的是，修复方法会直接打印在浏览器控制台中。要修复它，你只需添加几行代码。\n\n#### 修改前：`app.component.ts`\n\n```\nconstructor(private\
+  \ platform: Platform, private students: StudentsService) {\nthis.initializeApp();\n\
+  }\n```\n\n#### 修改后：`app.component.ts`\n\n```\nconstructor(public environmentInjector:\
+  \ EnvironmentInjector, private platform: Platform, private students: StudentsService)\
+  \ {\nthis.initializeApp();\n}\n```\n\n我将 `EnvironmentInjector` 对象添加到了应用组件的构造函数中。然后，在应用组件的\
+  \ HTML 文件中，我使用 `Angular` 数据绑定将其插入到 `<ion-router-outlet>` 中。\n\n#### 修改前：`app.component.html`\n\
+  \n```\n\n```\n\n#### 修改后：`app.component.html`\n\n```\n\n```\n\n> **注意**  \n> `Ionic\
+  \ 7` 通过原生支持独立组件完全解决了这个问题。\n\n### 步骤 3：使用独立 API 启动项目\n\n作为最后一步，我使用独立 API 启动了项目。这意味着需要最后一次运行\
+  \ schematics。\n\n```\n❯ npx ng generate @angular/core:standalone\n? Choose the type\
+  \ of migration:\nConvert all components, directives and pipes to standalone\nRemove\
+  \ unnecessary NgModule classes\n❯ Bootstrap the application using standalone APIs\n\
+  ? Which path in your project should be migrated? ./\n锥形示意图。自动化迁移步骤已完成！锥形示意图。\n重要！请手动验证您的应用是否按预期构建和运行。\n\
+  更多信息请参见 https://angular.io/guide/standalone-migration。\nDELETE src/app/app.module.ts\n\
+  UPDATE src/main.ts (995 字节)\nUPDATE src/app/app.component.ts (1159 字节)\nUPDATE src/app/app.component.spec.ts\
+  \ (2198 字节)\n```\n\n让我们回顾一下它做了什么。\n\n#### 修改前：`app.component.ts`\n\n```\n@Component({\n\
+  selector: 'app-root',\ntemplateUrl: 'app.component.html',\nstyleUrls: ['app.component.scss'],\n\
+  })\n```\n\n#### 修改后：`app.component.ts`\n\n```\n@Component({\nselector: 'app-root',\n\
+  templateUrl: 'app.component.html',\nstyleUrls: ['app.component.scss'],\nstandalone:\
+  \ true,\nimports: [\nIonicModule,\nNgFor,\nRouterLinkActive,\nRouterLink,\n],\n\
+  })\n```\n\n在 `app.component.ts` 中，schematics 向 `@Component` 装饰器添加了 `standalone:\
+  \ true` 属性。此外，必要的依赖项，如 `IonicModule`、`NgFor`、`RouterLinkActive` 和 `RouterLink`，被直接移入了组件的\
+  \ `imports` 数组中。然后，schematics 完全删除了 `app.module.ts` 文件。\n\n#### 修改前：`main.ts`\n\n\
+  ```\nplatformBrowserDynamic()\n.bootstrapModule(AppModule)\n.catch((err) => console.log(err));\n\
+  ```\n\n#### 修改后：`main.ts`\n\n```\nbootstrapApplication(AppComponent, {\nproviders:\
+  \ [importProvidersFrom(BrowserModule, IonicModule.forRoot(), AppRoutingModule),\
+  \ { provide: RouteReuseStrategy, useClass: IonicRouteStrategy }],\n}).catch((err)\
+  \ => console.log(err));\n```\n\n在 `main.ts` 中，schematics 没有使用传统的 `bootstrapModule`\
+  \ 方法通过模块启动应用，而是改为调用 `bootstrapApplication` 函数直接启动应用。在启动阶段，所需的提供者和配置被直接导入和集成。\n\n\
+  ### 这样工作吗？\n\n自动升级代码很棒，但要有用，它还必须能正常工作。我用 `npm start` 启动了应用，并快速测试了它的功能。一切正常。\n\n\
+  对迁移结果感到满意后，我提交了代码并推送到了我的 `GitHub` 仓库。\n\n### 总结\n\n在 `Angular` 中迁移到独立组件是一次重大的转变，但通过采用系统的方法，我确保了迁移成功。在每个阶段定期提交更改、运行测试并验证应用功能，使我对整个过程充满信心。我对结果感到满意，并且觉得我的代码库现在更加精简和易于维护，符合现代开发实践。\n\
+  \n## 10. 理解你的服务 API\n\n无论你是创建 API 还是使用 API，都必须理解它的所有含义。如果你是使用者，你有责任理解调用其各种函数会产生什么后果。如果你正在创建\
+  \ API，你同样对你的使用者负有责任。我不会在这里详述所有规则，但会提及我在职业生涯中亲身经历的两个非常严重的问题。\n\n### 使用者：了解你的 API\
+  \ 行为\n\n这个故事发生在几年前。它虽然是个趣闻，但如果代码被部署到我们的生产服务器上，那可能会酿成悲剧。\n\n几年前，我在审查一些使用 `LINQ to\
+  \ Entities` 的 `.NET` 代码。我看到了一行类似下面的代码：\n\n```\nvar reservations = dataManager.Reservations()\n\
+  .ToList()\n.Where(res => res.GuestLastName == lastName);\n```\n\n作者的意图（用英文表述）是这样的：\n\
+  \n*“获取所有客人姓氏与提供的姓氏匹配的预订列表。”*\n\n任何使用过 `LINQ to Entities` 的人可能都能立即发现问题。默认情况下，`LINQ\
+  \ to Entities` 会在数据库上尽可能多地执行查询。然而，`ToList()` 调用（它甚至不是必需的）覆盖了这种行为。它导致查询立即执行，并将结果序列化为一个列表。然后这个列表被返回到方法链中，这时\
+  \ `Where` 子句才被执行。\n\n用英文表述，这个方法链的实际结果是：\n\n*“获取数据库中所有预订的列表。一旦你把所有这些数据返回给我，再过滤这个列表，只保留那些姓氏匹配的记录。”*\n\
+  \n我相信你能想象到，要求一个酒店预订系统返回其所有预订（没有任何约束）会返回大量的记录。你可能会认为这个问题会很快被发现。开发者在本地没有看到任何问题，因为本地开发数据库只包含几十条预订记录。这本身就是一个值得讨论的问题。\n\
+  \n编写上述查询的一种正确方式是：\n\n```\nvar reservations = dataManager.Reservations()\n.Where(res\
+  \ => res.GuestLastName == lastName);\n```\n\n简单地移除 `ToList()` 方法会导致整个查询在数据库上执行。只有匹配的记录被返回给调用者。当然，仍然存在一些需要解决的问题，这些问题不仅需要理解\
+  \ API，还需要理解数据库模式。\n\n例如，返回所有匹配的记录可能没有意义。你可能希望将返回的数量限制在一个合理的大小，并对其余部分进行分页。`GuestLastName`\
+  \ 列可能也没有正确建立索引，这会导致对可能数百万条记录进行全表扫描。\n\n重要的是，作为 API 的使用者，你有责任了解真正发生了什么。不要盲目地调用函数，然后期望最好的结果。你可能不想成为导致公司生产预订系统崩溃的那个人。\n\
+  \n\n\n### 创作者们：请不要让你们的消费者崩溃\n\n这事儿最近就发生在我身上。一个我已经用了好几个月的网络服务，突然开始返回错误，而不是有效的搜索结果。我发现这个问题，是因为我在测试环境中搜索时，总是习惯先搜自己的名字。我输入姓氏和名字首字母，这个操作从我开始使用这个服务起就一直有效。\n\
+  \n在我们数十万人的数据库里，恰好有两个匹配结果，所以我用起来很方便。然而，这周它开始抛出\"验证异常\"了。显然，维护这个网络服务的人认为，如果按姓名搜索，每个字段至少要输入两个字母。我猜这可能是为了限制返回的数据量（见上文），但这并非最佳的处理方式。\n\
+  \n他们还改了另一个搜索功能，要求必须提供邮政编码。同样，这次修改也毫无预警。坦率地说，如果他们需要限制返回的记录数，没问题。但我有一个请求：请提前告知你的 API\
+  \ 使用者！更好的做法是，创建一个带有新验证规则或必填参数的新搜索方法，弃用旧方法，并给使用者留出充足的迁移时间。这可以避免你的 API 消费者应用突然停止工作时，因找不到昨天还能用的代码今天为何突然失效，而导致系统在最后一刻发生故障。\n\
+  \n### 总结\n\n**如果你是 API 的使用者**\n\n*   要了解如何使用 API。\n*   理解所有可能的返回结果，并确保不会对 API 背后的任何服务造成过载压力。\n\
+  \n**如果你是 API 的创建者**\n\n*   要了解你的 API 是如何被使用的。\n*   要构建能够自我保护的 API；不要返回\"过大\"的响应。\n\
+  *   不要随意破坏你的 API 接口。\n\n正如我之前所说，你肯定不想成为那个在周日早上搞垮生产系统的人。\n\n---\n\n## 11. RxJS：用还是不用？\n\
+  \n在几年前的一个项目中，我正在将一个 AngularJS 应用重写为 Angular 10。在一次早期的代码审查中，有人对大量使用 RxJS 提出了一些担忧。我将在本章中尝试解决这些问题。特别值得注意的有以下几点：\n\
+  \n*   RxJS 难以学习/阅读。\n*   RxJS 难以测试。\n\n### 难以学习\n\n诚然，RxJS 的学习曲线比较陡峭。但话虽如此，熟悉它的使用通常只需要一周左右的时间。一旦你理解了基础知识，那些更冷门的操作符大多只是需要去查找的问题。有一个很棒的网站可以让这件事变得更容易，我就是从那里找到了下面用到的\
+  \ `fromEvent` 和 `combineLatest` 操作符（[`https://rxjs.dev/operator-decision-tree`](https://rxjs.dev/operator-decision-tree)）。\n\
+  \n### 难以测试\n\n测试 Angular 本身往往就是一种令人沮丧的练习。关键在于知道该测试什么和不该测试什么，这是本书另一章的主题。\n\n有些人会走极端，试图达到\
+  \ 100% 的代码覆盖率。我发现，超过 80-85% 的覆盖率通常是适得其反的。人们常常会编写脆弱（甚至无用）的测试，来试图达到某个神奇的覆盖率数字。\n\n\
+  假设你从一开始就编写可以测试的代码，那么 RxJS 并不比 Angular 更难测试。但情况并非总是如此，尤其是当你试图一次性用 RxJS 做太多事情时。我的策略是创建那些只做一件我可以用注释解释清楚的事情的可观察对象。例如：\n\
+  \n*   将输入事件转换为搜索词流。\n*   在选择变更时调用网络服务。\n\n这类可观察对象编写和测试起来都相当直接。更重要的是，它们也易于阅读和修改。\n\
+  \n### 代码实现\n\n我们讨论的代码包含一个带有搜索功能的自定义下拉列表。其理念是，你可以绑定一个很长的项目列表，然后要么选择一个，要么按名称搜索一个。该组件会触发一个自定义\
+  \ DOM 事件 `selected-changed`，以表明用户做出了新的选择。\n\n这个下拉列表代表了一个\"商店\"列表。每当选中一个商店，应用就需要发起一个网络请求，来加载与该商店关联的产品。\n\
+  \n尽管它的呈现和行为都像 HTML `<select>` 标签，但它实际上并不包含 `<select>` 元素。幸运的是，这最终被证明是无关紧要的。\n\n\
+  第一个挑战是要弄清楚触发的是什么事件。文档显示我可以使用 `(selected-change)=\"storeChange($event)\"`，所以我把它连接起来，看看事件是什么样的。这似乎正是我所期望的：一个自定义的\
+  \ DOM 事件。\n\n下一步是创建一个我可以订阅的可观察对象。我创建了一个组件变量，通过 Angular 的 `@ViewChild` 装饰器来订阅这个事件。\n\
+  \n```typescript\n@ViewChild('storeList') storeListDropdown: ElementRef;\n```\n\n\
+  这引出了下面这段小代码：\n\n```typescript\nthis.storeChanged$ = fromEvent(this.storeListDropdown.nativeElement,\
+  \ \"selected-changed\").pipe(\n  tap((x) => {\n    console.log(x);\n  })\n);\n```\n\
+  \n现在我可以验证我是否真的能订阅这些自定义事件。一个快速的测试表明，我确实可以。第一个障碍已清除。\n\n### 发起服务调用\n\n接下来，我需要获取新选中的值，并用它来发起一个服务调用。由于各种原因，我不能在这里展示实际的调用，但我认为可以展示足够的内容来阐明我的观点。\n\
+  \n#### 我只关心选择事件\n\n用户有可能什么都不选，在这种情况下我就不想发起服务调用。所以我在可观察对象的管道中添加了一个过滤器，以确保我只处理选择事件。\n\
+  \n```typescript\nthis.storeChanged$ = fromEvent(this.storeListDropdown.nativeElement,\
+  \ \"selected-changed\").pipe(\n  filter((x) => x.detail?.value?.length),\n  tap((x)\
+  \ => {\n    console.log(x.detail.value[0].value);\n  })\n);\n```\n\n这样一来，我就可以确认它只在用户选择某个选项时触发。还有一个用例是，如果用户什么都没选，就清除结果，但这目前并不重要。\n\
+  \n#### 发起网络调用\n\n接下来就是发起网络服务调用。我修改了 `tap` 函数，用来设置一个存储所选内容的组件变量，然后添加了一个 `switchMap`\
+  \ 来调用一个封装了实际 HTTP 调用的 Angular 服务。现在它看起来像这样：\n\n```typescript\nthis.storeChanged$\
+  \ = fromEvent(this.storeListDropdown.nativeElement, \"selected-changed\").pipe(\n\
+  \  filter((x) => x.detail?.value?.length),\n  tap((x) => {\n    this.selectedStore\
+  \ = x.detail.value[0].value;\n  }),\n  switchMap((x) => this.getProducts(this.selectedStore))\n\
+  );\n```\n\n我可以省略 `tap`，将变量赋值和服务调用都放在 `switchMap` 操作符内部。我最终可能会这样做，但目前我喜欢每个步骤在视觉上被分开的方式。\n\
+  \n### 实现搜索过滤器\n\n在这个项目中，一个\"商店\"可能返回零个到成百上千个产品。每个记录都很小，所以目前我们将产品的过滤完全放在客户端进行。为此，UI\
+  \ 提供了一个搜索框。在搜索框中输入任何内容，都应该导致记录被过滤为与输入值匹配的记录。这需要另一个可观察对象，我将完整地展示它。\n\n```typescript\n\
+  this.searchFilterChanged$ = fromEvent(this.searchBox.nativeElement, \"input\").pipe(\n\
+  \  // tslint:disable-next-line: no-magic-numbers\n  debounceTime(300),\n  map((_)\
+  \ => {\n    this.searchFilter = this.searchBox.nativeElement.value;\n    return\
+  \ this.searchFilter;\n  }),\n  distinctUntilChanged(),\n  startWith(\"\")\n);\n\
+  ```\n\n如你所见，我从一个 HTML `input` 事件创建了一个可观察对象。该事件在文本框每次发生变化时都会触发。然后这个数据流被送入另一个 RxJS\
+  \ 管道，以执行以下操作。\n\n\n\n#### 排版后的内容\n\n-   observable 被“防抖”处理，因此任何值的发出都会延迟 300 毫秒。这可以防止用户在输入时事件来得太快。\n\
+  -   `distinctUntilChanged` 运算符确保只发送值的变化。换句话说，如果用户快速连续重复按下空格键和退格键，导致文本框的值没有变化，我的代码将永远不会看到该事件。这种情况不太可能，但有可能。\n\
+  -   在 `map` 内部，我将 `<input>` 元素的值赋给一个名为 `searchFilter` 的组件变量，并返回该值。这成功地将事件转换为一个字符串，稍后我可以将其用作搜索值。\n\
+  -   最后一个运算符是 `startWith('')`，这将在后面变得很重要。它用一个空字符串值初始化 observable 流。\n\n##### 分页器组件\n\
+  \n我的最后一个组件是另一个用于处理分页的自定义组件。正如我所说，Web 服务的结果可能包含数千条记录，所以我希望为用户提供一种简单的方式来翻阅这些结果。与我的其他自定义组件一样，它也会触发一个名为\
+  \ `nav-selected` 的 `CustomEvent`。我再次使用了 `fromEvent`，并以与第一个组件类似的方式设置它。\n\n```typescript\n\
+  this.pagerChanged$ = fromEvent(this.pager.nativeElement, \"nav-selected\").pipe(\n\
+  \  map((x) => x.detail.currentPage),\n  startWith(1)\n);\n```\n\n这是其中最简单的。在其 `pipe`\
+  \ 内部，我将自定义事件中的详情映射为用户选择的页面。同样，我用一个默认值启动流。\n\n#### 整合它们\n\n为什么我要经历这些，而不是简单地使用 Angular\
+  \ 的事件绑定？这就是原因。现在每个事件都是其独立的事件流，它们可以很容易地使用 RxJS 运算符 `combineLatest` 进行组合。该运算符接受一个\
+  \ observable 数组作为输入，并返回一个单一的 observable。顾名思义，当它的任何一个输入 observable 的值发生变化时，这个 observable\
+  \ 就会触发。每当发生这种情况时，订阅者都会获取其每个组成 observable 的最新值。这个运算符的注意事项是，直到其输入数组中的每个 observable\
+  \ 至少触发一次，它才会发出事件。这就是为什么我之前的每个 observable（第一个除外）都使用 `startWith` 来设置一个初始值。商店下拉菜单不需要，因为除非用户选择了一个商店，否则没有理由做任何事情。\n\
+  \n这在实践中是如何运作的？每当用户选择新商店、更改搜索过滤器或在分页器上选择新页面时，我的订阅者都会获取这三个 observable 中每一个的最新值。代码如下：\n\
+  \n```typescript\nthis.filteredProducts$ = combineLatest([\n  this.storeChanged$,\n\
+  \  this.searchFilterChanged$,\n  this.pagerChanged$\n]).pipe(\n  map(([products,\
+  \ search, page]) => this.filterProducts(products, search, page))\n);\n```\n\n在 `map`\
+  \ 运算符内部，你可以看到来自 observable 数组的每个值都被传递到其箭头函数中。我将这些值传递给组件上一个名为 `filterProducts` 的纯函数。此函数处理\
+  \ `products` 数组上的过滤和分页，以返回一个新的产品数组。请记住，`combineLatest` 的返回值（赋值给 `this.filteredProducts$`）本身就是一个\
+  \ observable。这一点对于后续步骤很重要。\n\n#### 模板内部\n\n由于这三个独立的 observable 组合成了一个单一的 observable，因此将其结果绑定到模板几乎是轻而易举的。在我的\
+  \ HTML 模板中，我在一个 HTML `<table>` 标签内有以下标记。\n```html\n<tr *ngFor=\"let product of filteredProducts$\
+  \ | async\">\n  ...\n</tr>\n```\n通过使用 Angular 的 `async` 管道，我永远不需要订阅或取消订阅该 observable。Angular\
+  \ 为我处理了所有这一切。每当三个源 observable 中的任何一个发生变化时，表格都会更新以反映这些变化。\n\n#### 这种方法的好处\n\n我走上使用\
+  \ RxJS 处理用户事件这条路，是因为我想隔离每个事件，并对其消费者隐藏不相关的细节。通过使用 `fromEvent`，我可以调整和修改每个事件，以独立于其他事件获得我正寻找的确切行为。这样一来，使用\
+  \ `combineLatest` 创建的最终 observable 不需要额外的操作。我可以将值传递给一个纯函数，以获取要显示的确切数据，然后使用简单的 `*ngFor`\
+  \ 和 `async` 管道绑定该数据。独立测试每个 observable 流也变得几乎毫不费力。不过，我最喜欢这种方法的地方在于它的可扩展性。当我第一次编写这段代码时，我只有自定义下拉菜单和用于搜索的文本输入框。一切正常运行后，我决定添加自定义分页控件。结果是，我能够包含分页器，设置并测试其自定义事件，然后通过将其添加到输入数组，简单地将其接入\
+  \ `combineLatest` 运算符。接着，我把它作为输入添加到我的 `filterProducts` 函数中。\n\n#### 他人怎么看？\n\n我与一些我认为是专家的人（包括团队内外）核实了我的理念。以下是我收到的一些回复（主要是转述）：\n\
+  \n-   “那段代码太棒了！”\n-   “对我来说，这是在简单性（Angular 的事件绑定）和强大性（RxJS 的 `fromEvent`）之间的权衡。在大多数情况下，我只需要简单的事件绑定。一旦你尝试做一些特殊的事情（防抖、过滤、延迟等），就使用\
+  \ RxJS。”\n-   “Observable 是一颗难以下咽的药丸。如果你明白为什么要使用它（同步/异步感觉相同、数据的纯函数管道、确定性、更容易进行单元测试），那很好。否则，将其隐藏在\
+  \ Model 层中，以便开发者可以在其他地方远离它们。”\n-   “我挣扎了很长时间去理解 RxJS（仍然没有掌握所有东西），但一旦我有了一个用例，使用这个库就是顺理成章的事。”\n\
+  -   “每次我不得不接触 rxjs 代码，对我来说都是一个主要的 PITA（痛点）和 bug 来源。不管我读了多少 rxjs 教程，我都笨到无法理解它。”\n\
+  \n有趣的是，一些人建议学习使用 NgRx 进行状态管理可能比原始的 RxJS 学习曲线更低。我的经验恰恰相反。最后，我建议你为工作选择最佳的工具。如果这意味着为了学习\
+  \ RxJS 而稍微走出你的舒适区，那就这样吧。你之前看到的所有内容，从头到尾大约花了三天时间才搞定，包括我没有展示的单元测试。当我开始时，对我最终使用的这些\
+  \ RxJS 运算符几乎一无所知。\n\n### 总结\n\n在本章中，我们探讨了在 Angular 项目中使用 RxJS 的关键考量。虽然 RxJS 学习曲线陡峭，但通过约一周的集中学习是可以掌握的。我还推荐了一个“决策树”来帮助你浏览其运算符。在\
+  \ Angular 中进行测试可能很复杂，但将 RxJS 加入其中并不一定会使测试变得更复杂。关键在于编写可测试的代码并追求有意义的代码覆盖率，而不是追求 100%\
+  \ 的代码覆盖率。我们通过具体的示例演示了如何有效地使用 RxJS。这包括创建自定义下拉菜单、管理选择、进行 Web 服务调用以及实现搜索过滤器。本章的亮点是使用\
+  \ `combineLatest` 运算符来合并多个 observable，使你的代码更易于维护且更高效。\n\n## 12. Angular 中处理输入属性变化的最佳实践\n\
+  \n\n\n### 属性设置器 vs `ngOnChanges` 的利弊分析\n\n作为 Angular 开发者，我们经常面临的一个挑战是如何处理组件中输入属性的变更。有多种不同的方法可供选择，本章我们将分析使用属性设置器与\
+  \ `ngOnChanges` 生命周期钩子的利弊，并提供一些指导原则，帮助您为项目选择最佳方案。\n\n最近一条关于 Angular 中 `@Input()`\
+  \ 变更的推文引发了大量讨论。这条推文获得了足够的关注和讨论，我认为有必要将这些观点和建议整理汇总到一处。在撰写本文时，我仍未确定个人更偏好哪种方法，不过我会分享在这个具体应用中我实际采用的做法。\n\
+  \n#### 引发讨论的场景\n\n我编写了一个 Angular UI 组件，用于展示一组按钮集合。该组件不关心也不知道按钮的具体内容，它只需确保一次仅有一个按钮被选中，并在选中项发生变化时触发事件。\n\
+  \n为简化说明，以下是该组件的一种可能用法。请将其视为以\"胶囊按钮\"形式实现的\"单选按钮\"，如图 12-1 所示。\n\n![](img/600283_1_En_12_Fig1_HTML.jpg)\n\
+  \n三个单选胶囊按钮。从左至右，标签分别为 morning、afternoon 和 evening。其中 evening 按钮处于高亮状态。\n\n**图 12-1**\
+  \ 单选\"胶囊\"按钮\n\n我想重点指出的是每个按钮上方的标签文字。在开始实现这个组件时，我发现项目中已有一个实现大部分功能的现有组件，但它不支持这些标签文字。图\
+  \ 12-2 展示了没有标签按钮的示例。\n\n![](img/600283_1_En_12_Fig2_HTML.jpg)\n\n五个不带标签文字的按钮，分别标记为\
+  \ 8 AM、9 AM、10 AM、11 AM 和 12 PM。\n\n**图 12-2** 不带标签文字的按钮\n\n当我为组件添加标签支持时，发现需要增加上边距以防止标签与上方内容重叠。但这却破坏了没有标签按钮的间距布局。于是我决定，或许可以引入一个类，在有按钮包含标签时自动添加上边距。\n\
+  \n#### 支持使用 `ngOnChanges` 的理由\n\n起初，我只是在新建的 `ngOnChanges` 函数中直接编写所需代码，每当输入属性变化时就重新计算值。\n\
+  \n```\n// 当 selectableTimes 输入属性变化时，检查是否存在标签，若发现则设置局部变量\nngOnChanges(changes: SimpleChanges)\
+  \ {\n  if (changes.selectableTimes) {\n    this.hasCaptions = this.selectableTimes.some(\n\
+  \      (selectableTime) => selectableTime.caption\n    );\n  }\n}\n```\n\n这段代码能正常工作，但随后我意识到使用设置器可能更合理。于是我立即发布了前面提到的推文，征求他人的意见。\n\
+  \n一位评论者建议使用 `ngOnChanges`，理由是\"在设置器中写业务逻辑很奇怪\"。Igor 强烈主张使用 `ngOnChanges`，甚至通过另一条推文附上了示例代码。他警告说，如果设置器需要读取其他输入属性，就不应使用，这一点我之前从未考虑过。我的用例虽然不涉及此情况，但确实值得铭记。\n\
+  \n观点不断涌现。Josh 表示：*凡是需要更新计算值或基于多个输入做出响应的情况，我都会使用 `ngOnChanges`。例如，构建一个带最小/最大值输入的滑块……在\
+  \ `ngOnChanges` 中将最小/最大值转换为数字，并验证范围。*\n\nRyan 支持在我的用例中使用 `ngOnChanges`，他认为应该\"为输入使用`OnChange`，因为它更直观且更正确。我通常只对表单控件别名等简单场景使用设置器。\"\
+  言下之意，由于我要根据变化计算其他值，将其作为\"变更\"事件的一部分更合理。\n\nRob 的另一个建议是使用 `ngOnChanges` 来更新内部可观察对象，再通过\
+  \ `async` 管道绑定到模板。他虽未提供示例代码，但我猜想应该是通过内部 RxJS `Subject` 触发新值。\n\n#### 处理 Angular\
+  \ 输入属性变更的最佳实践\n\n##### 支持使用设置器的理由\n\n尽管有上述观点，我仍决定尝试使用设置器，看看其代码风格或体验是否更好。使用属性设置器后，我可以在输入值变化时直接执行额外逻辑。坦率地说，这与\
+  \ `ngOnChanges` 代码差异不大，唯一区别是无需通过条件判断来确认哪个属性发生了变化。\n\n```\n@Input()\nset selectableTimes(value:\
+  \ SelectableTime[]) {\n  this._selectableTimes = value;\n  this.hasCaptions = value.some(\n\
+  \    (selectableTime) => selectableTime.caption\n  );\n}\n```\n\n##### 其他人的看法是什么？\n\
+  \n许多人只回复了\"设置器\"三字，未加解释。这没问题，正合我意。部分人补充说设置器看起来更整洁，因为使用 `ngOnChanges` 时必须通过条件判断来精确确定变化内容。\n\
+  \nAshish 更倾向于在此场景使用设置器，主要原因是\"省去了判断变化内容的额外检查……且代码可读性更高，意图更清晰。\"Aissaoui 指出，设置器只针对特定输入变化触发，而\
+  \ `ngOnChanges` 会在所有输入变化时触发。这种模式在偏爱设置器的开发者中颇为一致。\n\n##### 需要考虑多少个输入属性？\n\nBen 指出，选择哪种方法可能取决于组件拥有的输入属性数量。他补充道：\"\
+  设置器的触发顺序可能无法预测……如果需要控制多个输入的执行顺序，或需要同时获取多个输入的值，则应使用 `ngOnChanges`。\"这一警告也得到了其他人的重复。\n\
+  \n##### 使用组件存储\n\nJason 建议完全不使用输入属性，而采用某种组件存储方案。事实上，建议使用组件存储的回复数量可能已超过其他所有建议的总和。对于我简单的用例来说，这显然是过度设计了。\n\
+  \n##### 属性变更通知？\n\n正如 Rob 指出的，这似乎是 Angular 缺失的一项功能。Jay 介绍了[他构建的一个 npm 包](https://www.npmjs.com/package/%2540trellisorg/update)（[`www.npmjs.com/package/@trellisorg/update`](http://www.npmjs.com/package/%2540trellisorg/update)）来填补这一功能空白。他描述道：\"\
+  该包提供了一个装饰器（`@Update`），允许你拦截类中属性的赋值操作，然后调用可注入对象上的某个函数来更新它。\"\n\n这似乎是一个优雅的解决方案。如果我将来需要更广泛地使用这类功能，可能会尝试使用它。\n\
+  \n\n\n### Observable 输入\n\n有人提出，我们可以对输入使用 `Observable`，然后直接在组件内部通过管道进行额外处理，生成的 `Observable`\
+  \ 无需额外操作即可在模板中的任何位置使用。对于包含应用上下文逻辑的组件，我会考虑这种方法，但在此例中，我构建的只不过是一个可复用的组件，因此我不想将这类智能逻辑内建其中。\n\
+  \n### 我的解决方案\n\n我最终决定怎么做？如果回顾我的用例，它足够简单，以至于我可以选择上述任何一种方案。但最终，我决定一个都不选。\n\n我意识到宿主组件在*编译时*就已掌握所有必要信息，因此它最有资格决定何时添加这个额外的\
+  \ CSS 类。\n\n```\n@Input() showCaptions: boolean;\n```\n\n我的最终代码只是为组件添加了一个新的 `@Input`，由组件的使用者设置。这样我就可以移除所有额外的逻辑，交付一个更简洁的组件。\n\
+  \n### 总结\n\n在 Angular 组件中处理输入属性变更时，仔细选择最佳方法非常重要。虽然属性 setter 和 `ngOnChanges` 生命周期钩子各有优缺点，但我们也可能过度思考问题，最终不必要地把解决方案复杂化。\n\
+  \n如果你发现自己难以决定哪种方法最适合你的用例，退一步思考更简单的解决方案是否足够，可能会有所帮助。请记住，关键是选择一种对你和你的团队来说有效、可维护且易于理解的方法。\n\
+  \n"
+- "# 第二部分：测试与调试\n\n## 13. Angular 测试驱动开发\n\n我最近尝试了一些“新”东西。我以真正的 TDD 方式构建了一个 Angular\
+  \ 服务。我先编写测试，在此过程中逐步发现服务接口。过程如下，诚邀你一同体验。\n\n### 背景\n\n我承认，我通常不太喜欢为 Angular 应用编写单元测试。我使用的工具（`Jasmine`\
+  \ 和 `Karma`）感觉像是事后才想到的。它们能正常工作，并且在过去几年中已经有了很大改进，但它们仍然像是为了适配 Angular 而拼接上去的，并非作为生态系统的一部分构建而成。\n\
+  \n然后我开始思考，也许问题出在我自己身上。我讨厌编写测试，可能正是因为我没有真正在 Angular 应用中采用测试驱动开发。过去我在使用 `.NET` 和 `C#`\
+  \ 时，一直采用 TDD。\n\n因此，我决定回归这种哲学，使用严格的 TDD 原则构建一个中等规模的服务。过程如下。\n\n##### 服务\n\n这个服务本身很简单。我希望构建一种机制，用于设置和检索我的应用在进行服务调用时可以使用的两个不同的唯一\
+  \ ID。第一个是“会话 ID”，它将作为 HTTP 头部，在给定会话中针对特定用户的所有网络调用中设置。在应用用户手动刷新屏幕、关闭浏览器或注销并重新登录之前，它不会更改。\n\
+  \n第二个是“关联 ID”。它也会随每次 HTTP 调用发送，但每次请求都会变化。\n\n这些 ID 不仅会在所有 Web 请求中作为自定义 HTTP 头部设置，还会随所有此类请求和响应一起记录。然后，它们可用于将多层服务请求和响应关联回发起它们的用户和高级功能。\n\
+  \n我的服务名称就叫 `Correlation`。我使用以下 Angular CLI 命令创建了它：\n\n```\nnpx ng g service services/correlation/Correlation\n\
+  CREATE src/app/services/correlation/correlation.service.spec.ts (382 字节)\nCREATE\
+  \ src/app/services/correlation/correlation.service.ts (140 字节)\n```\n\n这会在 `./src/app/services/correlation`\
+  \ 文件夹中创建两个文件。我得到了一个近乎空的服务文件和一个包含一个测试的测试（spec）文件。\n\n和往常一样，在命令前加上 `npx` 会使系统使用本地安装的\
+  \ Angular CLI。\n\n##### 生成的测试\n\n我想先回顾一下 Angular CLI 生成的测试代码。我并非打算将其作为测试的全面介绍，但会解释一下基础知识。这些内容足以让你跟上节奏，并修改你自己的测试。\n\
+  \n```\nimport { TestBed } from \"@angular/core/testing\";\nimport { CorrelationService\
+  \ } from \"./correlation.service\";\ndescribe(\"CorrelationService\", () => {\n\
+  \  let service: CorrelationService;\n  beforeEach(() => {\n    TestBed.configureTestingModule({});\n\
+  \    service = TestBed.inject(CorrelationService);\n  });\n  it(\"should be created\"\
+  , () => {\n    expect(service).toBeTruthy();\n  });\n});\n```\n\n第一行 `import` 引入了\
+  \ Angular 的测试类 `TestBed`。这个类包含了大部分基础测试框架功能。\n\n第二行引入了要测试的服务，也称为“被测系统”（SUT）。\n\n\
+  #### 理解 `describe`\n\n在大多数 JavaScript 测试框架中，测试被组织成一个或多个 `describe` 函数。这些函数可以嵌套，稍后你会看到。\n\
+  \n`describe` 函数至少接受两个参数：\n\n- 测试标签。在本例中，是要测试的服务名称。\n- 包含测试本身的函数。这里是一个箭头函数。\n\n这个函数包含一个表示服务的变量，但尚未赋值。\n\
+  \n#### 掌握 `beforeEach`\n\n直接在这个函数内部是另一个函数调用 `beforeEach`，它本身包含另一个箭头函数。这个函数由测试框架在每个单元测试之前调用。\n\
+  \n这里调用了 `TestBed.configureTestingModule({})`，可以看到它传入了一个空对象作为唯一参数。这是配置选项，可以接受普通 Angular\
+  \ 模块所能接受的几乎所有内容。大多数测试使用这个方法来配置 Angular 的依赖注入系统，以注入 SUT 所需的测试替身。我的服务没有依赖项，因此无需配置。\n\
+  \n#### 其他重要函数\n\n未展示的其他函数可以包含设置/清理指令：\n\n- `beforeAll`：在所有测试运行之前调用一次。\n- `afterAll`：在所有测试运行之后调用一次。\n\
+  - `afterEach`：在每个单元测试函数之后调用。\n\n#### 理解 `it`\n\n这个函数定义了一个单独的单元测试。你可以在 `describe`\
+  \ 内部创建任意数量的 `it` 函数。生成的测试附带了一个 `it` 函数。它的签名与 `describe` 相同，接受一个标签和一个定义测试的函数。\n\n\
+  当与其外层的 `describe` 结合时，`it` 函数应这样解读：\n\n```\n[describe 标签] [it 标签]: 通过/失败\n```\n\n\
+  因此，当你阅读生成的这一项测试时，它应如下所示：\n\n```\nCorrelationService 应被创建: 通过\n```\n\n在编写自己的测试时，请考虑这种表述方式。\n\
+  \nAngular 测试远不止这些内容，但我希望在开始之前，确保我已经解释清楚你将在后续内容中看到的内容。\n\n### 理解服务\n\n我需要该服务为我做三件主要的事情：\n\
+  \n- 每次询问时，都返回相同的会话 ID，除非不存在。如果不存在，则需要生成一个新的 ID 并返回。\n- 每次请求时，都提供一个全新的关联 ID。我绝不该得到相同的\
+  \ ID 两次。\n- 提供一种方式，让我强制生成一个新的会话 ID。\n\n这些规则让我得出了以下测试。我使用 `Jasmine` 作为测试框架。我知道如今很多人使用\
+  \ `Jest`，但无论你使用什么，这些概念应该是相同的。\n\n\n\n```typescript\nimport { TestBed } from \"@angular/core/testing\"\
+  ;\nimport { CorrelationService } from \"./correlation.service\";\n\ndescribe(\"\
+  CorrelationService\", () => {\n  let service: CorrelationService;\n\n  beforeEach(()\
+  \ => {\n    TestBed.configureTestingModule({});\n    service = TestBed.inject(CorrelationService);\n\
+  \  });\n\n  it(\"should be created\", () => {\n    expect(service).toBeTruthy();\n\
+  \  });\n\n  describe(\"resetConversationId\", () => {\n    it(\"should return different\
+  \ values on subsequent calls\", () => {\n      const firstId = service.resetConversationId();\n\
+  \      const secondId = service.resetConversationId();\n      expect(firstId).not.toEqual(secondId);\n\
+  \    });\n  });\n\n  describe(\"getConversationId\", () => {\n    it(\"should return\
+  \ identical values on subsequent calls\", () => {\n      service.resetConversationId();\n\
+  \      const firstId = service.getConversationId();\n      const secondId = service.getConversationId();\n\
+  \      expect(firstId).toEqual(secondId);\n    });\n  });\n\n  describe(\"getCorrelationId\"\
+  , () => {\n    it(\"should return different values on subsequent calls\", () =>\
+  \ {\n      const firstId = service.getCorrelationId();\n      const secondId = service.getCorrelationId();\n\
+  \      expect(firstId).not.toEqual(secondId);\n    });\n  });\n});\n```\n\n即使你不熟悉\
+  \ Jasmine 中的 Angular 测试，我认为这些测试也很容易理解。然而，由于服务中的函数尚未实现，这些测试无法运行，甚至无法编译。\n\n### 实现自动生成的服务代码\n\
+  \n幸运的是，VS Code 可以帮我完成繁重的工作。我只需将编辑光标放在其中一个函数名称上，点击黄色的灯泡图标（用于自动修复），然后选择“添加所有缺失成员”，如图\
+  \ 13-1 所示。\n\n![VS Code 的一个片段。用户选择了一个标记为“添加所有缺失成员”的部分以进行自动导入。](img/600283_1_En_13_Fig1_HTML.jpg)\n\
+  \n**图 13-1** VS Code 中的自动导入\n\n它生成的代码并不理想，仍需一些编辑，但至少此时测试可以编译通过了。\n\n```typescript\n\
+  import { Injectable } from \"@angular/core\";\n\n@Injectable({\n  providedIn: \"\
+  root\",\n})\nexport class CorrelationService {\n  resetConversationId() {\n    throw\
+  \ new Error(\"Method not implemented.\");\n  }\n  getConversationId() {\n    throw\
+  \ new Error(\"Method not implemented.\");\n  }\n  getCorrelationId() {\n    throw\
+  \ new Error(\"Method not implemented.\");\n  }\n  constructor() {}\n}\n```\n\n###\
+  \ 让它们运行（并失败）\n\n现在我有了一段可以编译的代码，它的实现方式会导致所有三个测试都因预期的异常而失败。我首先需要做的是移除这些异常。我的类现在看起来像这样：\n\
+  \n```typescript\nexport class CorrelationService {\n  resetConversationId() {}\n\
+  \  getConversationId() {}\n  getCorrelationId() {}\n  constructor() {}\n}\n```\n\
+  \n恐怕其中有一个测试现在会通过，但它本不应该通过。测试代码中的每个函数调用都会计算为 `undefined`。这导致测试“should return identical\
+  \ values on subsequent calls”通过了，因为 `undefined` 等于 `undefined`。我将不得不编辑测试。我有两个选择。我可以再添加三个测试来确保没有函数返回\
+  \ `undefined`，也可以在检查相等性的测试中添加对 `undefined` 的检查。\n\n一些纯粹主义者认为每个测试应该只有一个断言/期望。我则更倾向于实用主义。如果你在测试一个高层次的“事物”，那么在一个测试中包含多个期望是可以接受的。\n\
+  \n新的测试现在看起来像这样，并且按预期失败了。\n\n```typescript\ndescribe(\"getConversationId\", () =>\
+  \ {\n  it(\"should return identical values on subsequent calls\", () => {\n    service.resetConversationId();\n\
+  \    const firstId = service.getConversationId();\n    const secondId = service.getConversationId();\n\
+  \    expect(firstId).toBeDefined(); // 新代码\n    expect(firstId).toEqual(secondId);\n\
+  \  });\n});\n```\n\n请注意，我仅检查第一个结果是否已定义。如果第一次调用有定义而第二次没有，那么第二个期望就会失败。我将由你来决定哪种方法对你的项目更有意义。\n\
+  \n### 让它们通过\n\n根据 TDD 原则，下一步是编写最少的代码来使测试通过。理论上，我不应该再修改测试了。但实际上，我可能还是会修改。这是一个探索的过程，我边写边记录。所以，你也在和我一起学习。\n\
+  \n```typescript\nresetConversationId() {\n  return 'mike';\n}\ngetConversationId()\
+  \ {\n  return 'mike';\n}\ngetCorrelationId() {\n  return 'mike';\n}\n```\n\n从技术上讲，这会让中间的那个测试通过，但无法让其他测试通过。现在该思考这个服务应该如何工作了。\n\
+  \n##### UUID\n\n业务规则要求使用某种半唯一的标识符字符串。我打算使用 GUID 或类似的变体。经过几秒钟（好吧，大约一分钟）的研究，我找到了 [UUID\
+  \ npm 包](https://www.npmjs.com/package/uuid)（原始 URL：[`www.npmjs.com/package/uuid`](http://www.npmjs.com/package/uuid)）。我将用它来生成对话\
+  \ ID 和关联 ID。\n\n一旦将该包安装到我的项目中，`CorrelationService` 现在看起来像这样：\n\n```typescript\n\
+  import { Injectable } from \"@angular/core\";\nimport { v4 as uuidv4 } from \"uuid\"\
+  ;\n\n@Injectable({\n  providedIn: \"root\",\n})\nexport class CorrelationService\
+  \ {\n  resetConversationId() {\n    return uuidv4();\n  }\n  getConversationId()\
+  \ {\n    return uuidv4();\n  }\n  getCorrelationId() {\n    return uuidv4();\n \
+  \ }\n  constructor() {}\n}\n```\n\n现在测试按预期通过或失败。\n\n### 使其正确\n\n这段代码看起来相当不错，几乎完整了。我认为缺少两个东西。\n\
+  \n第一个很明显：对 `getConversationId` 的后续调用需要返回相同的值。这意味着我需要一个地方来存储这个值。还有一个情况是 ID 的初始值。我们该如何处理？\n\
+  \n我将先处理第二个场景，方法是修改 `getConversationId` 使其返回存储的值，同时修改 `resetConversationId` 来设置存储的值。这会导致测试失败，但这正是我们一开始编写测试的原因，对吧？\n\
+  \n修改后的服务看起来像这样：\n\n```typescript\nexport class CorrelationService {\n  conversationId:\
+  \ string;\n\n  resetConversationId() {\n    this.conversationId = uuidv4();\n  \
+  \  return this.conversationId;\n  }\n\n  getConversationId() {\n    return this.conversationId;\n\
+  \  }\n\n  getCorrelationId() {\n    return uuidv4();\n  }\n\n  constructor() {}\n\
+  }\n```\n\n所有测试都通过了，因为我预先在期望相等性的测试中调用了 `resetConversationId`。实际上，这并不是一个好主意。我的动机是好的，但我认为不应该强制用户在调用\
+  \ `getConversationId` 之前先调用 `resetConversationId`。这应该由代码本身决定。\n\n所以，现在我想从测试中移除对\
+  \ `resetConversationId` 的调用，这会导致该测试失败。\n\n为了让那段代码再次通过，我需要修改服务，确保在返回值之前存在一个值。\n\n\
+  ```typescript\ngetConversationId() {\n  return this.conversationId || this.resetConversationId();\n\
+  }\n```\n\n现在我的所有测试都通过了，这个服务完成了它应有的、适度的功能，我的测试覆盖率看起来也不错。\n\n### 最终测试\n\n以下是最终的测试集。\n\
+  \n\n```typescript\nimport { TestBed } from \"@angular/core/testing\";\nimport {\
+  \ CorrelationService } from \"./correlation.service\";\n\nfdescribe(\"CorrelationService\"\
+  , () => {\n  let service: CorrelationService;\n\n  beforeEach(() => {\n    TestBed.configureTestingModule({});\n\
+  \    service = TestBed.inject(CorrelationService);\n  });\n\n  it(\"should be created\"\
+  , () => {\n    expect(service).toBeTruthy();\n  });\n\n  describe(\"resetConversationId\"\
+  , () => {\n    it(\"should return different values on subsequent calls\", () =>\
+  \ {\n      const firstId = service.resetConversationId();\n      const secondId\
+  \ = service.resetConversationId();\n      expect(firstId).not.toEqual(secondId);\n\
+  \    });\n  });\n\n  describe(\"getConversationId\", () => {\n    it(\"should return\
+  \ identical values on subsequent calls\", () => {\n      const firstId = service.getConversationId();\n\
+  \      const secondId = service.getConversationId();\n      expect(firstId).toBeDefined();\n\
+  \      expect(firstId).toEqual(secondId);\n    });\n  });\n\n  describe(\"getCorrelationId\"\
+  , () => {\n    it(\"should return different values on subsequent calls\", () =>\
+  \ {\n      const firstId = service.getCorrelationId();\n      const secondId = service.getCorrelationId();\n\
+  \      expect(firstId).not.toEqual(secondId);\n    });\n  });\n});\n```\n\n### 最终的服务\n\
+  \n这是完整的服务。\n\n```typescript\nimport { Injectable } from \"@angular/core\";\nimport\
+  \ { v4 as uuidv4 } from \"uuid\";\n\n@Injectable({\n  providedIn: \"root\",\n})\n\
+  export class CorrelationService {\n  conversationId: string;\n\n  resetConversationId()\
+  \ {\n    this.conversationId = uuidv4();\n    return this.conversationId;\n  }\n\
+  \n  getConversationId() {\n    return this.conversationId || this.resetConversationId();\n\
+  \  }\n\n  getCorrelationId() {\n    return uuidv4();\n  }\n\n  constructor() {}\n\
+  }\n```\n\n我或许也可以省略这个空构造函数，但潜意识里总有个声音让我不舍得删掉它。\n\n##### 重构服务\n\n写完这段代码后，我突然想到，比起在\
+  \ `getConversationId` 中使用 `||` 操作符，有一种更好的方式来初始化服务。为什么不利用构造函数来完成它的本职工作——构建对象并初始化其内部状态呢？\n\
+  \n#### 重构前\n\n你可能还记得，`getConversationId` 函数大致是这样的：\n\n```typescript\ngetConversationId()\
+  \ {\n  return this.conversationId || this.resetConversationId();\n}\n```\n\n如果 `this.conversationId`\
+  \ 的值没有定义，条件“或”会触发右侧函数的执行。该函数的副作用就是初始化这个值。TypeScript 的条件“短路求值”特性会在 `this.conversationId`\
+  \ 已有值时阻止该函数被调用。这个例子中逻辑足够简单易懂，但你可以想象，在更复杂的类中，情况可能并非如此。\n\n#### 重构后\n\n相反，我会把对 `resetConversationId`\
+  \ 的调用移到构造函数中，从而确保 `this.conversationId` 始终有值。然后，我可以从后一个函数中删除条件判断。\n\n```typescript\n\
+  constructor() {\n  this.resetConversationId();\n}\n\ngetConversationId() {\n  return\
+  \ this.conversationId;\n}\n```\n\n对我来说，这段代码更简洁，也比之前更清晰地表达了意图。任何阅读这段代码的人都会明白，该服务立即预先初始化了自己的状态。测试依然按预期通过。这正是我们首先编写单元测试的原因：确保对实现的修改不会破坏功能。\n\
+  \n### 总结\n\n从头到尾，这个实验花了我两个多小时（下午 2:30 到 4:45）。我另外花了大约 15 分钟进行上述重构并撰写相关说明。测试很容易编写，因为一开始我着手编写时，这个服务还不存在。通过按照我预期的行为来描述测试，服务的\
+  \ API 几乎是自然生成的。我不确定更复杂的服务或 UI 组件是否也能如此轻松地以此方式编写，但总体来说，我对结果很满意。我可能会继续以这种方式开发项目，并且可以真诚地推荐每个人都应该找个时间尝试一下。你最终可能会收获惊喜。\n\
+  \n## 14. 单元测试策略\n\n大家都认同测试驱动开发（TDD）是件好事，对吧？对吧？如果你认同测试很重要，那你可能写了大量测试。你甚至可能有一个代码覆盖率工具来了解代码被测试了多少。到目前为止都很棒。但我的问题来了：你测试的是正确的代码吗？你是在测试你的代码，还是我的？\n\
+  \n### 测试你自己的代码\n\n我最近做了大量代码评审，发现有一个模式反复出现。大量测试是针对不属于被测系统（SUT）的代码进行的。换句话说，单元测试编写者花费了太多时间为他们无法控制的代码编写测试。\n\
+  \n考虑以下场景。你的应用调用后端 Web 服务来获取客户数据。你需要记录每个请求和响应，但同时也需要确保从日志中剥离任何隐私信息。作为第一版代码，你决定创建一个如下的函数：\n\
+  \n```typescript\nfunction getCustomer(customerId) {\n  return httpService.get(\"\
+  /customers/\" + customerId).then(function (response) {\n    if (response.statusCode\
+  \ === 200) {\n      var scrubbed = scrub(response);\n      logger.log(scrubbed);\n\
+  \      return response;\n    } else {\n      logger.error(response);\n    }\n  });\n\
+  }\n```\n\n### 如何测试那个函数？\n\n这个函数存在许多问题，导致它非常难以测试。我总喜欢对愿意听的人说：如果你的代码难以测试，这很可能暗示着设计上存在问题。让我们来看看这个函数为何难以测试。\n\
+  \n- 它依赖 HTTP 服务（`httpService`）。\n- 它依赖 `logger`。\n- 它假设 `response` 对象包含状态码。\n- 它将原始的\
+  \ HTTP 响应传递给 `scrub` 函数。\n- 它返回一个 Promise。\n- 它做的事情实在太多了。\n\n#### 它依赖 HTTP 服务和日志记录器\n\
+  \n要按原样测试这个函数，你至少需要模拟 `httpService` 和 `logger`。有很多方法可以做到，但我认为这样做往好处说是没必要，往坏处说则是适得其反。\n\
+  \n#### 它将原始 HTTP 响应传递给 Scrub 函数\n\n这与上一点相关，也很容易修复。为什么 `scrub` 函数需要了解任何关于 HTTP 响应的信息？考虑将所有\
+  \ HTTP 响应与使用数据的函数隔离开。不要传递原始响应，而是从响应中提取相关数据，并将其传递给 `scrub` 函数。\n\n#### 它假设响应对象包含状态码\n\
+  \n不要让你的函数变得比必要的更聪明。这个小小的函数已经比它应该的样子大得多，要恰当地测试它需要付出超出合理范围的努力。如果我们把函数分解成它的组成部分，测试应用程序逻辑会变得简单得多。\n\
+  \n#### 它返回一个 Promise\n\n这一点其实不算太糟糕。现代 JavaScript 测试框架让测试 Promise 比过去容易得多。然而，将异步和同步函数分开测试会简单得多。\n\
+  \n#### 它做的事情太多\n\n`getCustomer` 函数没有遵循单一职责原则。是的，它从后端服务获取客户。然后它对服务响应中的隐私数据进行脱敏处理，这在当今注重隐私的社会中显然是好事。数据脱敏是一个同步调用，其本身应该很容易测试。然后它将原始的未脱敏响应返回给调用者，我们假设调用者需要这些数据。\n\
+  \n##### 重构时间\n\n让我们将函数重写为其组成部分，并看看如何创建更易于测试的代码。\n```\n\n```javascript\nfunction\
+  \ getCustomer(customerId) {\nreturn httpService.get('/customers/' + customerId)\n\
+  .then(processResponse);\n}\nfunction processResponse(response) {\nif (response.statusCode\
+  \ === 200) {\nreturn handleSuccess(response.data)\n} else {\nreturn handleError(response.err)\n\
+  }\n}\nfunction handleSuccess(data) {\nlogger.log(scrub(data));\nreturn data;\n}\n\
+  function handleError(error) {\nlogger.error(error);\nreturn {};\n}\nfunction scrub(data)\
+  \ {\n// 从数据中移除个人隐私信息 (PII)\n...\nreturn newData;\n}\n```\n\n### 我们做了什么？\n\n首先，`getCustomer`\
+  \ 仍然是此功能模块的入口点。任何调用客户端都无需关心这些更改，因为公共接口没有改变。\n\n你可能会觉得这仍然难以测试，并且你仍然需要模拟 `httpService`\
+  \ 和 `logger` 才能达到 100% 的覆盖率。然而，100% 的测试覆盖率不应该是你的目标。相反，你的目标应该是测试*你*的代码。测试别人的代码会适得其反，不要这样做。\n\
+  \n### 我们需要哪些测试？\n\n我认为没有必要为 `getCustomer` 编写测试。它所做的只是发起一个 HTTP 调用并将结果委托给 `processResponse`。你需要测试\
+  \ HTTP 服务是否工作吗？我看不出有什么必要。把这些精力留给测试你可能收到的错误条件，以确保它们得到妥善处理。\n\n#### `processResponse`\
+  \ 函数\n\n那么，让我们从 `processResponse` 开始。\n\n`processResponse` 仍然假设了四件事：\n\n1.  传递给它的响应对象具有\
+  \ `.statusCode` 属性。\n2.  值为 200 表示成功，其他任何值都表示错误。\n3.  有效的响应对象具有 `.data` 属性。\n4.\
+  \  无效的响应对象具有 `.error` 属性。\n\n如果你只是孤立地测试这个函数，我推荐采用一些策略。理想情况下，我会编写两个测试（毕竟有两条代码路径）。第一个测试会传入一个状态码为\
+  \ 200 的请求对象。另一个会传入状态码不是 200 的对象。然后，我会在测试时用测试监视桩（shim）替换 `handleError` 和 `handleSuccess`\
+  \ 函数，以便在测试中监控它们。这样，我就真正只测试了错误检查逻辑。我不关心这两个函数做了什么：我只关心调用的是否是正确的函数。\n\n### `handleError`\
+  \ 和 `handleSuccess` 函数\n\n这些函数也很容易进行孤立测试。`handleSuccess` 会清理并记录数据。这两个函数同样会被单元测试本身的桩程序（shim）替换，我的测试只需验证它们确实被调用了。然后该函数返回未经修改的数据对象。所以，我的测试会传入一个虚拟对象，之后我可以检查该对象，以确保它原封不动地被返回。同样，测试\
+  \ `handleError` 只需要确保 logger 的 error 函数被调用。在这两个函数的测试中，如果 `logger` 是注入的外部服务，那么它将是测试时创建模拟日志对象的理想候选。模拟具有较小\
+  \ API 足迹（在本例中，`logger` 只暴露了 `log` 和 `error` 函数）的对象也相当容易。我们可以模拟该服务，用监控桩（spy）替换这两个函数，并确保它们在适当的时间被调用。\n\
+  \n##### `scrub` 函数\n\n最终，我们在这段代码中真正关心的业务部分是 `scrub` 函数。为其编写测试变得几乎微不足道。它是一个无副作用的函数，接收一个对象作为输入，并返回一个新对象作为输出。\n\
+  \n### 总结\n\n单元测试代码不一定要困难。如果你花一些时间思考你的测试需要完成什么，你通常可以找到重构代码以使其更易于测试的方法，并提供更有意义的测试。模拟现有服务的能力是一项值得拥有的工具。正如你所看到的，我找到了一个让模拟使测试更简单而非更困难的地方。在开始模拟所有内容之前，先考虑一下你想要测试什么。花一些时间将你的代码与他人编写的现有代码分开。然后只测试你的代码，就可以收工了。你的家人和同事会感谢你，因为你最终可能会变成一个更好相处的人。顺便说一下，你有没有注意到我不再需要测试\
+  \ Promise 了？这是我刻意为之，它让测试变得更加简单。\n\n## 15. 诊断 Angular 随机测试失败\n\n你是否遇到过单元测试间歇性或随机失败的情况？我就遇到过，当时我绞尽脑汁想找出问题所在。在本章中，我将描述我最终如何设法找到有问题的测试并解决该问题。\n\
+  \n### 太长不看版\n\n以下是我在此过程中发现的一些要点：\n\n*   要明白测试是按随机顺序运行的，这通常是理想状态。\n*   关闭随机执行以帮助找到罪魁祸首。\n\
+  *   如果顺序执行没有帮助，尝试各种随机“种子”值，直到测试持续失败。\n*   通过使用 `fdescribe`、`fit`、`xdescribe` 和 `xit`\
+  \ 选择性地开启或关闭测试，来隔离失败的测试或测试套件。\n*   密切关注异步代码和测试替身（test doubles）。\n*   确保你的测试替身类型正确，特别是你的模拟服务。\n\
+  \n### 详细解释\n\n在这个特定项目中，我使用的是 Angular 10，使用 Jasmine 编写单元测试，并使用 Karma 运行它们。我刚开始时的\
+  \ Karma-Jasmine 配置完全是空的，这意味着我使用的是默认配置。不理解这些默认值导致了我的大部分问题。开箱即用时，你的单元测试是按随机顺序运行的。我隐约知道这一点，但当时完全忘记了。如果你从我的故事中只记住一件事，那就是：每当你遇到间歇性或随机测试失败时，几乎可以肯定是一个测试导致了另一个测试失败。问题在于找出是哪个组合导致的。\n\
+  \n#### 首次失败后\n\n一看到第一次失败，我天真地认为这是我最近添加的测试导致的。自然，我删除了它。此时，失败消失了。接下来的半小时我试图重写那个“有问题”的测试，以弄清楚它如何导致了一个不相关测试的失败。新测试与失败测试无关这一事实本应是我的第一个线索，表明是别的问题在作祟。\n\
+  \n#### 开始禁用测试\n\n在我写这篇文章时，我的项目有 153 个单元测试。失败发生在我甚至没有的 `afterAll` 函数中。错误指向了一个特定的组件，但不是特定的测试。我甚至无法确定要跳过哪个测试。相反，我决定通过选择性地禁用其他一些测试和测试套件来开始运行测试的子集。\n\
+  \n#### 禁用随机测试排序\n\n到了这个时候，我有相当把握问题是某个测试导致了另一个测试失败。现在的诀窍是找出是哪一个。灵机一动，我决定在 Jasmine\
+  \ 配置中关闭随机排序。正如我所说，我是用 Karma 测试运行器运行测试的。因此，在 `karma.conf.js` 文件中，我只需在 `client` 部分添加一些特定于\
+  \ Jasmine 的配置。\n\n之前，该部分看起来像这样：\n\n```\nclient: {\nclearContext: false; // 在浏览器中保留\
+  \ Jasmine Spec Runner 输出\n}\n```\n\n要禁用随机测试顺序，我添加了以下内容：\n\n```\nclient: {\nclearContext:\
+  \ false, // 在浏览器中保留 Jasmine Spec Runner 输出\njasmine: {\nrandom: false\n}\n}\n```\n\
+  \n\n### 使用随机测试顺序调试间歇性测试失败\n\n这可以确保我的测试“按顺序”运行，从找到的第一个 `spec.ts` 文件开始，然后在该文件中从上到下运行测试。我当时意识到这样做可能不会揭示任何新问题。结果我是对的。所有测试都通过了。好消息是，测试运行现在变得可重复了。每次测试运行都能通过。这解决了我的问题吗？没有，但至少我感觉自己有了进展。\n\
+  \n#### 你可以指定随机种子！\n\n我接下来做的就是把随机排序重新打开，但这次提供我自己的随机种子。如果你不熟悉种子，它就是一个用于初始化随机数生成器的数字。这种方法的好处在于，使用相同的值来播种随机数生成器，会在后续运行中提供完全相同的随机值序列。因此，一旦我找到了一个能复现测试失败的种子，我就可以在调查过程中持续使用这个种子。\n\
+  \n我一开始使用了种子 `1234`。因为我不知道哪个值会导致问题，所以用哪个值其实都无所谓。第一次使用这个值运行时，所有测试都通过了，所以没什么帮助。我不断更改种子值，直到我的测试失败为止。幸运的是，我只尝试了几次就成功了。最终我采用了这样的配置：\n\
+  \n```\nclient: {\n  clearContext: false, // 在浏览器中保留 Jasmine 测试输出可见\n  jasmine: {\n\
+  \    random: true,\n    seed: '12345'\n  }\n}\n```\n\n#### 开始隔离测试\n\n现在我已经能够可靠地复现问题，是时候开始将失败的测试与正常的测试隔离开来了。\n\
+  \n第一次尝试时，我将 `describe` 改为 `fdescribe`，只运行了该测试套件中那个失败的测试。这个区块只有一个 `it` 块，所以该套件中我只运行了一个测试。意料之中，测试通过了。当与测试套件中的其他测试隔离运行时，它运行得很好。\n\
+  \n作为一次直觉检查，我禁用了项目中所有其他测试，不出所料，剩下的测试通过了。\n\n接下来，我开始一次只启用一个测试。我考虑过启用一半，然后启用另一半。不过，这个特定的套件只有十个测试，所以我简单地从顶部开始，逐个启用它们。真不巧，我启用的第一个测试就导致了那个有问题的测试失败。\n\
+  \n现在真正的调查开始了。第一个测试运行的什么代码导致了第二个测试失败？\n\n#### 仔细检查异步代码\n\n当我更仔细地查看失败的测试时，我注意到它正在测试一个失败场景。测试通过实际上意味着我的组件内部发生了错误。这个测试使用了\
+  \ `async/await` 模式来等待它必须进行的异步服务调用。\n\n我之前遇到过这个问题，几乎可以肯定地知道是什么原因造成的。我的许多组件中发起异步服务调用的函数没有向调用者返回\
+  \ promise。考虑一下这段代码（并非我的实际代码）：\n\n```\n// 组件函数\ngetSomeData() {\n  // 服务函数\n  return\
+  \ this.service.getData()\n    .then( data => { ... })\n    .catch( error => { ...\
+  \ })\n}\n```\n\n在这段代码中，`service.getData()` 返回的 promise 被组件的 `getSomeData()` 函数返回给了它的调用者。如果你忘记这样做，测试代码就没有什么可以\
+  \ `await` 的了。我的组件有很多这样的函数，我一直都在仔细地逐一检查它们，确保它们都返回了服务调用的 promise。我立即检查了那个被失败测试调用的特定函数。令我惊讶的是，它没有问题。\n\
+  \n然而，这让我有了另一个发现。测试本身是有问题的。它看起来像这样：\n\n```\nit(\"如果抛出错误，应设置错误信息\", async () => {\n\
+  \  // 这里的 service 是测试替身，是真实服务的 mock\n  service.getData.rejects({ message: \"test-error\"\
+  \ });\n  fixture.detectChanges();\n  await component.getSomeData();\n  expect(component.error).toBeTruthy();\n\
+  });\n```\n\n测试代码使用了 `async/await`，但没有使用 `try/catch`！我决定重写这个测试，不使用 `async/await`，而是改用\
+  \ `catch`。修改后的测试看起来像这样：\n\n```\nit(\"如果抛出错误，应设置错误信息\", () => {\n  // 这里的 service\
+  \ 是测试替身，是真实服务的 mock\n  service.getData.rejects({ message: \"test-error\" });\n \
+  \ fixture.detectChanges();\n  component.getSomeData().catch((err) => {\n    expect(component.error).toBeTruthy();\n\
+  \  });\n});\n```\n\n最后，我非常肯定自己找到了问题所在。我急切地启用了所有单元测试，并使用之前一直在用的同一个种子重新运行了测试。有问题的测试再次失败，错误完全相同！\n\
+  \n#### 新的测试套件\n\n此时，我决定从头开始。我禁用了该组件测试套件中的所有测试。然后我使用 Angular CLI 创建了一个全新的组件，并附带了它的单元测试样板代码。\n\
+  \n完成之后，我费尽心思地将测试从旧的测试套件逐个复制到新的套件中。我一开始很简单，只复制了足以初始化组件的代码。由于缺少服务替身，那个测试失败了。接着，我把那些测试替身（主要是服务\
+  \ mock）复制到了新的套件中。\n\n有了测试替身之后，我创建组件的测试通过了。完成了一个，还剩九个。下一个要处理的测试就是那个失败测试。在该套件中，只有另一个测试做了这件事。它改变了我其中一个\
+  \ mock 服务的行为。这会不会是我一直遗漏的关键点呢？\n\n#### 怀疑你的测试替身\n\n我删除了测试替身，并逐个重新输入。在操作过程中，我注意到有两个\
+  \ mock 服务是直接在测试套件中作为对象字面量创建的。这很奇怪，因为我还在另一个文件中将 mock 服务定义为类。我决定尝试改用那个类。\n\n代码原来看起来像这样：\n\
+  \n```\nconst service = {\n  getData: () => Promise.resolve({data});\n}\nproviders:\
+  \ [\n  { provide: DataService, useValue: service }\n]\n```\n\n我将 `getData` 调用移到了我的\
+  \ Mock 服务中，并将 provider 改为这样：\n\n```\nlet service: DataService; // 注意，现在这是强类型的\n\
+  providers: [{ provide: DataService, useClass: DataService }];\n```\n\n我保留了变量声明，以便可以在错误路径中重新定义其行为。但现在我遇到了一个编译器错误。我在失败测试中的这一行代码不再有效。\n\
+  \n```\nservice.getData.rejects({ message: \"test-error\" });\n```\n\n这是因为 service\
+  \ 现在已被强类型化为 `DataService`，而 `getData` 返回的是一个 promise。它没有名为 `rejects` 的函数。解决方案是完全替换\
+  \ `getData` 函数，但只针对这个测试。\n\n回想一下，我说过这个测试位于自己的 `describe` 块中，所以我为它添加了一个 `beforeEach`，在其中我可以替换\
+  \ `getData` 函数的行为，使其拒绝 promise 而不是解决它。现在我的测试看起来像这样：\n\n```\ndescribe(\"getSomeData\
+  \ (错误路径)\", () => {\n  // 在测试本身之外，重新定义 service.getData\n  beforeEach(() => {\n \
+  \   service.getData = sinon.stub().rejects({ message: \"test-error\" });\n  });\n\
+  \n  it(\"如果抛出错误，应设置错误信息\", () => {\n    // 这里的 service 是测试替身，是真实服务的 mock\n    fixture.detectChanges();\n\
+  \    component.getSomeData().catch((err) => {\n      expect(component.error).toBeTruthy();\n\
+  \    });\n  });\n});\n```\n\n这里我使用了 `sinon` 来创建桩函数，但你可以使用 Jasmine 自身的函数采用类似的策略。整个测试套件上的\
+  \ `beforeEach` 会在每个测试之前创建一个全新的 mock 服务实例。然后，在这个测试中，它的 `getData` 函数被替换为一个返回拒绝 promise\
+  \ 的新函数。\n\n我对目前的进展感觉良好。我启用了所有测试并重新运行。全部通过。最后，我从 Jasmine 配置中移除了种子值，让测试以随机顺序运行。从那时起，测试就一直通过。\n\
+  \n\n\n### 总结\n\n我始终注意不展示任何导致我遇到问题的实际测试代码，而只展示足以阐明观点的代码片段。我的目标是讨论如何隔离测试中的问题，而非讨论测试策略。就此而言，我希望我做到了。\n\
+  \n# 第三部分：命令行\n\n## 16. 命令行：那些符号究竟代表什么？\n\n*你了解命令行中那些奇怪符号的用法吗？*\n\n尽管你可能大部分时间都待在集成开发环境中，但理解如何使用命令行依然至关重要。\n\
+  \n最近，我看到一条推文建议：如果在两个 shell 命令之间放置单个与号（`&`），这两个命令就会并行运行。虽然部分正确，但这条推文并没有全面解释整个场景。因此，我想重新审视基础，解释这些符号以及其他符号在\
+  \ Linux、macOS 甚至 Windows（Bash）终端中究竟有什么作用。\n\n这就是我提到的推文：\n\n> *你知道吗？双与号 `&&` 会按顺序依次运行多个脚本，而单个\
+  \ `&` 会让它们并行运行？*\n>\n> ——丹·维加（@therealdanvega），2019 年 4 月 11 日\n\n**注意：** 以下示例均在运行\
+  \ bash shell 的 macOS 终端上测试并通过。它们应该能在 Linux 中的任何其他常见 shell 上工作，甚至可以在 Windows 的 GitBash\
+  \ 中工作。当然，具体情况可能会有所不同。\n\n### `&&`\n\n大多数开发者对这个示例都很熟悉，尤其是在处理构建脚本时。例如：\n\n```\nnpm\
+  \ test && npm run build\n```\n\n通常的理解是，这个命令会先运行 `npm test`，然后运行 `npm run build`。但这并不完全准确。更准确的说法是，它运行\
+  \ `npm test`，并且**只有当 `npm test` 成功执行（退出码为 0）时**，才会运行 `npm run build`。如果第一个命令失败（退出码不为\
+  \ 0），那么第二个命令根本不会运行。这通常是我们想要的行为。例如，在此示例中，如果测试失败，就没有理由运行构建。\n\n要验证这一点，请在终端中尝试以下命令：\n\
+  \n```\nls this-folder-does-not-exist-anywhere && echo \"I will not execute\"\n```\n\
+  \n你会看到一条错误消息，并且不会出现回显的字符串。你可以使用 `&&` 链接任意多个命令，只需记住，第一个失败的命令会中断后续命令的执行。\n\n### `||`\n\
+  \n如果你希望命令序列无论是否出错都继续执行怎么办？你可能会尝试使用\"或\"（`||`）操作符，但它的工作方式可能和你想的不一样。`&&` 操作符在第一次失败后终止，而\
+  \ `||` 操作符则在第一次成功后终止。也就是说，**只有第一个命令失败时**，第二个命令才会运行！\n\n这里有一个演示：\n\n```\necho \"\
+  I worked\" || echo \"Which means I will not execute\"\n```\n\n这种结构经常被用作创建文件或文件夹之前的简单测试机制。看看这个例子：\n\
+  \n```\n[ -d ~/i-do-not-exist ] || mkdir ~/i-do-not-exist\n```\n\n第一个命令测试某个目录是否存在。因此，整个命令的意思是：“创建这个目录，但仅当它尚不存在时。”这种方法避免了向终端写入错误，而使用\
+  \ `ls ~/i-do-not-exist` 则会看到错误。\n\n### 我的主文件夹 `~`\n\n如果你不熟悉上一个例子中的波浪号（`~`）符号，它是一个方便的快捷方式，代表你的主目录。下面演示如何使用\
+  \ `echo` 命令将其展开：\n\n```\necho ~\n```\n\n输出：\n\n```\n/Users/michael\n```\n\n### 后台运行\
+  \ `&`\n\n让我们回到那条认为单个 `&` 能让命令并行运行的推文。虽然没错，但并没有讲述全部情况。通常，当你希望一个长时间运行的 shell 脚本在后台执行时，会使用\
+  \ `&` 操作符。当然，你可以打开另一个终端会话，但这会占用更多资源。\n\n下面是一个长时间运行的命令示例，它会在我的主目录中搜索所有 PDF 文件，并将每个文件的路径写入一个名为\
+  \ `my-pdf-files.txt` 的文本文件：\n\n```\nfind ~ -name *.pdf > ~/my-pdf-files.txt\n```\n\
+  \n在我的 i7 MacBook Pro 上，这个命令执行需要超过 2.5 分钟。在该命令的末尾加上 `&` 操作符，它会作为后台作业运行，让你可以继续处理其他任务。\n\
+  \n```\nfind ~ -name *.pdf > ~/my-pdf-files.txt &\n```\n\n执行后，你会立即看到类似这样的响应：\n\n\
+  ```\n[1] 35715\n```\n\n此输出表明我的后台作业是作业 #1，其进程 ID 是 35715。你可以使用 `jobs` 命令检查其状态。\n\n\
+  ```\njobs\n```\n\n输出：\n\n```\n[1]+ Running find ~ -name *.pdf > ~/my-pdf-files.txt\
+  \ &\n```\n\n你可以使用 `fg 1` 命令将其置于前台，这会阻塞你的终端。一旦处于前台，你可以通过键入 `Ctrl+Z` 暂停作业，然后键入 `bg`\
+  \ 将其送回后台。要终止该进程，请使用 `kill 35715` 命令（即初始命令输出中的进程 ID）。\n\n这对两个命令如何起作用？如果两个命令彼此相关，可能效果不佳。但是，如果我想运行两个相似的\
+  \ `find` 命令，一个查找 PDF，另一个查找 MP3 文件，它们可以并行运行，因为哪个先完成都无关紧要。\n\n```\nfind ~ -name *.pdf\
+  \ > ~/my-pdf-files.txt & find ~ -name *.mp3 > ~/my-mp3-files.txt &\n```\n\n输出：\n\
+  \n```\n[1] 36782\n[2] 36783\n```\n\n此命令创建了两个后台作业，由提供的两个作业编号和进程 ID 指示。当它们完成时，你的终端会显示如下信息：\n\
+  \n```\n[1]- Exit 1 find ~ -name *.pdf > ~/my-pdf-files.txt\n[2]+ Exit 1 find ~ -name\
+  \ *.mp3 > ~/my-mp3-files.txt\n```\n\n### 重定向输出 `>`\n\n如果你一直跟着这些示例操作，可能已经看到了一些错误消息。即使这些命令在后台运行，它们的输出仍然会显示在终端上。这很容易解决，只需使用“大于号”或“右尖括号”符号（`>`）重定向其输出。实际上，我在前面的两个例子中已经使用了它。\n\
+  \n使用单个 `>` 符号告诉 shell 将标准控制台输出（`stdout`）重定向到指定的文件。因此，之前的 `find` 命令会将其标准输出发送到该文件。如果文件不存在，它会被创建。如果文件已存在，它会被覆盖。\n\
+  \n如果你希望命令追加到文件而不是从头创建文件，可以使用两个 `>>` 符号。\n\n这些都无法阻止错误信息显示在控制台上，因为那是不同的输出流（称为 `stderr`）。你有几种替代方案。你可以通过指定另一个重定向将错误发送到不同的文件，如下所示：\n\
+  \n```\nfind ~ -name *.pdf > ~/my-pdf-files.txt 2>~/errors.txt\n```\n\n这里的 `2>` 明确表示正在重定向\
+  \ `stderr`。你可能已经猜到，`1>` 表示 `stdout`，但默认的重定向目标就是 `stdout`，因此 `1` 可以省略。\n\n更复杂的是，你可以通过使用\
+  \ `&1` 作为目标，将 `stderr` 重定向到与 `stdout` 相同的位置，如下所示：\n\n```\nfind ~ -name *.pdf > ~/my-pdf-files.txt\
+  \ 2>&1\n```\n\n`&1` 是 `&` 的另一个示例，在这里它表示完全不同的含义，是“`stdout` 被发送到哪里”的快捷方式。\n\n我通常不常需要将\
+  \ `stdout` 和 `stderr` 放入同一个文件，尤其是在之前的示例中，我正在将特定类型的文件收集到一个包含这些文件的文件中。在这些情况下，我更倾向于直接丢弃这些错误。\n\
+  \n在 macOS 或 Linux shell 中，我选择将 `stderr` 重定向到 `/dev/null`，这是一个特殊的文件，会忽略所有写入的内容。在\
+  \ Windows 上，据我所知，有一个名为 `nul` 的特殊文件可以实现同样的功能。\n\n所以我的完整命令看起来像这样：\n\n```\nfind ~ -name\
+  \ *.pdf > ~/my-pdf-files.txt 2>/dev/null\n```\n\n##### 重定向输入 `<`\n\n我看到这个用得较少，因为大多数命令接受输入文件的名称作为参数。在过去，许多（如果不是大多数）命令都操作标准输入（`stdin`），默认情况下是键盘，并将其输出发送到\
+  \ `stdout`。\n\n\n\n假设我想知道之前从那些 PDF 文件里找到了多少个。我可以打开我最喜欢的文本编辑器检查文件，但有一个更简单的方法。我可以在终端中输入这个命令。\n\
+  \n```\nwc -l < ~/my-pdf-files.txt\n```\n\n结果：\n\n```\n3308\n```\n\n是的，我之前都不知道有这么多。`wc`是“字数统计”（word\
+  \ count）命令，`-l`开关告诉它我只关心行数。默认情况下，`wc`从`stdin`获取输入，你可以通过单独输入该命令、输入任何你想要的文本，然后输入`Ctrl+D`结束输入来看到这一点。\n\
+  \n```\nwc -l\n```\n\n输入：\n\n```\nMike\nwas\nhere\nCtrl+D\n```\n\n结果：\n\n```\n3\n\
+  ```\n\n请注意，`Ctrl+D`本身不算一行。它也需要单独占用一行。如果你在一行的末尾输入它，它将成为该行的一部分。这种策略适用于任何从`stdin`接受输入的命令，而终端中的大多数命令都支持。\n\
+  \n我最常看到的一个命令是`more`，它用于分页显示文件输出。\n\n```\nmore < ~/my-pdf-files.txt\n```\n\n再说一次，现在很少看到这样用了；大多数这类命令都接受要操作的文件作为参数。下面这个版本的命令要常见得多。\n\
+  \n```\nmore ~/my-pdf-files.txt\n```\n\nI/O 管道 `|`\n那么单独的`|`运算符呢？这是一个 I/O 管道。它将第一个命令的输出用作第二个命令的输入。可以把它看作是`>`和`<`的组合。\n\
+  \n如果我想对那些 PDF 文件进行排序呢？我之后可以使用`sort`命令。然而，我也可以将`|`管道作为`find`命令的一部分，忽略错误，对输出进行排序，最终将信息存入一个新文件，并将整个操作作为后台作业执行。\n\
+  \n```\nfind ~ -name *.pdf 2>/dev/null | sort > ~/my-pdf-files.txt &\n```\n\n展开 `$`\n\
+  每个系统都有环境变量。这些是运行系统特有的设置。在我的 Mac 上，有超过 100 个环境变量。如果你需要在 shell 脚本或其他命令中使用它们，了解它们会很方便，即使它们有相应的命令。\n\
+  \n例如，我之前提到了`~`。你也可以用`$HOME`环境变量来引用它。在我的系统上，还有像`$HOSTNAME`、`$USER`这样的变量。\n\n这些命令的输出经常在其他命令中使用。\n\
+  \n```\necho My home directory is \\~\necho My home directory is \\$HOME\n```\n\n\
+  一个非常常见的用法是查看系统中哪些文件夹会被搜索以查找可执行文件。这允许你输入`java-version`，而不是它的绝对路径，后者会更长也更不方便输入。\n\n\
+  ```\necho \\$PATH\n```\n\n在双引号 `\"` 内展开\n前面的`echo`命令很特殊。它可以处理多个参数。大多数命令更希望你用引号将这样的字符串括起来，以便将其视为单个参数。在这种情况下，了解单引号（`'`）和双引号（`\"\
+  `）之间的区别非常重要。\n\n当你使用双引号时，环境变量会被展开。\n\n```\necho \\\"Hi, \\$USER! Have you cleaned\
+  \ up your \\$HOME folder today?\\\"\n```\n\n输出：\n\n```\nHi, michael! Have you cleaned\
+  \ up your /Users/michael folder today?\n```\n\n在这个命令中，`$USER`和`$HOME`变量都被展开了。整个字符串作为一个参数传递给了`echo`命令。\n\
+  \n在单引号 `'` 内不展开\n\n如果你不希望环境变量被展开，你可以改用单引号（`'`）。\n\n```\necho \\'Hi, \\$USER! Have\
+  \ you cleaned up your \\$HOME folder today?\\'\n```\n\n输出：\n\n```\nHi, \\$USER!\
+  \ Have you cleaned up your \\$HOME folder today?\n```\n\n使用命令输出 `` ` ``\n如果你想要执行一个命令并将其输出包含在另一个命令中，该怎么办？为此，你可以用反引号（``\
+  \ ` ``）将命令括起来。这与输出管道不同，因为它不一定会将一个命令的输出重定向为另一个命令的输入。可以思考这个过于简单的例子。\n\n```\necho \\\
+  \"You have \\`wc -l \\< \\~/my-pdf-files.txt\\` PDF files.\\\"\n```\n\n输出：\n\n```\n\
+  You have 3308 PDF files.\n```\n\n`wc`命令被执行，它的输出被放入该位置的字符串中，然后整个字符串被传递给`echo`命令。\n\
+  \n我经常使用这种模式的另一个场景是尝试查找可执行文件的实际位置。在我的 Mac 上，大多数可执行文件都被符号链接到了`/usr/bin`文件夹中。所以，下面这个命令并不能提供我需要的信息。\n\
+  \n```\nwhich java\n```\n\n输出：\n\n```\njava is /usr/bin/java\n```\n\n为了知道它真正的位置，我将对`which\
+  \ java`命令的输出使用`ls -l`命令，如下所示。\n\n```\nls -l \\`which -p java\\`\n```\n\n`-p`开关将输出缩短为仅路径，不包含“java\
+  \ is”这条消息。在我的系统上，这会展开成为我真正想运行的命令。\n\n```\nls -l /usr/bin/java\n```\n\n输出：\n\n```\n\
+  lrwxr-xr-x 1 root wheel 74B Sep 11 2018 /usr/bin/java -> /System/Library/Frameworks/JavaVM.framework/Versions/Current/Commands/java\n\
+  ```\n\n历史记录 `!`！\n\n我想提到的最后一个符号是感叹号（`!`）。这个符号允许你执行命令历史中的任何命令。要查看这些命令的列表，请输入以下命令。\n\
+  \n```\nhistory\n```\n\n输出：\n\n```\n657 which -p java\n658 ls -l \\`which -p java\\\
+  `\n659 history\n```\n\n你会看到一个可能很长的命令列表，最近的命令在列表末尾。要执行其中任何一个命令，只需输入感叹号后跟命令旁边的命令编号。\n\
+  \n```\n!657\n```\n\n输出：\n\n```\nwhich -p java\n/usr/bin/java\n```\n\n你可以使用`grep`工具来搜索历史记录。例如，以下是我在编写本章时运行的所有`find`命令，并通过`uniq`工具进行管道处理，只获取唯一的命令。\n\
+  \n```\nhistory | grep find | uniq\n```\n\n输出：\n\n```\n585 find ~ -name *.pdf > ~/my-pdf-files.txt\n\
+  586 find ~ -name *.pdf > ~/my-pdf-files.txt &\n589 find ~ -name *.pdf > ~/my-pdf-files.txt\
+  \ & find ~ -name *.mp3 > ~/my-mp3-files.txt &\n605 find ~ -name *.pdf 2>/dev/null\
+  \ | sort > ~/my-pdf-files.txt\n606 find ~/Downloads/ -name *.pdf 2>/dev/null | sort\
+  \ > ~/my-pdf-files.txt\n608 find ~/Downloads/ -name *.pdf 2>/dev/null | sort > ~/my-pdf-files.txt\
+  \ &\n663 history | grep find | uniq\n```\n\n`Ctrl+R` 搜索历史记录\n作为额外补充，在某些 shell 中，你还可以使用键盘快捷键`Ctrl+R`来交互式地搜索历史记录。要查看其效果，请按`Ctrl+R`，然后输入命令的文本，例如`find`。最近的匹配项将会出现。继续按`Ctrl+R`可以向后遍历历史记录。在任何时候，你都可以按空格键或右箭头或左箭头键停止。然后你可以自由地编辑该命令，按回车键执行它。按`Ctrl+C`退出历史记录，不执行任何操作。\n\
+  \n总结\n尽管这些内容专门针对基于*nix 的操作系统，但其中许多在 Windows 的 GitBash 或类似环境中也能工作。\n我只是浅尝辄止地介绍了许多终端\
+  \ shell 中可用的特殊符号。\n\n第四部分 源代码控制\n\n17. 源代码控制：寻找更好的代码审查\n\n如何设置 GitHub 以优化团队的开发流程\n\
+  源代码控制在现代软件开发中至关重要。作为开发者，你需要对能够从意外删除代码中恢复充满信心。创建易于撤销的“假设”实验应该是容易的。此外，开发者很少单独工作。一个好的源代码控制系统使得与他人协作以及将他们的更改合并到你的代码中（反之亦然）变得十分方便。\n\
+  \n关于在软件项目中处理代码审查和拉取请求的最佳方式，存在很多观点。有些团队和公司非常严格，需要多个级别的审查者，并且只有少数人有权执行合并。其他团队则处于另一个极端，允许任何人随时合并他们的分支，无需任何监督。在本章中，我将提出一个介于两者之间的方案。\n\
+  \n\n\n# 问题\n\n在我参与的一个项目中，开发人员很少，只有一位授权的代码审查者（`ACR`）。`ACR` 是唯一对受保护分支（本例中为 `develop`\
+  \ 分支）拥有写入权限的人。因此，他是唯一能够批准功能分支并合并到 `develop` 分支的人。有趣的是，虽然 `ACR` 是团队的一员，但项目并没有分配给他任何开发职责。他还要负责其他项目，所以他的时间自然主要花在了那些项目上。功能开发流程中，会创建功能分支并推送到远程仓库，随后发起拉取请求。这时，拉取请求就会堆积起来，等待数天甚至数周才能得到审查。这个特定项目上没有足够的开发人员来招募其他人协助开发或代码审查，这种情况很快就变得令人沮丧。我决定研究一个更高效的流程。\n\
+  \n# 目标与约束\n\n我的目标是减少拉取请求从创建、审查到合并到主开发分支所需的时间。我面临的一些约束是代码托管在内部 GitHub 实例的私有仓库中。这限制了潜在的审查者数量。\n\
+  \n##### 建议\n\n如果你只想看我的建议，可以读完本节就停下。本章的其余部分将是我提出此建议所依据的论据和推理。\n\n### 开发工作流程\n\n以下是我对任何给定功能设想的示例代码流程：\n\
+  \n*   开发人员 Pat 被分配了一个新功能。\n*   Pat 从“main”分支（或你仓库中的任意名称）的最新提交处创建一个新分支（`FB`）。注意：Pat\
+  \ 不会复刻仓库，但拥有对仓库的写入权限。\n*   Pat 在 `FB` 分支上实现该功能，必要时可多次提交。\n*   完成后，Pat 将 `FB` 分支推送到远程仓库并打开一个拉取请求。\n\
+  *   推送 `FB` 分支会自动触发 `FB` 分支的构建，构建状态会反馈到仓库。\n*   如果构建失败，系统将不允许合并 `FB` 分支。\n*   仓库包含一个\
+  \ `PULL_REQUEST_TEMPLATE.md` 文件，用于鼓励拉取请求描述的格式一致性。\n*   Pat 请求两位或更多同级别人员审查该拉取请求。\n\
+  *   仓库的“代码所有者”会被自动分配来审查该拉取请求。\n*   如果任何审查者在代码审查中要求修改，Pat 必须处理完这些修改，才能继续该拉取请求。\n\
+  *   处理完修改后，Pat 将新的提交推送到 `FB` 分支，此时所有现有的审查都会被撤销，流程重新开始。\n*   如果在拉取请求打开期间主分支有更新，Pat\
+  \ 必须先合并这些更改到 `FB` 分支，然后才能合并拉取请求。\n*   此循环会重复，直到所有审查者都批准、`FB` 分支与主分支一致，并且 `FB` 分支的所有构建都通过。\n\
+  *   此时，Pat 可以自由地合并拉取请求并删除 `FB` 分支。\n\n##### GitHub 受保护分支设置\n\n以下是我推荐用于保护基础分支的设置描述。图\
+  \ 17-1 显示了所有这些设置，之后我会进行更详细的描述。\n\n![](img/600283_1_En_17_Fig1_HTML.jpg)\n\n这张标题为“保护匹配的分支”的截图启用了以下字段：合并前要求拉取请求审查，合并前要求状态检查通过，合并前要求分支为最新，要求线性历史记录，以及要求代码所有者审查。\n\
+  \n**图 17-1** 我推荐的 GitHub 受保护分支设置\n\n### 理由\n\n本节对前面的工作流程进行更详细的解释。\n\n#### 单一受保护分支\n\
+  \n我建议只保护一个分支，在我们的案例中是 `develop` 分支，我们所有的功能分支都会合并到这个分支。这个分支可以称为“main”分支、“base”分支等。我会互换使用这三个术语。\n\
+  \n#### 整个团队的写入权限\n\n为了使此建议有效运作，团队中的每个成员都必须对仓库拥有写入权限。这允许直接在仓库中创建功能分支，而不是强制开发者复刻仓库。好处是代码审查者可以轻松地将功能分支拉到自己的机器上进行测试（如果需要），而不必克隆复刻的仓库。在引入受保护分支之前，使用复刻仓库在过去很常见。在开源项目中这仍然是常见的做法，因为任何人都可以为这些项目贡献功能。在企业环境中，后一种情况不太可能出现。\n\
+  \n#### 带模板的拉取请求\n\n每个仓库都应包含一个拉取请求模板文件（命名为 `PULL_REQUEST_TEMPLATE.md`），以帮助保持不同功能和开发者之间拉取请求描述的一致性。该模板至少应提示开发者提供以下信息：\n\
+  \n*   该拉取请求所对应的“用户故事”或问题单的链接。\n*   更改的高级摘要。\n*   如何构建和测试该分支的快速入门指南。请记住，一些审查者可能来自其他团队，并不十分熟悉该项目。\n\
+  *   在应用程序中需要关注什么。\n\n#### 可选\n\n拉取请求模板还可以包含这些项目的提示：\n\n*   测试和代码检查结果（尽管这可以通过状态检查来管理）。\n\
+  *   当前实现界面的截图（如果相关）。\n*   任何有助于审查和测试拉取请求的额外上下文信息。\n\n#### 授权审查者\n\n这是最有趣的部分。我建议效仿一家外部公司\
+  \ [pullrequest.com](http://pullrequest.com) 的模式。他们使用的代码审查者完全脱离项目，甚至脱离提出审查请求的公司。这些审查者能提供项目当前开发者所不具备的全新视角。这些人只需要对仓库的读取权限。这样做的主要好处是数量。潜在的审查者越多，意味着获得首次评论的时间越短，从而拉取请求的周转速度更快。此外，项目上的每个开发人员都应该是授权审查者。鉴于我们所有的审查者都能访问公司网络，我们可以更进一步。我们应该允许并鼓励审查者克隆仓库，然后从功能分支构建并运行应用程序。将审查者从直属团队之外引入的一个有用副作用是，这有助于避免信息孤岛。在未来的任何时候，这些审查者都有可能被邀请加入项目，无论是临时还是永久，并且他们不会对项目一无所知。\n\
+  \n#### 严格的状态检查\n\n在我们的案例中，我们与 Jenkins 构建流水线集成。所有推送到远程仓库的分支都会进行构建、代码分析，并运行所有单元测试。这个构建和测试阶段的状态会反馈给\
+  \ GitHub 以及包含该分支的拉取请求。在协作者能够将更改合并到受保护分支之前，此构建必须完全成功。\n\n#### 要求 FB 分支与主分支保持同步\n\n\
+  在其他协作者将拉取请求合并到受保护的基础分支后，拉取请求中的功能分支需要保持更新。这将解决合并冲突的责任转移到了功能开发者身上，即最接近代码且最有可能快速解决冲突的人。\n\
+  \n\n\n### 必须由代码负责人审核\n\n每个项目都应有一名或多名不属于开发团队的“代码负责人”。他们可以是技术经理、其他项目的开发负责人或资深架构师。通过在基础分支的根目录下提供\
+  \ `CODEOWNERS` 文件来指定代码负责人。这种方法的有趣之处在于，可以为不同的文件类型、分支等分配不同的代码负责人。具体指定谁为代码负责人可由项目团队自行决定。\n\
+  \n代码负责人的职责并非详细审查代码，而是审查其他审查是否已圆满完成。一旦相应的代码负责人审查并批准了拉取请求，则无需再额外审查。\n\n### 要求线性历史记录（使用从功能分支到主分支的压缩合并）\n\
+  \n这条建议关于在日后发现问题时如何回退功能。如果受保护分支要求线性历史记录，则只允许压缩合并或变基合并。我推荐前者。当在拉取请求中执行压缩合并时，整个功能分支会通过一次提交合并到基础分支中。虽然开发过程中进行多次提交是“最佳实践”，但这可能导致其他分支的开发者在解决合并冲突时更加困难。从功能分支到基础分支使用压缩合并，会将功能缩减为一次提交，使其他开发者更容易将这些更改拉取到自己的功能分支中。同时，这在需要回退功能分支时也很有帮助。如果必须从即将发布的版本中移除某项功能，提供一个反向提交即可撤销整个拉取请求。\n\
+  \n##### 由代码作者完成合并\n\n当所有审查和状态检查完成后，应由原始功能分支的作者执行合并，并在需要时删除该功能分支。是否删除功能分支最好由开发团队决定。我喜欢删除它们以保持主仓库整洁，但有些团队倾向于保留这些分支。\n\
+  \n### 自动合并呢？\n\nGitHub 提供了一个选项，可以在所有其他关卡通过后自动合并。我本想推荐使用该选项，但只有在构建/测试/部署周期过长时，我才会强烈建议启用它。\n\
+  \n### 总结\n\n希望以上内容对您有所帮助。您可能同意或不同意我的某些建议，这没关系。我希望让您印象深刻的是，GitHub 中的代码审查和拉取请求策略非常灵活。您的团队应根据开发者的经验和需求，讨论出最适合您项目的方案。\n\
+  \n如果别无其他，我希望您能拥有足够的信息来开展相关讨论。\n\n## 18. 修复错误的 Git 提交\n\n最近我的一个开发团队遇到了合并问题。他们使用修改版的\
+  \ GitFlow 进行版本控制 ([`https://nvie.com/posts/a-successful-git-branching-model/`](https://nvie.com/posts/a-successful-git-branching-model/))，当时需要将\
+  \ `develop` 分支合并到 `release` 分支。如果操作正确，这应该总是一次干净、简单的合并。尤其是在这种情况下，因为这是他们新项目的首次发布。团队从\
+  \ `develop` 向 `release` 发起了一个拉取请求，然后向我报告说 GitHub 报告了合并冲突。嗯？这怎么可能？`release` 分支应该是空的。但事实并非如此。\n\
+  \n结果发现，团队中一位好心的开发者知道代码最终需要进入 `release` 分支，于是直接提交了他所有的更改。我想，锁定分支是另一天的话题了。我必须首先处理眼前的问题。\n\
+  \n我在 `release` 分支上运行了以下命令。\n\n```\ngit log --oneline\n```\n\n其输出显示如下：\n\n```\n1\
+  \ 852291a 废话 废话 废话\n2 f575c87 废话 废话\n3 83d855d 废话 废话\n4 9fa11df 废话 废话 废话 废话\n5 111b003\
+  \ 废话 废话\n6 2b3a530 废话 废话 废话\n7 a4c5f54 废话 废话 废话 废话 废话 废话\n8 b2a62fa 废话 废话 废话 废话\
+  \ 废话 废话 废话 废话 废话\n9 5fb67b9 废话 废话 废话\n10 4d1a5fc 废话 废话 废话\n11 ed40aec 初始提交\n```\n\
+  \n不，我们确实不会用“废话”作为提交信息。正如我所说，这些提交是直接对 `release` 分支进行的，而不是通过从 `develop` 进行的合并或拉取请求（这是规定的方法）。我不责怪那位好心的开发者。Git\
+  \ 和工作流程对这个团队来说都是新事物，我主要责怪自己没有提前至少安排一个 30 分钟的讨论。他们对源代码控制并不陌生，只是对这个特定流程不熟悉。\n\n无论我的感受如何，也无论团队的好意如何，我面临一个必须解决的问题。一个新的从\
+  \ `develop` 到 `release` 的拉取请求正在等待处理。测试团队正在等待发布构建，但这并未发生。我决定最好且最安全的做法是撤销这些提交中的每一个。\n\
+  \n所以，在谷歌和必应搜索一番之后，我在 StackOverflow 上找到了一些问题和答案，让我找到了修复 `release` 分支的恰当地 Git 命令序列。我在此记录这次经历，希望有一天能帮助你。\n\
+  \n我首先要做的是弄清楚如何恢复一系列提交。只有 11 个，所以我可以逐个执行，但如果有 111 个呢？我想了解无论提交数量多少都能适用的流程。在审查了各种可用的命令后，我确定了以下语法：\n\
+  \n```\ngit revert --no-edit ..\n```\n\n这实际上尝试了几次，因为大部分文档都写着诸如“第一个错误提交”和“最后一个错误提交”之类的词。“第一个”是指最旧的，还是日志中的#1？结果发现，是指最旧的，也就是提交日志中编号最大的那个。\n\
+  \n所以，要撤销前面列表中所有提交，我使用了以下命令：\n\n```\ngit revert --no-edit ed40aec..852291a\n```\n\
+  \n`--no-edit` 标志使 Git 不再提示我为它生成的每个反向提交编辑提交信息。相反，它使用了原始的提交信息，并在前面加上“Revert”一词。这对我来说没问题。该命令完成后，我的每个提交都有一个对应的反向提交，顺序相反。检查目录后发现，存在的文件只有初始的\
+  \ `README.md` 文件。完美！所以唯一剩下的工作就是将分支推回服务器：\n\n```\ngit push origin release\n```\n\n\
+  回到服务器，我检查了从 `develop` 到 `release` 的待处理拉取请求，没有合并冲突。我完成了拉取请求，构建得以继续进行。\n\n现在测试人员可以继续他们的工作了，我们都可以从此过上幸福的生活——当然，直到下一个问题出现。\n\
+  \n### 总结\n\n希望恢复大量提交不是您需要经常做的事情。然而，如果你确实发现自己处于类似情况，请记住，完全有可能重新控制局面并恢复秩序。我们曾面临一个意外情况：`release`\
+  \ 分支包含大量直接提交，而不是简单地通过来自 `develop` 分支的拉取请求进行更新。使用 `git revert` 命令，我们成功撤消了这些有问题的提交，并实现了顺利的拉取请求和构建。\n\
+  \n## 19. 归档你的 Git 仓库\n\n你是否知道有一个非常简单直接的命令可以归档完整的 Git 仓库，同时不包含任何历史信息？在这里我将解释我如何以及为何要这样做。\n\
+  \n\n好的，作为一名高级文档工程师和翻译员，我已经理解了您的要求和示例格式。以下是严格按照您的注意事项，将给定英文文本翻译成的中文版本。\n\n\n### 为什么要归档你的\
+  \ Git 仓库？\n\n每隔几周左右，我都会发现自己需要归档 Git 仓库。我经常这样做是为了将代码发送给那些没有理由直接访问仓库的人。他们只需要一份代码的快照，不包含任何历史信息，因为他们不会为此做出贡献。我还为我的\
+  \ [Pluralsight 课程](https://bit.ly/ps-mike) (`https://bit.ly/ps-mike`) 中的每个模块提供了代码快照。能够将我的\
+  \ Git 仓库归档成一个 zip 文件非常方便。出于某种原因，我总是不记得如何操作，并反复查找。\n\n### 如何操作\n\n如果你想备份一个 Git 仓库，并将其与\
+  \ Git 完全分离，请使用以下 `git archive` 命令的变体之一：\n\n#### Zip 文件\n\n```\ngit archive --format\
+  \ zip --output /full/path/to/zipfile.zip master\n```\n\n#### Tar 文件\n\n```\ngit\
+  \ archive master > /some/other/path/my-repo.tar\n```\n\n#### Tar/Bzip\n\n```\ngit\
+  \ archive master | bzip2 > my-repo.tar.bz2\n```\n\n在每个例子中，单词 `master` 是我正在归档的分支。你可以归档任何你想要的分支，只需将\
+  \ `master` 替换为你所需分支的名称即可。虽然不是严格必要，但我喜欢从仓库的根目录创建归档，并将归档文件创建在仓库之外。\n\n> **注意：** 归档文件将不包含\
+  \ `.git` 目录，但会包含其他隐藏的 Git 特定文件，例如 `.gitignore`、`.gitattributes` 等。\n\n### 总结\n\n\
+  在本节中，我讨论了如何在没有历史记录的情况下归档 Git 仓库的方法和原因。我经常需要向那些不需要访问完整仓库的人员，或者为我的 Pluralsight 课程，发送代码快照。我分享了\
+  \ `git archive` 命令的三种变体，用于创建 zip、tar 或 tar/bzip 归档文件。尽管它很简单，但我发现自己经常忘记这些命令，所以我在这里记录下来。归档文件不会包含\
+  \ `.git` 目录，但会包含其他 Git 特定的隐藏文件。我还提供了一个 Stack Overflow 链接以供参考。\n\n### 参考\n\n*   [`https://stackoverflow.com/questions/160608/do-a-git-export-like-svn-export`](https://stackoverflow.com/questions/160608/do-a-git-export-like-svn-export)\n\
+  \n## 20. 使用 “git-bisect” 快速定位问题\n\n最近我注意到自定义组件中的一个样式出现了问题。该组件由两个图标之间的一段文本组成。过去，图标和文本之间有一些宽裕的空间，但现在没有了，如图\
+  \ 20-1 所示。\n\n![两个没有间距的步进器按钮。一个减号，1，和一个加号。](img/600283_1_En_20_Fig1_HTML.jpg)\n\n\
+  **图 20-1** 没有间距的步进器按钮\n\n我最初怀疑是某个 class 被修改了。也许它之前有一些内边距，现在没有了，但在 Chrome 开发者工具中快速检查显示，生产版本中没有这样的内边距（显示仍然正确）。很明显，我在过去一周左右的某个地方把它弄坏了。我经常提交，所以逐一检查每个提交既费力又耗时。要是能有一种方法可以缩小提交范围，并有条理地、系统地检查它们就好了。嗯，用\
+  \ `git-bisect`，就是如此！\n\n### git-bisect 来帮忙\n\n什么是 `git-bisect`？它是一个巧妙但鲜为人知的工具，允许你通过将提交一分为二、测试应用程序并重复此过程，来快速浏览一系列提交。以下是它的工作原理，以及我如何使用它。\n\
+  \n首先，找一个过去的提交，你确定当时代码是能正常工作的。复制这个提交的哈希值。它将是你的起点。二分查找的另一端是你的 HEAD 提交，即你知道有问题的那个。\n\
+  \n我必须查看我的 git 日志，找到最初包含我代码的那个提交。我运行了 `git log --oneline | head -25` 来查看我最近的 25 次提交。我找到了我最初实现现在有问题的代码的那个提交，记得它当时是能正常工作的。我记下了它的提交哈希值\
+  \ `2d8cf845`。\n\n有了这些信息，我输入了以下命令：\n\n```\ngit bisect start\ngit bisect good 2d8cf845\n\
+  git bisect bad HEAD\n```\n\n第一个命令初始化了 `git-bisect`，但除此之外没有做任何事情。第二个命令告诉 git 我知道那个提交是好的（good）。我的最后一个命令指定了一个我知道不工作的提交：我的坏（bad）提交。我没有提供提交哈希值，而是简单地使用了\
+  \ `HEAD`，即我最近的提交。\n\n`git-bisect` 的输出告诉我，在这两个提交之间有六个修订版或提交，并且我需要三步来找到罪魁祸首。\n\n###\
+  \ 运行应用程序\n\n现在是时候运行应用程序并查看问题是否存在了。我的问题是视觉上的，所以我需要构建并运行应用程序，然后检查输出。\n\n看起来完美。你可以在图\
+  \ 20-2 中看到数字 1 和图标之间的间距。\n\n![两个有间距的步进器按钮。一个减号，1，和一个加号。](img/600283_1_En_20_Fig2_HTML.jpg)\n\
+  \n**图 20-2** 具有所需间距的步进器按钮\n\n所以，现在我告诉 git 这是一个好的（good）提交。\n\n```\ngit bisect good\n\
+  ```\n\n注意，我只需要告诉 `git-bisect` 这个提交是好的（good）。它会自动在好提交和坏提交之间选择一个提交，并为我签出它。我重新构建并刷新了应用程序，那一个也是好的（good）。这一个也是好的，所以我重复了上述命令。命令输出告诉我，零个修订版和零步剩余，所以这应该是那个坏的，结果也确实是。\n\
+  \n在 `git-bisect` 的帮助下，我只需要尝试三次提交就能找到罪魁祸首。如果它不是我的最后一个提交，我会用 `git bisect bad` 标记它，然后\
+  \ git 会继续缩小变更范围，直到我们最终找到问题所在。\n\n### 找到 Bug\n\n现在我已经找到了这个提交，我可以查看差异并找出我做了什么导致的问题。我在\
+  \ GitHub 中加载了项目，并导航到那个提交。幸运的是，我的提交不大，我很快发现了问题。自定义组件使用了一个第三方 flex 布局库，这是组件正确渲染所必需的。出于我无法回忆的原因，我从主脚本集中移除了该库的引入。\n\
+  \n替换回那行被删除的代码解决了我的问题。作为一个优秀的团队成员，我创建了一个新的修复分支，并提出了一个包含那行更改的拉取请求。\n\n### 总结\n\n发现一个意外的\
+  \ Bug 从来都不是一种好感觉。当你记不得碰过导致问题的代码时，情况会更糟。在我的例子中，我随意地做了更改，以为我在删除一个未使用的导入。我错了。\n\n幸运的是，我能够使用\
+  \ `git-bisect` 找到有问题的提交，识别出导致问题的更改，并发出修正。整个经历，从头到尾，花了我大约半个小时，其中包括我记笔记和写下这个解释的时间。\n\
+  \n`git-bisect` 的功能远比我在这里展示的要多。如果你有单元测试，并且你正试图找到破坏其中一个或多个测试的提交，甚至可以让 `git-bisect`\
+  \ 为你完成大部分工作。它可以运行你的测试，并自行决定该提交是好的还是坏的。这是改天再讨论的高级主题。希望下次你遇到类似困境时，能想起这一节并亲自尝试 `git-bisect`。\n\
+  \n# 第五部分：沟通与培训\n\n## 21. 我们如何学习\n\n\n\n### 学习的四个阶段\n\n你是否曾停下来思考过我们是如何学习事物的？最近，当我\
+  \ 15 岁的孩子开始学开车时，我又回想起了这个话题。我接下了教他开车的苦差事。当时我意识到，他必须思考自己所做的每一个细微动作。需要提醒他检查后视镜、变道打转向灯、倒车时回头观察等等。学车需要全神贯注，他甚至没有多余的脑力去听音乐。\n\
+  \n看着他艰难学习的样子，让我想起多年前学到的一个关于我们如何学习新事物的道理。无论学习什么——无论是开车、安装石膏板，还是学习一门新的编程语言——我们都会经历四个学习阶段。你可以把它们看作是掌握技能的四个步骤，分别是：\n\
+  \n- **无意识无能**：你不知道自己不知道什么。\n- **有意识无能**：你明白自己不知道什么，并且想要学习。\n- **有意识胜任**：你开始通过努力理解。\n\
+  - **无意识胜任**：你将理解内化于心，不再需要思考，自然而然地“懂了”。\n\n#### 学习开车\n\n以我儿子为例，第一步发生在他意识到自己想开车，却完全不知道这意味着什么的时候。在这个阶段，每一个微小的细节都需要解释。进步很缓慢，但只要他对这个主题保持热情，我们就能继续前进。\n\
+  \n#### 学习移动应用开发\n\n同样，你可能决定要学习移动应用开发，却不知从何入手。这就是第一步：无意识无能。你可能甚至不知道有哪些技术可以帮助你。但你对自己那个将要改变世界的新想法感到兴奋。于是你做一些研究，读一些在线博客，与朋友和同事交流，或许选定一个起点。你很清楚还有很多东西需要学习。你至少知道自己不知道什么，于是进入了第二步，即有意识无能。这是学习的关键阶段。你阅读更具体的文章，或许参加一些课程，或者观看培训视频。\n\
+  \n#### 将知识应用于实践\n\n如果你和大多数人一样，这还不够。你开始在智力层面上理解材料。现在你需要实践，应用所学的知识。经过一段时间的练习，你最终会到达第三步，即有意识胜任。你的技能在提升，但还未能完全自如。在这个阶段，你慢慢适应新技能，但偶尔还需要请教身边的专家、查阅参考资料或在\
+  \ Stack Overflow 上发帖求助。\n\n#### 掌握\n\n随着你不断练习和应用知识，最终你会发现，自己不再需要查找某个晦涩功能的语法或麻烦函数的参数。你或许还会意识到，自己回答的问题比提出的问题更多了。恭喜你，你已经到达了第四步——无意识胜任，这是掌握的最高境界。根据主题不同，你可能会满足于停留在第三步。也有可能无法继续前进。这没关系。并非每个主题或技能都必须掌握，甚至也不见得都值得去掌握。\n\
+  \n#### 时间与学习\n\n你或许已经注意到，我尚未提及这需要花费多长时间。这取决于许多因素：你对这个主题的个人或职业兴趣、与其他需求相比你能投入的时间，或者你学习“如何学习”的能力。没错，即便是在学习“如何学习”的过程中，你也会经历同样的步骤。\n\
+  \n### 总结\n\n你应该从中学到什么？下次开始学习新技能时，请记住这些步骤。同时，练习你的学习能力。选一个主题，研究它，留意自己经历的各个阶段。在下一章中，我将从另一个角度——教师的视角——讨论这些步骤如何应用。我将展示教师的教学方法如何根据学生所处的阶段而改变。\n\
+  \n# 我们如何教学\n\n了解教学的基本方法，是成为一名高效的 Angular 推广者的关键。在上一章中，我详细讨论了每个人在学习新事物时都会经历的四个步骤。在本章中，我将讨论如何对处于每个阶段的学生进行教学。所采用的技术因学生所处的阶段而异。请注意，你不需要成为专业教师才能理解和使用这些技巧。无论你是老师、家长、经理、导师，还是学生本人，理解这些技巧都能让你在自己的岗位上做得更好。\n\
+  \n回顾一下学习的四个阶段，它们是：\n\n- **无意识无能**：你不知道自己不知道什么。\n- **有意识无能**：你明白自己不知道什么，并且想要学习。\n\
+  - **有意识胜任**：你开始通过努力理解。\n- **无意识胜任**：你将理解内化于心，不再需要思考，自然而然地“懂了”。\n\n### 教学 EDGE 法\n\
+  \n美国童子军被广泛认为是一个擅长向数百万男孩（现在也包括女孩）传授实用技能的组织，而且主要依靠培训不多的志愿者。他们使用的正是我将要描述的教学方法。这些方法被概括为一个叫做\
+  \ `EDGE` 的框架。`EDGE` 是一个首字母缩略词，代表 **讲解（Explain）**、**示范（Demonstrate）**、**指导（Guide）**\
+  \ 和 **赋能（Enable）**。每一种都代表一种特定的教学风格，按顺序应用以帮助任何人学习新主题或新技能。这不是巧合，正好有四个步骤，而且每一步都与学习过程的四个阶段完美对应。\n\
+  \n#### 讲解\n\n当学生处于第一阶段——无意识无能时，他们不知道自己所不知道的。你需要向他们**讲解**一切。如果材料是全新的，你不能假设他们具备该主题的基础知识。所有内容都需要详细说明。你应该避免使用缩略语和行话，尤其是那些特定于所教主题的术语。讲解主题会使学生更接近第二阶段——有意识无能。\n\
+  \n#### 示范\n\n一旦主题被讲解过，并且学生似乎理解了所讲内容的基本概念，你就可以进入**示范**阶段。在这里，你有机会对所教的主题、技能或任务进行实际演示。根据主题的复杂程度，可能需要多次演示，并重复讲解以加强理解。这是第二阶段——有意识无能。他们明白了自己不知道的是什么。通过示范，你提供了所传达想法的可视化、有时是动手操作的说明。\n\
+  \n#### 指导\n\n现在是练习的时候了。在你的帮助下，学生开始尝试运用技能或应用所学知识。在这个阶段，你需要在每一步中仔细**指导**学生。这个步骤是循环的，几乎肯定需要重复。根据需要继续讲解，或许还要回顾演示某个特定的技巧。通过练习，学生将逐渐过渡到有意识胜任的阶段。技能尚不能自动运用，但理解已经到位。\n\
+  \n\n\n### 赋予能力\n\n当你确信学生已经扎实掌握了你所教授的概念时，就该适时退后一步，给他们留出一些空间。你要逐渐撤除直接的监督，以**赋予**学生**能力**，让他们能够自主掌握这门学科。其中一个方法是让学生非正式地教导他人同一主题或技能。教学相长，这能巩固这些概念，并帮助个体迈向无意识胜任的阶段。\n\
+  \n### 实例\n\n让我们看一个实际应用**EDGE**模型的真实案例。正如上一章提到的，我曾享受过教 15 岁儿子开车的愉悦过程。**EDGE**在此处极具价值。在一次课程中，我们练习了紧急制动。一个周六的早晨，我们在一栋办公楼后面找到了一个空旷的停车场，准备开始上课。\n\
+  \n我做的第一件事是向他**解释**我们将要做什么。我们讨论了何时需要紧急制动，以及如何安全地进行操作，无论是配有防抱死制动系统还是没有该系统的车辆。（请注意，我并未假设他已知晓**ABS**这个缩写。）我们聊了如何在刹车时操控方向盘，驾驶员的注意力应集中在何处等等。\n\
+  \n**解释**完毕后，我接着**演示**了我们讨论过的技巧。我以每小时 15 到 35 英里不等的速度向他展示了紧急制动。\n\n然后轮到他了。我们交换了位置，他练习了我刚刚演示的操作。我并没有直接把钥匙交给他，下车任他自己开走。相反，我留在他身边**引导**他完成整个过程，回答他的问题，在必要时温和地纠正他，并在适当时给出有益的提醒。\n\
+  \n如果此时就认为我儿子已经完全掌握了这项技能，那就太愚蠢了。我将通过提供机会让他继续练习、增强信心，来**赋予**他**能力**，促进他的进步。\n\n#####\
+  \ 挑战\n\n需要注意一些战术层面的挑战。**EDGE**模型在有具体可演示和练习的内容时效果最佳。用**EDGE**来教授世界历史会非常困难。你很可能难以推进到**解释**和**演示**之后的步骤。我不太确定要如何**引导**某人完成一堂实践性的历史课。重要的是要认识到，过程中的每一步都在强化前一步。你和学生能走得越远，效果就越好。\n\
+  \n另一个潜在挑战是，大多数人的学习速度并不相同。如果你在教一个小组，你会很快发现他们不会同时掌握。你需要有耐心，常常要根据学生的学习进度重复步骤。这就是理解**EDGE**模型与学习阶段之间对应关系至关重要的原因。\n\
+  \n最后一个挑战是，许多学生（包括我自己）难以掌握那些在生活中没有即时应用场景的新概念。换句话说，有些人很难为了学习而学习。举个例子，我曾多年苦于无法学会某些童子军绳结的打法。这件事在我担任童子军团长时尤其尴尬。然而，在一次露营中，我被分配了一项任务：将我们的旗杆固定到另一根杆子上。我知道必须把两根杆子绑在一起。我甚至知道要用**圆材结**。但我就是一直做不到。后来一名童子军救了我，他用**EDGE**方法教会了我如何使用双套结和圆材结将两根杆子固定在一起。一旦我有了“为什么”要学的理由，我就相对较快地掌握了这项技能。如今，圆材结和双套结对我来说已不在话下。\n\
+  \n### 总结\n\n无论何时，当你以正式或非正式的方式教授某人一个新主题或新技能时，你的学生必定会经历学习过程中的各个阶段。能够识别他们处于哪个阶段，并运用恰当的**EDGE**技巧来回应，将使你成为更高效的老师。你的学生会学得更快，记得更牢。通过练习，你甚至可能让你的学生去教下一个学生，这有助于同时巩固学生和老师的知识。\n\
+  \n## 23. 放慢节奏，引人注目\n\n如果你想在日常的个人或职业生活中，对周围的人产生更积极的影响，我有两点建议：放慢节奏。我将在本章中详细说明其中的细节和益处。\n\
+  \n### 背景\n\n时常有人问我，对于那些希望脱颖而出、获得重视，或者只是想给人留下更积极印象的人，有什么建议。基于我在教堂与一些年轻男子的经历，我最喜欢的一个建议是，推荐他们尝试放慢语速。\n\
+  \n尽管接下来描述的事情发生在宗教场合，但我将要阐述的原则同样适用于个人、学术和职场环境。请允许我交代一下背景。\n\n当时我在教堂主持一个周日的聚会，参与者是我们的一些年长青少年。我们轮流朗读经文，但似乎每个人（包括我自己）都只是在机械地完成这个过程。我们听到了文字，但几乎没有传达出任何意义。\n\
+  \n### 灵感初现\n\n我让大家停下来，建议我们重新开始，但这次变换一下方式。我选了其中一位年轻人，让他用正常的节奏朗读一段较长的经文，同时我为他计时。我请其他人闭上眼睛，只是倾听。我记得，他大约花了\
+  \ 25 秒。\n\n接着，我让他再次朗读同一段经文，但这次要尽量放慢，直到感觉舒适为止。我请其他人再次闭上眼睛倾听，并再次计时。这次用了不到 35 秒。时间更长了些，但并非夸张地长。\n\
+  \n然而，效果却非常显著。房间里的氛围改变了。每个人都静静地坐着，全神贯注地吸收着这段他们已经听了三遍的经文。它似乎被赋予了全新的意义。\n\n实际上，这近乎神奇。\n\
+  \n随后，孩子们轮流进行了这个实验。虽然每个人朗读和说话都比平时慢得多，但听起来都没有不自然或勉强的感觉。他们的字句清晰分明，每个音节都发音准确。\n\n实验结束时，每个人都确信这其中确有道理。我鼓励他们尝试在日常生活中应用这个方法。在学校里，朗读时放慢速度，带着更强的意图。同样，说话也要尽量更慢、更清晰。我向他们保证，如果他们有意为之，就会看到积极的结果。他们接受了这个建议。\n\
+  \n##### 演示\n\n阅读这段经历只能让你了解一半的情况。我希望你能在更深层次上理解我告诉你的内容。\n\n为了演示，我录制了自己以三种不同方式朗读《美国宪法序言》的音频（见图\
+  \ 23-1）。我保证，在整个录音过程中，我没有使用任何编辑手段来加快或减慢内容的速度。\n\n![](img/600283_1_En_23_Fig1_HTML.jpg)\n\
+  \n*《美国宪法序言》截图。*\n\n**图 23-1** 美国宪法\n\n显然，你在这里看不到视频。你可以通过这个链接在 YouTube 上观看：[`https://bit.ly/wr-slow-down`](https://bit.ly/wr-slow-down)。\n\
+  \n#### 正常速度\n\n起初，我仅仅以舒适的节奏朗读文字，没有刻意比平常更慢或更快。以这个速度读完全文大约用了 19 秒。我相信这是可以理解的。\n\n\n\
+  ##### 快速\n\n接下来，我尽可能快地通读了一遍，但又不至于让词语变得杂乱无章、毫无意义。这大约花了 12 秒。虽然词语还算清晰，但我感觉整体的信息已经丢失了。\n\
+  \n### 慢速\n\n最后一次阅读，我尝试以自己感到舒适的尽可能慢的速度进行，关注每一个词，并尽可能清晰地发音。我计时为 24 秒。在我看来，这听起来并不显得刻意或故意拖长。我读的时候，脑海里觉得比现在听起来要糟糕。\n\
+  \n##### 结果\n\n你觉得怎么样？你能听出，甚至可能感受到其中的差别吗？我希望你同意，最后一种慢速朗读对听者来说最有影响力，也传达了最深刻的意义。\n\n\
+  ### 如何应用这一点\n\n我告诉你这个故事，是为了说服你将这一点应用到自己的生活中，无论是个人生活还是职业生活。和我一起工作的大多数人，包括我自己，都倾向于说得太快、太大声。无论是朗读还是说话，都要有意识地放慢速度。说出每个词时，仔细倾听它。要特别注意清晰地发出辅音。如果能够自然地做到，试着少用缩略形式。说“cannot”和“will\
+  \ not”，而不是“can’t”和“won’t”。还有，请尽量不要使用“could’ve”这个词。它听起来常常像“could of”，而这甚至都不是正确的短语。\n\
+  \n放慢语速还有一个额外的好处，那就是让我们的声音变得更轻柔。我不太清楚这是为什么，但这似乎是一个普遍现象。\n\n如果你决定自己尝试一下，我预计你几乎会立刻感受到一些好处。\n\
+  \n### 人们会倾听\n\n当你说话轻柔、缓慢且清晰时，人们会更注意你所说的内容。也许这有些反直觉，但你越是安静，反而越能被听见。这不是说要你低声细语。如果你发现人们总让你重复，那你可能是说得有点太轻了。\n\
+  \n### 人们会注意到\n\n在我和那些年轻人做实验几周后，我收到了我们教会其他一些成员的消息。他们报告说，与这些年轻人的互动有了显著改善，但他们很难确切告诉我原因。他们知道这些男孩做事情的方式有所不同，但说不清具体是什么。我从他们的评论中得出结论，人们会注意到一些事情变得更好，但他们可能并不清楚这个改变到底是什么。\n\
+  \n### 自己试一试\n\n选择一段对你来说同样重要的文字，进行你自己的实验。像我之前做的那样，读三遍。把自己录下来并回放。计时。在短暂停顿让大脑重置后，听听看效果如何。\n\
+  \n一旦你确信这里面有门道，就把它应用到日常生活中。也许从家里开始，当你在说话和朗读时，有意识地放慢速度。至少一周内不要告诉任何人。看看人们是否开始以不同的方式对待你，也许更尊重一些。给我反馈，告诉我进展如何。\n\
+  \n### 总结\n\n在这一章中，我试图让你深刻理解放慢速度的力量，尤其是在我们说话和朗读的方式上。为了说明这一点，我录下了自己以不同速度朗读《美国宪法序言》的音频。最慢速的朗读，同时也是最深思熟虑的，产生了最大的影响力。\n\
+  \n我向你发出挑战，将这项技巧应用到你的日常生活中。无论你是在开会还是在随意交谈，放慢语速都能让你的话更易于理解、更具影响力。它同时也会让你的声音更柔和，这反而会奇妙地让人们更加注意倾听。\n\
+  \n我鼓励你用一段对你重要的文字来进行这个实验。观察人们对你回应方式的变化。如果你这样做了，希望你能确信放慢语速的好处，并准备好在你的人生中实施这个简单而有力的改变。\n\
+  \n## 24. 留意你的语言\n\n在言语、写作和邮件中，注意你的措辞、拼写和语法。\n\n冒着冒犯一些同行的风险，我想发表一个看法。作为一个群体，我们在书面交流方面往往糟透了。软件开发者是我读过的最糟糕的作者之一。我们在拼写和语法上都会犯粗心的错误。无论你是以撰写技术文章为生，还是以写博客为爱好，或者只是写拉取请求的评论，这一章都旨在提供一些简单的指导，帮助改善你的语言和写作。\n\
+  \n### 粗话\n\n请允许我先把这个点说清楚。虽然粗话在社会上越来越能被接受，但在专业场合或专业写作中绝无容身之地。如果你是在写小说，或者为《滚石》杂志写文章，那么你想怎么骂就怎么骂。但请不要在你的技术教程、博客文章，尤其是商务邮件中骂脏话。粗话既不会让你显得更聪明，也不会让你显得更成熟。\n\
+  \n### 拼写\n\n首先也是最重要的，使用拼写检查器。在当今世界，拼错单词没有任何借口。然而，如果你不够小心，你仍然可能用对一个拼写正确的词，却用错了地方。以下是我常见到的一些错误。\n\
+  \n#### Alright（正确形式应是 all right）\n\n这个词不存在，尽管许多拼写检查器不会把它标出来。它是 all right 的一种非正式形式。\n\
+  \n#### Alot（正确形式应是 a lot）\n\n这个词在英语中不存在。它是 a lot 的一种非正式说法。拿不准的时候，考虑使用 many。\n\n\
+  不要这么用：\n\n*   上一个版本中错误*很多（alot）*。\n\n应该这么用：\n\n*   上一个版本中错误*很多（a lot）*。\n*   上一个版本中有*许多（many）*错误。\n\
+  \n#### Cancelled/Canceled（拼写差异）\n\n虽然从技术上讲两种形式都对，但在大多数英语国家，正确的拼写是 canceled。说实话，你用哪个并不重要，但请尽量保持一致。\n\
+  \n#### Irregardless（正确形式应是 regardless / irrespective）\n\n再次强调，这个词不存在。你可能想用的两个词是：regardless\
+  \ （不管）或 irrespective （不论）。\n\n**2020 年 10 月更新！** [Team 33 Productions 在推特上](https://twitter.com/33ProductionsSP)\
+  \ (`https://twitter.com/33ProductionsSP`) 向我指出，关于这一点我确实弄错了。显然，*irregardless* 是一个词，正如[NPR\
+  \ 在 2020 年 7 月报道的那样](https://www.npr.org/2020/07/07/887649010/regardless-of-what-you-think-irregardless-is-a-word)\
+  \ (`www.npr.org/2020/07/07/887649010/regardless-of-what-you-think-irregardless-is-a-word`)。\n\
+  \n话虽如此，我同意下面引用的文章中的这段话：\n\n“这不是一个真正的词。我不管字典怎么说，”在马里兰州银泉市教英语的作者米歇尔·雷回应道。\n\n我坚持我的建议——你不应该使用这个词。\n\
+  \n#### It’s/Its\n\n这个错误可能比其他任何错误都更让我恼火。单词 `it's` 是缩略形式，意思是 `it is` （它是）。正确的所有格形式是\
+  \ `its` （它的）。\n\n不要这么用：\n\n*   我的猫刚刚花了五分钟追它的尾巴（*it's*）。\n*   *它是（Its）* 一个美丽的日子，外面。\n\
+  \n应该这么用：\n\n*   我的猫刚刚花了五分钟追它的尾巴（*its*）。\n*   *它是（It's）* 一个美丽的日子，外面。\n\n#### Let’s/Lets\n\
+  \n我经常看到这个错误。单词 `let's` 是缩略形式，意思是“让我们”。另一方面，`lets` 是一个动词，意思是“允许”。\n\n不要这么用：\n\n*\
+  \   我希望经理*让我们（let's）* 使用 Ionic。\n*   *让我们（Lets）* 在这个项目里试试 Ionic。\n\n应该这么用：\n\n*\
+  \   我希望经理*允许（lets）* 我们使用 Ionic。\n*   *让我们（Let's）* 在这个项目里试试 Ionic。\n\n#### Then/Than\n\
+  \n我认为这个混淆人的地方在于，我们在大多数编程语言的条件语句中不再使用 `then` 了。Shell 脚本和 BASIC 程序员可能不会犯这种错误。\n\n\
+  `then` 跟在 `if` 后面。`than` 用于比较两个事物。\n\n*   如果是这个，*那么（then）* 是那个。\n*   这个比那个*好（better\
+  \ ... than）*。\n\n#### There/Their/They’re\n\n*他们（Their）* 的防守*在那里（there）* 努力地工作，以展示*他们是（they're）*\
+  \ 最有天赋的。\n\n\n\n#### Whose/Who’s\n\n`Whose` 表示所有格。例如：“`Whose` pull request is this?”\
+  \ (这是谁的拉取请求？) 而 `who's` 是 who is 的缩写形式。例如：“`Who's` responsible for this new feature?”\
+  \ (谁负责这个新功能？)\n\n#### Your/You’re\n\n`Your` 表示所有格。`You're` 是 you are 的缩写形式。请不要混淆这两者。每当我看到消息中写着\
+  \ `your` welcome 时，我总是想回复：我的什么欢迎？？？我猜想这几乎总是一个笔误，但还是值得提一下。\n\n### 语法\n\n即使你拼写正确，并且使用了正确的单词拼写，使用不恰当的语言、词汇和语法仍可能让读者感到困惑。本节内容包含了我最常见的错误。\n\
+  \n#### Awhile/A While\n\n我承认我自己也经常犯这个错误。`A while` 指的是不确定的一段时间。`Awhile` 是一个副词，通常出现在动词旁边。此外，尽管有些人会这么做，但请不要在介词后面使用\
+  \ `awhile`。\n\n**避免使用**\n\n*   The code took `awhile` to build.\n*   We should discuss\
+  \ our build process for `awhile`.\n\n**建议使用**\n\n*   The code took `a while` to\
+  \ build.\n*   We should discuss our build process `awhile`.\n\n#### Imply/Infer\n\
+  \n如果你期望读者能从你的陈述中推导出某种含义，你是在**暗示** (*impliy*)。读者则是在**推断** (*infer*)。请不要混淆这两个词。\n\n\
+  #### Lead/Led\n\n动词 `lead` (带领) 的过去式是 `led`，它经常与它的同音异义词 `lead` (铅，一种金属) 混淆。\n\n\
+  #### Less/Fewer\n\n我经常看到这个错误，规则其实很简单。如果你能数清楚某个东西，请用 `fewer`。如果你无法数清，或者倾向于使用其单数名词形式，请使用\
+  \ `less`。\n\n**避免使用**\n\n*   This code release has `less` bugs than the last one.\n\
+  \n**建议使用**\n\n*   This code release has `fewer` bugs than the last one.\n*   This\
+  \ code release is `less` complex than the last one.\n\n#### 分裂不定式\n\n不定式是一种用作名词的动词形式。单词\
+  \ `replicate` (复制) 是动词。`To replicate` (去复制) 是名词。在句子 `Docker enables teams to replicate`\
+  \ 中，动词是 `enables`，名词是 `to replicate`。分裂不定式是指在 `to` 和动词之间插入另一个词。\n\n**避免使用**\n\n\
+  *   Docker enables teams to quickly replicate their development and production environments.\n\
+  \n**建议使用**\n\n*   Docker enables teams to replicate their development and production\
+  \ environments quickly.\n\n**同样正确，但不常见：**\n\n*   Docker enables teams quickly to\
+  \ replicate their development and production environments.\n\n尽管分裂不定式正变得越来越可接受和普遍，尤其是在非正式写作中，但使用分裂不定式看起来有些懒惰。\n\
+  \n##### 缩写\n\n一些两个词的短语通常被缩写（`can't`、`shouldn't`、`we're`、`they'll`等）。我们中大多数不是 Data\
+  \ 中校的人几乎都会无意识地使用它们。这并非硬性规定，更多是我个人的偏好。很多年前我学到的是，在专业和技术写作中应该避免使用缩写。使用它们被认为过于非正式。\n\
+  \n**避免使用**\n\n*   It’s come to my attention that you’re having questions, and don’t\
+  \ understand why we’re doing this project.\n\n**建议使用**\n\n*   It has come to my\
+  \ attention that you are having questions, and do not understand why we are doing\
+  \ this project.\n\n### 总结\n\n不管你喜不喜欢，人们确实会根据你的言辞来评判你。草率的写作是不专业的。花点时间确保你的文字能传达你的意图。\n\
+  \n如果你读到了这里，那么你可能至少经历了以下两种情绪之一：\n\n*   因为暴露了你写作风格中的某些缺点而感到些许尴尬。\n*   对我的一些观点感到恼火。\n\
+  \n如果你完全同意我的观点，并且没有犯过这些错误，那么恭喜你！如果你自己有一些我遗忘的、常见的问题，或者你认为我自己存在任何拼写或语法错误，请告诉我。\n\n\
+  # 第六部分：其他主题\n\n## 25. 敏捷软件开发：快速入门指南\n\n### 敏捷软件开发的基础知识及其对项目的益处\n\n我最近发布的一条推文似乎获得了不少关注，因此我决定重新审视一篇多年前的文章，并根据当今的软件开发需求进行了更新。敏捷软件开发是一种流行且有效的软件构建方式。它强调协作、灵活性以及定期交付可运行的软件。在本篇博文中，我们将向您介绍敏捷开发的基础知识，并解释它如何能改善您团队的软件开发流程。\n\
+  \n在开始一个新的软件项目时，您的团队需要做出许多决策。其中最重要的一点莫过于如何从初始设计到完成阶段追踪各项特性。敏捷可以帮助整个流程变得轻松且无痛。让我们开始吧。\n\
+  \n在本章中，我将使用 Trello 作为示例。如果你想跟着操作，使用 Trello 是最简单的方式，但你应该能够将这些想法应用到任何类似的追踪系统中。\n\n\
+  #### 任务创建与追踪\n\nTrello 的设置非常快捷。只需访问 Trello 网站 [`www.trello.com/`](http://www.trello.com/)，登录（或创建一个账户），为你的团队创建一个组织，添加成员，并设置一个新的看板。默认情况下，你的看板将包含三个空列表，如图\
+  \ 25-1 所示：\n\n![](img/600283_1_En_25_Fig1_HTML.jpg)\nTrello 起始页面的截图。它展示了三个空部分，分别标记为“待办”、“进行中”和“已完成”。\n\
+  \n**图 25-1** Trello 起始页面\n\n尽管你的列表可以随时修改，但这是一个很好的起点。它能让你快速创建备选故事和任务的待办事项，而无需考虑其重要性、完成所需时间或最终由谁来实现。在这个阶段，任何人提出的任何功能和想法都是可行的。为你想到的每个想法、用户故事或任务，在“待办”列表中创建一个新卡片，如图\
+  \ 25-2 所示。\n\n只要卡片在这个列表中，任何人都可以对其进行修改。卡片可以随意移动，但应按重要性排序。越重要的卡片越靠近顶部。这迫使你对功能特性的相对重要性做出价值判断。因为卡片必须有序，所以没有两张卡片可以具有相同的重要性。这消除了每个功能请求都被视为“关键”的问题。最关键的任务卡片始终是列表顶部的那个。\n\
+  \n![](img/600283_1_En_25_Fig2_HTML.jpg)\nTrello 看板的截图。它展示了待办事项列表，例如：搭建虚拟 QA 服务器环境、安装持续集成软件、安装构建服务器、创建\
+  \ Hello World 项目、编写业务逻辑单元测试、实现业务逻辑以及编写构建脚本。\n\n**图 25-2** 包含待办事项的 Trello 看板\n\n\
+  所有卡片的变更和评论都会被记录下来，因此很容易回顾并查看某个功能特性随时间演变的完整历史。\n\n\n\n### 估算\n\n估算对于规划和确定工作优先级至关重要，尽管它们可能并不完全准确。随着项目推进，团队可以利用实际数据和经验来优化估算，使其更加精确。通过对照估算跟踪进度，团队可以识别潜在问题并相应调整计划。总而言之，估算是管理软件开发项目的一个宝贵工具。\n\
+  \n大多数敏捷跟踪工具都内置了估算功能，但 Trello 并没有内置的机制来估算某个特定卡片需要多长时间才能完成。有一些非正式的方法可以处理这个问题，但一个特别巧妙的思路是使用浏览器扩展程序，让整个团队都能轻松地进行估算。[Scrum\
+  \ for Trello](https://scrumfortrello.com/) 是一款适用于 Chrome、Firefox 和 Safari 的免费浏览器扩展程序，它允许你在每张卡片的标题上添加估算。\n\
+  \n安装该扩展程序后，你只需点击卡片的标题即可设置其估算值。标题文本框下方会出现一行小数字。这些数字是典型的敏捷计划值，范围从 0 到 21。点击其中一个即可设置。\n\
+  \n你的开发团队应该检查“待办”列表中的每张卡片并为其分配估算值。非常简单的任务可能得到 0.5 或 1。参见图 25-3。极其复杂的任务可能得到 13 或 21。应将这些卡片拆分为多张卡片，使每个估算值都是个位数。\n\
+  \n![](img/600283_1_En_25_Fig3_HTML.jpg)\n\n一张包含 Scrum for Trello 估算的 Trello 看板截图。它展示了待办事项。\n\
+  \n**图 25-3** 带有 Scrum for Trello 估算的 Trello 看板\n\n根据设计，这些数字不包含单位。它们不代表任何特定的时间度量。大多数敏捷实践者称其为故事点。现在，不要纠结于这些数字的含义。即使你努力尝试，它们在一开始也不会准确。重要的是，开发人员觉得每张卡片的值相对于列表中的其他卡片而言是准确的。\n\
+  \n你会注意到，Scrum 扩展程序会汇总每张卡片的估算值，并在列表顶部显示总计数，以及在看板上所有卡片的总计数。\n\n### 迭代计划与排期\n\n现在，是时候开始规划与安排你的实际开发工作了。你需要与你的团队就完成工作所需的一段时间达成一致。大多数敏捷方法论将此称为“迭代”或“冲刺”。叫什么并不重要，我在这里将使用前一个术语。\n\
+  \n迭代的典型时长是两周，尽管有些团队喜欢用一周或三周。一周迭代非常适合执行非常小任务的高效团队。三周迭代对一些团队来说效果不错，但我个人觉得计划和反馈之间的间隔太长了。\n\
+  \n这时你可能需要考虑在 Trello 中创建你的第一个自定义列表。我喜欢在“待办”和“进行中”之间创建一个新列表。只需点击最右侧列表右侧的“添加列表…”链接。将其命名为“当前迭代”。创建该列表并将其拖到“待办”和“进行中”之间。这就是当前工作将要去的地方。\n\
+  \n你此时的任务是从“待办”列表中选择最重要的卡片，并将它们移动到“当前迭代”列表中，如图 25-4 所示。请记住，卡片应已按重要性从上到下排列好，因此你只需将它们从一个列表拖到另一个列表即可。当你这样做时，Scrum\
+  \ 扩展程序会更新列表的估算值。继续拖拽卡片，直到开发人员确信他们能够完成所安排的工量。\n\n![](img/600283_1_En_25_Fig4_HTML.jpg)\n\
+  \n一张 Trello 看板的截图。它展示了当前迭代中已安排的工作。\n\n**图 25-4** 显示当前迭代中已安排工作的 Trello 看板\n\n不应强迫开发人员接手超出其能力范围的工作，尤其是在你的第一个迭代中。\n\
+  \n### 开发\n\n一旦你的迭代计划完成，并且卡片都位于“当前迭代”列表中，开发工作就可以开始了。在开发阶段，有几条规则必须严格遵守。其中之一是，不允许任何人更改任何卡片的描述或估算值。另一条是，不允许在“待办”列表和“当前迭代”列表之间移动卡片，但有一个例外我稍后会谈到。这些规则以及其他几条规则将在本文末尾进行总结。\n\
+  \n在每天开始时，开发人员应该聚在一起讨论他们当天打算处理哪些卡片。任何两个开发人员都不能同时处理同一张卡片。这样做表明该卡片上有多个任务，应该将其拆分为多张卡片。如有必要，你可以这样做，但要确保总估算值不变。\n\
+  \n当开发人员选择一张卡片在当天处理时，他们会将卡片分配给自己（选择卡片，点击“成员”，并添加自己）。然后，开发人员会将卡片从“当前迭代”移动到“进行中”，并开始实现该卡片上的功能，图\
+  \ 25-5 中可以看到一个示例。在整个开发过程中，可以自由地向卡片添加评论和检查清单。\n\n![](img/600283_1_En_25_Fig5_HTML.jpg)\n\
+  \n一张 Trello 看板的截图。它展示了正在进行的工作。\n\n**图 25-5** 显示正在进行中的工作的 Trello 看板\n\n这样做的好处在于，团队中的任何人都可以随时通过加载项目看板来一目了然地看到当前的开发状态。当任何内容发生变化时，看板会自动更新，从而让所有用户几乎能立即看到他人的变更。\n\
+  \n如果开发人员对团队中的其他人有疑问，他可以将该问题作为评论输入到卡片中，并标记预计能回答该问题的人。被标记在卡片中的人会收到 Trello 的主动通知。\n\
+  \n当开发人员完成某张卡片的功能实现后，将其从“进行中”拖到“已完成”。然后，他可以从“当前迭代”中取出另一张卡片，分配给自己，并将其拖到“进行中”。开发人员继续以这种方式工作，直到迭代结束或卡片用完。\n\
+  \n卡片用完是不在“待办”和“当前迭代”之间移动卡片这一规则的例外，如图 25-6 所示。这仅仅表明开发人员的工作速度比最初预期的要快。如果发生这种情况，管理层（与开发人员协商后）应根据重要性，将一张或多张卡片从“待办”列表移动到“当前迭代”列表中。开发人员可以继续工作，直到迭代结束。\n\
+  \n![](img/600283_1_En_25_Fig6_HTML.jpg)\n\n一张 Trello 看板的截图。它在标题为“已完成”的部分展示了已完成的工作。\n\
+  \n**图 25-6** 显示没有剩余工作要做的 Trello 看板\n\n如果迭代结束时，“当前迭代”列表中仍有卡片，不要将其视为估算或规划的失败。这仅仅意味着你放入的卡片比开发人员能够完成的要多。这是一个重要的信息，你现在可以利用它来帮助规划下一个迭代。\n\
+  \n\n\n### 计算速度\n\n在迭代结束时，查看`Done`列表顶部的数字。这就是本次迭代的“速度”。无论该数字是多少，都将其用作规划下一次迭代的依据。例如，如果`Done`顶部的数字是\
+  \ 150，那么在规划下一次迭代时，尽量规划卡片，使总估算不超过 150。这就是为什么你不必担心每个估算的单位。如果你计划了 120，而实际是 125，那么你的速度就是\
+  \ 125。下次按 125 来规划。\n\n同样地，如果你只完成了 100，那么就用这个数字作为下一次迭代的计划。数字代表小时、天还是其他什么单位并不重要。这就是使用诸如“故事点”这样的任意术语效果很好的原因。没有人会因为争论一项任务需要一到两个小时而陷入困境。\n\
+  \n从一个迭代到另一个迭代追踪你的速度。随着每次迭代的完成，你可能会发现你的规划和估算会变得更准确。如果你的数字在迭代之间波动很大，这表明可能有其他因素影响了你的速度。较低的速度可能暗示有某些因素正在妨碍开发人员的效率。略高的速度可能表明你的团队开始对这个过程以及彼此之间感到舒适了。\n\
+  \n### 个人速度\n\n另一个你可以追踪的度量指标是开发人员的个人速度。要确定每个开发人员的个人速度，只需将每个开发人员完成的每张卡片的故事点相加。如果你的开发人员每周在你的项目上投入的工作时间不同，这会非常有价值。\n\
+  \n假设你使用两周的迭代周期，有两名全职开发人员和一名兼职开发人员，还有一名实习生，他只要有空就会工作。经过几次迭代后，你的两名全职开发人员的个人平均速度分别为\
+  \ 50 和 55。你的兼职开发人员平均速度为 20。你的实习生平均速度为 10。如果你还知道你的兼职开发人员每周只工作三天，你可以为他分配每天 20/6 即\
+  \ 3 又 1/3 个“点”。实习生每周在你的项目上工作一天，所以你为他分配每天 5 个点。两名全职开发人员也大致得到每天 5 个点。\n\n一旦你计算了个人速度，就可以很容易地看出哪个开发人员效率最高。在我的示例中，兼职开发人员的速度低于其他人。其他人基本相当。\n\
+  \n这是一个虚构的例子，我不会深入探讨为什么某些开发人员的速度会高于其他人。原因有很多，其中只有少数与某个开发人员比其他人“更好”有关。\n\n继续这个例子，想象你的一个开发人员将在下一次迭代的一半时间去度假。知道他的速度是每天\
+  \ 5 个点，你可以简单地从下一次迭代的最大值中扣除 25 个点。如果实习生下周多了一天，你可以再安排 5 个点。\n\n### 错误与测试\n\n你的迭代应该包括测试和修复错误的卡片。错误应该与其他卡片一视同仁。如果在迭代期间或之后发现了错误，需要将它们作为单独的卡片添加到`To\
+  \ Do`列表中，进行估算，并安排在下次迭代中。如果错误确实非常严重且必须在当前迭代中完成，你可以将修复错误的卡片与已安排但尚未正在处理的现有卡片进行交换。\n\
+  \n至关重要的是，除非你移除足够多的卡片，其估算值等于你添加的错误卡的估算值，否则不要将错误添加到当前迭代。\n\n当前迭代的总估算值不能在迭代进行中更改。有时你可能想通过增加工作时间或要求开发人员更努力地工作，来迫使团队达到更高的速度，但这种策略仅在短期内有效，并且很可能会适得其反。\n\
+  \n### 重复执行\n\n在每次迭代结束时，安排一段时间（一两个小时）来回顾已完成的工作。这就是迭代回顾会议，你将在会上计算并讨论团队的速度。这是一个进行“[开始、停止和继续](https://www.people-results.com/start-stop-continue/)”回顾的好时机，以确定在迭代期间哪些有效、哪些无效，以及在下一次迭代中可以改进哪些方面[原始\
+  \ URL：`www.people-results.com/start-stop-continue/`]。\n\n图 25-7 展示了一个已完成的迭代，没有剩余工作要做。这是理想的情况。不过，情况并非总是如此。当前迭代中剩余的任何卡片都可以留在那里，留作下一次迭代使用，或者，如果管理层决定，可以放回`To\
+  \ Do`列表重新评估。`Doing`列表中的卡片也是如此，不过由于工作已经开始，将它们移回`To Do`列表将是一种浪费。\n\n`Done`列表中的所有卡片都可以归档。或者，你可以将`Done`列表重命名为当前迭代编号，然后归档整个列表。如果你选择这条路线，只需创建一个新的`Done`列表用于下一次迭代。\n\
+  \n![](img/600283_1_En_25_Fig7_HTML.jpg)\n\nTrello 看板的截图。它展示了一个标题为“迭代 1”的部分，旁边是标题为“已完成”的区块。标题为“迭代\
+  \ 1”的部分展示了已完成的迭代。\n\n**图 25-7** 展示已完成迭代的 Trello 看板\n\n一旦你完成了回顾，就可以直接进入下一次迭代的规划，并重复这个过程。\n\
+  \n### 总结\n\n一旦你习惯了使用 Trello 以这种方式工作，你会发现你的规划会议变得更富有成效，管理层始终了解正在进行的工作状态，并且开发人员对于他们的估算和分配给他们的工作的争论会减少。最终，你将达到可预测发布的状态，这将使每个人都感到满意。\n\
+  \n### 遵守的规则\n\n正如我之前提到的，如果你想让它发挥作用，有一些规则需要每个人都同意。许多敏捷跟踪系统可以帮助强制执行这些规则。除了记录所有更改之外，Trello\
+  \ 不会这么做。这取决于团队是否专业并同意遵守这些规则。\n\n*   任何人都可以随时向`To Do`列表添加卡片。\n*   管理层可以更改`To Do`列表中的任何卡片。\n\
+  *   只有管理层才能在`To Do`列表中相对于另一张卡片重新排列卡片的优先级。\n*   只有开发人员才能提供或更改卡片的估算，并且仅当该卡片仍在`To Do`列表中时才可进行。\n\
+  *   一旦卡片被安排，就不能修改，除非添加评论和检查清单。\n*   管理层不得触碰当前迭代或`Doing`列表中的卡片。但是，他们可以自由地对这些卡片发表评论。\n\
+  *   开发人员在每日计划会议中自行分配卡片。管理层绝不应指定谁来实现哪些卡片。\n*   一个开发人员一次只能被分配`Doing`列表中的一张卡片。\n* \
+  \  一张卡片只能分配给一个开发人员。如果分配了多个开发人员，表明该卡片过于复杂，应该被拆分。\n*   如果开发人员未能完成一张卡片，可以将其放回当前迭代列表以供稍后完成。\n\
+  \n### 资源\n\n*   [Trello](https://www.trello.com/) [原始 URL：`www.trello.com/`]\n*\
+  \   [Scrum for Trello](https://scrumfortrello.com/) [原始 URL：`https://scrumfortrello.com/`]\n\
+  \n### 反馈\n\n如果你使用敏捷方法管理你的软件开发，并且有其他想法和建议有助于让你的团队更高效，我很乐意听取。\n\n26. Pixabay.com 图像库\n\
+  \n\n\n### 哪里可以获取几乎适用于任何用途的知识共享许可图片？\n\n有一天，我在为自己开发的一款手机应用寻找一张泳池图片。令我十分兴奋的是，我偶然发现了一个名为\
+  \ Pixabay（`https://pixabay.com`）的在线图片目录。\n\n#### 概览\n\nPixabay 声称拥有超过 410 万张可免费使用的图片。其服务条款表明，每张图片均受\
+  \ **CC0 公共领域** 许可协议约束，这意味着这些图片已进入公共领域，因此可用于任何合法用途。\n\n截至 2023 年 8 月，Pixabay 提供多种媒体类型：\n\
+  \n*   图片：照片、矢量图形、动画 GIF 和插图\n*   视频\n*   音乐\n\n本章节中，我将重点介绍图片，但视频和音乐的操作方式相同。\n\n\
+  ##### 图片搜索\n\n该网站设计精美且易于使用。我在搜索框中输入“swimming pool”，很快就看到了超过 2300 张图片可供浏览。\n\n搜索图片时，你可以选择单一图片类型或全部类型。我将搜索范围调整为仅显示照片，结果数量降至\
+  \ 2100 多张。显然，他们泳池图片库中的大部分是照片。\n\n还有更多搜索选项可供使用。你可以按肖像或风景方向（Pixabay 称之为竖屏或横屏）进行搜索。你还可以按类别、主色调、透明背景甚至黑白图片进行搜索。这使得你很容易找到满足需求的正确图片。\n\
+  \n搜索结果被方便地组织成网格状，类似于大多数人会觉得直观的灯箱布局。第一行图片由 iStock 提供“赞助”。我理解，这就是他们的盈利模式。坦率地说，免费图片的质量丝毫不逊于赞助图片。\n\
+  \n浏览搜索结果很简单。网格的顶部和底部都有翻页控件。每当看到网站只在顶部或底部设置翻页控件时，我都会感到恼火。两者都做能有多难？为了让用户能更方便地浏览搜索结果，底部还有一个醒目的“下一页”按钮。当你将鼠标悬停在图片上时，可以看到它的标签，以及“点赞”或“收藏”该图片的人数。\n\
+  \n有些图片可能被标记为“成人内容”。你需要点击图片并接受警告后才能查看。你可以关闭此功能，但我倾向于保留开启。虽然网站上存在一些裸体图片，但我尚未看到任何我认为是色情的内容。\n\
+  \n他们对于成人内容的界定标准偏于谨慎。话虽如此，请留意相关提示。\n\n##### 图片详情\n\n点击任意图片将进入其详情页面，其中包含艺术家姓名、上传时间、查看和下载次数以及许可证信息。到目前为止，我只看到许可证标注为“可免费商用/无需署名”。某些图片还包含拍摄所用的相机参数和设置（快门速度、镜头焦距、光圈等）。图片下方是该网站的相关图片缩略图。此外，还有一小部分\
+  \ iStock 赞助的图片，我发现它们与所选图片有一定关联。\n\n曾经，如果你想从 Pixabay 下载任何图片，需要先注册。这似乎还算公平，但现在似乎已不再需要。我注册成为用户已经大约八年了。注册既免费又快捷。除了电子邮件地址之外，他们甚至不要求提供任何个人信息。在我注册后的这些年里，他们从未给我发过一封邮件或以任何方式打扰过我。我也没有突然、神秘地收到与我搜索过的图片类型相关的广告。\n\
+  \n无论是否注册，你都可以从图片详情页面下载图片。只需选择你想要的图片尺寸，通常有四个选项。然后点击大大的绿色下载按钮。实际的图片尺寸和文件大小会方便地显示出来，这样你就能确保得到你想要的精确图片。\n\
+  \n#### 感谢艺术家\n\nPixabay 似乎正试图将自己打造成一个媒体社交网络，并且拥有实现这一目标所需的全部工具。你可以“点赞”图片、发表评论、将图片标记为收藏，或在\
+  \ Facebook 和 Instagram 上分享。你甚至可以关注或私信你喜欢的艺术家。网站内部设有智能超链接，让你能立即找到同一位艺术家、同一台相机拍摄的其他图片等。\n\
+  \n我最喜欢的功能之一是“捐赠”按钮。在图片详情页面上有一个标有“捐赠”的绿色按钮。当你下载图片时，会再次出现类似的按钮。点击它，将跳转到 PayPal 网站，你可以在那里向艺术家捐赠你认为合适的任意金额。我猜想他们很多艺术家将\
+  \ Pixabay 当作作品集和获得关注的一种方式。\n\n#### 面向艺术家的 Pixabay\n\n无论你是初出茅庐的艺术家，还是经验丰富的专业人士，Pixabay\
+  \ 都能让你轻松上传自己的照片。他们有一个完整的页面描述图片质量标准，并附有大量不应提交的示例。甚至还有一个用户正在搜索的图片标签列表。他们说，如果你上传十张或更多照片，他们将移除所有广告。我还没试过，但或许会试一下。\n\
+  \n如果你有自己的图片作品集，Pixabay 是搭建在线作品集的一个绝佳途径。\n\n### 总结\n\n总而言之，Pixabay 拥有令人印象深刻的收藏，包含大量高质量、美观且实用的图片，全部免费，几乎可用于你能想到的任何用途。我不仅找到了所需的完美背景图片，还找到了一张可用作启动屏的图片，甚至还有一个移动应用图标。整个过程快速而简单。这绝对比花几十甚至几百美元购买一张“专业”图片要好得多。\n\
+  \n## 索引\n\n### A\n\n`ActivatedRoute`\n`成人内容`\n\n#### 敏捷方法论\n\n敏捷软件开发\n\n*   缺陷与测试\n\
+  *   计算速率\n*   描述\n*   开发阶段\n*   估算\n*   个人速率\n*   迭代规划与调度\n*   重复\n*   任务创建与跟踪\n\
+  \n#### 敏捷跟踪系统\n\n`敏捷跟踪工具`\n\n#### Angular\n\n*   应用程序\n*   属性绑定\n*   属性\n*   组件类\n\
+  *   组件复用\n*   组件\n*   `Hello 组件`\n*   HTML 事件绑定\n*   import 与 imports\n*   标记\n\
+  *   `ngFor`\n*   `ngIf`\n*   关注点分离\n*   `Stackblitz` 文件布局\n\n#### Angular CLI\n\n\
+  *   附加命令\n*   Angular 开发者\n*   代码风格\n*   创建组件\n*   创建新的 Angular 项目\n*   自定义任务\n\
+  *   标志、模板\n*   生成项目资产\n*   安装\n*   安装 NodeJS 和 NPM\n*   Linux\n*   macOS\n*   Windows\n\
+  *   新应用\n*   `NVM`\n*   运行单元测试\n*   启动开发 Web 服务器\n\n\n\n#### Angular CLI 命令\n\n\
+  #### Angular 组件\n\n##### 代码\n\n`.div.loader`\n\n`.hidden`\n\n`h1` 标签\n\n#### 标记\n\
+  \n##### 样式\n\n##### 使用\n\n##### 可见加载指示器\n\n`.wrapper`\n\n#### Angular 的 tree-shaking\n\
+  \n#### Angular 模板\n\n#### Angular 更新\n\n##### 访问新功能\n\n##### 提前警告\n\n###### Angular\
+  \ 5 到版本 16\n\n###### Angular 12 到 Angular 13\n\n###### Angular 12.x 到 12.y\n\n######\
+  \ Angular 13 到 Angular 14\n\n###### Angular 14 到 Angular 15\n\n###### Angular 15\
+  \ 到 Angular 16\n\n###### Angular 16\n\n##### 向后兼容性\n\n##### 好处\n\n##### 破坏性变更\n\n\
+  ##### 清理仓库\n\n##### CLI\n\n##### 复杂升级过程\n\n##### 已弃用的功能\n\n##### Ionic 和其他依赖\n\n\
+  ##### Ionic 应用程序\n\n##### 消息，Angular CLI\n\n##### 包兼容性问题\n\n##### 性能增强\n\n#####\
+  \ 项目到 Angular 13\n\n##### 安全性\n\n##### 支持\n\n##### 版本 12 到 16\n\n###### `--app`（字符串）\n\
+  \n###### `app.component.html`\n\n###### `app.component.ts`\n\n##### `app.module.ts`\n\
+  \n###### 归档 Git 仓库\n\n##### 命令\n\n#### 需要\n\n##### 数组\n\n##### 箭头函数\n\n#### 身份验证守卫\n\
+  \n#### 授权代码审查员（ACR）\n\n#### `AuthService`\n\n#### `await getMyIpAddress()`\n\n###\
+  \ B\n\n#### `beforeEach` 函数\n\n##### 引导\n\n### C\n\n#### `CanActivateFn` 函数\n\n\
+  #### Chrome 开发者工具\n\n#### 基于类的接口\n\n#### 命令行\n\n##### `&&` 运算符\n\n##### `Ctrl+R`\
+  \ 搜索历史\n\n##### 感叹号，或 `!`\n\n##### 在 `\"` 内展开 `$`\n\n##### 主目录，`~` 符号\n\n##### I/O\
+  \ 管道，单 `|` 运算符\n\n##### 在 `'` 内不展开\n\n##### `||` 运算符\n\n##### 重定向输入 `<`\n\n#####\
+  \ 重定向输出 `>` 符号\n\n##### 单 `&` 运算符\n\n##### 使用命令输出（`` ` ``）\n\n#### 命令行界面（CLI）\n\n\
+  #### 提交\n\n##### “blah blah”\n\n##### 命令\n\n##### “first bad commit”\n\n##### “last\
+  \ bad commit”\n\n##### `--no-edit` 标志\n\n#### 组件代码\n\n#### `@Component` 装饰器\n\n\
+  #### 组件复用\n\n##### 组件存储\n\n#### 有意识的能力\n\n#### 有意识的无能\n\n#### 消费者\n\n##### 缩写\n\n\
+  ##### `ControlValueAccessor`\n\n##### 注册自定义组件\n\n#### `registerOnChange()`\n\n####\
+  \ `registerOnTouched()`\n\n#### `setDisabledState()`\n\n#### `writeValue()`\n\n\
+  #### 对话 ID\n\n#### 关联 ID\n\n#### CSS\n\n#### 当前迭代\n\n#### `CustomEvent`\n\n####\
+  \ 自定义样式的复选框\n\n##### 完整组件\n\n##### 组件\n\n##### 添加 HTML 模板\n\n##### 创建\n\n##### 组件字段\n\
+  \n##### `ControlValueAccessor`\n\n##### 注册自定义组件\n\n#### `registerOnChange()`\n\n\
+  #### `registerOnTouched()`\n\n#### `setDisabledState()`\n\n#### `writeValue()`\n\
+  \n#### 自定义组件\n\n### D\n\n##### `dateGuard`\n\n##### `describe` 函数\n\n#### `distinctUntilChanged`\
+  \ 运算符\n\n#### `.div.loader`\n\n#### DOM 事件\n\n### E\n\n#### `echo` 命令\n\n##### 枚举\n\
+  \n#### `Env` 的枚举\n\n#### 环境注入器\n\n#### `EventComponent`\n\n#### 解释、演示、指导和启用（EDGE）\n\
+  \n##### 挑战\n\n##### 描述\n\n##### 赋能学生\n\n##### 解释一切\n\n##### 指导学生\n\n##### 实践演示\n\
+  \n##### 真实场景\n\n### F\n\n#### `filterProducts`\n\n#### `--flat`（布尔值）\n\n#### 函数式代码\n\
+  \n#### 函数式接口\n\n### G\n\n##### 泛型\n\n#### `getConversationId` 函数\n\n#### `getCustomer`\
+  \ 函数\n\n#### `getData()` 函数\n\n#### `getMyIpAddress()` 函数\n\n#### `getSomeData()`\
+  \ 函数\n\n#### `git archive` 命令\n\n#### `Git-bisect`\n\n##### 查找 bug\n\n##### 命令\n\
+  \n##### 定义\n\n##### `HEAD` 提交\n\n##### 运行应用\n\n#### Git 命令\n\n#### `GitFlow`\n\n\
+  #### `git revert` 命令\n\n#### Google 和 Bing 搜索技巧\n\n#### 语法错误\n\n##### `Awhile` /\
+  \ `A while`\n\n##### 缩写\n\n##### `imply` / `infer`\n\n##### `lead` / `led`\n\n#####\
+  \ `less` / `fewer`\n\n#### 分裂不定式\n\n### H\n\n#### `handleError` 函数\n\n#### `handleSuccess`\
+  \ 函数\n\n#### 处理变更\n\n##### 在编译时\n\n##### 组件存储\n\n##### 输入数量\n\n##### 可观察输入\n\n#####\
+  \ 属性变更通知\n\n##### 属性设置器\n\n##### “setters” 无解释\n\n#### `HelloComponent`\n\n####\
+  \ `hello.component.ts`\n\n#### `.hidden`\n\n#### HTML 事件\n\n##### HTML 模板\n\n###\
+  \ I\n\n#### `imports` 数组\n\n#### `imports` 属性\n\n##### `inject` 函数\n\n##### 注入上下文\n\
+  \n#### `@Input` 装饰器\n\n#### `@Input()` 变更\n\n#### `@Input() label`\n\n##### 接口\n\
+  \n##### Ionic 6\n\n#### I/O 管道\n\n#### `isAuthenticated()`\n\n#### `isLoading` 变量\n\
+  \n#### `isToggled` 变量\n\n##### `it` 函数\n\n#### Ivy\n\n### J\n\n##### JavaScript\n\
+  \n### K\n\n#### `kill 35715` 命令\n\n### L\n\n##### 学习\n\n##### 应用知识\n\n##### 驱动\n\
+  \n##### 精通\n\n##### 移动应用开发\n\n##### 阶段\n\n##### 时间\n\n#### `--legacy-peer-deps`\
+  \ 标志\n\n#### `length()` 函数\n\n#### LINQ\n\n#### `loadComponent` 字段\n\n#### `.loader`\n\
+  \n#### `load()` 函数\n\n### M\n\n#### `main.ts`\n\n#### 标记\n\n#### 成员对象\n\n#### `--module`（字符串）\n\
+  \n### N\n\n#### `nav-selected`\n\n#### `ng CLI`\n\n#### `ngFor`\n\n#### `ngIf`\n\
+  \n##### `NgModule`\n\n#### 基于 `NgModule` 的应用\n\n##### 迁移\n\n##### 多步骤过程\n\n#####\
+  \ 移除不必要的类\n\n##### Ionic 6\n\n##### 迁移脚本\n\n##### 路由\n\n#### SCAM 模式\n\n##### 审查变更\n\
+  \n#### `NgModule` 装饰器\n\n#### `NgModules`\n\n#### `ngOnChanges`\n\n#### `ngOnInit`\n\
+  \n#### `ng serve`\n\n#### `NG_VALUE_ACCESSOR`\n\n#### Node.js\n\n#### Node 版本管理器（NVM）\n\
+  \n#### `npm install --legacy-peer-deps` 命令\n\n#### `npm start`\n\n### O\n\n####\
+  \ `onChanged` 函数\n\n### P, Q\n\n##### 分页器组件\n\n##### 参数验证\n\n#### 药丸按钮\n\n#### Pixabay\n\
+  \n##### 艺术家\n\n##### 描述\n\n##### 图片详情\n\n##### 图片搜索\n\n##### 媒体类型\n\n##### 在线作品集设置\n\
+  \n##### 社交网络\n\n#### `pop()` 函数\n\n#### 美国宪法序言\n\n#### `processResponse` 函数\n\n\
+  #### 亵渎\n\n##### Promise\n\n##### `async/await`\n\n#### 属性设置器 *对比* `ngOnChanges`\n\
+  \n#### `pullrequest.com`\n\n##### 拉取请求模板文件\n\n### R\n\n#### 单选按钮\n\n#### 随机测试失败\n\
+  \n##### 异步代码\n\n##### 组件的测试套件\n\n##### 禁用随机测试顺序\n\n##### 禁用测试\n\n##### 更长的解释\n\n\
+  ##### “有问题的”测试\n\n##### 随机种子\n\n##### 开始隔离失败的测试\n\n##### 测试替身\n\n##### TL;DR\n\n\
+  #### `README.md` 文件\n\n#### `registerOnChange()`\n\n#### `registerOnTouched()`\n\
+  \n#### `resetConversationId` 函数\n\n#### 名册页面组件\n\n#### 路由守卫\n\n##### Angular 开发者\n\
+  \n##### 好处\n\n##### `dateGuard`\n\n##### “date” 路由参数\n\n##### 守卫类型\n\n##### `inject`\
+  \ 函数\n\n##### 注入上下文\n\n##### 导航生命周期\n\n##### 参数验证\n\n##### 安全检查点\n\n#### 路由解析器\n\
+  \n##### 数据加载\n\n##### 错误状态\n\n##### 守门员\n\n##### 出错后放弃\n\n##### 指南，加载异步数据\n\n#####\
+  \ 实现\n\n##### 加载指示器\n\n##### 加载文本\n\n##### 已登录用户\n\n##### 重定向，错误页面\n\n#### 骨架文本\n\
+  \n#### RxJS\n\n##### Angular 事件绑定\n\n##### 箭头函数\n\n##### 好处\n\n##### 代码\n\n#####\
+  \ `fromEvent`\n\n##### HTML 模板\n\n##### 学习\n\n##### 运算符\n\n##### 分页器组件\n\n#### 搜索过滤器\n\
+  \n#### 服务调用\n\n##### 状态管理\n\n##### 测试\n\n#### Web 服务调用\n\n### S\n\n#### SCAM 模式\n\
+  \n##### `scrub` 函数\n\n#### Scrum for Trello\n\n#### 搜索过滤器\n\n#### `selector` 属性\n\
+  \n#### 服务调用\n\n#### `service.getData()` 函数\n\n#### `setDisabledState()`\n\n####\
+  \ 单一职责原则\n\n#### 骨架文本\n\n#### 草率的写作\n\n#### 慢下来\n\n##### 吸收\n\n##### 应用\n\n#####\
+  \ 演示\n\n##### 快速\n\n##### 倾听\n\n##### 正常\n\n##### 注意\n\n##### 结果\n\n##### 练习\n\n\
+  ##### 阅读经文\n\n##### 慢\n\n#### 源代码控制\n\n##### ACR\n\n##### 授权审查员\n\n##### 自动合并\n\n\
+  ##### 代码分析\n\n##### 代码所有者审查\n\n##### 约束\n\n##### 功能分支\n\n##### GitHub 受保护分支设置\n\n\
+  ##### 目标\n\n##### 线性历史\n\n##### 由代码作者完成合并\n\n##### 拉取请求模板文件\n\n##### 建议\n\n#####\
+  \ 单个受保护分支\n\n##### 工作流程\n\n##### 对仓库的写访问\n\n#### `--spec`（布尔值）\n\n#### 拼写错误\n\n\
+  ##### `alot`\n\n##### `alright`\n\n##### `cancelled` / `canceled`\n\n##### `irregardless`\n\
+  \n##### `it’s` / `its`\n\n##### `let’s` / `lets`\n\n##### 2020 年 10 月更新！\n\n#####\
+  \ `then` / `than`\n\n##### `there` / `their` / `they’re`\n\n##### `whose` / `who’s`\n\
+  \n##### `your` / `you’re`\n\n#### 分裂不定式\n\n#### `--standalone`（布尔值）\n\n#### `standalone`\
+  \ 属性\n\n#### 独立 API\n\n#### 独立组件\n\n##### `app.module.ts`\n\n##### `bootstrap`\n\
+  \n##### 引导\n\n##### 和环境注入器\n\n##### `NgModule`\n\n##### 另请参见基于 `NgModule` 的应用\n\n\
+  #### `startWith('')`\n\n#### 故事点\n\n##### 字符串字面量类型\n\n##### 字符串\n\n#### `styleUrls`\
+  \ 数组\n\n#### 被测系统（SUT）\n\n### T\n\n#### `TestBed`\n\n#### `TestBed.configureTestingModule({})`\n\
+  \n#### 测试驱动开发（TDD）\n\n##### `afterAll`\n\n##### `afterEach`\n\n##### 自动生成的服务代码\n\
+  \n##### `beforeAll`\n\n##### `beforeEach`\n\n##### `describe` 函数\n\n##### 最终服务\n\
+  \n##### 最终测试集\n\n##### 生成的测试\n\n##### `getConversationId`\n\n##### `it` 函数\n\n#####\
+  \ 重构服务\n\n##### `resetConversationId`\n\n##### 运行（并失败）\n\n##### 服务\n\n##### 测试框架\n\
+  \n##### 测试通过\n\n##### UUID\n\n#### `then` 函数\n\n#### `this.conversationId`\n\n####\
+  \ `ToList()` 方法\n\n#### Trello 起始页面\n\n##### 类型！\n\n#### TypeScript\n\n##### 数组\n\
+  \n##### 箭头函数\n\n##### 类\n\n##### 兼容性\n\n##### 枚举\n\n##### 功能\n\n##### 泛型\n\n#####\
+  \ 接口\n\n##### JavaScript\n\n##### 对象和数组字面量\n\n##### Promise\n\n##### `async/await`\n\
+  \n##### 字符串字面量类型\n\n##### 字符串\n\n##### 类型！\n\n#### `var`\n\n### U\n\n#### UI 组件\n\
+  \n#### 无意识的能力\n\n#### 无意识的无能\n\n#### 单元测试\n\n##### `getCustomer`\n\n##### `handleError`\n\
+  \n##### `handleSuccess`\n\n##### HTTP 响应\n\n##### `httpService` 和 `logger`\n\n#####\
+  \ 重构时间\n\n##### `processResponse`\n\n##### `scrub` 函数\n\n##### 清洗数据\n\n##### 状态码\n\
+  \n##### 策略\n\n##### 测试代码\n\n##### 测试函数\n\n##### 测试 Promise\n\n#### 最新仓库\n\n####\
+  \ `\"useDefineForClassFields\": false`\n\n#### `\"useDefineForClassFields\": true`\n\
+  \n#### UUID npm 包\n\n### V\n\n#### 验证异常\n\n#### `var`\n\n#### Visual Studio Code（VS\
+  \ Code）\n\n### W, X, Y, Z\n\n#### `wc` 命令\n\n#### Web 服务调用\n\n#### 包装器\n\n#### `.wrapper`\n\
+  \n#### `writeValue()`\n\n```"

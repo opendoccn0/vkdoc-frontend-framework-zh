@@ -1,0 +1,2186 @@
+- '
+
+  ![](img/A978-1-4842-2620-9_CoverFigure.jpg)
+
+
+  ![A978-1-4842-2620-9_CoverFigure.jpg](img/A978-1-4842-2620-9_CoverFigure.jpg) 奥伦·法尔希
+
+
+  '
+- "# Angular 与 ngrx 响应式编程\n\n学习使用 RxJS 和 ngrx 扩展发挥响应式编程的力量\n\n![A431785_1_En_BookFrontmatter_Figa_HTML.png](img/A431785_1_En_BookFrontmatter_Figa_HTML.png)\n\
+  \n作者在本书中引用的任何源代码或其他补充材料，读者均可通过图书产品页面（位于[`www.apress.com/9781484226193`](http://www.apress.com/9781484226193)）在\
+  \ GitHub 上获取。如需更多详细信息，请访问[`http://www.apress.com/source-code`](http://www.apress.com/source-code)。ISBN\
+  \ 978-1-4842-2619-3e-ISBN 978-1-4842-2620-9 DOI 10.1007/978-1-4842-2620-9 美国国会图书馆控制号：2017941328\
+  \ © 奥伦·法尔希 2017 本作品受版权保护。出版方保留所有权利，无论涉及材料的全部或部分内容，具体包括翻译权、重印权、插图再利用权、朗诵权、广播权、缩微胶片或其他任何物理形式的复制权，以及电子信息存储与检索的传输权、电子改编、计算机软件，或目前已知或未来开发的任何类似或不类似的方法。本书中可能出现的商标名称、标识和图片。我们不针对每个商标名称、标识或图片使用商标符号，仅在编辑风格下使用这些名称、标识和图片，以维护商标所有者的利益，无意侵犯商标权。本出版物中使用的商品名称、商标、服务标志等类似术语，即使未作特别标识，也不应被视为对其是否受专有权利保护的表达。尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版方均不对可能出现的任何错误或遗漏承担法律责任。出版方不对本书所含内容作任何明示或暗示的担保。本书采用无酸纸印刷。本书由\
+  \ Springer Science+Business Media New York（地址：233 Spring Street, 6th Floor, New\
+  \ York, NY 10013）向全球图书贸易发行。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问\
+  \ www.springeronline.com。Apress Media, LLC 是加利福尼亚州的有限责任公司，其唯一成员（所有者）是 Springer Science\
+  \ + Business Media Finance Inc. (SSBM Finance Inc.)。SSBM Finance Inc. 是一家特拉华州的公司。谨以此书献给我生命中的挚爱——阿迪，感谢你一直以来的支持，让我得以不断前行；献给我可爱的孩子们，希望这本书能启迪你们的人生；献给我的父母，感谢你们无条件的爱；以及献给我所有支持我的家人。\n\
+  \n## 引言\n\n本书设计为配合一个可运行的代码示例应用进行学习。该应用是一个开源媒体播放器——Echoes Player 的精简版。Echoes Player\
+  \ 的完整源代码可在其 GitHub 仓库中获取，地址为[`http://github.com/orizens/echoes-player`](http://github.com/orizens/echoes-player)。\n\
+  \n本书所使用的 Angular 版本针对该框架的第二代——从 2.0.0 版本及更高版本开始，并简称为“Angular”（区别于第一版的“AngularJS”）。Angular\
+  \ 目前采用语义化版本控制（semver），这意味着每个版本都有特定的含义，如表 1 所示。\n\n**表 1.** 语义化版本控制（semver）的含义\n\n\
+  | 4 | 0 | 1 |\n|---|---|---|\n| 主版本（破坏性变更） | 次版本（新功能，无破坏性变更） | 补丁版本（缺陷修复，无破坏性变更）\
+  \ |\n\n本书中使用的 `ngrx/store` 指的是 2.2.1 版本。在撰写本书时，关于下一个主版本 3.0.0 有一些讨论。从 `ngrx/store`\
+  \ 的 GitHub 问题来看，版本 3 应该会增加一些增强功能和修复。存储模块的引导方式可能会有变化；然而，用于派发和选择存储状态的主要接口应该保持不变。\n\
+  \n本书中使用的 `ngrx/effects` 指的是版本 2。在撰写本书时，尚未有关于下一个主版本的讨论。\n\n从第 2 章开始，每章的示例代码都放在一个专属的分支中。例如，要切换到第\
+  \ 2 章的源代码，你需要检出 `chapter-02` 分支。\n\n以下是每章可用的分支：\n\n1.  第 2 章 – `git checkout chapter-02`\n\
+  2.  第 3 章 – `git checkout chapter-03`\n3.  第 4 章 – `git checkout chapter-04`\n4.\
+  \  第 5 章 – `git checkout chapter-05`\n5.  第 6 章 – `git checkout chapter-06`\n6.\
+  \  第 7 章 – `git checkout chapter-07`\n\n每章的分支都包含了在该章节中评审和展示的最终代码更新。\n\n> **注意**\
+  \  \n> 切换分支时，请记得运行 `npm install`，因为某些分支引入了新的 `npm` 包。\n\n你可以在此书中找到配套网站，网址为[`http://orizens.com/wp/angular-ngrx-book/`](http://orizens.com/wp/angular-ngrx-book/)。\n\
+  \n\n\n## 目录\n\n第 1 章：Echoes Player Lite 应用入门 1  \n浏览器与开发环境 1  \nAugury 开发者工具扩展 1\
+  \  \n版本控制与部署 3  \n设置开发环境 3  \n终端/命令行 3  \n编辑器（IDE 或代码编辑器） 4  \n应用程序结构 4  \nRxJS\
+  \ 与 ngrx：Angular 响应式扩展 6  \nRxJS 6  \nngrx：Angular 响应式扩展 7  \n示例应用程序 9  \n总结 11\
+  \  \n\n第 2 章：熟悉开发脚手架 13  \n脚手架概述 13  \n\"config\" 目录 14  \nKarma 15  \nWebpack 17\
+  \  \nWebpack 通用设置 17  \n自定义设置 20  \n第三方库 22  \n供应商库（`vendor.browser.ts`） 22  \n\
+  Polyfills（`polyfills.browser.ts`） 22  \nApp 目录 23  \n应用组件 23  \n核心目录 23  \n运行项目\
+  \ 27  \n备选脚手架 28  \n官方 Angular CLI 工具 28  \n总结 29  \n\n第 3 章：使用 ngrx/store 添加状态管理\
+  \ 31  \nStore 作为状态管理的优势 31  \n单一状态管理 31  \n性能 32  \n可测试性 32  \n开发者工具 32  \nRedux\
+  \ 入门 32  \nFlux 32  \nRedux 实战 33  \nRedux 中的 Reduce 与 Flux 34  \nngrx/store 34\
+  \  \n核心概念 35  \nStore 35  \nReducer 37  \nAction 38  \n添加 ngrx/store 39  \n安装 NPM\
+  \ 包 39  \n定义主 Store 模块 39  \n创建 YouTube 视频 Reducer 41  \n将 Reducer 连接到 Store 45\
+  \  \n将 Reducer 连接到组件 46  \n总结 49  \n\n第 4 章：创建响应式组件：展示型与容器型 51  \n组件简介 52  \nHTML\
+  \ 组件 53  \n容器/智能组件 54  \n获取数据 54  \n组合其他组件 55  \n有状态组件 56  \n处理内部组件的事件与异步操作 57 \
+  \ \n`now-playing` 容器组件 59  \n展示型/笨拙组件 63  \n以 `@Input()` 作为数据提供者 63  \n使用 `@Output()`\
+  \ 触发事件 65  \n不依赖应用其他部分 66  \nngrx/store 与变更检测策略 67  \n创建 `now-playlist-filter` 展示型组件\
+  \ 68  \n依赖关系 68  \n变更检测模式——`OnPush` 68  \n定义 `@Input` 与 `@Output` 69  \n使用 Augury\
+  \ 查看组件 70  \n检查组件 71  \n总结 71  \n\n第 5 章：通过响应式编程理解服务 73  \n深入搜索服务 74  \nYouTube\
+  \ 搜索服务 75  \nYouTube API 工厂 78  \nYouTube 视频信息服务 79  \n集成搜索与视频数据 81  \n微调——管道与视图\
+  \ 82  \n添加播放器 88  \n创建主播放器服务 88  \n播放器组件 91  \n连接播放器视图组件 92  \n服务的 BDD 测试 94  \n\
+  测试设置 94  \n启动测试套件 94  \n总结 98  \n\n第 6 章：使用 ngrx/effects 管理副作用 99  \nngrx/effects\
+  \ 简介 99  \n`@Effect()` 装饰器 99  \n设置并连接 ngrx/effects 101  \n创建第一个 Effect 101  \n\
+  将逻辑从 `youtube-videos` 组件提取到 Effect 102  \n`youtube-videos` 组件的更新 103  \n将副作用构建为\
+  \ Action 103  \n副作用：重置视频数组 104  \n副作用：使用 YouTube 搜索服务进行搜索 104  \n副作用：获取元数据并添加视频\
+  \ 105  \n副作用：搜索更多功能 106  \n在 Effect 内部从 Store 获取数据 108  \nReducer 重构 108  \n更新 Reducer\
+  \ 测试 110  \n更新 YouTube 搜索服务测试 112  \n将 Store 添加到 Effect 的流中 112  \n将非 Observable\
+  \ 转换为 Observable 113  \n测试 Effects 115  \n必需导入 115  \nEffects 的测试环境设置 116  \n为 Effects\
+  \ 创建测试用例 117  \nEffect 的简单测试 117  \n使用 Spy 测试 Effect 118  \n使用 Action 创建器测试 Effect\
+  \ 118  \n使用 Store 和 Observables 测试 Effects 119  \nngrx/effects 的更多 API 特性 120  \n\
+  使用 `mergeEffects` 合并 Effects 120  \n总结 122  \n\n第 7 章：响应式表单与常见解决方案 123  \n深入探究响应式表单\
+  \ 123  \n切换到响应式表单 123  \n创建响应式搜索表单 124  \n使用 `FormBuilder` 创建响应式表单 124  \n通过新特性增强表单\
+  \ 126  \n添加预设表单控件 126  \n响应表单变更 127  \n更新副作用 130  \n预设值变更时触发搜索 130  \n常见解决方案 131\
+  \  \nngrx/store 选择器 132  \n使用 `take()` 操作符显式获取状态 133  \n使用 ngrx `store-devtools`\
+  \ 扩展追踪状态 133  \n如何使用日志监控器检查 Store 134  \n如何使用检查器检查 Store 137  \n通过 Store 订阅防止内存泄漏\
+  \ 138  \n将 Store 与响应式表单连接 139  \n将 Store 的状态同步到本地存储 139  \n简化 Action 创建器 140  \n\
+  使 Reducer 兼容 AOT 141  \nngrx 代码约定 143  \n总结 144  \n\n索引 145  \n\n## 内容概览\n\n关于作者\
+  \ xiii  \n关于技术审校 xv  \n前言 xvii  \n\n第 1 章：Echoes Player Lite 应用入门 1  \n第 2 章：熟悉开发脚手架\
+  \ 13  \n第 3 章：使用 ngrx/store 添加状态管理 31  \n第 4 章：创建响应式组件：展示型与容器型 51  \n第 5 章：通过响应式编程理解服务\
+  \ 73  \n第 6 章：使用 ngrx/effects 管理副作用 99  \n第 7 章：响应式表单与常见解决方案 123  \n索引 145  \n\n\
+  ## 关于作者与技术审校\n\n**关于作者**  \n**关于技术审校**\n\n\n\n"
+- "# 1. Echoes Player Lite 应用快速入门\n\n欢迎踏上使用 Angular 进行响应式编程的旅程。你将使用 Angular、`ngrx`\
+  \ 模块和响应式编程概念来构建一个 Web 应用。\n\n你可能有过 AngularJS 的使用经验，并且听说过 Angular 与之完全不同。你可能熟悉其他\
+  \ MV* 框架，并希望借助 Angular 进入响应式编程的世界。无论哪种情况，我相信你的经验都会派上用场。\n\n在本章中，我们将为构建一个能够在 Angular\
+  \ 所支持的任何浏览器上运行的 Web 应用打下基础。这通常是最新的 A 级浏览器，但也可能包含对旧版本的回退兼容。在这里，我将介绍一些主题，例如熟悉最终产品、理解应用的结构及其架构，以及熟悉最终应用中会使用到的响应式扩展。\n\
+  \n## 浏览器与开发环境\n\n我们将使用 Chrome 浏览器及其开发者工具面板。Chrome 被定义为 A 级浏览器，遵循最新的 Web 标准。\n\n\
+  > **注意**  \n> 本书中的所有示例均使用 Chrome 展示。不过，该应用也可以在其他现代 A 级浏览器上运行。\n\n### Augury 开发者工具扩展\n\
+  \nAugury 是开发者工具面板的一个扩展（目前仅适用于 Chrome）。其主要目的是辅助调试和检查 Angular 应用。\n\n完整的描述和安装链接可在其主页找到：[`https://augury.angular.io/`](https://augury.angular.io/)。\n\
+  \n通过 Chrome 网上应用商店安装此扩展后，当你在浏览器中以开发模式打开一个 Angular 应用时，你可以打开开发者工具面板并切换到新的 \"Augury\"\
+  \ 标签页，此时你将看到如图 1-1 所示的面板。\n\n![A431785_1_En_1_Fig1_HTML.jpg](img/A431785_1_En_1_Fig1_HTML.jpg)\n\
+  \n*图 1-1. Chrome 开发者工具面板中的 Augury 面板*\n\n在使用 Angular 进行开发时，Augury 提供了以下便利：\n\n-\
+  \   它将应用呈现为 Angular 组件的树形结构。\n-   当选中一个组件时，可以在右侧面板中查看和编辑其属性。\n-   注入器图谱可直观显示注入树。\n\
+  -   你可以搜索特定组件并显示 HTML 元素。\n\n### 版本控制与部署\n\n在创建应用时，我们将从一个模板工程开始。我们会对文件和文件夹进行修改和更新。使用某种版本控制系统是个好主意。\n\
+  \n我通常使用 `git`。它在本地保存所有内容，并广泛受到 Github、Bitbucket 和 GitLab 等云服务的支持，因此你也可以轻松地用它来进行在线备份。当然，任何其他版本控制系统，如\
+  \ Mercurial、`svn` 或其他选项，也同样可行。\n\n至于部署，在 Github 和 Bitbucket 中，你都可以托管一个静态 Web 服务器，并在云端运行应用。在此基础上，有许多选项可以实现部署流程的自动化，以及运行单元测试和连接到其他服务。\n\
+  \n如果你对这些服务都不了解，我建议你选择 Github。它可以轻松安装并配置给任何一个云服务提供商。\n\n### 搭建开发环境\n\nAngular 的开发环境基于\
+  \ `node.js`，这是一个开源的、跨平台的 JavaScript 运行时环境。其解释器引擎使用 Google 的 V8 JavaScript 引擎。\n\n\
+  `Node.js` 有许多内置模块，有时也被称为包。除了内置模块，还有成千上万个模块可以通过 Node 的包管理器 `npm`（[`https://npmjs.com`](https://npmjs.com)）进行安装。`npm`\
+  \ 还有其他用途，包括运行用于部署和单元测试的脚本。\n\nAngular 是一个由可通过 `npm` 安装的 `npm` 模块组成的框架。\n\n在接下来的章节中，我们将多次使用\
+  \ `npm`，以便通过终端（或在 Windows 中通过命令行）运行一些构建任务。事实上，在当今开发 Web 应用时，使用 `npm` 应该是家常便饭，因为它既简化了开发过程，也简化了生产环境的准备工作。我相信当你读完这本书时，你将会熟悉\
+  \ `npm` 的一些功能。\n\n如何安装 `node.js` 的说明可以在 [`https://nodejs.org`](https://nodejs.org)\
+  \ 找到。\n\n### 终端/命令行\n\n如前所述，为了运行 `npm` 脚本，你需要一个终端或命令行。任何操作系统都自带一个。\n\n终端和命令行之间存在一些差异，它们分别用于\
+  \ Linux 和 Windows。然而，通常我们将与 `npm` 脚本交互，这些脚本充当了这些平台之间的适配器，并且通常，如果使用了正确的工具，`npm` 会抽象化每个操作系统中的使用方式。\n\
+  \n如果你想在 Windows 中使用类似 Linux 的终端，ConEmu 可以模拟 Linux 终端以及其他终端，可以在 [`https://conemu.github.io/`](https://conemu.github.io/)\
+  \ 找到。\n\n### 编辑器（IDE 或代码编辑器）\n\n编辑器是你进行所有应用开发工作的地方。Angular 是用 Typescript 编写的，不过你也可以使用纯\
+  \ JavaScript。如果你选择使用 Typescript，那么选择一个支持 Typescript 的编辑器会很有帮助。\n\n使用此类编辑器的一些好处如下：\n\
+  \n1.  代码自动补全\n2.  在输入时显示错误（如果有）\n3.  在代码中轻松导航\n4.  辅助导入模块\n\n我在使用 Angular 开发时使用过并可以推荐的代码编辑器如下：\n\
+  \n1.  Sublime Text – [`http://www.sublimetext.com/`](http://www.sublimetext.com/)\n\
+  2.  Atom.io（由 Github 开发）– [`https://atom.io/`](https://atom.io/)\n3.  Visual Studio\
+  \ Code（由微软开发）– [`https://code.visualstudio.com/`](https://code.visualstudio.com/)\n\
+  \n这些编辑器都是跨平台的。它们支持 Mac、Windows 和 Linux。还有其他可用于 Angular 开发的编辑器和 IDE，包括 WebStorm。\n\
+  \n\n\n## 应用程序结构\n\n在计算机上安装好推荐工具后，你就可以开始着手构建应用程序了。但在编写任何代码之前，如同任何其他流程一样，明智的做法是先停下来思考片刻。\n\
+  \n一旦我们理解了基础结构和基本原理，就更容易知道在哪里添加新代码以及如何处理新功能。\n\nAngular 的应用程序结构遵循一些最佳实践，这些实践在官方 Angular\
+  \ 风格指南中有详细描述，该指南可在文档网站 [`https://angular.io/docs/ts/latest/guide/style-guide.html`](https://angular.io/docs/ts/latest/guide/style-guide.html)\
+  \ 找到。它同时也源自本项目所基于的应用程序样板——AngularClass 的 `angular2-webpack-starter`，位于 [`https://github.com/AngularClass/angular-starter`](https://github.com/AngularClass/angular-starter)。我将在后面的专门章节中深入探讨这个样板。\n\
+  \n我选择对结构稍作调整，以便于轻松定位特定领域的文件（例如逻辑、操作、服务、核心应用文件等）。\n\n由于我们将要使用 `ngrx/store` 作为 Angular\
+  \ 的状态管理解决方案，因此熟悉应用程序的结构非常重要。\n\n应用程序如图 1-2 所示，包含以下几个主要部分：\n\n![A431785_1_En_1_Fig2_HTML.gif](img/A431785_1_En_1_Fig2_HTML.gif)\n\
+  \n图 1-2. 应用程序的组成部分\n\n- **App** – 主应用目录；包含所有应用文件\n- **Assets & Styles** – 位于应用根目录（开发模式下运行）的相对路径下的文件和目录。\n\
+  - **App Files** – 定义主应用的文件，并且是应用目录下唯一没有子目录的文件（例如 `app.routes.ts`、`app.html`、`index.ts`\
+  \ 等）。\n- **Components (container)** – 一个目录，包含那些包装了表现型组件、通常负责通过服务获取数据、协调多个其他组件之间交互、并与核心应用交互的组件。通常被称为智能组件。\n\
+  - **Core** – 一个目录，包含所有应由容器组件使用的基础模块（函数、组件或其他）。核心服务、状态、副作用等在该目录下都有各自的子目录。\n\n以下是核心目录：\n\
+  \n- **Components (presentational)** – 通常被称为“哑”组件或“无状态”组件，这些组件不含逻辑，只关心如何渲染传递给它们的数据。有时，这些组件可能会通过触发事件来通知某些感兴趣的事件，这些事件可能影响新数据或更新数据，或引发对其他事件的连锁反应等。任何希望其他开发者能够用于开发容器组件的组件都应放在此处。此类组件可能包括网格、下拉菜单、选项卡、用户资料卡片等。\n\
+  - **Store** – 此目录定义了唯一的、用于保存应用程序状态的数据仓库。借助这个特殊的模块，我们能够构建简洁、干净的响应式编程（Redux）基础。此外，这里还包含了用于改变状态或其部分状态的函数\
+  \ reducer、操作以及操作创建器（我们将在后面的专门章节中更深入地探讨并解释什么是 Redux）。\n- **Effects** – 这是响应式编程的另一个重要基础。简单来说，有时一个操作会涉及需要以某种方式处理的副作用（即连锁反应）。一个很好的例子是，用户点击保存按钮时，会先显示一个“正在保存…”的动画以响应已初始化的请求，待保存完成且响应返回客户端后，再显示“已保存！”的通知。\n\
+  - **Services** – 此目录包含应用程序级别的服务，负责创建对外部服务（通常是后端微服务）的请求。这些服务包括认证、搜索、REST API、Websocket\
+  \ 等等。\n- **Directives** – 这些是应用程序级别的指令，应可供容器组件使用，类似于 Tabs 和 Grid。一个很好的例子是 Draggable\
+  \ 指令，它能为任何元素/组件增加拖拽功能。\n\n## RxJS 和 ngrx：Angular 的响应式扩展\n\nAngular 将 RxJS 库作为开发依赖包含在内。RxJS\
+  \ 本质上是一个“工具箱”库，包含许多函数，这些函数最终允许我们使用函数式方法编写代码。\n\n`ngrx` 是一组库，它运用了响应式编程的概念，并使用 RxJS\
+  \ 库来实现。它包括提供状态管理的库（`ngrx/store`）、副作用管理的库（`ngrx/effects`）、将路由集成到状态管理的库（`ngrx/router-store`）等。\n\
+  \n### RxJS\n\nRxJS 基于流的概念——流是持有数据的对象，而随着时间的推移，这些数据可能会被更新或改变。通常，我们希望在这些数据发生变化时执行某些操作，或者通过执行一个或多个操作来对这些变化做出响应。\n\
+  \n> **注**：数据流可以同步或异步更新，而数据更新的通知将紧跟在操作之后发生。\n\nRxJS 包含操作符（或函数）的概念，这些操作符是处理数据流、转换数据、处理数据以及仅用几行代码就能完成复杂任务的主要工具。\n\
+  \nRxJS 中的一个主要概念是 observable（可观察对象）。通常，observable 是一个值的集合，这些值可能会随时间更新。这意味着这个集合可以被一个\
+  \ observer（观察者）——即一组回调函数——所观察，每当数据发生变化时，这些回调函数就会被调用。为了简化这个想法，你可以将其想象成一个非常强大的“事件总线”。你可以注册事件、注销事件以及触发事件，与你在普通事件总线上的操作方式非常相似。然而，在这些操作的任何一步中，你都可以定义一个操作符函数，以便随时组合、过滤和创建新的事件。这实际上就是观察数据流（或者更准确地说：观察）并执行操作来改变该流以满足应用需求的过程。\n\
+  \nRxJS 的内容远比我迄今为止描述的要多。它超出了本书的范围，理应有一本专门的书来深入探讨。不过，随着我们在开发和理解使用 Angular 和 `ngrx`\
+  \ 库进行响应式编程的过程中不断深入，我们会逐渐熟悉 RxJS 的几个主要概念和构建模块。\n\n### ngrx：Angular 的响应式扩展\n\n`ngrx`\
+  \ 是一组面向 Angular 的响应式模块。它旨在通过利用以 RxJS 为核心的响应式编程概念，为 Angular 平台提供通用特性。\n\n在本书中，我们将在将\
+  \ `ngrx` 集成到我们的应用程序的同时，了解其中一些特性。\n\n#### ngrx/core\n\ncore 是一个所有 `ngrx` 模块都依赖的库。顾名思义，它包含核心的响应式风格操作符和工具。这些基于\
+  \ RxJS 操作符，并提供了一个高级 API，以协助创建用于 Angular 平台的响应式对象。\n\n\n\n## `ngrx/store`\n\n`Store`是一种状态管理方案，灵感来源于著名的库`Redux`。`Redux`普及了这样一种理念：将应用程序状态组织成简单的对象（使用`JavaScript`中的基本类型和非基本类型），并通过用新状态替换旧状态来更新该状态。这意味着不应直接修改对象，而应将其替换为新的状态对象。\n\
+  \n`Store`实例是一个单例数据对象。你可以将其视为一个数据库，你可以访问它以检索或更新应用程序操作所依据的数据。\n\n为了更新`store`中的数据（即状态），我们可以使用`dispatch`方法。该方法接受一个`action`参数（字符串）和一个可选的第二个参数（任意类型）。该方法实际上会触发一个事件（还记得`Event\
+  \ Bus`吗？），该事件将处理那些已注册的函数（我们将在后续章节中深入探讨）。\n\n由`dispatch`方法触发的事件应由`reducer`（一个纯函数）来处理。`reducer`函数应接收两个参数，如下所示：\n\
+  \n1.  `State`\n2.  `Action`\n\n`State`参数是实际的当前数据状态。\n\n`Action`参数是一个对象，仅包含两个属性：`type`和`payload`。`type`是必需的，通常是一个字符串，表示此`reducer`应处理的事件类型。`payload`是一个属性，可以包含与要处理的`action`相关的任何类型的数据。\n\
+  \n`reducer`函数不应直接修改`State`参数，而应从其中“派生”数据并创建一个新状态，该新状态将作为新的状态值和此函数的返回值返回。此类函数非常易于测试，因为一旦输入参数已知，输出就变得可预测。\n\
+  \n由于`JavaScript`对象本质上是可变的，您应坚持不修改状态对象的约定，或使用第三方库来强制状态的不可变性。\n\n> **注意**\n>\n> 纯函数的定义：只要给定相同的输入参数就输出相同的值，并且不修改其作用域之外的任何值或引起任何副作用。它有助于提高可预测性并简化单元测试的编写。\n\
+  \n#### `ngrx/effects`\n\n`ngrx/effects`模块本质上是一个工厂，用于为`ngrx/store`创建副作用模型。有时，某个特定`action`之后应跟随另一个`action`。\n\
+  \n通常，当异步操作开始时，就会产生副作用。例如，考虑一个简单的`HTTP`请求来检索数据。在这种情况下，`UI`应指示此操作正在进行中，当操作完成时，`UI`应显示新数据，并且此新数据可能会引起一些`UI`变化。\n\
+  \n至少有两个`action`会在此发生时执行：\n\n1.  开始数据检索`action`\n2.  成功（完成）数据`action`\n\n在这种情况下，这两个`action`都可以定义为状态的变化。我们知道这是真的，因为状态会改变`UI`中显示的内容。\n\
+  \n我喜欢将`ngrx/effects`看作一个层，它将多个`action`分组为一个特定的反应链。这有助于以这种方式组织代码：将副作用的逻辑放在专用的`effects`目录中，而服务则单独管理在`services`目录中。\n\
+  \n#### `ngrx/store-log-monitor`\n\n这个模块实际上是一个开发者工具扩展。它与之前的模块略有不同。其目标是协助使用之前的`ngrx`扩展进行开发。`ngrx/store-log-monitor`是`redux\
+  \ devtools log monitor`的一个移植版本。\n\n它为`Chrome`的开发者工具添加了一个面板。这个新面板显示当前状态，并记录所有已触发的`action`及其数据。你还可以与此面板交互，以实际“回退”到任何已记录的先前状态。这是一个非常强大的扩展，可以帮助调试和追踪触发后的`action`流程。\n\
+  \n在最后一章中，我将展示将此模块连接到我们构建的应用程序所需的步骤，以便我们看到它如何利用调试过程。\n\n## 示例应用程序\n\n在本书的各章节中，我们将在了解`Angular`和`ngrx`模块的响应式编程的同时，创建一个真实的应用程序。\n\
+  \n该应用程序是`Echoes Player (Lite)`。它是我用`AngularJS`和`Angular`开发的一个开源应用程序的精简版。该应用程序使用`YouTube`的数据`API`来搜索视频和播放列表。还使用了`YouTube\
+  \ Player`（一个`iframe`）来播放视频。最后，我们将使用`Google Sign-in API`对用户进行身份验证，并检索用户的`YouTube`播放列表。\n\
+  \n我开始开发这个应用程序是为了探索`Angular`的库，并为了有一个实验各种功能和想法的游乐场。它也让我有机会在使用我最喜欢的工具进行开发的同时听音乐——两全其美。\n\
+  \n你可以在[`http://orizens.github.io/echoes/`](http://orizens.github.io/echoes/)导航到实际的应用程序。图\
+  \ 1-3 是使用`AngularJS`开发的线上生产应用程序的截图。\n\n![A431785_1_En_1_Fig3_HTML.jpg](img/A431785_1_En_1_Fig3_HTML.jpg)\n\
+  \n**图 1-3.** 使用 `Angular 1` 的 `Echoes Player` ([`http://orizens.github.io/echoes/`](http://orizens.github.io/echoes/))\n\
+  \n图 1-4 是使用`Angular`创建的应用程序的截图。它与`AngularJS`版本略有不同。\n\n![A431785_1_En_1_Fig4_HTML.jpg](img/A431785_1_En_1_Fig4_HTML.jpg)\n\
+  \n**图 1-4.** 使用 `Angular` 的 `Echoes Player` ([`http://orizens.github.io/echoes-player`](http://orizens.github.io/echoes-player))\n\
+  \n### 总结\n\n在本章中，我介绍了开发环境、使用`Angular`开发时可以使用的工具、我们将使用的库以及我们将使用这些工具构建的`Echoes Player`应用程序。你现在应该拥有一个完整的、可正常工作的开发环境，并理解基本概念。\n\
+  \n在下一章中，我们将熟悉`Echoes Player`应用程序所依赖的代码模板。这将使我们能够鸟瞰项目结构以及用于运行开发环境、测试环境和生产构建过程的构建工具。\n\
+  \n"
+- '# 2. 熟悉开发模板
+
+
+  如今，通过修改现有项目来启动一个开发项目是很常见的。以这种方式开始可以让你抢占先机，并加快开发过程。
+
+
+  在本章中，我们将创建一个示例应用程序`Echoes Player (Lite)`，它将在本书中用于演示`Angular`和`ngrx`工具的各种资产。`Echoes
+  Player`从一个由`AngularClass`团队（[`https://angularclass.com/`](https://angularclass.com/)）制作的模板开始，并基于`Angular
+  2 Webpack starter`的官方模板（[`https://github.com/AngularClass/angular2-webpack-starter`](https://github.com/AngularClass/angular2-webpack-starter)）。
+
+
+  我们将详细讨论以下主题：
+
+
+  *   结构概览
+
+  *   `Webpack`工具的世界
+
+  *   开发与部署工作流
+
+
+  > **注意**
+
+  >
+
+  > `Webpack`是一个模块打包器，主要用于`web`开发。它从任何已由适当的加载器插件加载的文件创建依赖关系图，以便这些文件可以使用任何形式的模块加载导入到其他文件中。它也用于打包可用于部署的生产版本。
+
+
+  不过，在我们开始之前，理解模板的基本原理以及其中包含的库和工具，以及它们在开发过程中如何帮助我们，是非常重要的。
+
+
+
+
+  ## 项目模板概述
+
+
+  项目的结构被组织成一组定义明确的目录和文件。此项目模板的依赖关系在 `package.json` 文件中指明。然而，除了跟踪依赖关系外，`package.json`
+  还包含 `scripts` 部分——即可以在终端中通过 `npm` 运行的任务。
+
+
+  此项目模板的 `package.json` 文件包含了许多我们可以交互的有序脚本；不过，我们只会用到其中的一部分。有些脚本通过开关调用其他脚本，有些则与生产或测试模式相关，而另一些则适用于多种开发模式。我们将在本书的后续部分与其中一些脚本进行交互。
+
+
+  观察目录结构（图 2-1），我们可以看到项目的第一层只有两个目录：`config` 和 `src`。现在让我们从宏观角度了解一下它们及其内容。
+
+
+  ![A431785_1_En_2_Fig1_HTML.jpg](img/A431785_1_En_2_Fig1_HTML.jpg)
+
+
+  图 2-1. 本书项目模板的目录结构
+
+
+  ### `config` 目录
+
+
+  `config` 目录将其工具中的主要构建和部署代码包含在内。用于 Webpack（正在使用的构建工具）的配置文件可以在这里找到。
+
+
+  有三个主要的 Webpack 配置文件。每一个都针对一个将由 Webpack 运行和编译的环境：
+
+
+  1.  开发配置 – `webpack.dev.js`
+
+  2.  生产配置 – `webpack.prod.js`
+
+  3.  测试配置 – `webpack.test.js`
+
+
+  还有一个 `webpack.common.js` 文件，因为所有这些环境都使用一些通用的配置设置。
+
+
+  **注意：** Github 上的 `gh-pages` 分支充当静态 Web 服务器。例如，可以通过 [`http://orizens.github.io/echoes-player`](http://orizens.github.io/echoes-player)
+  访问 Echoes Player `ng2` 项目。源文件托管在 [`http://github.com/orizens/echoes-player/tree/gh-pages`](http://github.com/orizens/echoes-player/tree/gh-pages)
+  。
+
+
+  还有其他配置文件，包括用于使用 Karma 运行单元测试的测试配置文件，以及用于 Protractor 的端到端配置文件。由于我们将尝试编写单元测试，让我们回顾一下
+  Karma 的配置文件。
+
+
+  ### Karma
+
+
+  Karma 是一个 node.js 包，可以使用 `npm` 安装：
+
+
+  ```
+
+  npm install karma --save-dev
+
+  ```
+
+
+  #### 使用配置自定义 Karma
+
+
+  Karma 的插件、适配器和预处理器也是可以通过 `npm` 注册表安装的 node 模块。
+
+
+  Karma 通过 `karma.conf.js` 文件进行配置。我们可以在该文件中配置一些设置，以自定义测试环境。
+
+
+  Karma 加载包含在 `files` 数组条目中的文件。由于此项目模板使用 Webpack 和模块系统，这些文件通过单个脚本文件 `spec-bundle.js`
+  加载。这确保了项目的所有必需依赖项都已成功加载。
+
+
+  `preprocessors` 条目允许我们为 `files` 部分中定义的每个条目定义一个处理工具。在我们的案例中，加载的文件应使用 Webpack 及其相关的
+  Webpack 测试配置文件进行编译（`webpack` 条目是一个自定义条目键，仅由 `karma-webpack` 插件读取）。除此之外，可以在我们项目模板的每个条目上运行多个预处理器。`coverage`
+  和 `sourcemap` 预处理器对于为测试结果创建覆盖率摘要和为应用程序代码的 TypeScript 文件创建源映射字典文件非常有用。`coverage`
+  预处理器会创建一个新目录，其中结果被格式化为一个小型 HTML 网站（这是在 `coverageReporter` 条目中定义的）。
+
+
+  #### Karma 支持的框架
+
+
+  Karma 对于配置文件中的多个值保持框架无关性。它可以在任何已将其启动器作为插件加载的浏览器上运行测试。大多数浏览器都有启动器。除此之外，还可以同时在多个浏览器上运行测试。这是在
+  `browsers` 条目中定义的。
+
+
+  Karma 对于用于编写和断言测试的测试框架也保持框架无关性。每个框架都应通过专用的适配器接入 Karma。在我们的项目模板中，我们使用 Jasmine。这也是
+  Angular 团队使用的默认测试框架，并在 Angular 的文档网站 ([`​angular.​io/​docs/​ts/​latest/​guide/`](https://angular.io/docs/ts/latest/guide/))
+  上有文档记录。
+
+
+  #### 配置 Karma 的输出结果
+
+
+  为了显示测试结果，Karma 使用 `reporters` 条目来确定它应该向谁或什么报告结果。报告器通常是一个将结果发送到输出设备的脚本。这个输出设备可以是终端、HTML
+  文件或持续集成 (CI) 服务器（例如 Travis-ci、Jenkins）。Karma 包含了默认的报告器 `dots` 和 `progress`。我们的项目模板配置为使用默认报告器
+  `mocha`，它会以绿色打印每个测试（或更确切地说，一个 spec）的描述，并带有成功或失败指示器（失败指示器将以红色打印）。此外，`coverage` 报告器与其预处理器一起使用，为整个应用程序输出覆盖率结果。
+
+
+  #### Karma 的测试进程模式
+
+
+  需要注意的两个重要条目是 `singleRun` 和 `autoWatch`。`singleRun` 条目告诉 Karma 只运行一次所有测试，然后退出进程并终止测试任务。当测试进程与诸如
+  `Travis-CI` 或 `Jenkins` 之类的 CI 集成时，这非常有用。如果此条目设置为 `false`，则测试进程会运行一次测试，然后挂起并等待其他命令；任务终止。这通常与
+  `autoWatch` 条目配合使用，该条目告诉 Karma 监视已加载文件中的更改。如果设置为 `true`，只要进程存活，Karma 就会再次运行测试。当
+  `singleRun` 设置为 `true` 时，此设置将被忽略。
+
+
+  `karma.conf.js` 文件中还定义了更多设置；不过，我们已经在本书中概述了我们需要的重要设置。Karma 的网站上有非常好的文档以及其他有用的信息。表
+  2-1 总结了与我们在本书中将使用的 `karma.conf.js` 项目模板相关的设置。
+
+
+  表 2-1. 本书项目模板中 Karma 配置文件摘要
+
+
+  | Karma 条目 | 插件 |
+
+  | --- | --- |
+
+  | 测试框架 | Jasmine |
+
+  | 预处理器 | Webpack, coverage, sourcemap |
+
+  | 浏览器 | Chrome |
+
+  | 单次运行 | `true` |
+
+  | 报告器 | mocha, coverage |
+
+
+  ## Webpack
+
+
+  Webpack 是一个模块打包工具，但它能提供的远不止于此。Webpack 提供了一套非常全面的工具集，用于打包项目、运行开发和测试环境等等。
+
+
+  正如我之前所说，我们的项目模板中有四个 Webpack 配置文件。每个文件都为其用途包含了适当的配置设置，无论是开发、生产、测试还是 Github 部署。然而，这四个文件共享一些通用的设置；这些设置在
+  `webpack.common.js` 文件中进行配置。
+
+
+
+  好的，作为一名高级文档工程师和翻译员，我将严格遵循您的注意事项和示例格式，为您翻译以下文本。
+
+
+
+  ### Webpack 常用设置
+
+
+  让我们回顾一下 `webpack.common.js` 文件中的常用设置。首先你会注意到，有几个必需的 node 模块，我们稍后会将其用作后处理的插件。
+
+
+  其中一些常量用于以下目的：
+
+
+  1.  `title` – 定义将在 `index.html` 的 `title` 元素中渲染的标题
+
+  2.  `baseUrl` – 用于定义 `index.html` 中加载相关 URL 的“base” URL 元素
+
+  3.  `isDevServer` – 由 Webpack Dev Server 包使用，以便将 `webpack-dev-server.js` 文件包含在 `index.html`
+  中
+
+
+  ```
+
+  /*
+
+  * Webpack 常量
+
+  */
+
+  const HMR = helpers.hasProcessFlag(''hot'');
+
+  const METADATA = {
+
+  title: ''Echoes Player Lite - 开源 YouTube 媒体播放器'',
+
+  baseUrl: ''/'',
+
+  isDevServer: helpers.isWebpackDevServer()
+
+  };
+
+  ```
+
+
+  **注意**
+
+
+  Webpack Dev Server 是一个独立于 Webpack 的补充性 npm 包。它是一个基于 nodejs 和 `express.js` 的小型 Web
+  服务器，仅在开发期间用于提供 Webpack 打包后的文件。更多信息，请访问 [`https://webpack.github.io/docs/webpack-dev-server.html`](https://webpack.github.io/docs/webpack-dev-server.html)
+  。
+
+
+  一个 Webpack 配置文件最终会生成一个 `json` 对象。脚手架代码导出一个函数，该函数返回这个配置对象。在接下来的部分中，我将重点介绍一些配置选项，它们代表了
+  Webpack 实际使用的配置。
+
+
+  #### Entry（入口）
+
+
+  通过“Entry”，我们可以定义 Webpack 将从哪些文件开始打包；它最终会生成打包后的文件。这是一个简单的键值对对象，其中键代表输出文件的名称，值代表打包该文件及其依赖项的起始点。
+
+
+  在我们的脚手架代码中生成了以下三个文件：
+
+
+  1.  `polyfills` – 为旧浏览器添加缺失功能（如 es6 特性等）所需的库
+
+  2.  `vendor` – 第三方库文件，例如 Angular 的包、RxJS、ngrx 的文件等
+
+  3.  `main` – 我们自己编写的应用程序的实际代码
+
+
+  ```
+
+  entry: {
+
+  ''polyfills'': ''./src/polyfills.browser.ts'',
+
+  ''vendor'':    ''./src/vendor.browser.ts'',
+
+  ''main'':      ''./src/main.browser.ts''
+
+  },
+
+  ```
+
+
+  #### Resolve（解析）
+
+
+  “Resolve”是一组设置，用于配置在需要时如何解析文件。由于我们将使用 Typescript 编写代码，然后加载 `.ts` 扩展名的文件，因此这个设置会很有用。
+
+
+  ```
+
+  resolve: {
+
+  /*
+
+  * 用于解析模块的扩展名数组。
+
+  *
+
+  * 请参阅：http://webpack.github.io/docs/configuration.html#resolve-extensions
+
+  */
+
+  extensions: ['''', ''.ts'', ''.js'', ''.json''],
+
+  // 确保根目录是 src
+
+  root: helpers.root(''src''),
+
+  // 移除其他默认值
+
+  modulesDirectories: [''node_modules''],
+
+  },
+
+  ```
+
+
+  #### Module（模块）：pre-loaders（前置加载器）、loaders（加载器）和 post-loaders（后置加载器）
+
+
+  “module”设置是最有用的设置之一，也是 Webpack 中一个有趣的选项。正是这个设置使得 Webpack 成为一个与模块扩展名无关的模块加载器。
+
+
+  在 Webpack 的世界里，loader（加载器）是一种插件，它帮助 Webpack 将文件导入到应用程序中，并按预期方式解析它。加载器使用一个简单的 `json`
+  对象来定义。例如，为了能够将 HTML 文件作为字符串加载，我们可以使用 `raw-loader` 并像这样定义它：
+
+
+  ```
+
+  {
+
+  test: /\.html$/,
+
+  loader: ''raw-loader'',
+
+  exclude: [helpers.root(''src/index.html'')]
+
+  }
+
+  ```
+
+
+  这个 `json` 对象被添加到 “loaders” 数组中，并为 Webpack 提供以下指令：
+
+
+  1.  `test` – 一个正则表达式，当 `import` 或 `require` 语句指向一个带有 `.html` 扩展名的文件时，应用此加载器
+
+  2.  `loader` – 使用一个或多个加载器来加载此 (html) 类型的文件；在这种情况下，只使用 `raw-loader`。
+
+  3.  `exclude`（可选） – 在尝试加载文件之前，忽略这些路径/文件。
+
+
+  现在你可以理解 Webpack 如何通过使用任何类型的加载器将任何类型的文件视为模块了。
+
+
+  **注意**
+
+
+  加载器是一个 npm 包，可以使用 npm 命令行进行安装。加载器的命名约定通常是在单词后添加 “loader” 作为后缀。不需要导入加载器——Webpack
+  会处理。
+
+
+  “pre-loaders” 数组是一组加载器，它们在主加载器应用之前处理已加载的文件。“post-loader” 数组是一组加载器，它们在前置加载器和加载器应用之后处理已加载的文件。
+
+
+  有几种方法可以将多个加载器应用于同一类型的文件。
+
+
+  1.  字符串数组 – 每个加载器单独定义，并按数组顺序应用；例如，`loaders: [''to-string-loader'', ''css-loader'']`
+
+  2.  用 “!” 分隔 – 每个加载器在一个字符串中用 “`!`” 分隔。Webpack 从右到左应用加载器；例如，`loaders: ''to-string-loader!css-loader''`
+
+
+  #### Plugins（插件）
+
+
+  “Plugins” 是一组处理器，它们在加载及其处理完成后对生成的 bundles 进行操作。这就像是对 Webpack 文件打包的输出结果进行后处理。
+
+
+  Webpack 的对象 `webpack` 包含几个内置插件。通常，一个插件是一个新创建的对象，例如：
+
+
+  ```
+
+  new webpack.optimize.CommonsChunkPlugin({
+
+  name: [''polyfills'', ''vendor''].reverse()
+
+  })
+
+  ```
+
+
+  此数组中插件的顺序无关紧要（除非插件应用于相同的 bundle 或出于共同的目标）。
+
+
+  与加载器类似，插件通常是一个由 Webpack 编译器应用的函数。
+
+
+  #### Node
+
+
+  “Node” 设置为 node 环境中的各种对象提供 polyfills（填充物）或 mocks（模拟）。
+
+
+  ### 自定义设置
+
+
+  还有更多用于自定义 Webpack 构建的设置。我们在本节中将要回顾的一些设置，在每个 Webpack 配置文件中都配置了不同的或附加的值。
+
+
+  这样，我们就可以应用适合预期目标的值。例如，在生产环境的打包中，我们可能希望压缩代码，并可能使用轻量级的 source map，这些 map 在需要时从外部源加载。我们可能希望使用特殊的开发设置，这些设置可以加快开发工作流程，并有助于提高工作效率。
+
+
+  **注意**
+
+
+  `webpack.common.js` 配置在运行时与任何其他 Webpack 配置文件合并。其他文件会将其设置添加到通用文件中，而不会覆盖它。
+
+
+  #### Output（输出）
+
+
+  “Output” 设置是 “Entry” 的对应部分。与入口设置相反，应该只有一个输出设置；它会影响所有入口。让我们回顾一下此设置中的一些选项。输出文件的扩展名是
+  JavaScript (`.js`) 扩展名文件。
+
+
+  *   `filename` – 我们可以使用方括号设置输出文件的名称。`[name].bundle.js` 是一种模板变量技术的示例，该技术应应用于每个入口（当配置了多个入口时）。
+
+  *   `path` – 这是编译结束后文件应放置的目标目录。
+
+  *   `sourceMapFilename` – 我们可以为生成的 sourcemap 文件设置模板名称：`[file].map`。
+
+
+  更多选项，请导航至 [`https://webpack.github.io/docs/configuration.html#output`](https://webpack.github.io/docs/configuration.html%23output)
+  。
+
+
+
+
+  #### `devtool`
+
+
+  此设置允许 Webpack 以多种方式为生成的文件创建 source map。Source map 是一种将转译后的代码解析回其原始来源的标准方式。此功能使我们能够在浏览器的开发者工具中查看按原始代码（即
+  TypeScript）编写的源代码。
+
+
+  Webpack 的 `devtool` 设置提供了一些有用的值。每个设置在构建性能、重新构建性能、生成代码质量以及生产环境支持方面都有各自的优缺点。这些配置如表
+  2-2 所示。
+
+
+  **表 2-2.** Webpack 的 Devtool 配置值摘要（改编自 [`https://webpack.github.io/docs/configuration.html#devtool`](https://webpack.github.io/docs/configuration.html#devtool)）
+
+
+  | `Devtool` 值 | 构建速度 | 重新构建速度 | 生产环境 |
+
+  | --- | --- | --- | --- |
+
+  | `eval` | 3 | 3 | 否 |
+
+  | `cheap-eval-source-map` | 1 | 2 | 否 |
+
+  | `cheap-source-map` | 1 | 0 | 是 |
+
+  | `cheap-module-eval-source-map` | 0 | 2 | 否 |
+
+  | `cheap-module-source-map` | 0 | - | 是 |
+
+  | `eval-source-map` | - | 1 | 否 |
+
+  | `source-map` | - | - | 是 |
+
+
+  至此，我们关于 Webpack 及其在我们的样板项目中职责的介绍就结束了。
+
+
+  ## 第三方库
+
+
+  接下来，我将重点介绍允许我们添加第三方库的正确文件。我称它们为“正确”文件，因为使用这些文件添加第三方库是有原因的。
+
+
+  正如在 Webpack 部分所讨论的，有三个文件包——`main.browser.ts`、`vendor.browser.ts` 和 `polyfill.browser.ts`——每个都包含了我们用于应用程序的部分代码和库。出于性能考虑，最佳实践是尽可能减少
+  `index.html` 文件中的出站请求数量，这样我们的应用程序可以加载得更快。
+
+
+  由于 `main.browesr.ts` 包含我们添加到应用程序中的代码（即我们编写的代码），因此我们现在将重点放在另外两个主要的包文件上：`vendor.browser.ts`
+  和 `polyfills.browser.ts`。让我们了解一下每个文件的用途和内容。
+
+
+  ### 供应商库（`vendor.browser.ts`）
+
+
+  `vendor.browser.ts` 位于 `src` 目录的根目录下，该文件会与 Webpack 的 `vendor` 入口一起编译。以下是一个展示导入 Angular
+  两个包的代码片段：
+
+
+  ```
+
+  import ''@angular/platform-browser'';
+
+  import ''@angular/platform-browser-dynamic'';
+
+  import ''@angular/core'';
+
+  import ''@angular/common'';
+
+  import ''@angular/forms'';
+
+  import ''@angular/http'';
+
+  import ''@angular/router'';
+
+  ```
+
+
+  在接下来的章节中，我们将添加像 `@ngrx/store` 这样的第三方库，这些库将被包含一次，并从输出文件 `vendor.js` 中提供服务。
+
+
+  在撰写本书时，建议在此文件中包含特定 RxJS 操作符和对象的导入，以减少应用程序中冗余代码的包含。
+
+
+  您会注意到，多亏了 Webpack 的 `DefinePlugin` 插件，这里引用了一个全局的 `ENV` 变量。`DefinePlugin` 允许我们定义全局环境变量，我们可以在应用程序内部像使用
+  Node.js 环境一样使用它们。这对于我们想要编写仅在应用程序处于生产模式时才运行的代码非常有用。
+
+
+  ### Polyfills（`polyfills.browser.ts`）
+
+
+  Web 开发中的 Polyfill 一词是由 Remy Sharp（[`https://remysharp.com`](https://remysharp.com)）在
+  2010 年提出的。Polyfill 是一段代码片段（通常是一个文件），它提供了某个功能的实现，以弥补不支持该功能的浏览器中的缺失。以下是 `polyfills.browser.ts`
+  文件导入一些 ES6 核心实现的代码片段：
+
+
+  ```
+
+  import ''core-js/es6/symbol'';
+
+  import ''core-js/es6/object'';
+
+  import ''core-js/es6/function'';
+
+  import ''core-js/es6/parse-int'';
+
+  import ''core-js/es6/parse-float'';
+
+  import ''core-js/es6/number'';
+
+  import ''core-js/es6/math'';
+
+  ```
+
+
+  在撰写本书时，大多数浏览器仅支持部分 ES6 特性。为了在所有浏览器中使用 ES6 特性，我们在该文件中添加了这些特性的实现。其他非 ES6 相关的功能也应包含在此文件中。例如，`zone.js`
+  被包含在此文件中，因为它目前不属于任何规范，并且已提交给 TC39（ECMAScript 技术委员会）进行提案。
+
+
+  ## 应用目录
+
+
+  组件和逻辑的编写是本书最重要的收获之一。我们主要关注 `app` 目录的内容以添加新的组件、reducers 和服务。让我们来看看这个目录。
+
+
+  ### 应用组件
+
+
+  在 `app` 目录的根目录下，定义了主应用程序模块及其配套文件。我将回顾一些与本书所涉及项目相关的最重要文件。
+
+
+  #### `app.module.ts`
+
+
+  此文件是主模块。最终，Angular 会在 `main.browser.ts` 中将其作为应用程序启动。我们将在此文件中导入其他模块，并根据需要定义它们。`HttpModule`
+  是一个很好的模块示例。
+
+
+  #### `app.component.ts`
+
+
+  这是主应用组件。其模板通常勾勒出应用程序的主要结构。它可以包含没有输入属性的高级组件（容器组件）。这些高级组件可以是特性模块。
+
+
+  在 Echoes Player 中，`app.component.ts` 模板包含一些高级组件和一个路由出口组件，当路由改变时，会渲染不同的组件。
+
+
+  ### 核心目录
+
+
+  `core` 目录包含一些核心元素，这些元素被定义为应用程序的基础元素，每个模块都可能使用它们。`app/core` 目录包含以下子目录：
+
+
+  *   `components`
+
+  *   `directives`
+
+  *   `services`
+
+  *   `interfaces`
+
+  *   `pipes`
+
+  *   `store`（及其 reducers）
+
+  *   `effects`（使用 `ngrx/effects` 的副作用）
+
+
+  在本书中，当我们创建应用程序将使用的核心响应式元素时，我们将重点关注 `core/store` 和 `core/effects` 目录。让我们快速回顾一下这些目录。
+
+
+  `core` 目录的内容被封装在一个 `CoreModule` 中，该模块在 `index.ts` 中定义。这是一个共享模块，每个模块都可以导入并使用其导出的功能。
+
+
+
+
+  ## 存储目录
+
+
+  此模块定义了应用可使用的核心存储模块。该存储方案采用 `ngrx/store` 作为响应式状态管理解决方案。
+
+
+  最终，此目录将包含归约器和操作目录。每个目录定义一个用于处理其状态更新或作为“令牌”派发状态更新的归约器。
+
+
+  ### “*.reducer.ts” 文件
+
+
+  归约器是一个纯函数，它接收新状态和操作对象作为参数，并根据操作类型和载荷（可选的相关数据）返回新状态。
+
+
+  归约器是存储的一部分，代表存储中的特定数据结构。它是一个可能转换状态表示形式并生成新值保存到 `store` 对象中的函数。通常，归约器的结构类似于以下示例：
+
+
+  ```
+
+  // my-reducer.reducer.ts
+
+  import { ActionReducer, Action } from ''@ngrx/store'';
+
+  import { MyReducerActions } from ''./my-reducer.actions'';
+
+  export interface SomeInterface {
+
+  items: Item[],
+
+  filter: string
+
+  }
+
+  let initialState: SomeInterface = {
+
+  items: [],
+
+  filter: ''''
+
+  }
+
+  export functoin MyReducer (state: SomeInterface = initialState, action: Action):
+  ActionReducer {
+
+  switch (action.type) {
+
+  case MyReducerActions.ADD_ITEMS:
+
+  return Object.assign({}, state, { items: [...items, ...action.payload] });
+
+  case MyReducerActions.UPDATE_FILTER:
+
+  return Object.assign({}, state, { filter: action.payload });
+
+  default:
+
+  return state;
+
+  }
+
+  }
+
+  ```
+
+
+  这是归约器函数的常见主体结构。它包含一个 `switch` 语句，该语句根据操作类型返回新的 `state` 对象（或相同的状态）。
+
+
+  需要注意的是，归约器必须返回一个新的 `state` 对象，而不能以任何形式直接修改状态。这是纯函数的特性之一，通过返回新的 `state` 对象，Angular
+  可以充分利用状态变更带来的性能优势。它可以通过识别哪些对象已更改来提高变更检测的性能，从而仅在必要时运行变更周期，避免浏览器重渲染无需更新的组件。
+
+
+  我们将在后续章节中深入探讨这部分内容。
+
+
+  ### 副作用目录
+
+
+  此目录包含由我们即将使用的某些操作所产生的各类副作用。在此上下文中，副作用通常是指一系列操作的“链条”——一个操作触发后应始终跟随另一个操作。
+
+
+  副作用通过 `@Effect` 装饰器定义：
+
+
+  ```
+
+  // some-effect.effect.ts
+
+  @Effect()
+
+  addItemsReady$ = this.actions$
+
+  .ofType(MyReducerActions.ADD_ITEMS)
+
+  .map(action => action.payload)
+
+  .switchMap(items => this.someServiceInfo.fetchMoreData(items)
+
+  .map(items => this.myReducerActions.queueItems(items))
+
+  .catch(() => Observable.of(this.myReducerActions.addItemsFailed(media)))
+
+  );
+
+  ```
+
+
+  该 `@Effect` 装饰器对 `ADD_ITEMS` 操作做出响应。每当此操作被派发时，就会产生一个副作用——调用 `fetchMoreData` 方法，该方法会产生新的可观察对象。这就是我们使用
+  `switchMap` 来“监听”新数据流的原因。当该数据流被解析时，第二个 `action` 对象将由 `myReducerActions` 操作创建器调用，并由
+  `MyReducer` 归约器处理。如果出现错误，良好的实践是定义一个“捕获”处理程序，用于派发一个带有 `addItemsFailed` 的 `action`
+  对象。
+
+
+  注意
+
+
+  操作创建器是一个函数，它接收一个或多个可选数据参数，并返回一个同时包含类型和载荷的 `action` 对象。该方法封装了操作类型的附加过程，并提供了一个简单的纯函数来派发操作。这也使得使用操作创建器的代码更易于测试和推理。
+
+
+  使用副作用层在多种场景中非常有用。在这一层中，我们可以发起请求以更新后端服务。这对于更新或向状态添加额外数据（如数据的分页列表）也很有用。除此之外，它还促进了将服务设计为“纯”无状态对象的视角，使我们能够使用它从后端服务获取和更新数据，同时不将这些对象的状态保留在其中，而是保留在我们的存储中。
+
+
+  我们将在本书后面更深入地探讨副作用，以理解它们如何为我们的应用程序（或任何其他应用程序）的结构和逻辑流程做出贡献。
+
+
+  ### 服务目录
+
+
+  此目录包含此应用的核心服务。通常，功能模块应使用这些服务来与外部数据 API（在此例中为 YouTube 的 API）进行交互。
+
+
+  这些服务的大部分代码已经编写完成；不过，我们将随着本书的进度对其进行更新，以便在 Angular 中体验和理解与服务的响应式编程。
+
+
+  ### 其他目录（home）
+
+
+  在此级别的目录中，与 `app.*.ts` 文件相邻，我们将为那些能够访问应用服务和核心功能的组件创建容器组件（智能组件）。
+
+
+  `HomeModule` 包含 home 组件，这是此类容器组件的一个示例。它独立运行，并连接到应用的存储和服务。
+
+
+  我们将创建几个智能组件，每个组件最终将通过我们创建的路由被激活。每个智能组件可以定义自己的嵌套路由，其他组件可以附加到这些路由上。
+
+
+  为了创建模块化和可维护的组件，在智能组件目录内创建更小的嵌套组件（不一定附加到嵌套路由）是非常有用的。
+
+
+  ## 运行项目
+
+
+  让我们继续运行本章的代码。从 `chapter-02` 目录下载本章项目文件后，打开一个终端（或命令行）。有一些预备步骤需要执行以准备好我们的项目。
+
+
+  1. 运行 `npm install`（或简写 `npm i`）。这将安装此项目的所有必要依赖项。这需要一些时间，但不会超过两三分钟（取决于您的网络连接）。
+
+  2. 运行 `npm start`。这将编译项目并启动一个本地服务器。
+
+
+  一旦您在终端中看到这些行（图 2-2），就意味着编译阶段已成功完成，您可以打开浏览器查看项目。
+
+
+  ![A431785_1_En_2_Fig2_HTML.jpg](img/A431785_1_En_2_Fig2_HTML.jpg)
+
+
+  **图 2-2.** 表示编译阶段已完成的提示行
+
+
+  现在您可以打开浏览器并导航到 `http://localhost:3000`。您应该能看到一个空的应用框架（图 2-3），我们将在后续章节中向其添加组件。
+
+
+  ![A431785_1_En_2_Fig3_HTML.jpg](img/A431785_1_En_2_Fig3_HTML.jpg)
+
+
+  **图 2-3.** 等待使用的空模板
+
+
+  ## 其他可选模板
+
+
+  AngularClass 模板只是您可以用来启动 Angular 应用的数个模板之一。还有许多其他模板具有额外的功能和概念，例如：
+
+
+  * 服务端渲染
+
+  * Angular Material
+
+  * 仅限 ES6 的模板
+
+  * 其他 UI 库
+
+
+
+
+  '
+- '# 官方 Angular CLI 工具
+
+
+  在编写本书时，Angular 团队已发布了用于创建基于 Angular 的应用程序的 `angular-cli` 工具的第一个正式版本——1.0.0。这是一个开源项目，可在
+  [`https://github.com/angular/angular-cli`](https://github.com/angular/angular-cli)
+  找到。
+
+
+  该工具是一个命令行界面，用于创建新的 Angular 应用程序并在开发过程中生成代码。通过在命令行中执行几个简短、简单的命令，你就能创建新的组件、服务及其他常见文件。
+
+
+  你在命令行中与此工具交互时使用的主要命令是 `ng`。`angular-cli` 工具抽象了 Webpack 和 Karma 的使用，以及本章中涵盖的大量配置和工具。存储（store）和效果（effects）文件尚未包含在此工具中。此外，它还包含多个
+  npm 脚本，用于执行测试、构建和生产等各项任务。
+
+
+  ## 本章小结
+
+
+  本章介绍了 Echoes Player (Lite) 应用程序所基于的模板代码。我们回顾了主要的构建工具，该工具编排所有文件，以帮助我们执行许多有用的操作，例如编写
+  TypeScript 并将其编译成一个捆绑的 JavaScript 文件。
+
+
+  我还介绍了此模板的目录和文件结构，指出了我们将添加 `ngrx/store` 和 `ngrx/effects` 的重要目录。
+
+
+  在下一章中，我们将深入研究使用 `ngrx/store` 库进行状态管理，并将其连接到一个组件。
+
+
+  '
+- "# 使用 `ngrx/store` 添加状态管理\n\n软件开发最重要的方面之一是状态管理。每个开发项目都会对随时间变化的数据以及对该数据所做的任何更新进行某种跟踪。\n\
+  \n在前端开发中处理用户界面时，拥有一个单一的数据来源至关重要。UI 应该显示数据的精确状态。在 JavaScript 中，很容易丢失对数据结构的引用，从而产生幽灵引用，导致错误数据的不正确呈现。\n\
+  \n在使用 Angular 1 版本时，保持和跟踪状态的一个常见最佳实践是在服务（而非控制器）中管理状态。然而，即便如此，如何更新此状态的实现完全依赖于开发者。跟踪状态更新并对其进行预测最终是一项艰巨的任务。必须有更好的方法。\n\
+  \n在本章中，我们将讨论状态管理的好处，以及它如何利用一致的、可预测的状态变化。我们将开始深入学习 Angular 的 ngrx 套件，包括 `ngrx/store`\
+  \ 库以及基于 RxJS 的状态管理。我们将把 `ngrx/store` 集成到我们的应用程序中，将状态连接到组件，并最终在屏幕上显示出来。\n\n## 使用\
+  \ Store 进行状态管理的好处\n\n`ngrx/store` 是一个用于 Angular 应用程序状态管理的库。在我们开始理解 `ngrx/store`\
+  \ 的技术细节之前，了解集成 store 解决方案的优势以及它如何促进开发、生产和测试阶段至关重要。\n\n### 状态的单一位置\n\nStore 解决方案要求将应用程序的状态保存在一个目录中。这使得预测对状态结构的更新或更改，以及在被\
+  \ reducer 保存之前如何操作和存储它变得更加容易。\n\n### 性能\n\n利用单向数据流，依赖单个状态变化并利用观察者（observables），使得\
+  \ Angular 的变化检测更加精确和高效，因为它旨在标记需要更新的直接路径。\n\n### 可测试性\n\n由于 store 是 reducers（纯函数）的集合，因此很容易为这些函数编写测试；给定相同的输入，纯函数应输出相同的结果。此外，纯函数不会产生副作用；即，更改或更新其作用域之外的变量。每个测试可能涵盖各种各样的案例，测试覆盖率报告最终可以汇总这些案例。\n\
+  \n### 开发者工具\n\n上述所有元素都为创建有用的开发者工具奠定了非常高效的基础，这些工具可以在使用 store 解决方案进行开发时为你提供帮助。Redux（在第\
+  \ [1 章](http://dx.doi.org/10.1007/978-1-4842-2635-3_1)中介绍）最初是伴随着“时间旅行”的概念引入的——在状态变化时对其进行观察，并能够控制它，理解在开发过程中何时以及为何出现问题。其他有用的功能可以通过在动作（actions）派发前后连接到\
+  \ store 来实现——包括客户端和后端存储、日志记录（客户端和后台）以及任何其他可以提供有用功能的“中间件”。\n\n## Redux 入门\n\n正如我之前提到的，前端应用程序中的状态管理有多种形式。简单来说，“状态管理”指的是基本的\
+  \ CRUD（创建、读取、更新和删除）操作：检索状态、更改状态、删除状态以及创建新状态。\n\nRedux 为如何实现正确的状态管理提供了许多挑战的答案。Redux\
+  \ 是一种可预测的应用程序状态管理解决方案。由 Dan Abramov 开发，Redux 是一个实现了 Flux 思想的库。Flux 是一种设计模式，它普及了单向数据流（也称为单向流），由\
+  \ Facebook 首次提出。\n\n### Flux\n\nFlux 模式的核心是，执行 CRUD 操作的流程应该是单向的。状态应该通过向 store 派发动作（action）来更新，而不是直接操作它。一旦\
+  \ store 更新，视图（view）应重新渲染最新的状态。\n\n目前已有数十种 Flux 的实现。其中一些使用了更彻底的方式来处理多个 store 和动作，而另一些则采用了更简单的方法。Redux\
+  \ 采用了更简单的方法，最终在前端应用程序的状态管理领域广受欢迎。\n\n`ngrx/store` 是 Redux 的一种实现，它使用 RxJS 开发，同时保留了\
+  \ Redux 的核心概念和 API。在我们深入研究 `ngrx/store` 之前，我们将回顾一下 Redux 的基本概念。\n\n### Redux 实战\n\
+  \nRedux 是一个用于状态管理的 JavaScript 库。尽管它是围绕 React 框架开发的，但它与任何框架无关。它借鉴了 Flux 和 Elm 的思想，帮助你在利用函数式编程强大功能的同时设计出具有一致行为的应用程序。\n\
+  \n在 Redux 中，状态保存在 store 中。store 本质上是一个单例对象，是对某个数据结构的引用。这些数据通过称为 reducers 的纯函数进行更新。reducer\
+  \ 的返回值在 store 中创建一个新状态。在以下代码片段中，我们创建了一个简单的 reducer 函数，它返回一个值来指示电灯开关是打开还是关闭：\n\n\
+  ```\nimport { createStore } from 'redux';\n// reducer\nfunction lightSwitch(state\
+  \ = 0, action) {\nswitch (action.type) {\ncase 'LIGHT_ON':\nreturn 1;\ncase 'LIGHT_OFF':\n\
+  return 0;\ndefault:\nreturn state;\n}\n}\n```\n\n要将此 reducer 连接到 store，我们使用 `createStore`\
+  \ 函数：\n\n```\nlet store = createStore(lightSwitch);\n```\n\n为了打开和关闭灯，我们开始派发相应的动作：\n\
+  \n```\nstore.dispatch({ type: 'LIGHT_ON' }); // 打开灯 - '1'\nstore.dispatch({ type:\
+  \ 'LIGHT_OFF' }); // 关闭灯 - '0'\n```\n\n为了在 store 中的值发生变化时监听事件，我们可以订阅 store：\n\n\
+  ```\nstore.subscribe( () => {\nconsole.log(store.getState()); // 输出状态\n});\n```\n\
+  \n这就是在任何框架中使用 Redux 作为状态管理解决方案的基础。然而，Redux 的功能远不止于此，它还包括更多。它包含了允许通过连接插件来扩展库功能的中间件；例如，添加异步动作来改变状态。\n\
+  \n\n\n### Redux 中的 `Reduce` 与 `Flux`\n\n考虑到状态保存在数组中，而 reducer 用于操作 Flux 存储中的实际数据，为了实现该存储，`reduce`\
+  \ 函数（来自数组）将另一个函数作为第一个参数，并将初始值作为第二个参数。最终，`reduce` 操作的输出包含一个值。\n\n为状态的每个切片都设置一个 `reduce`\
+  \ 函数的概念非常适合 `Array.reduce` 函数，既利用了生成新状态（数组）的性能，也减少了在调用 action 后应用状态变化时的样板代码。\n\n\
+  ## `ngrx/store`\n\n`ngrx/store` 本质上是 Angular 版本的 Redux。底层基于 RxJS，它实现了 Redux API，同时暴露了\
+  \ RxJS API 的特性。这使得存储从一开始就支持异步操作，因为 RxJS 统一了同步和异步事件处理。\n\n与 Redux 类似，`ngrx/store`\
+  \ 基于单向数据流，如图 3-1 所示。\n\n![A431785_1_En_3_Fig1_HTML.gif](img/A431785_1_En_3_Fig1_HTML.gif)\n\
+  \n**图 3-1.** 简单的 `ngrx/store` 状态流\n\n接下来，我们将深入探讨 `ngrx/store` 及其实现，并将其集成到我们的应用程序中。\n\
+  \n### 核心概念\n\n与 Redux 类似，`ngrx/store` 的使用围绕三个主要对象设计：\n\n1.  `store`\n2.  `reducers`\n\
+  3.  `actions`\n\n在底层，还有更多的对象，这使得使用这三个对象变得轻而易举。\n\n### `Store`\n\n`store` 是一个保存应用程序状态的单例对象。它应被视为传递给应用程序的唯一且单一的数据源。遵循此规则，`store`\
+  \ 在任何时候都代表应用程序真实且唯一的状态。\n\n可以将 `store` 视为一个具有事件总线功能的对象。因为其主要目标之一是保持和追踪状态，为了能够获知状态更新，我们可以“订阅”`store`。另一方面，要更改状态，我们可以使用新的状态值“派发”一个\
+  \ action。\n\n为实现这一点，`store` 包含了 RxJS 的两个重要特性：可观察对象（observable）和观察者（observer）。\n\n\
+  #### `Rx.Observable`\n\n可观察对象是一种保存可能随时间更新数据的对象。可以订阅它以在数据更新或更改时获得通知。换句话说，该对象允许 `store`\
+  \ 保存和追踪数据，被其订阅者“观察”，并在有变化时通知它们。\n\n区分两种类型的可观察对象很重要。“热”可观察对象甚至在订阅之前就产生值（例如，鼠标移动事件）。“冷”可观察对象只有在被观察者订阅后才会产生值。\n\
+  \n这是一个简单的可观察对象，它发出值 1、2 和 3，然后完成整个过程。\n\n```javascript\nvar observable = Rx.Observable.create(observer\
+  \ => {\nobserver.next(1);\nobserver.next(2);\nobserver.next(3);\nobserver.complete();\n\
+  });\n```\n\n通常，通过可观察对象发出的数据被称为流。虽然看起来很简单，但在可观察对象将流的值发送给其订阅者之前（对于冷可观察对象，是在订阅之后），这些值可以通过操作符函数进行转换。例如，就像在\
+  \ JavaScript 数组中一样，值在被发送到订阅函数之前可以被映射成新值：\n\n```javascript\nvar observable = Rx.Observable.create(observer\
+  \ => {\nobserver.next(1);\nobserver.next(2);\nobserver.next(3);\nobserver.complete();\n\
+  }).map(value => value * 2);\n```\n\n#### `Rx.Observer`\n\n观察者是一种可以订阅可观察对象的对象。换句话说，该对象允许\
+  \ `store` 监视其状态的更新，然后让这个更新传递给下一个订阅者。\n\n观察者应至少实现一个可观察对象可能随时间调用的三个函数之一：`next(x)`、`error(e)`\
+  \ 和 `complete()`。要将观察者连接到可观察对象并开始接收值，应使用 `subscribe` 方法：\n\n```javascript\nvar observable\
+  \ = Rx.Observable.create(observer => {\nobserver.next(1);\nobserver.next(2);\nobserver.next(3);\n\
+  observer.complete();\n});\nvar observer = {\nnext: (value) => console.log(value),\n\
+  error: (err) => console.log(err),\ncomplete: () => console.log('done!')\n};\nobservable.subscribe(observer);\n\
+  ```\n\n> **注意**  \n> 只有在订阅可观察对象后，值才能被发出。每个 `subscribe` 方法都会为订阅的函数创建一个新的执行环境。\n\n\
+  一个可观察对象可以有多个观察者订阅它。但是，由于 RxJS 会为每个订阅者创建一个新的执行环境，因此如果值被转换（例如，使用 `map`），每个订阅者都将获得最新的转换值。\n\
+  \n```javascript\nvar observable = Rx.Observable.create(observer => {\nobserver.next(1);\n\
+  observer.next(2);\nobserver.next(3);\nobserver.complete();\n}).map(value => value\
+  \ * 2);\nobservable.subscribe(val => console.log('1st', val));\nobservable.subscribe(val\
+  \ => console.log('2nd', val * 2));\n```\n\n这段代码的输出将是：\n\n```\n1st 2\n1st 4\n1st\
+  \ 6\n2nd 4\n2nd 8\n2nd 12\n```\n\n但是，回顾 Redux 中的 `store` 概念，我们希望数据既是可观察对象又是观察者。一方面，我们希望观察\
+  \ `store` 的数据是否有任何变化。另一方面，我们希望在将这些值发送给潜在的订阅者之前，对这些数据执行一些操作。\n\n#### `Rx.BehaviorSubject`\n\
+  \n`BehaviorSubject` 是可观察对象和观察者对象的组合。它实际上可以被认为是一个特殊的事件总线（或事件发射器），它追踪其数据，并在订阅时发出当前值。它存储最新的发出值，一旦有订阅者订阅，该值就会传递给该订阅者。\n\
+  \n由于这种存储最新发出值的特殊功能，`BehaviorSubject` 非常适合与存储相关的实现。它凭借其可观察对象和观察者特性，减少了样板代码，并且可以追踪和存储数据以供后续使用。\n\
+  \n> **注意**  \n> `BehaviorSubject` 是 `Rx.Subject` 的一个变体，而 `Rx.Subject` 是可观察对象和观察者的基本组合，也用于\
+  \ `Subject` 的其他变体。\n\n`ngrx/store` 中的几个主要对象都基于 `BehaviorSubject`：`dispatcher`、`reducer`\
+  \ 和 `state`。它们各自扩展了 `BehaviorSubject`，并利用其可观察对象和观察者特性，在主存储流旁边发出值。\n\n\n\n### Reducers（归约器）\n\
+  \n归约器是一个纯函数（类型为`ActionReducer`）。它接收两个值作为输入参数：上一个状态和一个动作对象，该对象包含一个动作类型和一个可选的`payload`属性。它应返回一个新的状态对象作为输出值。因此，测试归约器并覆盖该函数应处理的所有相关情况是很容易的。\n\
+  \n存储由一个或多个归约器组成，因此每个归约器代表一部分数据以及如何在存储中更改该数据的方式。它遵循 Redux 的归约器模式。\n\n对于每个归约器，都会创建一个基于`BehaviorSubject`的`Reducer`类实例。它利用了可观察对象和观察者的优势，并将更新后的状态发送到存储的流中。\n\
+  \n关于归约器，需要牢记的一条重要规则是：它应始终返回一个新的状态对象，而不是直接修改它。新更新的状态随后会被传递给相应的`subscribe`方法，因此你不必担心在使用该状态对象的地方丢失对其的引用。\n\
+  \n归约器对其接收的参数进行操作。第一个参数是上一个`state`，通常用于构建新的状态（复制不应更改的数据）。同时，作为第二个参数发送的`action`数据决定了状态中哪些数据应更改。通常，一个`reducer`函数体类似于这样：\n\
+  \n```\nexport function user (state = {}, action: Action): ActionReducer {\nswitch\
+  \ (action.type) {\ncase \"UPDATE_NAME\":\nreturn Object.assign({}, state, { name:\
+  \ action.payload });\ncase \"LOG_OUT\":\nreturn Object.assign({}, {\nlogged_in:\
+  \ false,\nname: ''\n});\ndefault:\nreturn state;\n}\n```\n\n### Action（动作）\n\n要更新状态，必须发出一个动作。`reducer`函数中接收到的`action`对象由类型和载荷（可选）组成。类型是一个字符串值，通过`switch`语句进行判断。\n\
+  \n`payload`属性是可选的，可以包含任何数据类型。如果动作需要携带任何相关数据来更新状态，那么载荷将保存这些数据。\n\n使用存储的`dispatch`方法即可发出动作。这是更新存储中状态的唯一方法；不应使用其他任何方法。一旦分派了一个动作，存储就会对其所有已注册的归约器执行归约过程，生成新状态，并更新订阅者。\n\
+  \n我们将采用的一个常见做法是使用动作创建器来创建动作。动作创建器接收一个可选参数作为载荷数据，并返回一个包含动作类型和载荷的对象。由于动作的发出很常见，我们可以重用动作对象的创建过程，封装其创建过程，并确保返回的对象关联了确切的动作类型。这也允许我们在需要这些动作的测试中使用模拟数据。\n\
+  \n作为定义“动作创建器”的示例，如果要分派一个用于更新用户名的动作，我们可以直接调用`updateName`方法（假设它存在并且已由服务或自身导入），并将其作为参数传递给`dispatch`：\n\
+  \n```\nupdateName(name: string): Action {\nreturn {\ntype: \"UPDATE_NAME\",\npayload:\
+  \ name\n};\n}\n// 使用方式\nthis.store.dispatch(updateName(\"oren\"))\n```\n\n这总结了 ngrx/store\
+  \ 的核心概念。接下来，我们将把它连接到我们的应用程序中，添加第一个归约器，并在屏幕上显示出来。\n\n## 添加 ngrx/store\n\n现在我们已经理解了\
+  \ ngrx/store 的基本概念，是时候在相关文件中将其实际连接到我们的应用程序，并开始将它作为状态管理工具来使用了。为此，我们需要执行以下主要步骤，所有这些步骤将在后续小节中详细介绍。\n\
+  \n1.  安装 npm 包。\n2.  定义主存储模块。\n3.  创建 YouTube 视频归约器。\n4.  将归约器连接到存储。\n5.  将归约器连接到组件。\n\
+  \n### 安装 NPM 包\n\nngrx/store 可以通过 npm 注册表作为 npm 包进行安装。它分为 ngrx/core 和 ngrx/store。要安装，我们可以直接使用`npm`：\n\
+  \n```\nnpm install ngrx/store ngrx/core --save-dev\n```\n\n### 定义主存储模块\n\n`文件` 本节指的是`src/app/core/store`目录。\n\
+  \nngrx/store 是一个 Angular 模块；然而，我们将定义应用程序存储模块，这样我们就可以简单地将其包含在主应用程序模块中。不需要单独的模块。\n\
+  \n让我们关注此目录中的`index.ts`文件。首先，我们导入所有与创建存储相关的对象：\n\n```\nimport { NgModule } from '@angular/core';\n\
+  import { Store, StoreModule } from '@ngrx/store';\nimport { ActionReducer, Action,\
+  \ combineReducers } from '@ngrx/store';\nimport { compose } from '@ngrx/core/compose';\n\
+  ```\n\n接下来，我们定义占位符。目前这些将是空的，但请放心——我们稍后会添加相关代码。然后，我们为存储`EchoesState`定义一个接口。这将在开发中为我们提供帮助，提供代码补全和错误报告辅助。这样，我们定义一个`actions`数组，并将其提供给我们模块，以便我们以后可以从文件中导入动作。\n\
+  \n最后，我们包含`reducers`对象，它保存函数归约器引用，并将用于创建保存应用程序数据的存储对象。\n\n```\nexport interface EchoesState\
+  \ {\n}\nconst actions = [\n];\nconst reducers = { };\n```\n\n接下来，我们定义自己的`CoreStoreModule`，准备将其导入到我们的主应用程序模块文件中。\n\
+  \n```\n@NgModule({\nimports: [\nStoreModule.provideStore(composeStore),\n],\ndeclarations:\
+  \ [\n],\nexports: [\n],\nproviders: [ ...actions ]\n})\nexport class CoreStoreModule\
+  \ {};\n```\n\n实际上，这个模块已经通过核心模块（`src/app/core/index.ts`）连接到应用程序的主模块。这意味着任何消费应用程序核心模块的其他模块都可以使用该存储对象。\n\
+  \n目前，存储中没有任何内容可供消费并在屏幕上显示。让我们创建第一个归约器。\n\n### 创建 YouTube 视频归约器\n\n`文件` 本节指的是`src/app/core/store/youtube-videos`目录。\n\
+  \nYouTube 视频归约器负责存储 YouTube 媒体项对象的数组。此目录包含四个文件：\n\n#### youtube-videos/index.ts\n\
+  \n此文件导出此归约器的动作和归约器函数，以便在导入后可以轻松连接到存储。\n\n```\nexport * from './youtube-videos.reducer';\n\
+  export * from './youtube-videos.actions';\n```\n\n#### youtube-videos /youtube-videos.actions.ts\n\
+  \n在此文件中，我们声明此归约器可以处理的动作，以及允许应用程序模块分派的动作。\n\n这些动作可通过应用程序任何模块（可注入）都可以使用的服务获得。然而，我们将使用动作创建器来封装其创建过程并实现重用。请注意，每个动作都被定义为一个带有前缀的静态属性。这确保了在调用归约器时每个动作的唯一性。导入`Action`接口是为了提示每个`action\
+  \ creator`函数的返回值。\n\n```\nimport { Injectable } from '@angular/core';\nimport {\
+  \ Action } from '@ngrx/store';\n@Injectable()\nexport class YoutubeVideosActions\
+  \ {\nstatic ADD = '[YoutubeVideos] ADD_VIDEOS';\nstatic RESET = '[YoutubeVideos]\
+  \ RESET';\naddVideo(videos: GoogleApiYouTubeVideoResource[]): Action {\nreturn {\n\
+  type: YoutubeVideosActions.ADD,\npayload: videos\n};\n}\nreset(): Action {\nreturn\
+  \ {\ntype: YoutubeVideosActions.RESET\n};\n}\n}\n```\n\n\n\n#### `youtube-videos/youtube-videos.reducer.ts`\n\
+  \n该 reducer 文件定义了`reducer`函数，每次派发 action 时，store 都会运行这个函数。\n\n首先，导入`ActionReducer`和`Action`接口，以明确\
+  \ reducer 函数的类型及其返回值类型。\n\n其次，为此 reducer 定义了`EchoesVideos`接口——它是一个数组，包含`GoogleApiYouTubeVideoResource`类型的对象。在将\
+  \ reducer 连接到 store，以及后续在展示型组件中使用此 reducer 时，我们都会用到这个接口。同样，这也能让 TypeScript 的 linting\
+  \ 工具以及支持 TypeScript 的代码编辑器辅助完成代码补全和错误报告。\n\n`videos ActionReducer`是实际的 reducer 函数。它期望第一个参数是一个`state`数组，如果该参数不存在，则将其初始化为空数组。它还期望一个`action`对象，该对象通过其`type`属性以及可选的`payload`属性进行处理。注意`RESET`\
+  \ case 返回的是一个空数组，因此它不需要使用 action 的 payload。\n\n```typescript\nimport { ActionReducer,\
+  \ Action } from '@ngrx/store';\nimport { YoutubeVideosActions } from './youtube-videos.actions';\n\
+  \nexport interface EchoesVideos extends Array {};\n\nexport function videos (state:\
+  \ EchoesVideos = [], action: Action): ActionReducer {\n  switch (action.type) {\n\
+  \    case YoutubeVideosActions.ADD:\n      return [...state, ...action.payload];\n\
+  \    case YoutubeVideosActions.RESET:\n      return [];\n    default:\n      return\
+  \ state;\n  }\n};\n```\n\n### `youtube-videos /youtube-videos.spec.ts`\n\n此文件包含针对该\
+  \ reducer 的测试。由于我们测试的是一个简单的 JavaScript 函数，测试代码相当简单，并且无需将其连接到 Angular。Angular 的默认测试框架是\
+  \ Jasmine。不过，Angular 对测试框架完全不加限制，你可以根据自己的需求自由选择合适的解决方案。\n\n首先，我们需要导入`videos` reducer\
+  \ 函数以及相关的 actions 类。接着，我们从静态文件中导入一个 json 对象，该对象将用作`ADD` action 的 payload 数据。向 store\
+  \ 添加视频有多种方式。在 Echoes Player (Lite) 中最常见的方式是通过其数据 API 搜索 YouTube。\n\n然而，我们并不希望在每次测试时都真的向\
+  \ YouTube 的 API 发送 ajax 请求。相反，我们想要测试向 store 添加视频的操作，特别是测试 ajax 请求是否成功返回了响应。因此，我们导入一个\
+  \ json 文件，该文件是来自 tests 目录（位于应用的根目录）的一个模拟视频条目数组。\n\n```typescript\nimport { videos\
+  \ } from './youtube-videos.reducer';\nimport { YoutubeVideosActions } from './youtube-videos.actions';\n\
+  import { YoutubeMediaItemsMock } from '../../../../../tests/mocks/youtube.media.items';\n\
+  ```\n\n现在，我们可以使用`describe`来创建一个测试套件了。由于`YoutubeVideosActions`类不存储数据也没有任何副作用，我们可以为整个测试套件只实例化它一次。当这个类被注入到我们的应用时，Angular\
+  \ 在幕后也会执行同样的操作。但在此处，我们必须手动进行实例化，以便能够使用它的函数。\n\n```typescript\ndescribe('The Youtube\
+  \ Videos reducer', () => {\n  const mockedState = [];\n  const youtubeVideosActions\
+  \ = new YoutubeVideosActions();\n```\n\n接下来，使用`it`函数定义了三个测试规范（specs）。每个 spec 都应该定义自己的期望。对于第一个\
+  \ spec，我想确保当`videos` reducer 函数接收到一个它无法处理的 action 类型时，它会返回当前的状态。为了测试这一点，我只需运行该函数，将状态作为第一个参数，将一个包含未知类型的\
+  \ action 对象作为第二个参数传入。然后，我将期望值设置为匹配该状态。\n\n```typescript\n  it('should return current\
+  \ state when no valid actions have been made', () => {\n    const state = [...mockedState];\n\
+  \    const actual = videos(state, { type: 'INVALID_ACTION', payload: {} });\n  \
+  \  const expected = state;\n    expect(actual).toBe(expected);\n  });\n```\n\n对于第二个\
+  \ spec，我想测试`ADD` action。为此，我再次调用`videos`函数。这一次，函数接收的第二个参数是一个模拟的 YouTube 条目对象数组，同时使用`addVideos`\
+  \ action 创建器来创建一个正确的`ADD` action。最后，我期望状态发生变化，并在原有状态的基础上包含这个新数组。\n\n```typescript\n\
+  \  it('should ADD videos', () => {\n    const state = [...mockedState];\n    const\
+  \ actual = videos(state, youtubeVideosActions.addVideos(YoutubeMediaItemsMock));\n\
+  \    const expected = [...state, ...YoutubeMediaItemsMock];\n    expect(actual.length).toBe(expected.length);\n\
+  \  });\n```\n\n对于最后一个 spec，我测试`RESET` action。首先，我创建一个包含来自`YoutubeMediaItemsMock`文件的\
+  \ YouTube 对象数组的初始状态对象。然后，我调用`videos` reducer 函数，将这个初始状态作为第一个参数（记住：这个参数充当 store 中存在的当前状态），同时传入`reset()`函数（或\
+  \ action 创建器）。调用此 action 的结果是，我期望初始状态变为空，即其长度应该等于零。\n\n```typescript\n  it('should\
+  \ empty the state when RESET', () => {\n    const state = [...YoutubeMediaItemsMock];\n\
+  \    const actual = videos(state, youtubeVideosActions.reset());\n    const expected\
+  \ = 0;\n    expect(actual.length).toEqual(expected);\n  });\n});\n```\n\n如果我们在终端中运行`npm\
+  \ test`，并祈祷一切顺利，我们将得到如图 3-2 所示的测试结果（假设`app.spec.ts`中的测试已通过`xdescribe`被禁用，因为目前尚未为其添加代码，故当前无法通过）。\n\
+  \n![A431785_1_En_3_Fig2_HTML.jpg](img/A431785_1_En_3_Fig2_HTML.jpg)\n\n**图 3-2.**\
+  \ YouTube videos reducer 的测试结果\n\n很高兴看到 YouTube videos reducer 的所有五个测试规范都标记为绿色勾号（在源代码中你还能找到另外两个测试规范）。\n\
+  \n有了这些结果，我们可以放心，我们的 reducer 函数会按预期处理数据。认识到我们有责任找出并实现该 reducer 应处理的所有边界情况的测试规范，这一点很重要。\n\
+  \n现在，我们有了一个完全可用且经过测试的 reducer，是时候将 reducer 连接到 store，并将 store 连接到应用，以便查看和显示其内容了。\n\
+  \n\n\n### 将 Reducer 连接到 Store\n\n`文件` 本节内容涉及 `src/app/core/store/index.ts` 文件。\n\
+  \n为了将 YouTube 视频的 reducer 连接到 store，我们需要导入 reducer 函数及其相关的 actions 类。\n\n首先，我们导入\
+  \ `videos` 的 reducer 函数和 `YoutubeVideosActions` 类。\n\n```typescript\nimport { NgModule\
+  \ } from '@angular/core';\nimport { Store, StoreModule } from '@ngrx/store';\nimport\
+  \ { ActionReducer, Action, combineReducers } from '@ngrx/store';\nimport { compose\
+  \ } from '@ngrx/core/compose';\n// reducers\nimport { videos, YoutubeVideosActions,\
+  \ EchoesVideos } from './youtube-videos';\n```\n\n我们还导入了 `EchoesVideos`，以便在主 store\
+  \ 中将其类型 `EchoesVideos` 用于定义 `videos` 条目。`YoutubeVideosActions` 类被添加到了 `actions`\
+  \ 数组中，该数组稍后会在本文件中作为该模块“providers”的一部分被引入。\n\n```typescript\nexport interface EchoesState\
+  \ {\n  videos: EchoesVideos;\n}\nconst actions = [\n  YoutubeVideosActions\n];\n\
+  ```\n\n我们尚未将 reducer 连接起来。要使其正式连接到主 store，我们只需将其作为一个键添加到 `reducers` 对象中。这个对象会被传递给\
+  \ `provideStore` 方法，该方法会创建实际的 store 实例。\n\n```typescript\nconst reducers = { videos\
+  \ };\n@NgModule({\n  imports: [\n    StoreModule.provideStore(reducers),\n  ],\n\
+  \  declarations: [\n  ],\n  exports: [\n  ],\n  providers: [ ...actions ]\n})\n\
+  export class CoreStoreModule {};\n```\n\n现在，reducers 已连接到我们的应用，它们已经可以被组件使用了。\n\n\
+  ### 将 Reducer 连接到组件\n\n`文件` 本节内容涉及 `src/app/youtube-videos/youtube-videos.component.ts`\
+  \ 文件。\n\n首先，我们需要导入将在该组件中使用的 store 对象。我们需要 `EchoesState` 接口、`EchoesVideos` 接口、`YoutubeVideosActions`\
+  \ 类以及 `YoutubeMediaItemsMock` 文件（用于演示）。\n\n```typescript\nimport { Component, EventEmitter,\
+  \ Input, Output, ChangeDetectionStrategy, OnInit } from '@angular/core';\nimport\
+  \ { Observable } from 'rxjs/Observable';\nimport { Store } from '@ngrx/store';\n\
+  import { EchoesState } from '../core/store';\nimport { EchoesVideos, YoutubeVideosActions\
+  \ } from '../core/store/youtube-videos';\nimport { YoutubeMediaItemsMock } from\
+  \ '../../../tests/mocks/youtube.media.items';\n```\n\n接下来，我们在 `YoutubeVideos` 组件上定义一个\
+  \ `videos$` 属性，它将持有对 store 中 `videos` 键的引用。为了使它对 TypeScript 友好，我们在这里使用 `EchoesVideos`\
+  \ 接口来标注我们期望得到一个 `EchoesVideos` 类型的 observable。接着，我们在 `constructor` 方法中注入 `YoutubeVideosActions`\
+  \ 类和 `Store` 对象。我们使用 `EchoesState` 来定义这种类型的 store。\n\n```typescript\nexport class\
+  \ YoutubeVideosComponent implements OnInit {\n  videos$: Observable<EchoesVideos>;\n\
+  \  constructor(\n    private youtubeVideosActions: YoutubeVideosActions,\n    private\
+  \ store: Store<EchoesState>\n  ) {\n  }\n```\n\n现在，我们需要连接 `videos$` 属性，使其能够“监听”我们\
+  \ store 中 `videos` reducer 的变化。这样，每当该 reducer 被新状态更新时，`videos$` 属性就会收到通知。使用 store\
+  \ 的 `select` 方法来定义当状态改变时应返回哪一部分的状态。在这里，我们选择 `state.videos` 并将其返回给 observable 成员\
+  \ `videos$`。最好在输入参数初始化后的 `ngOnInit` 组件生命周期钩子中执行此连接操作。\n\n```typescript\nngOnInit()\
+  \ {\n  this.videos$ = this.store.select(state => state.videos);\n  this.store.dispatch(this.youtubeVideosActions.addVideos(YoutubeMediaItemsMock));\n\
+  }\n```\n\n请注意，为了本演示，我 dispatch 了 `YoutubeMediaItemsMock` 数组来模拟 YouTube 搜索结果响应。看我是如何使用\
+  \ `youtubeVideosActions` 将视频添加到 reducer 中的。这个 dispatch 动作最终会调用 `videos` reducer\
+  \ 函数，并使用 `ADD` case 来更新状态。\n\n最后一步（但仍然是在屏幕上显示内容的重要一步）是使用该组件的模板来渲染来自 `videos$` observer\
+  \ 的数据。\n\n要在视图中使用 observable，我们需要使用 `async` 管道。由于 `videos$` 不是一个真正的数组，`async` 管道使我们能够从这个对象中提取实际数据并在视图中使用它。（这只是下一章的一个非常简短的介绍。）每当数据在依赖于\
+  \ `videos` reducer 的 `videos$` observer 中发生变化时，我们便使用 `async` 管道来提取数据。然后，我们渲染这个 `videos`\
+  \ 数组的长度。\n\n```typescript\n@Component({\n  selector: 'youtube-videos',\n  template:\
+  \ `\n    <h1>搜索结果</h1>\n    <p>共有 {{ (videos$ | async).length }} 个视频</p>\n  `\n\
+  })\n```\n\n这个表达式内部涉及几个操作，如下所示：\n\n1.  我们要求视图监听 `videos$` observer 的变化。\n2.  变化发生后，它们会被传播到该组件的\
+  \ html 代码中。我们要求计算 `videos` 数据对象的 `length` 属性。此操作仅在来自 `videos$` reducer 的数据被解析后才执行。\n\
+  \n现在，我们可以运行应用程序并查看效果：\n\n1.  在终端中运行：`npm start`。\n2.  打开浏览器，导航至 `http://localhost:3000`。\n\
+  \n你应该能看到类似图 3-3 所示的内容，指示了 `videos` reducer 中存在的视频数量：\n\n![A431785_1_En_3_Fig3_HTML.jpg](img/A431785_1_En_3_Fig3_HTML.jpg)\n\
+  \n**图 3-3.** 从 videos reducer 渲染数据\n\n我们可以更进一步，渲染一个带图片的视频列表：\n\n![A431785_1_En_3_Fig4_HTML.jpg](img/A431785_1_En_3_Fig4_HTML.jpg)\n\
+  \n**图 3-4.** 从 videos reducer 渲染视频列表\n\n```typescript\n@Component({\n  selector:\
+  \ 'youtube-videos',\n  template: `\n    <h1>搜索结果</h1>\n    <p>共有 {{ (videos$ | async).length\
+  \ }} 个视频</p>\n    <div *ngFor=\"let video of (videos$ | async)\">\n      <p>{{ video.snippet.title\
+  \ }}</p>\n    </div>\n  `\n})\n```\n\n恭喜！你已经成功将第一个真正的 reducer 连接到了应用的视图。\n\n###\
+  \ 总结\n\n在本章中，我介绍了状态管理的概念及其在 JavaScript 中通过 Redux 的流行度。我介绍了 `ngrx/store` 作为一个基于 RxJS\
+  \ 的、适用于 Angular 的状态管理解决方案，以及它的优势和核心概念。最后，我详细讲解了将 `ngrx/store` 添加到我们的应用、创建 store\
+  \ 的第一个 reducer，以及在视图中通过组件使用它所需要遵循的步骤。\n\n在接下来的章节中，我们将在这些概念的基础上，结合应用的更多方面，同时加入更多的\
+  \ reducer 和相关技术来构建应用。\n\n\n\n"
+- "# 4. 创建响应式组件：展示型组件与容器型组件\n\n`配套代码` 本章的模板代码位于 `chapter-04` 文件中。\n\n组件化开发方式已变得相当流行，多个框架都采用了这一概念。但实际上，早在\
+  \ Angular、React 和其他 MV* 框架发布之前，这种概念就已经在 JavaScript 网页开发中被构思并使用了。当时有人称之为“小部件”，也有人称其为“插件”。\n\
+  \n在 AngularJS（Angular 的第一个版本）中，指令 API 是创建自定义 HTML 元素的标准方法，这些元素更广为人知的名称是“组件”。这些组件可以在整个应用的其他组件模板中使用。\n\
+  \n随着 React 的发布及其对网页开发中视图层的关注，组件架构方法获得了更广泛的应用和流行度。\n\nAngular 则持续拥抱基于组件的架构本质，利用该概念的优势构建高性能的视图层，同时应用组合模式。在\
+  \ Angular 开发中，将响应式编程与组件相结合是一个重要概念。\n\n在本章中，我们将为 Echoes Player (Lite) 应用创建多个组件。首先，我们会回顾一下“智能组件”和“哑组件”的概念。接着，我们将创建当前播放这一智能组件及其配套的展示型组件：当前播放列表和当前播放列表过滤器。\n\
+  \n如果在浏览器中打开项目（`chapter-04` 文件），你应该会看到类似图 4-1 所示的内容。输入任何搜索词并按回车键，屏幕上就会渲染出相关的 YouTube\
+  \ 媒体结果。\n\n![A431785_1_En_4_Fig1_HTML.jpg](img/A431785_1_En_4_Fig1_HTML.jpg)\n\n\
+  图 4-1. 带有当前播放组件的 Echoes 项目\n\n左侧灰色的侧边栏中可以找到当前播放这一智能组件。当你在右侧区域点击缩略图时，便会渲染出一个媒体轨道。这是一个完全响应式的组件，集成了来自\
+  \ `ngrx/store` 的数据，这些数据将与我们在本章中要审查的组件相结合。在创建这些组件的过程中，我们将会介绍在 Angular 中创建组件时需要遵循的几个关键概念，具体如下：\n\
+  \n1.  在组件模板中使用 `async` 管道（通常用于容器组件中）\n2.  结合响应式编程与 `ngrx/store` 来创建组件\n3.  使用“动作创建器”来简化与\
+  \ store 的交互，作为组件与 store 交互的一种“与 store 解耦”的方式，即通过使用 `functions` 接口，而不是硬编码的 `store.dispatch`\
+  \ 调用。\n\n## 组件简介\n\n到目前为止，你可能已经见过或使用过某种形式的组件了。在网页开发的语境中，组件是一个可重用的模块。它应该能够独立运行（不包含其依赖项）。\n\
+  \n一个组件可能从外部接收一些参数，以便进行展示或进行一些计算。它可能会触发事件，表明组件内部发生了某些事情或状态发生了变化。\n\n一个组件必须有一个与之关联的自定义\
+  \ HTML 标签，这样它才能在应用中被使用。通常，它还包括一个模板，该模板在其标签的封装下进行操作。\n\n### HTML 组件\n\n组件在 Angular\
+  \ 发布之前就已经存在了。例如，如果你曾使用过 HTML 或 JavaScript，你可能见过以下内容：\n\n1.  `select` 组件 – 一个下拉选择组件\n\
+  2.  `video` 组件 – 一个加载和播放视频文件的组件\n\n这两个 HTML 元素都可以被视为组件，因为它们具备以下特征：\n\n1.  可以通过特定的\
+  \ HTML 标签进行重用\n2.  通过属性包含“输入”参数（`video` 的 `src`，`select` 的 `selected`）\n3.  当内部发生某些事情或状态变化时，会触发事件（`select`\
+  \ 的 “change” 事件，`video` 的多个媒体事件）\n4.  两者都封装了一个沙盒化的展示模板\n\n在本章中，我们将为“当前播放列表”功能创建并审查自定义组件。由于这与\
+  \ `select` 和 `video` 组件的构建方式类似，我们将遵循它们的构建模块和概念。首先，让我们回顾一下这些概念。\n\n对于 `select` 和\
+  \ `video` 这两个组件来说，它们主要关心的是如何展示数据，以及何时应该通知外部发生了某些事件或内部状态发生了变化（事件）。这些组件对它们所展示的数据没有控制权。两者都依赖于通过属性传递的外部输入。此外，为了提供事件通知，JavaScript\
+  \ 函数回调通过标准的事件监听器 API 进行注册。\n\n然而，牢记这些之后，让我们来看看这两个组件各自实现其功能的一些独特特性。`video` 元素封装了其内部组件——控件和显示屏幕。它包含一些关于如何加载源视频文件的内部实现（最终委托给浏览器）。它允许支持内部组件\
+  \ `source` 和 `track`，内部实现知道如何使用以及在哪里使用它们。\n\n不过，在 JavaScript 的世界里，我们可以创建自己的组件，并为其附加我们认为适合实现其目的的逻辑。在上一章的末尾，我们创建了一个名为\
+  \ `youtube-videos` 的自定义组件。这种组件既不暴露任何可供外部使用的事件或属性，它包含了负责获取其应显示数据的内部逻辑。\n\n这被称为容器组件或智能组件。我们现在就来回顾一下。\n\
+  \n## 容器组件 / 智能组件\n\n容器组件关心的是其内部操作如何在其自身的沙盒边界内工作。`now-playlist` 组件就是一个容器组件的例子——它独立存在，负责将\
+  \ `now-playlist` 状态与其内部组件连接起来。它还负责处理内部组件的事件，然后将正确的动作分发回 store。\n\n总结一下，容器组件足够智能，可以执行一些操作并做出某些决策：\n\
+  \n1.  它通常负责获取可能需要显示的数据。\n2.  它可能由多个其他组件组合而成。\n3.  它是“有状态的”——可能会管理某种状态。\n4.  它处理内部组件的事件和异步操作。\n\
+  \n让我们逐步了解这些特征，并分析它们是如何在智能组件中使用的。\n\n`文件` 本节内容参考了 `src/app/youtube-videos/youtube-videos.component.ts`\
+  \ 文件。\n\n\n\n### 获取数据\n\n在上一章末尾，我们使用一个模拟的 json 文件向应用状态仓库中添加了一组媒体文件。但这仅仅是演示目的。由于\
+  \ `youtube-videos` 组件是一个通过路由配置渲染的容器组件，它负责获取其需要显示的数据。\n\n> **注意**：数据也可以在容器组件渲染之前，通过路由的“resolve”策略来获取。\n\
+  \n让我们让 `youtube-videos` 组件更具交互性。我们将添加一个搜索框，用户可以通过它搜索任何词条。\n\n```typescript\n@Component({\n\
+  \  selector: 'youtube-videos',\n  template: `\n    <div>\n      There are {{ (videos$\
+  \ | async).length }} videos\n      <div>{{ video.snippet.title }}</div>\n    </div>\n\
+  \  `\n})\n```\n\n现在该组件的模板包含一个带有单个输入元素的表单。表单的“submit”事件被绑定到 `youtube-videos` 组件类中的\
+  \ `search` 函数。现在，当用户在输入框中按 Enter 键进行搜索时，`search` 函数将调用 `youtubeSearch` 服务的 `search`\
+  \ 方法，该服务在该类中可用。\n\n```typescript\nngOnInit() {\n  this.videos$ = this.store.select(state\
+  \ => state.videos);\n}\n\nsearch(query: string) {\n  this.youtubeSearch.search(query,\
+  \ false).then(response => {\n    this.store.dispatch(this.youtubeVideosActions.addVideos(response.items));\n\
+  \  });\n}\n```\n\n一旦返回响应，我就会使用状态仓库的 `dispatch` 方法来调用 `\"addVideos()\"` 这个动作。由于我们已经使用状态仓库的\
+  \ `select` 方法将 `videos$` 属性连接到了状态仓库的视频 reducer，可观察对象的响应式特性被触发，新的搜索结果将会在该组件的模板中渲染。\n\
+  \n### 组合其他组件\n\n目前，这个组件的模板相当庞大，如果我们添加更多 HTML 代码，它将变得难以维护和管理。这是个很好的信号，表明是时候重新思考该组件的架构并尝试分离关注点了。\n\
+  \n搜索表单功能本身可能很适合作为一个独立的组件，并且我们或许可以为其添加其他功能（例如搜索建议、过滤条件等）。\n\n我们可能希望为视频文件创建一个组件，以便以更美观的方式展示它。此外，由于此应用的核心是显示媒体文件，因此它可能很适合创建一个如\
+  \ `youtube-media` 这样的组件。\n\n最后，将大型模板拆分为多个组件是一种良好的实践。每个组件都应有一个明确用途，并封装那些可复用的样板代码，或者那些作为专用组件模板的一部分时更易于维护的样板代码。\n\
+  \n一个可能适用于此的好例子如下：\n\n```typescript\n@Component({\n  selector: 'youtube-videos',\n\
+  \  template: `\n    <player-search></player-search>\n    <youtube-list></youtube-list>\n\
+  \  `\n})\n```\n\n现在，这看起来比我们之前臃肿的模板要好得多。它更清晰地表明了这个组件由哪些部分组成，并且更容易隔离功能。在本章后面，我们将把此组件的模板重构为这些组件。\n\
+  \n此外，我们可以利用 Angular 的变更检测机制，通过更新组件中更小的部分来提升应用的性能（我们将在本章后面看到具体方法）。例如，如果只有 `videos$`\
+  \ reducer 发生了变化，Angular 将仅更新该部分并渲染相应的更改，而不会同时更新 `player-search`，即使这两个组件都在同一个父容器组件之下。\n\
+  \n### 有状态组件\n\n我们正在使用 `ngrx/store` 来管理状态。在组合组件时，需要记住的一个关键概念是尽可能保持其**无状态**。然而，每当我们创建负责获取数据的容器组件时，我们很可能需要为状态定义占位符。正如我们在\
+  \ `youtube-videos` 组件中看到的，这些占位符将通过初步的 `select` 函数连接到状态仓库，指示应该返回哪部分信息。\n\n每当我们以从状态仓库中选择状态或向状态仓库派发更新的形式来管理状态时，就意味着该组件是**有状态的**。\n\
+  \n也有一些例外情况，非容器组件可以管理内部状态。通常，这种状态无法与应用状态相连（想想视频组件——我们不保存实际视频内容，而是保存其源路径），所以有时我们会定义有助于组件功能的内部占位符（或属性）。\n\
+  \n在容器组件中管理状态的目的是拥有一个可以访问状态的中央点，在此处执行诸如为其余嵌套组件更新或检索状态等操作。这样在需要时，查看数据流和追踪行为就变得容易了。\n\
+  \n### 处理组件内部事件与异步操作\n\n当容器组件管理状态时，它负责在派发动作时更新应用状态。以前面的模板为例，其中 `youtube-videos` 组件由两个组件组成，模板传递了\
+  \ JavaScript 回调函数，以便在特定事件发生时与状态仓库交互。\n\n这些回调函数可能导致异步操作，例如搜索 YouTube API（这可能需要时间）。作为回报，我们将更新状态仓库。然而，为了更新此组件的内部状态，我们必须使用\
+  \ `async` 管道。\n\n理解这些回调函数实际上为 Angular 的变更检测机制（需要被更新）标记了一条路径至关重要。\n\n#### Async 管道\n\
+  \n在数据可能随时间更新的响应式应用中，我们希望视图在数据发生变化时立即更新。我们通过选择相关的状态仓库 reducer 已经处理了这一点。这部分是我们要求监听对状态仓库某部分所做的更改，并请求更新我们为此\
+  \ reducer 创建的引用，正如在 `videos$` 可观察对象属性中所做的那样：\n\n```typescript\nngOnInit() {\n  this.videos$\
+  \ = this.store.select(state => state.videos);\n}\n```\n\n正如我在上一章中解释的，为了在此组件的视图中使用这种自动更新，我们需要使用\
+  \ `async` 管道。这通常在容器组件中完成：\n\n```typescript\n@Component({\n  selector: 'youtube-videos',\n\
+  \  template: `\n    <player-search [playerSearch$]=\"playerSearch$\" \n        \
+  \           (change)=\"search(query)\" \n                   (search)=\"search(query)\"\
+  >\n    </player-search>\n    <youtube-list [videos$]=\"videos$\" \n            \
+  \      (play)=\"playVideo($event)\" \n                  (queue)=\"queueVideo($event)\"\
+  >\n    </youtube-list>\n  `\n})\n```\n\n模板只会在数据从异步操作中提取出来之后才更新。此外，每当此视图被销毁时，Angular\
+  \ 的机制知道需要将此视图从这些异步监听器中取消订阅。\n\n> **注意**：如果你选择在 `Typescript` 类中进行订阅，请记住在完成后应手动取消订阅。`subscribe`\
+  \ 方法返回的对象包含一个 `unsubscribe` 方法。这应该在类中的 `NgDestroy` 生命周期方法内触发。\n\n在这个模板中，有两个组件最终由\
+  \ `youtube-videos` 组件处理。\n\n`player-search` 组件，允许你更改将使用 YouTube API 搜索的查询条件，它通过状态仓库和回调函数两者与\
+  \ `youtube-videos` 组件相连：\n\n1.  `playerSearch$` 是状态仓库中的一个新 reducer。\n2.  当输入元素发生改变时，会触发“change”事件。\n\
+  3.  当用户按下 Enter 或点击搜索按钮时，会触发“search”事件。\n\n`youtube-list` 组件的目的是渲染一个视频列表（对象数组）。该组件封装了\
+  \ YouTube 视频的显示模板。它通过以下属性连接：\n\n1.  `videos$` reducer 提供当前的搜索结果。\n2.  当用户点击视频的缩略图时，会触发“play”事件。\n\
+  3.  当用户点击“Queue”文本时，会触发“queue”事件。\n\n现在我们已经理解了什么是容器组件，让我们为 Echoes Player 再添加一个容器组件。\n\
+  \n\n\n### `now-playing` 容器组件\n\n`文件` 此章节涉及 `src/app/now-playing` 目录。\n\n鉴于已存在一个\
+  \ `now-playlist` reducer，我们将创建一个位于应用侧边栏的容器组件。其主要功能是展示当前播放的播放列表。分解来看，它包含以下几个特性：\n\
+  \n1.  展示用户选择的视频列表。\n2.  标示当前或最近选中的视频。\n3.  允许用户从列表中移除视频。\n4.  允许用户过滤当前播放列表。\n\n\
+  基于这些需求，我们可以开始构建组件。首先，我们可以为该组件定义比当前模板更高层次的抽象：\n\n```\n@Component({\nselector: 'now-playing',\n\
+  template: `\n\n`\n})\n```\n\n与 `youtube-videos` 组件类似，由于 `now-playing` 是一个容器组件，我需要在其模板中使用异步管道，以确保\
+  \ `now-playlist` reducer 的每次更新都能传入这些子组件，并确保子组件仅在提取到数据时才进行渲染。\n\n通过组合两个嵌套组件来维护该组件的主要功能会更简单：\n\
+  \n1.  `now-playlist-filter`\n2.  `now-playlist`\n\n遵循容器组件的方法，此组件的类应执行以下操作：\n\n1.\
+  \  连接到应用 store 中的 `now-playlist` reducer。\n2.  处理内部组件触发的各种事件。\n\n对于此组件，我选择了一种不同的方法，将对\
+  \ store 的交互封装在一个服务中。这种方法使我们能够维护完全独立于 store 存在和实现的代码。这对测试以及将来尝试其他 store 实现都很有用。\n\
+  \n```\nexport class NowPlaying implements OnInit {\npublic nowPlaylist$: Observable;\n\
+  constructor(\npublic nowPlaylistService: NowPlaylistService,\n) {}\nngOnInit() {\n\
+  this.nowPlaylist$ = this.nowPlaylistService.playlist$;\n}\nselectVideo (media: GoogleApiYouTubeVideoResource)\
+  \ {\nthis.nowPlaylistService.updateIndexByMedia(media.id);\n}\nupdateFilter (searchFilter:\
+  \ string) {\nthis.nowPlaylistService.updateFilter(searchFilter);\n}\nresetFilter\
+  \ () {\nthis.nowPlaylistService.updateFilter('');\n}\nclearPlaylist () {\nthis.nowPlaylistService.clearPlaylist();\n\
+  }\nremoveVideo (media) {\nthis.nowPlaylistService.removeVideo(media);\n}\n}\n```\n\
+  \n### `NowPlaylistService`\n\n`NowPlaylistService` 类中的大部分函数都会与 store 交互，因此会通过相关事件类型和可选载荷来派发一个事件。\n\
+  \n在 `NowPlaylistService` 类的这段代码片段中，我们可以看到一些方法：\n\n1.  我为 `nowPlaylist` reducer 定义了一个选择器，并作为\
+  \ `playlist$` 属性导出。\n2.  该类的一些函数通过 `nowPlaylistActions` 动作创建器向 store 派发动作。\n\n```\n\
+  @Injectable()\nexport class NowPlaylistService {\npublic playlist$: Observable;\n\
+  constructor(\npublic store: Store,\nprivate nowPlaylistActions: NowPlaylistActions\n\
+  ) {\nthis.playlist$ = this.store.select(state => state.nowPlaylist);\n}\nqueueVideos(medias:\
+  \ GoogleApiYouTubeVideoResource[]) {\nthis.store.dispatch(this.nowPlaylistActions.queueVideos(medias));\n\
+  }\nremoveVideo(media) {\nthis.store.dispatch(this.nowPlaylistActions.removeVideo(media));\n\
+  }\nselectVideo(media) {\nthis.store.dispatch(this.nowPlaylistActions.selectVideo(media));\n\
+  }\n}\n```\n\n### `NowPlaylistActions`\n\n在使用 `ngrx/store` 时，此类扮演着重要角色。\n\n首先，它包含了\
+  \ `now-playlist` reducer 应处理的所有可用动作。这些动作被定义为“静态”属性，因此只需通过访问类命名空间后跟动作属性名即可读取：\n\n\
+  ```\nselectVideo(media: GoogleApiYouTubeVideoResource): Action {\nreturn {\ntype:\
+  \ NowPlaylistActions.SELECT,\npayload: media\n};\n}\n```\n\n其次，它包含了动作创建器——返回动作对象的函数。此对象包含一个\
+  \ `type` 属性和一个可选的 `payload` 属性。这种策略在派发动作时促进了代码结构的复用，同时也确保了代码的可维护性。当动作仅在代码仓库的某一处创建时，更容易理解和追踪。\n\
+  \n这是 `NowPlaylistActions` 类的代码片段：\n\n```\n@Injectable()\nexport class NowPlaylistActions\
+  \ {\nstatic QUEUE = '[NOW PLAYLIST] QUEUE';\nstatic QUEUE_LOAD_VIDEO_SUCCESS = '[NOW\
+  \ PLAYLIST] QUEUE_LOAD_VIDEO_SUCCESS';\nstatic SELECT = '[NOW PLAYLIST] SELECT';\n\
+  static REMOVE = '[NOW PLAYLIST] REMOVE';\nstatic UPDATE_INDEX = '[NOW PLAYLIST]\
+  \ UPDATE_INDEX';\nstatic QUEUE_FAILED = '[NOW PLAYLIST] QUEUE_FAILED';\nstatic FILTER_CHANGE\
+  \ = '[NOW PLAYLIST] FILTER_CHANGE';\nstatic REMOVE_ALL = '[NOW PLAYLIST] REMOVE_ALL';\n\
+  static SELECT_NEXT = '[NOW PLAYLIST] SELECT_NEXT';\nstatic SELECT_PREVIOUS = '[NOW\
+  \ PLAYLIST] SELECT_PREVIOUS';\nstatic QUEUE_VIDEOS = '[NOW PLAYLIST] QUEUE_VIDEOS';\n\
+  queueVideo(media: GoogleApiYouTubeVideoResource): Action {\nreturn {\ntype: NowPlaylistActions.QUEUE,\n\
+  payload: media\n};\n}\n```\n\n### `NowPlaylistReducer`\n\nReducer 函数是代码中唯一实际修改 `now-playlist`\
+  \ 状态的地方。提醒一下，reducer 函数通常将当前状态作为第一个参数，将动作对象作为第二个参数。通常，它会根据动作类型和载荷（如果有）返回已处理的值。\n\
+  \n编写 reducer 的一种常见方式是使用与动作类型对应的 `switch/case` 语句。通常，`default` 情况会返回当前状态，以表示没有发生更改或该类型不应在此处处理。\n\
+  \n```\nexport function nowPlaylist (\nstate: YoutubeMediaPlaylist = initialState,\n\
+  action: Action) {\nlet isDifferent = (media: GoogleApiYouTubeVideoResource) => media.id\
+  \ !== action.payload.id;\nswitch (action.type) {\ncase NowPlaylistActions.SELECT:\n\
+  return Object.assign({}, state, { index: action.payload.id });\ncase NowPlaylistActions.REMOVE:\n\
+  return Object.assign({}, state, { videos: state.videos.filter(isDifferent) });\n\
+  default:\nreturn state;\n}\n```\n\n这里要强调一条重要的经验法则：返回值应该始终是新创建的值，无论是对象、数组还是其他类型。不应修改当前状态（此函数中的第一个参数）。这对于\
+  \ Angular 的变更检测正常工作至关重要。\n\n现在我们已经为 `now-playlist` reducer 定义了动作，可以开始深入研究将使用其状态的组件了。首先，我们将回顾什么是展示型组件，然后回顾构成\
+  \ `now-playlist` 组件的实际展示型组件。\n\n## 展示型 / 笨组件\n\n展示型组件通常关注事物的外观和行为。\n\n1.  通常包含 `@Input()`\
+  \ 属性作为数据提供者\n2.  不修改数据，而是通过 `Output` 属性发出事件\n3.  不依赖应用的其他部分\n\n当出现以下一种或多种情况时，应使用展示型组件：\n\
+  \n1.  有时创建展示型组件有助于“清理”组件模板中的 HTML 代码，这些代码可能很容易在更小的组件中封装和管理。\n2.  当一段代码被复制粘贴时。\n\n\
+  **注意**\n\n`文件` 此章节涉及 `src/app/now-playing/now-playlist` 和 `src/app/now-playing/now-playlist-filter`\
+  \ 目录。\n\n\n\n### @Input() 作为数据提供者\n\n查看 `now-playlist` 容器组件的模板，很容易发现它由两个展示型组件组成：\n\
+  \n1.  `now-playlist`\n2.  `now-playlist-filter`\n\n这些组件各自定义了 `@Input()` 属性，它们期望通过这些属性获取数据，从而在屏幕上显示内容并按预期工作。\n\
+  \n`now-playlist` 组件依赖于从 `playlist` 属性传入的数据。该属性是一个对象，包含一个 `videos` 数组属性、一个包含所选曲目\
+  \ ID 的 `index` 属性，以及一个指示用于筛选视频列表的字符串的 `filter` 属性。其主要作用是显示此播放列表中的曲目。让我们来定义这个组件：\n\
+  \n```\n@Component({\nselector: 'now-playlist',\ntemplate: `\n\n{{ index + 1 }}\n\
+  \n{{ video.snippet.title }}\n\n`,\nchangeDetection: ChangeDetectionStrategy.OnPush\n\
+  })\nexport class NowPlaylist implements AfterViewChecked {\n@Input () playlist:\
+  \ YoutubeMediaPlaylist;\nconstructor() { }\n}\n```\n\n注意这个类的构造函数是空的。它没有连接到任何存储库，而是期望数据来自\
+  \ `@Input()` 成员装饰器——这是一个用来修饰紧随其后的属性的函数——因此它应该从组件外部获取其值。\n\n### 使用 @Output() 触发事件\n\
+  \n展示型组件不会修改从 `@Input()` 传入的数据。相反，它们应该触发一个事件，该事件通常描述组件内部发生的某个操作，并附带可能与该操作处理相关的一些可选数据。\n\
+  \n`NowPlaylist` 类定义了这样两个事件：\n\n1.  `select` – 当在此播放列表中选择一个曲目进行播放时\n2.  `remove`\
+  \ – 当点击某个曲目的“移除”按钮时\n\n```\nexport class NowPlaylist implements AfterViewChecked\
+  \ {\n@Input() playlist: YoutubeMediaPlaylist;\n@Output() select = new EventEmitter();\n\
+  @Output() remove = new EventEmitter();\nselectVideo (media) {\nthis.select.emit(media);\n\
+  }\nremoveVideo (media) {\nthis.remove.emit(media);\n}\n}\n```\n\n尽管在代码内部处理这些操作可能很诱人，但我坚持状态管理的规则，将事件分派给存储库，以便它通过\
+  \ reducer 函数处理此操作。请记住：数据不会在这类组件内部被修改。\n\n不过，此规则有一个例外情况，即当你管理一个可能与组件内部渲染方式或功能相关的内部状态时。例如，当播放曲目时，我确实希望播放列表滚动到该曲目。此时，`playlist`\
+  \ 对象包含了 `index` 属性，即当前所选曲目的 ID。\n\n为了将容器滚动到 DOM 中的相关位置，我选择使用 JavaScript 的 `scrollIntoView()`\
+  \ 方法，该方法从 DOM 元素上调用。为此，我必须保存对所选 DOM 元素的引用。这对于此功能的正确运行至关重要。为了实现这一点，每当此组件渲染视频时，都会有一个函数检查所渲染的媒体是否是当前选中的媒体。此时，此组件也会保存对该\
+  \ DOM 元素的引用。\n\n```\nexport class NowPlaylist implements AfterViewChecked {\n@Input()\
+  \ playlist: YoutubeMediaPlaylist;\n@Output() select = new EventEmitter();\n@Output()\
+  \ remove = new EventEmitter();\nprivate activeTrackElement: HTMLUListElement;\n\
+  constructor() { }\nngAfterViewChecked() {\nthis.scrollToActiveTrack();\n}\nscrollToActiveTrack()\
+  \ {\nif (this.activeTrackElement) {\nthis.activeTrackElement.scrollIntoView();\n\
+  }\n}\nselectVideo (media) {\nthis.select.emit(media);\n}\nremoveVideo (media: GoogleApiYouTubeSearchResource)\
+  \ {\nthis.remove.emit(media);\n}\nisActiveMedia(mediaId: string, trackElement: HTMLUListElement)\
+  \ {\nconst isActive = this.playlist.index === mediaId;\nif (isActive) {\nthis.activeTrackElement\
+  \ = trackElement;\n}\nreturn isActive;\n}\n}\n```\n\n### 不依赖于应用的其他部分\n\n这条规则意味着，展示型组件可以轻松地被容器组件使用（当它是一个共享的核心组件时），或者在容器组件内部的嵌套组件中使用（当它是一个属于某个功能模块（例如\
+  \ `youtube-videos` 模块）的嵌套组件时）。\n\n由于展示型组件旨在多种情况下在应用程序中被复用，因此硬编码特定的依赖关系是不被鼓励的，并且可能会造成阻碍。\n\
+  \n需要注意的是，这条规则适用于应用程序所需的数据提供者和服务相关的依赖关系。组件不应依赖于 `ngrx/store`，因为存储注入只应存在于容器组件中。\n\n\
+  这条规则有几个例外情况，例如：一个展示型组件可能由其他展示型组件组成，或者一个展示型组件可以包含一个特殊的服务，用于在其自身的“组件沙箱”中正常运行。\n\n\
+  在我们继续讨论另一个展示型组件示例之前，理解 Angular 的变更检测策略以及它如何影响任何类型的组件，并整合 `ngrx/store` 的响应式特性非常重要。\n\
+  \n## ngrx/store 和变更检测策略\n\n将 `ngrx/store` 整合到应用程序和 `now-playing` 容器组件中后，我们可以利用 Angular\
+  \ 的变更检测策略来提升性能。\n\nAngular 中的默认变更检测策略设置为在每次变更时检查每个组件（在变更检测器中标识为“CheckAlways”模式）。尽管\
+  \ Angular 的变更检测速度相当快，但在不同的用例和实现下，它可能会变慢。\n\n整合 `ngrx/store` 后，我们可以将变更检测策略设置为更聚焦的检查——`OnPush`。这通常适用于展示型组件，并在\
+  \ `@Component()` 元数据装饰器的 `changeDetection` 属性中设置：\n\n```\n@Component({\nselector:\
+  \ 'now-playlist',\nchangeDetection: ChangeDetectionStrategy.OnPush\n})\n```\n\n\
+  `OnPush` 策略与针对组件 `@Input()` 成员执行变更检测的方式有关。它指示变更检测机制仅在应用程序加载时检查一次。之后，只有当这些 `@Input()`\
+  \ 属性发生变化时，变更检测才会触发渲染。这意味着，如果展示型组件内部发生了状态变化，并且没有通过 `@Output()` 事件（该事件可能会在 reducer\
+  \ 中更新状态）进行通信，则不会发生重新渲染。\n\n需要理解的一条重要规则是，为了通过 `@Input()` 属性触发变更，值或引用必须发生变化。这条规则消除了对象突变的情况。这也解释了为什么我们应该始终返回一个新的状态对象，而不是修改旧的对象，因为后者不会触发变更检测。\n\
+  \n表 4-1 总结了一些方法，可用于为初始状态可能存在的不同状态类型创建新状态对象。\n\n**表 4-1.** 为每种类型创建新状态\n\n| 状态类型 |\
+  \ 创建新状态的方法 |\n| --- | --- |\n| 对象 | `Object.assign({}, otherProps)` |\n| 数组 | `[...theArray]`\
+  \ 或 `theArray.concat()` |\n| 基本类型 | 直接返回相同的值 |\n\n牢记 `OnPush` 变更检测策略，我们将继续讨论展示型组件，并回顾另一个此类组件的示例——`now-playlist-filter`\
+  \ 组件。该组件根据在其输入元素中键入的搜索词来筛选 `now-playlist` 的曲目。\n\n\n\n"
+- "# 创建 now-playlist-filter 展示型组件\n\n如果你对目前所读内容感到跃跃欲试或已相当熟悉，我建议你仅跟随标题（而非阅读具体内容）自行创建该组件。你可以参考\
+  \ `now-playing` 组件的代码来回顾模板，以便了解我们期望它具备哪些输入和输出。\n\n## 依赖项\n\n该组件的唯一依赖项是框架层面的依赖。如本章前面所述，展示型组件通常不包含任何与应用强耦合的硬编码依赖。\n\
+  \n唯一的例外是 `YoutubeMediaPlaylist` 依赖——这是一个位于 `core/store/now-playlist` 路径下的接口。尽管如此，它并不违反\"\
+  零依赖\"规则，因为它并非数据服务或应用服务相关的依赖。\n\n```typescript\nimport { Component, EventEmitter,\
+  \ Input, Output, ChangeDetectionStrategy } from '@angular/core';\nimport { YoutubeMediaPlaylist\
+  \ } from '../../core/store/now-playlist';\nimport './now-playlist-filter.less';\n\
+  ```\n\n## 变更检测模式——OnPush\n\n由于 `now-playing` 是一个容器组件，由 `now-playlist-filter` 和 `now-playlist`\
+  \ 这两个组件构成，因此我们应该使用 `OnPush` 变更检测模式。\n\n此代码可在本书的 `chapter-04` 分支中找到。\n\n```typescript\n\
+  @Component({\n  selector: 'now-playlist-filter',\n  template: `\n    正在播放（{{ playlistLength\
+  \ }}）\n  `,\n  changeDetection: ChangeDetectionStrategy.OnPush\n})\n```\n\n## 定义\
+  \ @Input 和 @Output\n\n`now-playlist-filter` 组件接收一个 `playlist` 对象作为唯一输入。它暴露了三个事件：`clear`、`filter`\
+  \ 和 `reset`。所有事件都发射 `string` 类型的数据。以下是该组件类的完整代码：\n\n```typescript\nexport class\
+  \ NowPlaylistFilter {\n  @Input() playlist: YoutubeMediaPlaylist;\n  @Output() clear\
+  \ = new EventEmitter();\n  @Output() filter = new EventEmitter();\n  @Output() reset\
+  \ = new EventEmitter();\n\n  handleFilterChange (searchFilter: string) {\n    this.filter.emit(searchFilter);\n\
+  \  }\n\n  resetSearchFilter () {\n    this.reset.emit('');\n  }\n\n  isFilterEmpty\
+  \ () {\n    return this.playlist.filter === '';\n  }\n\n  clearPlaylist () {\n \
+  \   this.clear.emit('');\n  }\n\n  isPlaylistEmpty() {\n    return this.playlistLength\
+  \ === 0;\n  }\n\n  get playlistLength () {\n    return this.playlist.videos.length;\n\
+  \  }\n}\n```\n\n现在 `now-playing`、`now-playlist` 和 `now-playlist-filter` 三个组件的代码均已实现，我们可以通过名为\
+  \ Augury 的开发者工具扩展，在浏览器中实时查看并与它们交互。\n\n## 使用 Augury 查看组件\n\n如果已安装 Augury，可以在开发者工具中的\
+  \ Augury 面板看到组件树视图，如图 4-2 所示。\n\n![A431785_1_En_4_Fig2_HTML.jpg](img/A431785_1_En_4_Fig2_HTML.jpg)\n\
+  \n**图 4-2.** Augury 以树状视图显示 Echoes 的组件\n\n### 检查组件\n\n当组件被选中时，其输入和输出属性会显示在右侧的\"\
+  属性\"面板中。你可以直接粘贴或输入来修改输入值，如图 4-3 所示。此外，只需点击\"发射\"按钮，即可发射带有指定值的组件事件。\n\n![A431785_1_En_4_Fig3_HTML.jpg](img/A431785_1_En_4_Fig3_HTML.jpg)\n\
+  \n**图 4-3.** Augury 显示 `now-playlist-filter` 组件的属性\n\n### 总结\n\n本章展示了如何创建与 `ngrx/store`\
+  \ 运作方式一致，并能提升应用其他部分性能的组件。\n\n以下是本章的关键要点：\n\n1. 使用 `store.select` 在容器组件中连接 reducer。\n\
+  2. 使用展示型组件组合成一个容器组件。\n3. 创建无状态的展示型组件。\n4. 在容器组件的模板中使用 `async` 管道，自动将更新后的数据传递到展示型组件。\n\
+  5. 在展示型组件中使用 `OnPush` 变更检测模式。\n6. 始终创建新的状态对象，不要直接修改 store 中的状态。\n7. 遵循向 store 分发事件的做法，以便在\
+  \ reducer 文件中处理数据和逻辑。\n\n下一章，我将聚焦于应用的服务层。你将看到如何定义服务，并在已创建的组件中消费服务返回的结果。我们还将探讨如何在智能组件内部使用服务，同时将其结果与\
+  \ `ngrx/store` 集成。\n\n"
+- "# 5. 使用响应式编程理解服务\n\n服务是任何应用的重要构建模块。通常，服务是数据获取的入口点，也是数据更新（当该选项可用时）的入口点。\n\n服务允许应用与远程服务交互以执行操作。这些操作通常由一个或多个语句组成，之后它们会发起一个超出应用沙盒范围的请求。\n\
+  \n当应用集成了 `ngrx/store` 后，服务扮演着重要角色，并且其构造方式应便于连接到 store，同时也能在应用的多个组件中复用。\n\n服务是应用逻辑、数据转换、过滤或组合的理想场所。这也是应用\
+  \ RxJS 进行响应式编程的绝佳位置。我们还希望将服务暴露为可观察对象，以便它们能很好地融入整个响应式应用。\n\n在本章中，我们将专注于创建与 ngrx 套件的响应式风格完美契合的响应式服务。我们将利用可观察对象的强大能力，为构建健壮的数据提供层奠定基础，同时保证应用架构的整洁和有序扩展。\n\
+  \n本章将创建一些服务，使应用能够与 YouTube 的 API 交互以获取数据并播放视频。本章的主要章节将涵盖以下概念。\n\n1. 深入探索搜索服务\n2.\
+  \ 审查通用 YouTube API 工厂服务\n3. 深入探索 YouTube 视频信息服务\n4. 在 `youtube-videos` 组件中组合使用我们创建的服务\n\
+  5. 使用 Angular 的\"管道\"在数据渲染到浏览器之前进行转换\n6. 将 YouTube 播放器作为组件和服务添加，以播放选中的视频\n7. 为服务编写行为驱动开发（BDD）风格的单元测试\n\
+  \n\n\n## 深入探索搜索服务\n\n到目前为止，Echoes Player (Lite) 应用在展示 YouTube 媒体项时，都是直接返回调用 YouTube\
+  \ 搜索 API 所获得的响应结果。\n\n当通过在终端中运行 `npm start` 命令将本章的分支部署到浏览器后，应用会展示一个设计精良的 `youtube-list`\
+  \ 组件，该组件为每个媒体项都提供了更美观的卡片设计（图 5-1）。\n\n![A431785_1_En_5_Fig1_HTML.jpg](img/A431785_1_En_5_Fig1_HTML.jpg)\n\
+  \n图 5-1. YouTube 搜索结果\n\n目前，搜索服务负责根据搜索框中的查询内容调用 YouTube 的数据 API 来获取搜索结果。该服务的实现代码相当简短。\n\
+  \n在上一章中，我们通过将 YouTube 搜索服务注入到 `YoutubeVideos` 组件中来使用它。在本例中，该服务的 `search` 方法是通过 promise\
+  \ API 实现的。该 API 返回一个 `thenable` 对象接口，我们在其上注册了一个函数，该函数使用 store 来分发 `addVideos` 方法。\n\
+  \n```typescript\nconstructor(\n  private youtubeSearch: YoutubeSearch,\n  private\
+  \ nowPlaylistService: NowPlaylistService,\n  private youtubeVideosActions: YoutubeVideosActions,\n\
+  \  private nowPlaylistActions: NowPlaylistActions,\n  private store: Store\n) {\n\
+  }\n\nsearch (query: string) {\n  this.youtubeSearch.search(query, false).then(response\
+  \ => {\n    this.store.dispatch(this.youtubeVideosActions.addVideos(response.items));\n\
+  \  });\n}\n```\n\n然而，与上一章不同的是，本章我们将更新该服务的代码，使其 `search` 方法使用可观察对象（observable）的 API，而非\
+  \ promise API。最终将采用如下代码：\n\n```typescript\nsearch (query: string) {\n  this.youtubeSearch.search(query,\
+  \ false)\n    .subscribe(mediaItems => {\n      this.store.dispatch(this.youtubeVideosActions.addVideos(mediaItems));\n\
+  \    });\n}\n```\n\n### YouTube 搜索服务\n\nYouTube 搜索服务是应用中的一个服务，它连接到 YouTube 的搜索 API，允许您搜索视频。让我们来审视一下这个服务。\n\
+  \n注意：代码可在 `app/core/services` 文件中找到。\n\n#### 类依赖\n\n首先，我们来回顾一下 YouTube 搜索服务。它主要基于另一个低层级的通用\
+  \ YouTube API 服务，我们可以使用并适配这个服务来对接 YouTube 搜索 API。为此，我们使用了 `YoutubeApiFactory.create()`，它会返回\
+  \ `YoutubeApiService` 的一个新实例。\n\n```typescript\nimport { Http } from '@angular/http';\n\
+  import { Injectable } from '@angular/core';\nimport { YoutubeApiFactory, YoutubeApiService\
+  \ } from './youtube-api.service';\n```\n\n#### 类属性\n\n接下来，我将为该服务定义公有属性。`url` 是用于执行搜索查询的\
+  \ YouTube 数据 API。`API` 属性将持有对 `YoutubeApiService` 新实例的引用。`isSearching` 属性是一个布尔值，用于指示\
+  \ API 调用是否正在进行中。这对于在用户界面（UI）中显示相关的可视化进度非常有用。稍后我还会在该类中使用这个属性来发起另一个 API 调用，不过我们后面再讨论。\n\
+  \n```typescript\n@Injectable()\nexport class YoutubeSearch {\n  url: string = 'https://www.googleapis.com/youtube/v3/search';\n\
+  \  api: YoutubeApiService;\n  isSearching: Boolean = false;\n```\n\n#### 类构造函数\n\
+  \n接下来，让我们在 YouTube 搜索服务的构造函数中创建 `YoutubeApiService` 的实例。我使用 `YoutubeApiFactory.create()`\
+  \ 来创建一个新实例。\n\n我使用了 Angular 的依赖注入，这样既能方便测试时模拟该服务，也能将该工厂替换为其他实现。创建实例后，我设置了相关选项以确保该\
+  \ API 能正常工作。\n\n```typescript\nconstructor(private http: Http, apiFactory: YoutubeApiFactory)\
+  \ {\n  this.api = apiFactory.create();\n  this.api.setOptions({\n    url: this.url,\n\
+  \    http: http,\n    config: {\n      part: 'snippet,id',\n      q: '',\n     \
+  \ type: 'video'\n    }\n  });\n}\n```\n\n`setOptions` 方法接收一个 JSON 对象，其中包含多个用于配置新实例的属性。\n\
+  \n- `http` – 我选择将 `YoutubeApiService` 设计为可以使用任何 HTTP 服务，在此例中，使用的是 Angular 默认的 HTTP\
+  \ 服务。\n- `config` – 用于配置实际请求的选项参数，这些参数会在 HTTP 向 YouTube 数据 API 发起请求时使用。\n  - `part`\
+  \ – 指示响应中应包含资源的哪些属性\n  - `q` – 实际搜索查询的占位符，我们会根据搜索输入内容进行更新\n  - `type` – 指示要搜索的媒体结果类型\n\
+  \  - `url` – 用于 API 的 URL\n\n注意：关于 YouTube 搜索数据 API 的更多信息，您可以访问 `https://developers.google.com/youtube/v3/docs/search`。稍后我们会深入探讨\
+  \ `YoutubeApiService`。\n\n#### 搜索方法\n\n如前所述，这是应用执行搜索的主要方法。\n\n该方法接受两个参数：\n\n1. `query`\
+  \ – 搜索请求中使用的查询字符串。\n2. `shouldBeReset` – 使用此参数可以在传入新的查询字符串时重置请求。这是必要的，因为有时我们可能需要获取多页数据（每页最多五十条结果），这就需要将\
+  \ `config` 设置为 `pageToken`。我们稍后会深入探讨。\n\n最后，我使用了 `YoutubeApiService.list` 方法，该方法现在返回一个可观察对象。在此例中，我使用\
+  \ `map` 操作符来更新 `isSearching` 属性以表示搜索已完成。使用 `map` 操作符仍然返回一个可观察对象。\n\n这是一个需要重点理解的概念：只有当我们订阅（subscribe）这个函数时，搜索操作才会开始。`subscribe`\
+  \ 会启动执行上下文，在本例中也就是发起请求。\n\n```typescript\nsearch(query: string, shouldBeReset?:\
+  \ Boolean) {\n  const isNewSearch = query && query !== this.api.config.get('q');\n\
+  \  if (shouldBeReset || isNewSearch) {\n    this.resetPageToken();\n  }\n  if (query)\
+  \ {\n    this.api.config.set('q', query);\n  }\n  this.isSearching = true;\n  return\
+  \ this.api.list('video')\n    .map((response: any) => {\n      this.isSearching\
+  \ = false;\n      return response.items;\n    });\n}\n```\n\n### YouTube API 工厂\n\
+  \n注意：本节的代码可以在 `app/core/services` 文件中找到。\n\n到目前为止，我已经介绍了 YouTube 搜索服务，它的作用是为应用提供搜索功能。如果再次查看构造函数，您会发现\
+  \ Angular 注入了两个服务：\n\n1. HTTP\n2. `YoutubeApiFactory`\n\n我创建了 `YoutubeApiFactory`\
+  \ 类，用于生成另一个可复用服务类 `YoutubeApiService` 的新实例。由于 YouTube API 的某些特性与其他 API 调用相同，我将这些主要的通用特性提取到一个类中，事实证明该类对其他\
+  \ API 调用也很有用，从而减少了代码量并保持了代码的 DRY 原则。\n\n注意：DRY 代表\"不要重复自己\"（Don't Repeat Yourself），这是在开发和设计可复用代码时一个良好且值得推荐的概念。\n\
+  \n`YoutubeApiFactory` 服务类的代码相当简短：\n\n```typescript\n@Injectable()\nexport class\
+  \ YoutubeApiFactory {\n  create(): YoutubeApiService {\n    return new YoutubeApiService();\n\
+  \  }\n}\n```\n\n这允许您创建多个 `YoutubeApiService` 实例，为它们配置正确的 API URL，甚至可以设置初始的 URL 搜索参数。使用工厂模式在使用\
+  \ Angular 时能带来几个好处：\n\n1. 使用依赖注入（DI）\n2. DI 允许您在使用该工厂类的其他类中轻松地测试和模拟该工厂类。\n3. 测试和模拟该工厂类本身\n\
+  \n让我们看看如何在另一个服务中复用 `YoutubeApiFactory` 服务类。这也是了解如何将多个服务与 RxJS 结合使用的好机会。\n\n\n\n\
+  ### YouTube 视频信息服务\n\n目前，当搜索视频时，应用程序会根据向 YouTube 搜索服务发起的请求来渲染结果。YouTube 搜索 API 返回的数据不包含统计信息和视频时长等信息。当前应用程序的渲染状态如图\
+  \ 5-2 所示。\n\n![A431785_1_En_5_Fig2_HTML.jpg](img/A431785_1_En_5_Fig2_HTML.jpg)\n\
+  \n图 5-2. 缺少信息的 YouTube 搜索结果\n\n我们可以向 YouTube 的视频 API 发起另一个独立的 API 调用，以获取缺失的信息。接下来的几节将展示如何创建一个主要目的是获取此类信息的服务。\n\
+  \n#### 类依赖项\n\n该类的依赖项与 YouTube 搜索服务的依赖项类似。我使用相同的 `YoutubeApiFactory` 和 `YoutubeApiService`\
+  \ 类来创建此服务。\n\n```\nimport { Http } from '@angular/http';\nimport { Injectable }\
+  \ from '@angular/core';\nimport { YoutubeApiFactory, YoutubeApiService } from './youtube-api.service';\n\
+  ```\n\n#### 类属性\n\n目前这个类很简单。我们只需要这个类的一个 `YoutubeApiService` 服务类实例。\n\n```\n@Injectable()\n\
+  export class YoutubeVideosInfo {\nprivate api: YoutubeApiService;\n```\n\n#### 类构造函数\n\
+  \n构造函数与 YouTube 搜索服务类似。它使用 `YoutubeApiFactory` 创建了一个新的 `YoutubeApiService` 实例。\n\
+  \n为了将此 API 配置为视频 API，我使用 `setOptions()` 方法来定义相关的 URL。我还设置了 `part` 属性，以便在获取实际的 `snippet`（视频元数据）之外，请求\
+  \ `statistics` 和 `contentDetails`（其中包含视频时长）。\n\n```\nconstructor(private http: Http,\
+  \ private apiFactory:\nYoutubeApiFactory) {\nthis.api = apiFactory.create();\nthis.api.setOptions({\n\
+  url: 'https://www.googleapis.com/youtube/v3/videos',\nhttp: this.http,\nidKey: 'id',\n\
+  config: {\npart: 'snippet,contentDetails,statistics'\n}\n});\n}\n```\n\n#### 获取视频数据\n\
+  \n接下来，我添加一个方法，该方法应使用构造函数中定义的 API 服务，为任何给定的 ID 请求其额外的视频元数据。`mediaId` 参数可以是一个 ID 字符串，或者更确切地说，是一个由逗号分隔的多个\
+  \ ID 组成的字符串（根据 YouTube API 的参考文档）。\n\n```\nfetchVideoData (mediaId: string) {\n\
+  return this.api\n.list(mediaId)\n.map(response => response.items);\n}\n```\n\n###\
+  \ 整合搜索与视频数据\n\n在本节中，我们将学习 RxJS 的一个新的转换函数。为了仅在完整数据（统计信息和视频时长）可用时才渲染视频列表，我们需要更新 `YoutubeVideos`\
+  \ 组件中 `search` 方法的代码。\n\n目前，该组件调用 `YoutubeSearch` 服务类的 `search` 方法，并在返回响应后调度一个事件：\n\
+  \n```\nsearch (query: string) {\nthis.youtubeSearch\n.search(query)\n.subscribe(mediaItems\
+  \ => {\nthis.store.dispatch(this.youtubeVideosActions.addVideos(mediaItems));\n\
+  });\n}\n```\n\n为了使用新的 `YoutubeVideosInfo` 服务，我们需要按照下面概述的步骤进行操作。\n\n#### 在依赖注入中添加\
+  \ `YoutubeVideosInfo`\n\n我导入了该服务，并将其作为依赖注入添加到构造函数中：\n\n```\nimport { YoutubeVideosInfo\
+  \ } from '../core/services/youtube-videos-info.service';\nconstructor(\nprivate\
+  \ youtubeSearch: YoutubeSearch,\nprivate nowPlaylistService: NowPlaylistService,\n\
+  private youtubeVideosActions: YoutubeVideosActions,\nprivate nowPlaylistActions:\
+  \ NowPlaylistActions,\nprivate youtubeVideosInfo: YoutubeVideosInfo,\nprivate store:\
+  \ Store\n) {\n}\n```\n\n#### 组合搜索和 `VideosInfo`\n\n到目前为止，我们知道 `fetchVideoData` 方法需要一个\
+  \ ID 字符串，或者更确切地说，是一个由逗号分隔的多个 ID 组成的字符串。由于 `search` 方法返回一个视频对象数组，我们可以用它来提取每个视频的 ID，并创建一个新的\
+  \ ID 数组。这是通过 `map` 操作符完成的，它与数组的 `map` 函数相同。\n\n现在到了有趣的部分。我使用了 `switchMap` 转换函数。`switchMap`\
+  \ 接收一个函数，该函数应返回一个新的可观察对象。然后，它“切换”流从该点开始的返回值，以携带新可观察对象的返回值。请注意，我使用 JavaScript 的数组方法\
+  \ `join(',')` 来创建一个由逗号分隔的 ID 字符串。\n\n最终，`subscribe` 方法获取 `fetchVideoData` 请求的返回值，这是一个包含统计信息和时长元数据的新视频数组。\n\
+  \n```\nsearch (query: string) {\nthis.youtubeSearch\n.search(query)\n.map((mediaItems:\
+  \ GoogleApiYouTubeSearchResource[]) => mediaItems.map(video => video.id.videoId))\n\
+  .switchMap((mediaIds: string[]) => this.youtubeVideosInfo.fetchVideoData(mediaIds.join(',')))\n\
+  .subscribe(mediaItems => {\nthis.store.dispatch(this.youtubeVideosActions.addVideos(mediaItems));\n\
+  });\n}\n```\n\n### 微调——管道与视图\n\n到目前为止，我们已经为应用程序创建了服务，这些服务允许我们从远程 API 检索数据。现在，是时候微调我们应用程序中的视图并做最后润色了。\n\
+  \n在继续之前，有几个问题需要解决：\n\n1.  我们需要为每个媒体组件添加时长信息。\n2.  如果使用了新的搜索查询，我们需要清除当前结果。\n3.  我们需要允许用户为相同的搜索查询检索下一页结果（即某种形式的分页）。\n\
+  \n#### 通过转换（管道）更改服务数据\n\n我们已经拥有了 `duration` 属性的数据；但是，它是以 ISO 8601 格式返回的。目前，时长显示的值形式如下：`PT46M52S`。这个片段意味着时长为\
+  \ 46 分 52 秒。这对用户来说不太友好。\n\n注意\n\nISO 8601 是一种表示日期和时间的格式，适用于公历，基于 24 小时计时系统。更多信息，请阅读\
+  \ [`https://en.wikipedia.org/wiki/ISO_8601`](https://en.wikipedia.org/wiki/ISO_8601)。\n\
+  \n我们可以将每个时长更改为用户友好的可读字符串；但是，改变服务的数据不是一个好主意。我们可能需要在应用程序中以不同的方式使用原始数据。\n\n为了实现这一点，我们将使用管道。管道是在视图渲染之前转换数据的一种方式。它是在\
+  \ HTML 模板中声明的表达式，并且不会改变实际的源数据。\n\n注意\n\n管道在 AngularJS 中被称为过滤器。\n\n\n\n"
+- "# 创建 `toFriendlyDuration` 管道\n\n在 `core/pipe` 目录下，我创建了一个新文件：`toFriendlyDuration.pipe.ts`。首先，导入相关的\
+  \ `@Pipe()` 装饰器，它允许我们定义将在 HTML 中使用的管道名称。同时，还导入了 `PipeTransform` 接口，该接口有助于指导我应该实现哪些函数以符合\
+  \ Angular 的要求。\n\n``` \nimport { Pipe, PipeTransform } from '@angular/core';\n@Pipe({\n\
+  name: 'toFriendlyDuration'\n})\n```\n\n接下来，我定义了一个包含 `transform()` 方法的类。Angular 使用此方法将一个值转换为另一个新值。`transform()`\
+  \ 方法可以接收两个参数，如下所示：\n\n1. `value`——这是在 HTML 代码中作为表达式声明的属性的实际值。\n2. `args`——此参数是可选的，可用于增加更多的转换能力；例如，微调此过滤器应返回的字符数量。\n\
+  \n`transform()` 方法的具体实现是用纯 JavaScript 编写的。它解析从 `value` 参数中的 `duration` 属性获取的字符串，将字符串解析到小时\
+  \ (`H`) 时间参数，并返回一个友好格式的时间字符串，格式为 `00:46:25`（以持续时间示例值为例）。\n\n``` \nexport class ToFriendlyDurationPipe\
+  \ implements PipeTransform {\ntransform(value: string, args?: any[]): any {\nconst\
+  \ time = value;\nif (!time) {\nreturn '...';\n}\nreturn ['PT', 'H', 'M', 'S'].reduce((prev,\
+  \ cur, i, arr) => {\nconst now = prev.rest.split(cur);\nif (cur !== 'PT' && cur\
+  \ !== 'H' && !prev.rest.match(cur)) {\nprev.new.push('00');\n}\nif (now.length ===\
+  \ 1) {\nreturn prev;\n}\nprev.new.push(now[0]);\nreturn {\nrest: now[1].replace(cur,\
+  \ ''),\nnew: prev.new\n};\n}, { rest: time, new: [] })\n.new.filter(_time => _time\
+  \ !== '')\n.map(_time => _time.length === 1 ? `0${_time}` : _time)\n.join(':');\n\
+  }\n}\n```\n\n此管道被添加到 `PIPES` 数组中，该数组在同一目录下的 `index.ts` 文件中定义。`PIPES` 数组会被添加到 `core/index.ts`\
+  \ 文件中的核心模块中。它被添加在 `CoreModule` 类的 `@NgModule` 装饰器的 `declarations` 和 `exports` 属性中。\n\
+  \n## 使用 `toFriendlyDuration` 管道\n\n为了使用这个新管道，我们需要在 HTML 中结合 Angular 模板表达式来声明它。\n\
+  \n在 `core/components/youtube-media` 目录下，我们将新的过滤器添加到 `youtube-media.html` 文件中。注意，解析为\
+  \ `duration` 属性的表达式后面跟着管道符，然后是管道装饰器元数据中定义的管道名称。\n\n``` \n{{ media.contentDetails.duration\
+  \ | toFriendlyDuration }}\n```\n\n完成此代码更新后，时间长度、点赞数和观看数应如图 5-3 所示进行渲染。\n\n![A431785_1_En_5_Fig3_HTML.jpg](img/A431785_1_En_5_Fig3_HTML.jpg)\n\
+  \n**图 5-3.** 所有三个元数据属性在每个媒体卡片下解析并渲染\n\n## 搜索新查询时清空结果\n\n这一步实现起来非常简单。可能有几种不同的编码方式。\n\
+  \n首先，在 `youtube.search.ts` 文件中向 `YoutubeSearch` 服务类添加一个方法。实际上，这个方法中的代码是从 `search`\
+  \ 方法中提取出来的，因此它是重构的良好候选方案，可以清理 `search` 方法并避免代码重复。现在，我们可以重用这段代码来判断查询是否为新的。\n\n```\
+  \ \n@Injectable()\nexport class YoutubeSearch {\n......\nsearch(query: string, shouldBeReset?:\
+  \ Boolean) {\nconst isNewSearch = this.isNewSearchQuery(query);\n....\n}\n......\n\
+  isNewSearchQuery (query: string) {\nreturn query !== this.api.config.get('q');\n\
+  }\n}\n```\n\n接下来，我们需要更新 YouTube-videos 组件的 `search` 方法处理程序。我们将在 `search` 方法执行 YouTube\
+  \ 搜索服务的 `search` 方法之前，添加一个 `if` 语句，然后向 YouTube 视频列表的存储库分发一个 `RESET` 动作。\n\n``` \n\
+  search (query: string) {\nif (this.youtubeSearch.isNewSearchQuery(query)) {\nthis.store.dispatch(this.youtubeVideosActions.reset());\n\
+  }\nthis.youtubeSearch\n.search(query)\n.map((mediaItems: GoogleApiYouTubeSearchResource[])\
+  \ => mediaItems.map(video => video.id.videoId))\n.switchMap((mediaIds: string[])\
+  \ => this.youtubeVideosInfo.fetchVideoData(mediaIds.join(',')))\n.subscribe(mediaItems\
+  \ => {\nthis.store.dispatch(this.youtubeVideosActions.addVideos(mediaItems));\n\
+  });\n}\n```\n\n从现在开始，如果用户搜索一个新的查询，之前的结果将从存储库中的 YouTube 视频列表中移除，只有新结果会渲染到视图中。\n\n\
+  ## 允许对结果进行分页\n\n分页可以通过 UI 中的多种方式实现。我们将采用一种简单的方法：\n\n1. 在最后渲染的结果后面渲染一个“搜索更多”按钮。\n\
+  2. 将 UI 中的结果附加到当前已渲染的结果中，并将“搜索更多”按钮推到新的位置。\n\n我们将使用 `YoutubeApiService` 类中已有的一些逻辑，但首先让我们添加\
+  \ UI 更改。我在 YouTube-list 组件渲染之后，立即将“搜索更多”按钮添加到了 YouTube-videos 组件的模板中。我添加了一个条件性 `ngIf`\
+  \ 指令，以便仅在存在结果时显示此按钮。我使用 `async` 和相同的 `videos$` 可观察对象来确定这一点。\n\n``` \n<button *ngIf=\"\
+  (videos$ | async)?.length > 0\"\n(click)=\"searchMore()\">搜索更多</button>\n```\n\n\
+  这会在结果之后渲染此按钮，如图 5-4 所示。\n\n![A431785_1_En_5_Fig4_HTML.jpg](img/A431785_1_En_5_Fig4_HTML.jpg)\n\
+  \n**图 5-4.** “搜索更多”按钮在结果列表末尾渲染\n\n注意，我为此按钮添加了一个点击处理程序。此按钮调用 YouTube-videos 组件中的\
+  \ `searchMore` 方法。该方法调用 `YoutubeSearch` 服务的 `searchMore` 方法。此方法在 `YoutubeApiService`\
+  \ 类中设置下一页令牌。代码使用 `setNextPageToken()`，该方法在此类内部管理，因此在搜索参数对象中设置 `pageToken` 属性。\n\n\
+  ``` \n// youtube.search.ts\nsearchMore() {\nif (!this.isSearching) {\nthis.api.setNextPageToken();\n\
+  }\n}\n```\n\n请注意，当搜索新查询时，此页面令牌应被清除。这是一个必需条件，因为只有这样 API 才会为新查询返回带有新页面令牌的结果。当前这是在\
+  \ `search` 方法中完成的。这样就完成了搜索功能的分页支持；它将处理所有需要重置页面令牌的情况。\n\n"
+- "# 添加播放器\n\n是时候制造点动静了！到目前为止，我们已经添加了搜索功能，允许用户搜索并显示搜索结果。现在是时候为 Echoes 添加最重要的功能之一——播放器模块了。\n\
+  \n此播放器的集成涉及几个挑战：\n\n1. 集成一个创建 DOM 元素的第三方 API\n2. 集成一个与远程服务交互的第三方 API\n3. 为播放器组件创建一个新的存储库\n\
+  \n## 创建主播放器服务\n\n**注意：** 本节代码位于 `app/core/services/player/player.service.ts` 中。\n\
+  \n使用此模块，我们将开始创建与服务交互的主服务，该服务将用于创建实际 DOM 播放器的实例并与其服务交互来播放视频。\n\n首先，我们导入声明服务所需的相关对象。稍后我们将讨论\
+  \ `NgZone` 的重要性。我们现在可以引入一个新的 RxJS 可观察对象 `ReplaySubject`：\n\n``` \nimport { Injectable,\
+  \ NgZone } from '@angular/core';\nimport { ReplaySubject } from 'rxjs/ReplaySubject';\n\
+  ```\n\n\n\n"
+- "# ReplaySubject 可观察对象\n\n`ReplaySubject` 可观察对象基于 `Subject` 可观察对象构建。与 `Subject`\
+  \ 可观察对象的不同之处在于，它可以记录可观察对象执行过程中的多个配置值，并将它们“重播”给新的订阅者。\n\n这意味着即使某个值已经发送给当前的订阅者，它也可以再次发送给该可观察对象的新订阅者。在播放器模块的上下文中，这个特性很重要，原因如下：\n\
+  \n1. 我们需要加载一个用于创建播放器的第三方外部脚本；这是一个异步操作，可能需要未知的时间。\n2. 我们需要使用 YouTube 的播放器 API 来创建一个新的播放器；这个操作是异步的，并且持续时间未知。\n\
+  3. 用户可能会在播放器准备就绪之前选择播放媒体项；这也被认为是一个异步操作。\n\n为了协调所有这些异步操作，`ReplaySubject` 可观察对象可能会提供帮助。让我们看看它是如何做到的。\n\
+  \n首先，我们定义 `Player` 服务类、它的构造函数以及 `ReplaySubject` 实例。在这种情况下，我需要一个重播“记录数”为“1”的设置，因为\
+  \ YouTube 播放器 iframe API 将仅为整个应用加载一次：\n\n```\n@Injectable()\nexport class YoutubePlayerService\
+  \ {\n  player: YT.Player;\n  api: ReplaySubject;\n  private isFullscreen: boolean\
+  \ = false;\n  private defaultSizes = {\n    height: 270,\n    width: 367\n  };\n\
+  \n  constructor(private zone: NgZone) {\n    this.createApi();\n  }\n\n  createApi()\
+  \ {\n    this.api = new ReplaySubject(1);\n    const onYouTubeIframeAPIReady = ()\
+  \ => { this.api.next(window['YT']); };\n    window['onYouTubeIframeAPIReady'] =\
+  \ onYouTubeIframeAPIReady;\n  }\n}\n```\n\n这段代码中有几个重要的代码片段。\n\n构造函数注入了 `NgZone`\
+  \ 服务。我们需要这个服务，因为我们将与一个外部服务（Angular 应用沙箱之外的服务）进行交互。这次交互之后，事情可能会发生变化。因此，为了通知 Angular\
+  \ 内容已更改并让它开始检测更改，我们将使用 `NgZone.run()` 方法。\n\n`createApi()` 方法创建了这个类的主要可观察对象。`ReplaySubject`\
+  \ 可观察对象 `this.api` 在 YouTube 的 iframe API 加载完成后使用。iframe API 允许我们作为开发人员创建 YouTube\
+  \ 播放器的新实例。\n\n现在我们需要加载 YouTube 的 iframe API 脚本的方法。`loadPlayerApi()` 方法创建一个 script\
+  \ 元素并将其注入到文档中。一旦脚本加载完成（一个“就绪”事件），YouTube 将调用 `onYoutubeIframeAPIReady` 函数，该函数将反过来调用\
+  \ `ReplaySubject` 可观察对象实例的 `next()` 方法。这会将 `window.YT` 对象发送给每一个订阅者——无论是那些在此“就绪”事件之前订阅的，还是之后订阅的。\n\
+  \n```\nloadPlayerApi() {\n  const doc = window.document;\n  let playerApiScript\
+  \ = doc.createElement('script');\n  playerApiScript.type = 'text/javascript';\n\
+  \  playerApiScript.src = 'http://www.youtube.com/iframe_api';\n  doc.body.appendChild(playerApiScript);\n\
+  }\n```\n\n接下来，我定义了用于与 YouTube `player` 对象交互的方法。这些方法使用实际的 YouTube iframe API，该 API\
+  \ 可通过 `player` 属性访问。`playVideo()` 方法将根据视频 ID 加载视频并播放它。\n\n```\nplay() {\n  this.player.playVideo();\n\
+  }\n\npause() {\n  this.player.pauseVideo();\n}\n\nplayVideo(media: any) {\n  const\
+  \ id = media.id.videoId ? media.id.videoId : media.id;\n  this.player.loadVideoById(id);\n\
+  \  this.play();\n}\n```\n\n现在，我们准备添加第一个订阅者。这个方法接收一个 HTML ID，YouTube 的 `YT` 对象需要这个\
+  \ ID 来创建新的播放器实例。在这个方法中，我创建了一个订阅 API 的方法。一旦 API 发送一个值，`createPlayer()` 方法就会运行，并且只有当\
+  \ `YT` 对象存在时，才会调用类的实际 `createPlayer()` 方法。新的 YouTube 播放器实例被保存到 `player` 属性中。\n\n\
+  ```\nsetupPlayer(elementId: string) {\n  const createPlayer = () => {\n    if (window['YT'].Player)\
+  \ {\n      this.player = this.createPlayer(elementId);\n    }\n  };\n  this.api.subscribe(createPlayer);\n\
+  }\n\ncreatePlayer(elementId: string) {\n  const playerSize = {\n    height: this.defaultSizes.height,\n\
+  \    width: this.defaultSizes.width\n  };\n  return new window['YT'].Player(elementId,\
+  \ Object.assign({}, playerSize, {\n    videoId: '',\n    events: {\n      onReady:\
+  \ (ev) => {\n        this.zone.run(() => {});\n      },\n      onStateChange: (ev)\
+  \ => {\n        this.zone.run(() => {});\n      }\n    }\n  }));\n}\n```\n\n太棒了——我们的服务已准备好被消费并创建我们的播放器。现在，我们将创建将使用此服务的播放器组件。\n\
+  \n## 播放器组件\n\n**注意：** 本节代码可在 `app/player/player.component.ts` 文件中找到。\n\n首先，我们导入该组件使用的相关核心对象。请注意，模板中嵌套的\
+  \ HTML 元素是为了样式和可见性决策。需要记住的重要一点是，被引用为 `#ytPlayerContainer` 的 `<div>` 是 YouTube 播放器实例将为播放器创建实际\
+  \ DOM 的地方。YouTube Iframe API 会创建一个 iframe 来代替它。\n\n```\nimport { Component, ChangeDetectionStrategy,\
+  \ OnInit, AfterContentInit } from '@angular/core';\nimport { YoutubePlayerService\
+  \ } from './player.service';\n\n@Component({\n  selector: 'player',\n  template:\
+  \ `\n    <div>\n      <div #ytPlayerContainer></div>\n    </div>\n  `,\n  changeDetection:\
+  \ ChangeDetectionStrategy.OnPush\n})\n```\n\n接下来，我们声明播放器组件的类。该组件实现了 `AfterContentInit()`\
+  \ 生命周期。只有在组件的内容可用之后，此方法才会运行。我们需要这个生命周期接口，因为 YouTube 播放器实例期望存在一个带有传递给它的相关 `htmlId`\
+  \ 的现有 DOM 元素。因此，此方法中执行了两个重要的设置操作：\n\n1. 我们请求播放器服务加载播放器的 API。这将加载 YouTube iframe\
+  \ API 的外部脚本。\n2. 然后，我们使用 `setupPlayer` 方法请求设置播放器。这将订阅 `ReplaySubject` 可观察对象并调用内部的\
+  \ `createPlayer()` 方法来创建实例。\n\n```\nexport class Player implements OnInit, AfterContentInit\
+  \ {\n  constructor(\n    private playerService: YoutubePlayerService,\n  ) { }\n\
+  \n  ngAfterContentInit() {\n    const htmlId = 'yt-player-ng2-component';\n    this.playerService.loadPlayerApi();\n\
+  \    this.playerService.setupPlayer(htmlId);\n  }\n}\n```\n\n### 连接播放器视图组件\n\n现在，我们将更新\
+  \ YouTube-videos 和 now-playing 组件，以便我们可以选择视频并在新的播放器上播放它。\n\n#### 让 YouTube 视频组件播放\n\
+  \n首先，将 `PlayerService` 注入到构造函数中。现在是注意到构造函数变得很大的好时机；它期望的参数太多了。我们将在下一章中处理这个问题，并看看如何减少它。出于本章的目的，我们仍将在构造函数中注入此服务。\n\
+  \n```\nconstructor(\n  ....\n  private playerService: PlayerService,\n  private\
+  \ store: Store\n) { }\n```\n\n接下来，我添加了 `playSelectedVideo(media)` 方法，它期望一个 `GoogleApiYouTubeVideoResource`\
+  \ YouTube 媒体对象。目前，它直接使用播放器服务与 YouTube 播放器 API 交互。在下一章中，我们将使用 store 和 `PlayerActions`\
+  \ 服务配合适当的 action，但目前这样已经足够了。\n\n通常，与大多数媒体播放器一样，当选择了一个媒体进行播放时，它会被添加到当前播放列表。我们可以简单地通过调用已实现的\
+  \ `queueSelectedVideo` 方法来实现这一点。\n\n```\nplaySelectedVideo(media: GoogleApiYouTubeVideoResource)\
+  \ {\n  this.playerService.playVideo(media);\n}\n\nqueueSelectedVideo(media) {\n\
+  \  this.store.dispatch(this.nowPlaylistActions.queueVideo(media));\n}\n```\n\n\n\
+  \n### 让“正在播放”组件工作起来\n\n我们现在要对“正在播放”组件做同样的处理。`PlayerService` 被注入到构造函数中，并在 `selectVideo`\
+  \ 方法中被用于播放所选媒体文件。\n\n此外，如果“正在播放”组件中已存在该媒体文件，我还想将其标记出来。为此，我使用了 `nowPlaylistService.updateIndexByMedia()`\
+  \ 方法。\n\n``` export class NowPlaying implements OnInit {\n....\nconstructor(\npublic\
+  \ nowPlaylistService: NowPlaylistService,\nprivate playerService: PlayerService\n\
+  ) {}\nselectVideo (media: GoogleApiYouTubeVideoResource) {\nthis.nowPlaylistService.updateIndexByMedia(media.id);\n\
+  this.playerService.playVideo(media);\nthis.nowPlaylistService.updateIndexByMedia(media.id);\n\
+  }\n```\n\n现在，应用程序应该既能播放媒体文件，也能更新正在播放的播放列表，如图 5-5 所示。\n\n![A431785_1_En_5_Fig5_HTML.jpg](img/A431785_1_En_5_Fig5_HTML.jpg)\n\
+  \n图 5-5. 播放器正在播放一个媒体文件，该文件在“正在播放”播放列表中被标记\n\n## 服务的 BDD（行为驱动开发）\n\n在本章中，我提到了模拟和测试这两个术语，以及与依赖注入相关的概念。由于服务是标准的\
+  \ ES6 类，因此编写测试非常容易。\n\n行为驱动开发是一种编写带有测试代码的软件开发策略。BDD 增强了测试驱动开发 (TDD)，其特点在于从业务角度定义测试，并使用更自然的语言来描述预期结果。BDD\
+  \ 建议用简单、平实的英语来描述单元测试。\n\n编写测试是软件开发的一个重要方面。没有什么比看到那些绿色的对勾更令人振奋的了，它告诉你一切都在按预期工作。然而，定义这些预期并确保覆盖所有场景，是开发者——你的责任。\n\
+  \n在本节中，我将演示如何为 YouTube 搜索服务编写测试，以确保其行为符合预期。我使用的测试框架是 Jasmine，它是一个 BDD 测试框架。Jasmine\
+  \ 暴露了这些全局函数来定义测试套件、测试用例和预期结果：`describe()`、`it()` 和 `expect()`。你可以在 [`https://jasmine.github.io/`](https://jasmine.github.io/)\
+  \ 了解更多信息。\n\n### 测试设置\n\n首先，导入 YouTube 搜索服务和单元测试所需的依赖项。前两个导入来自 `@angular/core/testing`\
+  \ 包，它们是设置测试环境所必需的。\n\n接下来，由于 http 服务被注入到这个类中，我们需要导入 http 模块；它在后续代码中会被用到。\n\n`YoutubeApiFactory`\
+  \ 类也是如此。但是，这是一个工厂类，用于创建 `YoutubeApiService` 实例。我们必须要模拟其在 YouTube 搜索服务内部使用的函数和属性。\n\
+  \n最后，我导入被测试的实际服务 `YoutubeSearch`。将使用这个实际的类来创建一个新实例，稍后将在此单元测试文件中通过断言来验证它。\n\n```\
+  \ import { TestBed, inject } from '@angular/core/testing';\nimport { Http, HttpModule\
+  \ } from '@angular/http';\nimport { YoutubeApiFactory, YoutubeApiService } from\
+  \ './youtube-api.service';\nimport { YoutubeSearch } from './youtube.search';\n\
+  ```\n\n### 启动测试套件\n\n每个测试套件都以一个 `describe()` 语句开始。它描述了测试套件，实际上是一个函数，其中包含一个或多个测试。我定义了\
+  \ `service` 变量，它对于在此函数内编写的所有后续测试都是可访问的。\n\n``` describe('Youtube Search Service',\
+  \ () => {\nlet service: YoutubeSearch;\n```\n\n接下来，我使用 Jasmine 的 `beforeEach()`\
+  \ 生命周期钩子。这是一个主要用于为要在此 `describe()` 套件内运行的每个测试设置所需状态的函数。\n\n``` beforeEach(() =>\
+  \ {\n```\n\n现在，我们需要设置一些对象，这些对象我们希望在创建 `YoutubeSearch` 服务实例之前进行检查和运行。我将使用 Jasmine\
+  \ 的“间谍”功能。\n\n“间谍”是一个模拟对象，包含可以被 Jasmine 追踪的特殊模拟函数。我们可以使用间谍来判断一个函数是否被调用、被调用了多少次、是否带参数调用，甚至是否用特定的参数调用了。\n\
+  \n我为 `YoutubeApiService` 设置了一个间谍。在这个阶段，我并不想真正测试这个服务，而是需要它的 API 接口，因为它被用在 YouTube\
+  \ 搜索类内部。我使用 `createSpyObj()` 函数创建一个带有这些特殊函数的间谍对象，以便追踪。\n\n我创建了一个简单的 `YoutubeApiFactory`\
+  \ 对象来替代真实的类。\n\n``` let youtubeApiServiceSpy =  jasmine.createSpyObj('youtubeApiServiceSpy',\n\
+  [ 'setOptions', 'setConfig', 'isNewSearchQuery',\n'setNextPageToken', 'resetPageToken'\
+  \ ]\n);\nconst youtubeApiFactory = {\ncreate: () => youtubeApiServiceSpy\n};\n```\n\
+  \n`YoutubeSearch` 类使用 `list()` 函数来实际执行对 YouTube API 的搜索。我并不想在每次测试时都真正发出这个请求，所以我模拟了这个函数，它应该返回一个类似\
+  \ Observable API 的对象。由于我只需要这个 API 的 `map` 函数，所以可以通过创建一个简单的对象来轻松模拟，该对象带有一个 `map`\
+  \ 函数，该函数接收一个函数作为参数并使用返回值调用它。\n\n对于 `config` 属性也是如此，它是 Angular 的 `URLSearchParams`\
+  \ 的一个实例。这个类有助于为 URL 搜索参数创建一个类似映射的对象。它暴露了用于设置和获取参数的 `set` 和 `get` 方法，这些方法在 `YoutubeApiService`\
+  \ 类内部被使用。\n\n``` youtubeApiServiceSpy.list = (val) => {\nreturn {\nmap: (fn) =>\
+  \ fn({ items: [ 'mock' ] })\n};\n};\nyoutubeApiServiceSpy.config = {\nq: '',\nget:\
+  \ (q) => youtubeApiServiceSpy.config.q,\nset: (q) => youtubeApiServiceSpy.config.q\
+  \ = q\n};\n```\n\n还有一种监视对象的方法。在这里，我附加了一个监视器来追踪 `YoutubeSearch` 类的 `isNewSearchQuery`\
+  \ 和 `resetPageToken` 函数的调用。我仍然希望这些函数执行代码，所以我使用 Jasmine 的 `.and.callThrough()` 来确保这些函数会被执行。\n\
+  \n``` spyOn(YoutubeSearch.prototype, 'isNewSearchQuery').and.callThrough();\nspyOn(YoutubeSearch.prototype,\
+  \ 'resetPageToken').and.callThrough();\n```\n\n结束这个 `beforeEach` 函数的代码为测试创建了环境。这里使用\
+  \ `TestBed` 类创建了一个用于测试目的的模块。这也是我指示 Angular 注入一个不同的对象来替代 `YoutubeApiFactory` 实际实现的地方。在这种情况下，由于\
+  \ `YoutubeApiFactory` 是一个类，Angular 默认会使用 `new` 操作符实例化它，然后注入该实例。但是，我使用 `useValue`\
+  \ 来放置我之前创建的对象 `youtubeApiFactory`，这样 Angular 就可以直接注入这个对象，而跳过实例化过程。\n\n``` TestBed.configureTestingModule({\n\
+  imports: [ HttpModule ],\nproviders: [\nYoutubeSearch,\n{ provide: YoutubeApiFactory,\
+  \ useValue: youtubeApiFactory },\n]\n});\n});\n\n\n\n# 测试环境搭建\n\n为了完成测试环境搭建过程，我们需要获取实际的`YouTube-search`实例。我们可以使用导入的`inject`函数来实现这一点。该函数的功能与装饰器`@Inject()`相同；但截至目前，在编写测试时还无法使用装饰器。`Inject`可以在\
+  \ Jasmine 的`beforeEach`和`it`函数中使用。这就像是我们在组件的构造函数中注入这个服务一样。\n\n一个重要的说明：为了保持代码 DRY（不重复）并避免在每个后续测试中重复注入，我选择将实例保存在`service`变量中，该变量对此套件内的所有测试都是可访问的。\n\
+  \n```\nbeforeEach(inject([YoutubeSearch], (youtubeSearch) => {\nservice = youtubeSearch;\n\
+  }));\n```\n\n我喜欢从检查构造函数开始。在本例中，构造函数应使用`YoutubeApiFactory`创建一个实例。实际的期望值检查`API`属性是否已定义。\n\
+  \n```\nit('should have an api instance', () => {\nconst actual = service.api;\n\
+  expect(actual).toBeDefined();\n});\n```\n\n接下来，我需要确保`search`方法执行两个重要操作：\n\n1.  它应检查新查询是否不同（新查询）。\n\
+  2.  当查询是新的时，它应重置页面令牌。\n\n在这个测试中，我使用 Jasmine 的`toHaveBeenCalled()`匹配器（函数）与对`isNewSearchQuery`和`resetPageToken`的实际函数调用。这正是我之前设置的间谍发挥作用的地方。\n\
+  \n```\nit('should check if query is new before search', () => {\nconst actual =\
+  \ service.isNewSearchQuery;\nservice.search('ozrics');\nexpect(actual).toHaveBeenCalled();\n\
+  });\nit('should reset page token when query is new', () => {\nconst query = 'ozrics';\n\
+  service.search(query);\nconst actual = service.resetPageToken;\nexpect(actual).toHaveBeenCalled();\n\
+  });\n```\n\n我想展示的最后一个表达“假”期望的示例是针对`searchMore`功能的。这次，当 YouTube 搜索服务处于“搜索”模式时调用`searchMore`函数，它不应该设置`API`属性的下一个页面令牌。\n\
+  \n```\nit('should NOT set the next page token when searching and asked to search\
+  \ more', () => {\nconst query = 'ozrics';\nservice.searchMore();\nconst actual =\
+  \ service.api.setNextPageToken;\nexpect(actual).not.toHaveBeenCalled();\n});\n```\n\
+  \n这结束了 YouTube 搜索服务的测试。在开发过程中，测试解决了巨大的困扰。无需手动反复运行这些场景，该过程变得自动化和文档化。此外，编写测试确保我们反复运行所有场景而不遗漏任何重要内容。我们应用程序的质量、其测试周期以及功能重要性的水平都得到了提升。看到所有绿色对勾是一幅美丽的画卷（图\
+  \ 5-6）。\n\n![A431785_1_En_5_Fig6_HTML.jpg](img/A431785_1_En_5_Fig6_HTML.jpg)\n\n\
+  **图 5-6.**\n播放器正在播放媒体文件，并在当前播放列表中标记\n\n### 总结\n\n本章内容涵盖了创建服务和整合 RxJS 的强大功能。我从多个角度讨论了创建服务，如下所示：\n\
+  \n1.  创建可复用的可注入服务\n2.  使用工厂创建实例\n3.  将服务作为与第三方 API 交互的“代理”\n4.  介绍`ReplaySubject`——一种“可记录的”特殊可观察对象\n\
+  5.  为服务编写测试\n\n在下一章中，我将重点讨论应用的架构层面——组织与简化应用的代码。随着我们的应用越来越大，我们应该关注它的结构方式、架构由哪些层组成以及每层的角色是什么。我计划在引入一个新的专用层（主要用于异步操作和部分逻辑）的同时，最小化组件中的职责和代码量，该新层将与我们目前通过`store`实现响应式流程相连。\n\
+  \n# 6. 使用`ngrx/effects`管理副作用\n\n`随附代码` 本章的基础代码可以在`chapter-06`分支中找到。\n\n在上一章中，我们的应用已成长为一个功能性的应用。我们添加了更多功能，导致增加了更多异步操作。我们使用`ngrx/store`来分发事件。我们已经看到，某些操作可能会引发更多的异步操作，无论是`store`操作还是`service`操作。\n\
+  \n目前，我们的应用可能会变得更大，`youtube-videos`组件已经能够处理超出接收状态和显示状态之外的更多职责。\n\n当一个操作导致一个或多个其他操作时，这被视为副作用。为了缓解这种情况并以更合理的方式管理代码，`ngrx/effects`应运而生。\n\
+  \n`ngrx/effects`是`ngrx`扩展套件下的另一个工具，它规定了一种管理`ngrx/store`操作副作用的方法。它使用 RxJS 来接入`store`的可观察流，并从旧操作创建新操作。\n\
+  \n在本章中，我们将重点使用`ngrx/effects`重新设计应用中的部分逻辑。我们将为应用创建一个更健壮的结构，并定义一个用于管理副作用的稳固层。\n\n\
+  ## `ngrx/effects`简介\n\n`ngrx/effects`库是作为处理`ngrx/store`副作用的解决方案而开发的。与受 Redux 启发的`ngrx/store`类似，已经有一些库提出了管理副作用的方法，例如`redux-saga`（[`github.com/redux-saga/redux-saga`](https://github.com/redux-saga/redux-saga)）。\n\
+  \n让我们回顾一下如何使用`ngrx/effect`扩展的功能在我们的代码中定义副作用。\n\n### `@Effect()` 装饰器\n\n`@Effect()`是一个装饰器，用于定义操作的来源，同时将类的方法或属性标记为效果。一旦连接到`store`的流，一个特定的操作可以被拦截，并将流转换为一个新的操作。\n\
+  \n这是一个非常强大的概念，因为它允许我们在一个专门的效果层中声明所有异步源操作。这意味着应用应该执行的所有异步操作都将源自这个效果层。\n\n在我们的代码和`ngrx`套件的上下文中，副作用是指为了响应先前的操作而应分发的操作。可选地，新操作可能会考虑先前操作的负载。\n\
+  \n副作用的一个常见用例是登录过程，如图 6-1 所述。`store`分发一个`LOGIN`操作。此操作导致向第三方授权服务发起登录请求。然后，根据此请求的响应和状态，应向`store`分发一个后续操作。此后续操作应该是`LOGIN_SUCCESS`或`LOGIN_FAILURE`操作。\n\
+  \n![A431785_1_En_6_Fig1_HTML.gif](img/A431785_1_En_6_Fig1_HTML.gif)\n\n**图 6-1.**\n\
+  带副作用的登录过程\n\n使用代码，这个片段可能看起来像这样：\n\n```\nClass AuthorizationEffects {\nconstructor(private\
+  \ actions$: Actions) { }\n@Effect() logActions$ = this.actions$\n.ofType('LOGIN')\n\
+  .switchMap(action =>\nthis.auth.login(action.payload)\n.map(res => ({ type: 'LOGIN_SUCCESS',\
+  \ payload: res }))\n.catch(err => Observable.of({ type: 'LOGIN_FAILURE', payload:\
+  \ err }))\n);\n}\n```\n\n这个过程可以很容易地在`service`或组件中编码。然而，这可能导致复杂的设计，其中组件可能有责任发起登录请求（使用`service`）并处理响应。\n\
+  \n`@Effect()`接受一个可选的配置对象，该对象具有一个属性`dispatch: boolean-value`（`true`/`false`），其结果将是禁用由此效果产生的操作的调度。当需要防止副作用调度后续操作时，这很有用。\n\
+  \n\n\n### 安装与连接 `ngrx/effects`\n\n在创建应用程序的第一个副作用处理器之前，我们先来了解 `ngrx/effect` 的安装流程。`ngrx/effects`\
+  \ 是一个独立的 npm 包，可通过在终端（或命令行）执行以下命令安装：\n\n```bash\nnpm i @ngrx/effects --save-dev\n\
+  ```\n\n在本项目中，我将所有 effects 都编写在 `core/effects` 目录下——每个功能模块对应一个 effects 类。该目录下有一个\
+  \ `index.ts` 文件，用于导出包含这些 effects 类实例的数组。\n\n接下来，核心模块导入这个数组。为了连接这些 effects，每个 effect（在\
+  \ `ngrx/effects` 第 2 版中）需要在 `ngrx/store` 启动后通过 `EffectsModule` 运行。我使用 JavaScript\
+  \ 数组的 `map` 方法对 effects 数组进行一次线性迭代，然后 `run` 每个 effect。请注意，store 是在 `CoreStoreModule`\
+  \ 中初始化的。\n\n```typescript\nimport { CoreStoreModule } from './store';\nimport effects\
+  \ from './effects';\n@NgModule({\nimports: [\nCommonModule,\nFormsModule,\nCoreStoreModule,\n\
+  ...effects.map(effect => EffectsModule.run(effect)),\n],\n....\n})\n```\n\n### 创建第一个\
+  \ Effect\n\n现在，我们来为 Echoes Player 创建第一个副作用。通常，effect 与 reducer 的 actions 相对应。我在\
+  \ `core/effects` 目录下创建了 `youtube-videos.effects.ts` 文件。\n\n首先，我们导入相关包。`effects`\
+  \ 类实际上是一个可注入到应用中的服务。我从 `ngrx/effects` 包中导入 `Effect` 装饰器，同时导入 `Actions` 类。该类是一个流，包含从应用任何位置分派到\
+  \ store 的所有 actions。\n\n`toPayload` 导入是一个函数，它直接返回 action 的 payload 属性。\n\n```javascript\n\
+  function toPayload(action) {\nreturn action.payload;\n}\n// 或者使用 ES6\nconst payload\
+  \ = (action) => action.payload;\n```\n\n接下来，由于我们要添加与当前应用中异步操作相关的副作用，因此需要导入相应的 `YoutubeVideosActions`\
+  \ 类、`YoutubeSearch` 服务类和 `YoutubeVideosInfo` 服务类。这些服务随后被注入到构造函数中。\n\n```typescript\n\
+  import { Injectable } from '@angular/core';\nimport { Effect, Actions, toPayload\
+  \ } from '@ngrx/effects';\nimport { YoutubeVideosActions } from '../store/youtube-videos';\n\
+  import { YoutubeSearch } from '../services/youtube.search';\nimport { YoutubeVideosInfo\
+  \ } from '../services/youtube-videos-info.service';\n@Injectable()\nexport class\
+  \ YoutubeVideosEffects {\nconstructor(\nprivate actions$: Actions,\nprivate youtubeVideosActions:\
+  \ YoutubeVideosActions,\nprivate youtubeSearch: YoutubeSearch,\nprivate youtubeVideosInfo:\
+  \ YoutubeVideosInfo\n) {}\n}\n```\n\n通过这段代码，我们定义了一个可注入的服务，该服务通过 `actions$`（一个 `Actions`\
+  \ 可观察对象的实例——即 store 的流）连接到 `ngrx/store` 流。在我们将 effect 处理器添加为该类的属性之前，让我们分析一下 youtube-videos\
+  \ 组件的代码，并理解哪些副作用应该被提取到 effects 类中。\n\n### 将逻辑从 youtube-videos 组件提取到 Effect\n\n我们尚未创建\
+  \ effect。我们要将搜索逻辑从 youtube-videos 组件中提取出来。这样做是因为搜索方法已经变得复杂，并负责多个 action，如下所示：\n\n\
+  1.  重置视频数组。\n2.  启动搜索操作（异步操作）。\n3.  启动另一个异步操作以获取视频的额外元数据。\n4.  通过 action 将结果添加到视频数组中。\n\
+  \n这个函数中发生了太多事情。让我们让它更清晰、更简洁。\n\n### youtube-videos 组件的更新\n\n目前，我们将只关注 `search` 方法。它应该专注于其目的——发出一个搜索的\
+  \ action。现在很明显，`search` 只有一个职责，编写测试也变得非常简单。\n\n```typescript\nsearch (query: string)\
+  \ {\nthis.store.dispatch(this.youtubeVideosActions.searchNewQuery(query));\n}\n\
+  ```\n\n现在，我们将开始向新的 `YoutubeVideosEffects` 类添加副作用作为其属性。\n\n## 为 Actions 构建副作用\n\n\
+  我们将在 `YoutubeVideosEffects` 类上定义四个副作用。作为参考，我们将前面编号的每个逻辑项都设置为一个副作用。一个副作用由一个或多个 RxJS\
+  \ 操作符组成，如下所示：\n\n1.  当某个 action 被分派时启动。\n2.  可能使用过滤、转换或切换到另一个流的操作符。\n3.  必须通过返回一个\
+  \ action 对象（即使用 `map`）来结束。\n\n这是我们将要提取为副作用的旧代码：\n\n```typescript\nsearch (query:\
+  \ string) {\nif (this.youtubeSearch.isNewSearchQuery(query)) {\nthis.store.dispatch(this.youtubeVideosActions.reset());\n\
+  }\nthis.youtubeSearch\n.search(query)\n.map((mediaItems: GoogleApiYouTubeSearchResource[])\
+  \ => mediaItems.map(video => video.id.videoId))\n.switchMap((mediaIds: string[])\
+  \ => this.youtubeVideosInfo.fetchVideoData(mediaIds.join(',')))\n.subscribe(mediaItems\
+  \ => {\nthis.store.dispatch(this.youtubeVideosActions.addVideos(mediaItems));\n\
+  });\n}\n```\n\n在以下部分中，我们将向 `YoutubeVideosEffects` 类添加 effects。请记住，这些 effects 在定义为属性时，将在该类的构造函数阶段运行。\n\
+  \n### 副作用：重置视频数组\n\n在搜索 action 发出之前，仅当查询值是一个新值时，才应调用 `reset()` 方法来清空视频数组，以避免包含之前不相关的结果。显然，这是搜索动作的一个副作用。\n\
+  \n```typescript\n@Effect()\nresetVideos$ = this.actions$\n.ofType(YoutubeVideosActions.SEARCH_NEW_QUERY)\n\
+  .map(toPayload)\n.filter((query: string) => this.youtubeSearch.isNewSearchQuery(query))\n\
+  .map(() => this.youtubeVideosActions.reset());\n```\n\n使用 `ofType()` 方法，上述代码仅在 `SEARCH_NEW_QUERY`\
+  \ 动作被分派后运行。由于 `this.actions$` 是一个可观察对象，`ofType()` 方法返回此可观察序列，这一事实允许我们继续使用任何 RxJS\
+  \ 操作符。我使用 `filter` 操作符来确保仅当查询值是新值时才会分派 `reset` 动作。\n\n\n\n### 副作用：通过 YouTube 搜索服务进行搜索\n\
+  \n为了执行实际的搜索，我们将使用与前几章相同的 `youtubeSearch.search()` 方法。借助 `ngrx/effects`，我们可以为同一个动作创建多个副作用；毕竟，它是一个可观察序列，我们可以根据需要多次连接。\n\
+  \n但在添加代码之前，我们将在 `youtube-videos.actions.ts` 文件中添加两个新动作：\n\n1.  `SEARCH_START` –\
+  \ 这将负责调用 `youtubeSearch.search()` 方法。\n2.  `SEARCH_ENDED_SUCCESS` – 这将声明搜索已成功结束。如果我们想显示一个“旋转器”来表示后台正在处理某些事情，这也会非常方便。\n\
+  \n```\nstatic SEARCH_ENDED_SUCCESS = '[YoutubeVideos] SEARCH_ENDED_SUCCESS';\nstatic\
+  \ SEARCH_START = '[YoutubeVideos] SEARCH_START';\n.....\nsearchEndedSuccess(items:\
+  \ GoogleApiYouTubeSearchResource[]): Action {\nreturn {\ntype: YoutubeVideosActions.SEARCH_ENDED_SUCCESS,\n\
+  payload: items\n};\n}\nsearchStart(query: string): Action {\nreturn {\ntype: YoutubeVideosActions.SEARCH_START,\n\
+  payload: query\n};\n}\n```\n\n首先，我决定创建一个可能可与 `searchMore()` 功能复用的副作用。这个副作用将搜索动作转换为一个将发出动作创建器\
+  \ `searchStart()` 的动作。\n\n```\n@Effect()\nstartSearch$ = this.actions$\n.ofType(YoutubeVideosActions.SEARCH_NEW_QUERY)\n\
+  .map(toPayload)\n.map((query) => this.youtubeVideosActions.searchStart(query));\n\
+  ```\n\n在另一个副作用中，我们实际上需要启动一个异步操作——在 YouTube 上进行实际搜索。我们需要告诉可观察序列，是时候切换到一个新的可观察序列了，这个新序列从此刻开始应该发出其值。这就是\
+  \ `switchMap` 的用武之地。此时需要注意的一个重要点是，`switchMap` 操作符会停止它之前启动的任何请求，并启动一个新的请求。\n\n一旦\
+  \ `search` 方法的响应成功返回，我将 `items` 数组映射到一个新的视频 ID 数组。我选择调用新的动作创建器 `searchEndedSuccess`，以便在另一个独立的序列中处理它的副作用。\n\
+  \n```\n@Effect()\nsearchVideos$ = this.actions$\n.ofType(YoutubeVideosActions.SEARCH_START)\n\
+  .map(toPayload)\n.switchMap((query: string) => this.youtubeSearch.search(query))\n\
+  .map((mediaItems) => mediaItems.map(video => video.id.videoId))\n.map((mediaIds)\
+  \ => this.youtubeVideosActions.searchEndedSuccess(mediaIds));\n```\n\n### 副作用：获取元数据并添加视频\n\
+  \n很好，我们快完成了！现在，我们需要连接第二个异步操作，该操作负责为每个视频获取额外的元数据。我在这里使用相同的 `switchMap` 操作符来将可观察序列切换到\
+  \ `youtubeVideosInfo.fetchVideoData()` 方法的序列。在调用 `switchMap` 之前，我额外做了一步，将 `mediaIds`\
+  \ 转换为一个以逗号分隔的 ID 字符串。\n\n最终，在 `fetchVideosData()` 请求成功返回后，我们可以使用 `addVideos()` 方法添加\
+  \ `videos` 响应。可选地，我们可以再采取一步，分派一个动作来声明元数据已就绪。现在，为了简洁起见，我们只使用 `addVideos()` 动作。\n\n\
+  ```\n@Effect()\nfetchMetadata$ = this.actions$\n.ofType(YoutubeVideosActions.SEARCH_ENDED_SUCCESS)\n\
+  .map(toPayload)\n.map((mediaIds) => mediaIds.join(','))\n.switchMap((mediaIds) =>\
+  \ this.youtubeVideosInfo.fetchVideoData(mediaIds))\n.map((videos) => this.youtubeVideosActions.addVideos(videos));\n\
+  ```\n\n这总结了搜索动作的副作用。我们创建了四个副作用，它们应该在发出搜索动作时触发。让我们看看如何复用其中的一些副作用。\n\n### 副作用：搜索更多功能\n\
+  \n搜索更多功能目前由 `youtube-videos` 组件中的两条语句组成：\n\n```\nsearchMore (query: string) {\n\
+  this.youtubeSearch.searchMore();\nthis.search(query);\n}\n```\n\n这是一个适合作为副作用的候选。我们应该分派一个\
+  \ `searchMore` 动作，并让一个副作用启动搜索操作。我们已经有了这样一个副作用，所以我们可以复用它。`searchMore()` 方法现在应该是：\n\
+  \n```\nsearchMore (query: string) {\nthis.store.dispatch(this.youtubeVideosActions.searchMore());\n\
+  }\n```\n\n为了让这段代码正常运行，我们需要将搜索更多动作和动作创建器添加到 `youtube-videos.actions.ts` 文件中：\n\n\
+  ```\nstatic SEARCH_MORE = '[YoutubeVideos] SEARCH_MORE';\nsearchMore(): Action {\n\
+  return {\ntype: YoutubeVideosActions.SEARCH_MORE\n};\n}\n```\n\n对于 `searchMore`\
+  \ 方法的正确运行，我们需要从 `search` 方法中提取一段代码。搜索更多过程会为 API 设置下一个令牌字符串以进行获取（根据配置，每次设置为获取五十个结果）。`search()`\
+  \ 方法中的以下几行可以被移除。相反，我使用 RxJS 的 `mapTo()` 操作符将 `resetPageToken()` 调用添加到了 `resetVideos$`\
+  \ 副作用中。有了它，第二个可选参数 `shouldBeReset` 也变得多余，可以被移除。\n\n```\nsearch(query: string, shouldBeReset?:\
+  \ Boolean) {\nconst isNewSearch = this.isNewSearchQuery(query);\nif (shouldBeReset\
+  \ || isNewSearch) {\nthis.resetPageToken();\n}\n....\n}\n```\n\n`mapTo()` 操作符会发出一个常量值，而不管流中的源值是什么。如果\
+  \ `resetPageToken()` 方法返回一个值（例如，时间戳或最后一个页面令牌），该值可用于记忆该值以供各种用例使用，最值得注意的是撤销搜索操作，那么它可能会变得非常有用。\n\
+  \n```\n@Effect()\nresetVideos$ = this.actions$\n.ofType(YoutubeVideosActions.SEARCH_NEW_QUERY)\n\
+  .map(toPayload)\n.filter((query: string) => this.youtubeSearch.isNewSearchQuery(query))\n\
+  .mapTo(() => this.youtubeSearch.resetPageToken())\n.map(() => this.youtubeVideosActions.reset());\n\
+  ```\n\n然而，如果我选择坚持“单一职责原则”，我会创建另一个 `@Effect()`，同时使用 `switchMap` 将 `resetPageToken()`\
+  \ 转换为一个可观察对象，并发出一个相关的动作，例如 `PAGE_TOKEN_RESET`。\n\n```\n@Effect()\nresetVideos$ =\
+  \ this.actions$\n.ofType(YoutubeVideosActions.SEARCH_NEW_QUERY)\n.map(toPayload)\n\
+  .filter((query: string) => this.youtubeSearch.isNewSearchQuery(query))\n.switchMap(()\
+  \ => Observable.of(this.youtubeSearch.resetPageToken()))\n.map(() => ({ type: \"\
+  PAGE_TOKEN_RESET\" }));\n```\n\n`searchMore` 的副作用将调用 `youtubeSearch.searchMore()`\
+  \ 方法。作为此动作的副作用，将发出带有空字符串的 `searchStart()` 动作。我在这里使用空字符串是因为 `searchStart(query: string)`\
+  \ 方法需要一个查询值。为了将查询值保留在 `YoutubeSearch` 类中，如果查询值为 `false`，`search` 方法不会更新 `API` 对象的\
+  \ `q` 参数。如果将空字符串传递给 `if` 语句，它会被视为假表达式。\n\n```\n@Effect()\nsearchMoreVideos$ = this.actions$\n\
+  .ofType(YoutubeVideosActions.SEARCH_MORE)\n.map(toPayload)\n.map(() => this.youtubeSearch.searchMore())\n\
+  .map(() => this.youtubeVideosActions.searchStart(''));\n```\n\n让我们看看如何简化这段代码的实现。\n\
+  \n\n\n## 在 Effect 内部从 Store 中检索数据\n\n我们可以再多花点功夫来精简 `youtubeSearch.search()` 方法的代码，同时让\
+  \ `searchMoreVideos$` effect 发送实际的查询值。使用空字符串似乎有点奇怪。我们可能希望允许使用空字符串搜索 YouTube API；这将返回最新的结果。有两种选择：\n\
+  \n1.  将实际的查询值发送到 `search` 方法\n2.  发送一个布尔值\n\n如果我们打算支持第二种选项，就需要在 `search` 方法或 effect\
+  \ 内部以一种略显取巧的方式添加更多逻辑。选择第一种选项会揭示副作用概念的一个很好的补充。这要求我们重新设计视频 reducer 的结构。\n\n### 重构\
+  \ Reducer\n\n目前，视频 reducer 是一个 YouTube 项目结果数组。从长远来看，将查询值作为状态的一部分可能是值得的。我们已经有了一个需要检索当前查询值的用例。为了实现这一点，我重新设计了视频\
+  \ reducer，使其采用以下接口：\n\n```typescript\nexport interface EchoesVideos {\n  results:\
+  \ GoogleApiYoutubeVideo[];\n  query: string;\n  isSearching: boolean;\n}\n```\n\n\
+  这要求我们首先更新视频 reducer 的函数体。我创建了一个 `initialState` 对象作为新状态的默认值。\n\n```typescript\nlet\
+  \ initialState: EchoesVideos = {\n  results: [],\n  query: '',\n  isSearching: false\n\
+  };\n```\n\n其余针对每个 case 的调整都使用 `Object.assign` 来创建状态的新副本，而现在 `results` 属性是视频数组的引用。\n\
+  \n```typescript\nexport function videos (\n  state: EchoesVideos = initialState,\n\
+  \  action: Action\n): ActionReducer {\n  switch (action.type) {\n    case YoutubeVideosActions.ADD:\n\
+  \      return Object.assign({}, state, {\n        results: [...state.results, ...action.payload]\n\
+  \      });\n    case YoutubeVideosActions.REMOVE:\n      return state;\n    case\
+  \ YoutubeVideosActions.RESET:\n      return Object.assign({}, state, { results:\
+  \ [] });\n    default:\n      return state;\n  }\n}\n```\n\n在我们修改这个 reducer 的同时，也是添加一些与搜索相关\
+  \ action 处理程序的好时机。我们将更新该 reducer 状态中的新 `query` 属性以及搜索过程的状态。以下是其余 switch case 的内容：\n\
+  \n```typescript\ncase YoutubeVideosActions.SEARCH_START:\n  return Object.assign({},\
+  \ state, {\n    isSearching: true\n  });\ncase YoutubeVideosActions.SEARCH_ENDED_SUCCESS:\n\
+  \  return Object.assign({}, state, {\n    isSearching: false\n  });\ncase YoutubeVideosActions.SEARCH_NEW_QUERY:\n\
+  \  return Object.assign({}, state, {\n    query: action.payload\n  });\n```\n\n\
+  这也要求我们更新 youtube-videos 组件。我们在 `ngOnInit()` 生命周期中更新 `videos$` 属性的类型及其 store 的选择器函数。\n\
+  \n首先，我导出了 `youtube-videos.reducer.ts` 文件中的特定类型：\n\n```typescript\nexport type GoogleApiYoutubeVideo\
+  \ = GoogleApiYouTubeVideoResource | Object;\n```\n\n接下来，我在 youtube-videos 组件中添加了以下类型：\n\
+  \n```typescript\nimport { EchoesVideos, videos, YoutubeVideosActions, GoogleApiYoutubeVideo\
+  \ } from '../core/store/youtube-videos';\n```\n\n然后，我将 `videos$` 属性更新为新的 `GoogleApiYoutubeVideo`\
+  \ 数组类型的可观察对象及其选择器。我们还可以从构造函数中移除 `YoutubeSearch` 和 `YoutubeVideosInfo` 的依赖注入，因为它们在这个组件的任何地方都没有被使用：\n\
+  \n```typescript\nexport class YoutubeVideosComponent implements OnInit {\n  videos$:\
+  \ Observable<GoogleApiYoutubeVideo[]>;\n  // ...\n  constructor(\n    private youtubeVideosActions:\
+  \ YoutubeVideosActions,\n    private nowPlaylistActions: NowPlaylistActions,\n \
+  \   private playerService: PlayerService,\n    private store: Store\n  ) {\n  }\n\
+  \  ngOnInit() {\n    this.videos$ = this.store.select(state => state.videos.results);\n\
+  \  }\n  // ...\n}\n```\n\n在继续讨论搜索服务之前，我们还需要更新 `youtube-videos` reducer 的单元测试。\n\n\
+  ### 更新 Reducer 的测试\n\n每次代码重构都伴随着更新其测试的责任。如果你采用 TDD 或 BDD 风格进行开发，测试应该始终在后台的终端中运行，因此当测试出现错误时，你应该能看到红色的通知，如图\
+  \ 6-2 所示。\n\n![A431785_1_En_6_Fig2_HTML.jpg](img/A431785_1_En_6_Fig2_HTML.jpg)\n\
+  \n图 6-2. 当测试失败时，会显示红色通知\n\n为了修复 reducer 的错误，我们将根据最新的更改更新代码，这可能会导致我们删除不必要的测试或更新其断言。\n\
+  \n视频状态现在是一个对象，因此我们必须更新每个 spec 中创建初始模拟视频状态的代码。为此，我创建了一个 `createStateMock` 函数，它返回一个模拟的状态对象。我使用了\
+  \ ES6 的参数默认特性，以便在未发送值时将空数组分配给 `results`。该函数接受一个可选的 `results` 数组参数，这一事实将使重构变得容易，如下面的伪代码片段所述：\n\
+  \n```javascript\nconst createStateMock = (results = []) => {\n  return Object.assign({\
+  \ query: '', isSearching: false }, {\n    results\n  });\n};\nconst oldState = [...mockedState];\n\
+  // 将变为：\nconst state = createStateMock([...mockedState]);\n```\n\n下一个更新是修复任何引用 `results`\
+  \ 数组的测试，使其引用数组的正确引用。例如，`actual.length` 对象现在将是 `actual.results.length`。\n\n```javascript\n\
+  it('应该 ADD 视频', () => {\n  const state = createStateMock([...mockedState]);\n  const\
+  \ actual = videos(state, youtubeVideosActions.addVideos(YoutubeMediaItemsMock));\n\
+  \  const expected = [...state.results, ...YoutubeMediaItemsMock];\n  expect(actual.results.length).toBe(expected.length);\n\
+  });\n```\n\n现在 youtube-videos 的单元测试已经修复，我们可以继续讨论搜索服务的单元测试，并更新检查 `resetPageToken()`\
+  \ 方法的测试。\n\n### 更新 YouTube 搜索服务的测试\n\nYouTube 搜索服务的测试也需要更新。我们在创建副作用时重构了 `search`\
+  \ 方法和该类的其他部分，因此测试也必须更新。\n\n首先，引用已移除的 `isNewSearchQuery` 方法的代码也可以安全地移除。我从 `youtube-videos.effects.spec.ts`\
+  \ 文件中移除了 \"it should should check if query is new before search.\" 这个 spec。\n\n\
+  其次，检查重置页面令牌的测试也应该更新。因为 `resetPageToken` 方法调用了 `api` 属性的 `resetPageToken` 方法，我们可以轻松地将测试更新为：\n\
+  \n```javascript\nit('应该重置页面令牌', () => {\n  const query = 'ozrics';\n  service.resetPageToken();\n\
+  \  const actual = service.api.resetPageToken;\n  expect(actual).toHaveBeenCalled();\n\
+  });\n```\n\n现在，是时候更新 `search-more` effect 了，以便它能够在 effect 的流中从 store 检索最新状态。\n\n\
+  \n\n### 将 Store 添加到 Effect 的流中\n\n我想介绍 RxJS 的一个新操作符——`withLatestFrom(...observables)`。这是一个组合操作符，允许我们将一个或多个可观察对象（作为参数）的最新发出的值与当前流进行组合。\n\
+  \n组合的结果以数组形式返回，数组中的每个对象代表每个可观察对象发出的值。为了重构 `searchMore` 操作的副作用，我们可以像下面这样使用 `withLatestFrom()`\
+  \ 组合操作符：\n\n```typescript\nimport 'RxJS/add/operator/withLatestFrom';\n....\n@Effect()\n\
+  searchMoreVideos$ = this.actions$\n.ofType(YoutubeVideosActions.SEARCH_MORE)\n.map(toPayload)\n\
+  .map(() => this.youtubeSearch.searchMore())\n.withLatestFrom(this.store.select(state\
+  \ => state.videos))\n.map((state) => this.youtubeVideosActions.searchStart(state[1].query));\n\
+  ```\n\n通过这次更新，我们可以让 `youtubeSearch.search()` 方法更加精简，同时也可以去掉 `if` 语句：\n\n```typescript\n\
+  search(query: string) {\n  this.api.config.set('q', query);\n  this.isSearching\
+  \ = true;\n  return this.api.list('video')\n    .map((response: any) => {\n    \
+  \  this.isSearching = false;\n      return response.items;\n    });\n}\n```\n\n\
+  现在，我们可以继续处理下一个副作用类——`now-playlist` effects 类。这个类应该处理与 `now-playlist` reducer 中的操作相关的所有副作用。\n\
+  \n### 将非可观察对象转换为可观察对象\n\n我们还可以通过副作用进一步“清理”`youtube-videos` 组件。`playSelectedVideo(media)`\
+  \ 方法承担两个职责：\n\n1.  从结果列表中播放选中的媒体项\n2.  将该媒体项添加（排队）到当前播放列表\n\n它使用播放器服务播放选中的媒体，并通过组件的\
+  \ `queueSelectedVideo` 方法调用一个排队操作。这是一个很适合创建副作用的场景。目前 `playSelectedVideo` 的代码如下：\n\
+  \n```typescript\nplaySelectedVideo (media: GoogleApiYouTubeVideoResource) {\n  this.playerService.playVideo(media);\n\
+  \  this.queueSelectedVideo(media);\n}\n```\n\n这段代码还存在一个错误——当首次加载播放器时，它不会在当前播放列表中标记选中的媒体。\n\
+  \n使用与 `search` 方法重构相同的思路，我将这段代码修改为从 `NowPlaylistActions.selectVideo()` 分发一个已有的操作（通过操作创建器）。该函数的\
+  \ reducer 会更新当前选中的视频 ID。我将创建一个 `now-playlist` effect 类，用于处理 YouTube 播放器中的实际播放操作，并将媒体排队到\
+  \ `NowPlaylistVideos` 属性中。\n\n我在 `core/effects` 目录下的一个新文件中添加的代码，导入了处理这些副作用所需的依赖项——`PlayerService`\
+  \ 和 `NowPlaylistActions`：\n\n```typescript\nimport { Injectable } from '@angular/core';\n\
+  import { Actions, Effect, toPayload } from '@ngrx/effects';\nimport { NowPlaylistActions\
+  \ } from '../store/now-playlist';\nimport { PlayerService } from '../services/player.service';\n\
+  \n@Injectable()\nexport class NowPlaylistEffects {\n  constructor(\n    private\
+  \ actions$: Actions,\n    private nowPlaylistActions: NowPlaylistActions,\n    private\
+  \ playerService: PlayerService,\n  ) {}\n}\n```\n\n`now-playlist` 的 `select` 操作的第一个副作用会将选中的媒体排队到列表中，以便应用渲染更新后的列表：\n\
+  \n```typescript\n@Effect()\nqueueVideo$ = this.actions$\n  .ofType(NowPlaylistActions.SELECT)\n\
+  \  .map(toPayload)\n  .map((media) => this.nowPlaylistActions.queueVideo(media));\n\
+  ```\n\n`now-playlist` 的 `select` 操作的第二个副作用将使用播放器服务播放选中的媒体。在这个 effect 中，我使用了 `dispatch:\
+  \ false` 来指示此副作用不应期望分发后续操作。\n\n```typescript\n@Effect({ dispatch: false })\nplayVideo$\
+  \ = this.actions$\n  .ofType(NowPlaylistActions.SELECT)\n  .map(toPayload)\n  .mapTo((media)\
+  \ => this.playerService.playVideo(media));\n```\n\n这两个副作用修复了在当前播放列表中播放、排队和标记当前媒体的行为。它对\
+  \ `youtube-videos` 组件的影响体现在两个方面：\n\n1.  `playSelectedVideo` 方法只分发一个操作；添加此视频的副作用在\
+  \ `now-playlist.effects` 类中处理。\n2.  构造函数不再需要播放器服务。\n\n```typescript\nexport class\
+  \ YoutubeVideosComponent implements OnInit {\n  constructor(\n    private youtubeVideosActions:\
+  \ YoutubeVideosActions,\n    private nowPlaylistActions: NowPlaylistActions,\n \
+  \   private store: Store\n  ) {}\n  ....\n  playSelectedVideo (media: GoogleApiYouTubeVideoResource)\
+  \ {\n    this.store.dispatch(this.nowPlaylistActions.selectVideo(media));\n  }\n\
+  }\n```\n\n由于 effects 类是服务，我们还可以编写单元测试，并根据分发的操作和发送的载荷，为每个 effect 设置预期结果。\n\n### 测试\
+  \ Effects\n\nEffects 的测试方式与服务的测试方式类似。事实上，在开发过程中编写测试非常重要，因为它会影响代码设计并阐明其目的。\n\n####\
+  \ 必要的导入\n\n首先，我们需要导入所需的包。与我对服务进行的测试设置类似，我从 `angular/core/testing` 包中导入 `inject`\
+  \ 和 `TestBed`。我还导入注入到 `effects` 类中的相关包；除了 `YoutubeVideosActions` 之外，这些包将在每个测试用例中被模拟，因为我们实际上不想为每个测试搜索\
+  \ YouTube。相反，我们假设响应是正确的（或错误的），并检查应该处理该响应的 effect。\n\n```typescript\nimport { inject,\
+  \ TestBed } from '@angular/core/testing';\nimport { Store } from '@ngrx/store';\n\
+  import { EffectsTestingModule, EffectsRunner } from '@ngrx/effects/testing';\nimport\
+  \ { YoutubeSearch } from '../services/youtube.search';\nimport { YoutubeVideosInfo\
+  \ } from '../services/youtube-videos-info.service';\nimport { YoutubeVideosEffects\
+  \ } from './youtube-videos.effects';\nimport { YoutubeVideosActions } from '../store/youtube-videos';\n\
+  ```\n\n\n\n### 特效的测试环境搭建\n\n与每个测试一样，`describe()` 函数会创建一个新的测试套件。我定义了两个将在本套件其余部分使用的变量。这些变量将针对每个测试用例被赋予新对象。\n\
+  \n```\ndescribe('Youtube Videos Effect', () => {\nlet runner: EffectsRunner;\nlet\
+  \ youtubeVideosEffects: YoutubeVideosEffects;\n```\n\n在第一个 `beforeEach` 代码块中，我使用\
+  \ `jasmine.createSpyObj()` 为每个服务创建了一个间谍。使用此方法时，第一个参数在 Jasmine 内部的类似“哈希映射”的间谍仓库中声明一个新键。第二个参数接受一个字符串数组，用于创建可被跟踪和“监视”的桩函数。最后，我使用\
+  \ `TestBed.configureTestingModule` 方法，以 `EffectsTestingModule` 作为容器模块，为 `effects`\
+  \ 类创建了一个测试环境。通过使用 `useValue` 键引用每个间谍，我将创建的间谍提供给此模块中的每个服务。\n\n请注意，我手动设置了 `youtubeSearchSpy`\
+  \ 上的 `isNewSearchQuery` 方法，以便调整其值，从而测试两种布尔值（true 和 false）。为此，我只需将 `isNewSearchQuery`\
+  \ 变量设置为测试用例所需的值。\n\n```\nbeforeEach(() => {\nconst storeSpy = jasmine.createSpyObj('storeSpy',\
+  \ [\n'dispatch', 'subscribe', 'select'\n]);\nconst youtubeSearchSpy = jasmine.createSpyObj('youtubeSearchSpy',\
+  \ [\n'resetPageToken', 'search', 'searchMore'\n]);\nyoutubeSearchSpy.isNewSearchQuery\
+  \ = () => isNewSearchQuery;\nconst youtubeVideosInfoSpy = jasmine.createSpyObj('youtubeVideosInfoSpy',\
+  \ [\n'fetchVideoData'\n]);\nTestBed.configureTestingModule({\nimports: [\nEffectsTestingModule\n\
+  ],\nproviders: [\nYoutubeVideosEffects,\n{ provide: Store, useValue: storeSpy },\n\
+  { provide: YoutubeSearch, useValue: youtubeSearchSpy },\n{ provide: YoutubeVideosInfo,\
+  \ useValue: youtubeVideosInfoSpy },\nYoutubeVideosActions\n]\n});\n});\n```\n\n\
+  第二个 `beforeEach()` 代码块注入在测试模块引导过程中初始化的对象。我保存了 `runner` 和 `youtubeVideosEffects`\
+  \ 对象，以便在每个测试用例中引用它们。\n\n```\nbeforeEach(inject([\nEffectsRunner, YoutubeVideosEffects\n\
+  ],\n(_runner, _youtubeVideosEffects) => {\nrunner = _runner;\nyoutubeVideosEffects\
+  \ = _youtubeVideosEffects;\n}\n));\n```\n\n现在我们已经为 YouTube 视频效果类搭建好了测试环境，就可以开始编写测试用例了。\n\
+  \n### 为特效创建测试用例\n\n每个测试用例都应反映针对源动作应采取的副作用。如果我们在开始编码之前编写期望值，就可能发现应该创建哪些副作用。\n\n当我们重构\
+  \ youtube-videos 组件的代码以使用副作用时，我们已经定义了这些期望值。\n\n### 一个简单的特效测试\n\n我们将从重置视频数组开始。简单来说，当我们使用新词条搜索视频时，视频数组应被重置。\n\
+  \n首先，我创建将要测试其副作用的源动作：`SEARCH_NEW_QUERY`。接着，我定义期望被分发的动作：`RESET`。我使用在第二个 `beforeEach`\
+  \ 代码块中分配的 `runner` 对象。这是一个基于 `ReplaySubject` 的可观察对象，该对象在前一章中介绍过。我使用 `queue` 方法来发出源动作。为了断言此副作用的期望值，我直接订阅了属性引用：`searchVideos$`。\n\
+  \n```\nit('should reset when searching new videos', () => {\nconst action = {\n\
+  type: YoutubeVideosActions.SEARCH_NEW_QUERY,\npayload: 'testing'\n};\nconst expected\
+  \ = {\ntype: YoutubeVideosActions.RESET\n};\nrunner.queue(action);\nyoutubeVideosEffects.searchVideos$.subscribe(result\
+  \ => {\nexpect(result).toEqual(expected);\n});\n});\n```\n\n### 使用间谍测试特效\n\n`SEARCH_NEW_QUERY`\
+  \ 的第二个测试将检查 `resetPageToken` 方法是否已被调用。为此，我需要获得注入的 `youtubeSearchSpy` 服务类的引用。我现在可以使用\
+  \ `inject` 函数来获取对 YouTube 搜索服务的引用。这将返回 `youtubeSearchSpy` 的引用，因为我已经指示 Angular 在注入\
+  \ `YoutubeSearch` 时提供该间谍对象。\n\n接下来，与之前的测试类似，我为 `SEARCH_NEW_QUERY` 创建一个源动作，并将其加入\
+  \ `runner` 的队列。此测试的期望是确保 `resetPageToken` 方法已被实际动作调用。\n\n```\nit('should reset page\
+  \ token when searching new videos', inject(\n[YoutubeSearch],\n(youtubeSearchSpy)\
+  \ => {\nconst action = {\ntype: YoutubeVideosActions.SEARCH_NEW_QUERY,\npayload:\
+  \ 'testing'\n};\nrunner.queue(action);\nyoutubeVideosEffects.resetVideos$.subscribe(result\
+  \ => {\nexpect(youtubeSearchSpy.resetPageToken).toHaveBeenCalled();\n});\n}));\n\
+  ```\n\n### 使用动作创建器测试特效\n\n`SEARCH_NEW_QUERY` 动作的第三个副作用存在于一个单独的新的副作用中：`SEARCH_START`\
+  \ 动作。此动作的预期副作用是分发一个 `SEARCH_START` 动作，该动作包含随载荷一起发送的查询条件。\n\n在此测试用例中，我再次使用 `inject()`\
+  \ 来注入 `YoutubeVideosActions` 实例。这是一个好机会，可以通过使用此类的动作创建器来减少 `action` 和 `expected`\
+  \ 对象的代码。在此测试用例中，我检查从该副作用分发的动作是否与从 `action` 对象分发的查询值相同。\n\n```\nit('should dispatch\
+  \ a search start action when searching new query', inject(\n[ YoutubeVideosActions\
+  \ ],\n(youtubeVideosActions: YoutubeVideosActions) => {\nconst action = youtubeVideosActions.searchNewQuery('guitar\
+  \ tracks');\nconst expected = youtubeVideosActions.searchStart(action.payload);\n\
+  runner.queue(action);\nyoutubeVideosEffects.startSearch$.subscribe(result => {\n\
+  expect(result).toEqual(expected);\n});\n}));\n```\n\n\n\n### 使用 Store 和 Observables\
+  \ 测试 Effects\n\n一种重要的测试类型是验证某个 effect 是否为 `SearchMore` 动作的副作用，该 effect 使用 `withLatestFrom()`\
+  \ 运算符从 store 中的 `videos` 对象获取最新值。\n\n为了进行测试，我们需要模拟 `store.select()` 的返回值。为此，我更新了第一个\
+  \ `beforeEach()` 代码块中的代码。我创建了一个模拟的 `select()` 方法，它使用 `Observable.of` 创建一个静态 observable，该\
+  \ observable 输出分配给它的状态对象——即 `videosStateMock` 变量。我添加这个变量是为了模拟 store 中的视频状态，以便在测试中访问和更新其属性。\n\
+  \n```\ndescribe('My Effect', () => {\n....\nlet videosStateMock = {\nquery: ''\n\
+  };\nbeforeEach(() => {\nconst storeSpy = jasmine.createSpyObj('storeSpy', [\n'dispatch',\
+  \ 'subscribe'\n]);\nstoreSpy.select = () => Observable.of(videosStateMock);\n...\n\
+  });\n});\n```\n\n在这个测试中，我创建了一个待分发的 `SEARCH_MORE` 动作。请注意，该动作没有携带任何 payload（如查询值），因此它应该从\
+  \ store 中获取查询值。为了测试这一点，我随后通过将值赋给 `videosStateMock` 来定义查询值。接下来，我将预期的动作对象设置为类型为 `SEARCH_START`\
+  \ 的动作，其 payload 携带相同的查询值——在本例中为 `ambient music`。\n\n```\nit('should start search\
+  \ with the existing query when searching more', () => {\nconst action = {\ntype:\
+  \ YoutubeVideosActions.SEARCH_MORE\n};\nvideosStateMock.query = 'ambient music';\n\
+  const expected = {\ntype: YoutubeVideosActions.SEARCH_START,\npayload: videosStateMock.query\n\
+  };\nrunner.queue(action);\nyoutubeVideosEffects.searchMoreVideos$.subscribe(result\
+  \ => {\nexpect(result).toEqual(expected);\n});\n}));\n```\n\n此技术适用于任何应返回 observable\
+  \ 的运算符，例如 `switchMap`、`mergeMap` 等。现在所有测试都已通过，如图 6-3 所示。\n\n![A431785_1_En_6_Fig3_HTML.jpg](img/A431785_1_En_6_Fig3_HTML.jpg)\n\
+  \n图 6-3.\n\n播放器正在播放一个媒体项，该项已在“正在播放”播放列表中被标记\n\n至此，`ngrx/effects` 的集成已完成。此外，`ngrx/effects`\
+  \ 扩展还提供了更多可用于处理副作用的功能。\n\n## ngrx/effects 的更多 API 特性\n\n`ngrx/effects` 模块包含其他可能在不同情况下有用的功能。\n\
+  \n### 使用 mergeEffects 合并 Effects\n\n你可以选择在任何副作用执行完毕后创建一个动作。如果你想将一个副作用类专门用于某个动作类，这可能会很有用。简而言之，你可以通过订阅一个\
+  \ effects 类来触发另一个类的副作用或动作。\n\n在这个例子中，我订阅了 `youtubeVideosEffects` 类。每当有副作用执行时，订阅的函数就会运行，并传递该副作用所产生的动作对象。我选择对\
+  \ `youtubeVideosEffects` 类的每个副作用都触发 `nowPlayingActions` 的动作创建器 `updateList`，并传递该动作的\
+  \ payload。请记住：在 `ngOnDestroy` 生命周期方法中使用 `EffectsSubscription` 实例取消订阅非常重要。\n\n注意\n\
+  \n`updateList` 只是一个动作示例。我们并未在此应用的代码中创建这个动作。\n\n```\nimport { mergeEffects } from\
+  \ '@ngrx/effects';\n...\nclass YoutubeVideosComponent {\nconstructor(\nprivate youtubeVideosActions:\
+  \ YoutubeVideosActions,\nprivate nowPlaylistActions: NowPlaylistActions,\nprivate\
+  \ store: Store,\nprivate youtubeVideosEffects: YoutubeVideosEffects,\nprivate subscription:\
+  \ EffectsSubscription\n) {}\nngOnInit() {\nthis.videos$ = this.store.select(state\
+  \ => state.videos.results);\nmergeEffects(this.youtubeVideosEffects)\n.subscribe((action)\
+  \ => {\nthis.store.dispatch(this.nowPlaylistActions.updateList(action.payload))\n\
+  });\n}\nngOnDestroy {\nthis.subscription.unsubscribe();\n}\n}\n```\n\n还有一个 API 可以使用\
+  \ `this.subscription.addEffects([ effectsClassInstance ])` 向当前订阅添加更多 effects。如果一个\
+  \ effects 类属于某个特定模块，或者它通过一个独立的注入器（而非应用的注入器）被注入，这将会很有用。\n\n使用此功能的一个好例子是，当你有一个应用的公共副作用类，该副作用也可能在某个特性模块的副作用中被处理。以\
+  \ Echoes Player 为例，我们可能会有一个应用级别的 `PLAY_MEDIA` 动作副作用，它将用于在应用的播放器中播放一个媒体项。如果为 `YoutubeVideos`\
+  \ 组件实现了一个副作用类，那么这个动作将触发一个副作用，该副作用必须在显示有“正在播放”徽章的众多视频卡片中标记出当前选中的媒体项。\n\n### 总结\n\n\
+  在本章中，我讨论了如何创建一个副作用层来处理异步请求和分离关注点。我们通过以下操作重构了应用的代码：\n\n1.  从复杂代码中创建副作用  \n2.  测试使用\
+  \ `ngrx/effects` 创建的几种类型的副作用  \n3.  重构 reducer  \n4.  重构单元测试  \n\n以下是本章的一些重要要点：\n\
+  \n*   尽可能保持组件方法的简洁。\n*   从一个组件的方法中只分发一个动作。\n*   带着设计和测试去解决代码挑战。\n*   Effects 类对于处理异步操作非常有用。\n\
+  *   记得在服务的异步方法中返回一个 observable；这在许多情况下（尤其是与 effects 类配合使用时）是可复用的。\n*   在重构代码时记得更新测试。如果你采用\
+  \ BDD（行为驱动开发）方法，这将会自然而然地完成。\n*   为每个组件、服务和函数应用“单一职责原则”非常重要。\n\n下一章将重点介绍常见解决方案，其中涉及在应用一些使用\
+  \ `ngrx` 进行 Angular 开发的良好实践的同时添加功能。我还将讨论如何使用响应式表单，以及它如何与 `ngrx` 完美结合。\n\n# 7. 响应式表单与常见解决方案\n\
+  \n在上一章中，我介绍了 `ngrx/effects`，用于在我们应用的独立层中管理动作的副作用。`ngrx/effects` 是对基于 Angular 的应用中软件架构的补充，并使用\
+  \ RxJS 进行响应式编程。\n\n现在是时候微调我们的应用并熟悉更多响应式视角了。\n\n在本章中，我们将重点放在为搜索功能使用响应式表单上，同时应用响应式编程来解决\
+  \ Angular 应用中的一些常见挑战。我将介绍更多 RxJS 和 `ngrx` 的概念和功能，它们可能使我们的代码更易读、更易维护和更易测试。\n\n##\
+  \ 深入了解响应式表单\n\n响应式表单是一种以响应式编程风格构建和定义表单的新技术。它们通过将数据模型与 UI（模板）进行显式分离，并（通常）在组件的类代码中构建它们来实现这一点。\n\
+  \n响应式表单是使用 `FormBuilder` 创建的。`FormBuilder` 有助于创建表单控件对象树，同时使用指令将其绑定到 HTML 表单模板。\n\
+  \n响应式表单事件基于 observables，这一事实使我们能够观察表单状态的变化并对这些变化做出反应。\n\n选择使用响应式表单可以让我们轻松测试和验证表单在组件中的行为和显示方式。它还允许我们以很少的精力扩展和扩展表单模型。\n\
+  \n\n\n### 切换到响应式表单\n\n要开始使用响应式表单，需要将当前的表单模块替换为响应式表单模块。具体操作是在 `src/app/core/index.ts`\
+  \ 文件中，加载 `ReactiveFormsModule` 来替代 `FormsModule`，并将其添加到 `@NgModule()` 装饰器元数据中的 `imports`\
+  \ 和 `exports` 数组中。\n\n```\n...\nimport { ReactiveFormsModule } from '@angular/forms';\n\
+  ...\n@NgModule({\nimports: [\nReactiveFormsModule\n],\nexports: [\nReactiveFormsModule\n\
+  ]\n})\nexport class CoreModule { }\n```\n\n现在我们的应用已经加载了 `ReactiveFormsModule`，接下来就可以在组件代码中声明响应式表单了。\n\
+  \n### 创建响应式搜索表单\n\n目前，Echoes Player（精简版）应用有一个用于搜索视频的表单。这个表单是模板驱动的，它使用元素引用来将输入值传递给\
+  \ `search` 方法。为了切换到响应式表单，我采取了以下步骤。\n\n### 使用 `FormBuilder` 创建响应式表单\n\n`FormBuilder`\
+  \ 是一个便捷的可注入类，用于声明表单。它包含创建 `FormGroup` 和 `FormControl` 的简写方法，这两个都是类。\n\n首先，我将 `FormBuilder`\
+  \ 类注入到 `youtube-videos` 组件的构造函数中。我创建了一个名为 `searchForm` 的属性，它将保存对表单模型的引用，该模型将通过 `FormBuilder`\
+  \ 创建。\n\n```\nexport class YoutubeVideosComponent implements OnInit {\nvideos$:\
+  \ Observable;\nsearchForm: FormGroup;\nconstructor(\nprivate youtubeVideosActions:\
+  \ YoutubeVideosActions,\nprivate nowPlaylistActions: NowPlaylistActions,\nprivate\
+  \ store: Store,\nprivate formBuilder: FormBuilder\n) {\n}\n...\n}\n```\n\n**注意**\n\
+  \n可以使用相同的 `this.formBuilder.group()` 方法让 `FormGroup` 包含额外的嵌套表单组。\n\n接下来，我添加了一个 `setupForm`\
+  \ 方法，用于封装表单的创建过程。请注意，我使用了 `group` 方法来创建一个顶级的 `FormGroup`。在其中，我定义了 `mediaSearch`\
+  \ 值，稍后它将绑定到 `mediaSearch` 输入框。注意，在这种情况下，`FormBuilder` 抽象了为 `mediaSearch` 输入元素创建\
+  \ `FormControl` 的过程。最后，我在组件的 `ngOnInit` 生命周期钩子中调用了这个方法：\n\n```\nngOnInit() {\nthis.videos$\
+  \ = this.store.select(state => state.videos.results);\nthis.setupForm();\n}\nsetupForm()\
+  \ {\nthis.searchForm = this.formBuilder.group({\nmediaSearch: ''\n});\n}\n```\n\n\
+  最后一步是更新 `search()` 方法。现在，它应该从响应式表单属性 `searchForm` 中获取用户的输入值。为此，我引用了 `this.searchForm.value`，它返回表单数据模型的最新更新值。这将反映出所有使用\
+  \ `FormBuilder` 定义并已在组件模板中绑定的表单元素的值。然后，我就可以直接引用包含输入框值的 `mediaSearch` 值了。\n\n```\n\
+  search (query: string) {\nthis.store.dispatch(this.youtubeVideosActions\n.searchNewQuery(this.searchForm.value.mediaSearch));\n\
+  }\n```\n\n现在，我们可以将表单绑定到组件的模板。在这种情况下，组件模板的更新反映了两处更改：\n\n1. `[formGroup]` 指令 – 它将\
+  \ `searchForm` 模型声明与表单绑定起来。这是将整个表单及其子元素绑定到表单嵌套控件所必需的指令。\n2. `formControlName` 属性指令\
+  \ – 它被赋值为合适的属性名称，即我们在 `setupForm()` 方法中定义的那个。因此，在组件初始化时该方法中赋值的任何值（目前是一个空字符串）都可以在此处使用。\n\
+  \n```\n@Component({\nselector: 'youtube-videos',\ntemplate: `\n\n...\n`\n})\n```\n\
+  \n完成此更新后，您可以运行项目，体验与之前相同的效果，但代码更少，并且已经实现了响应式表单。\n\n## 使用新特性增强表单\n\n我之前提到，使用响应式表单，我们可以轻松地扩展表单模型。这意味着，我们可以在为应用优雅地添加更多功能的同时，向表单结构中添加更多的模型数据。利用响应式表单的响应式特性，我们可以观察表单值的变化，并使用\
+  \ RxJS 操作符对这些变化做出响应。\n\n### 添加预设表单控件\n\n我想为应用的搜索添加一个预设功能，使其显示为一组按钮。每个按钮代表一个影响搜索查询的预设。例如，我发现自己经常搜索“smashing\
+  \ pumpkins live”。这里的“live”是一个对其他查询也同样适用的预设，所以，与其让你手动输入，不如设置一个按钮。我要添加的视图如下面的图 7-1\
+  \ 所示。\n\n![A431785_1_En_7_Fig1_HTML.jpg](img/A431785_1_En_7_Fig1_HTML.jpg)\n\n图\
+  \ 7-1.\n\n搜索栏中的预设按钮\n\n首先，我将使用相关的数据属性 `preset` 来更新表单的数据模型。由于这些将是单选按钮，每个按钮的值是一个字符串。作为默认值，我希望为“任意”预设使用一个空字符串，这与旧的搜索表单是向后兼容的。\n\
+  \n```\nsetupForm() {\nthis.searchForm = this.formBuilder.group({\nmediaSearch: '',\n\
+  preset: ''\n});\n}\n```\n\n我们需要向组件的模板中添加相关的 HTML 代码。由于与预设按钮的交互是搜索表单的一部分，我将 `btn-group`\
+  \ HTML 代码追加到了表单元素内部，该表单元素已绑定到模型的 `searchFrom` 属性。\n\n```\n@Component({\nselector:\
+  \ 'youtube-videos',\ntemplate: `\n....\n\n任意\n\n专辑\n\n现场\n\n```\n\n### 响应表单变化\n\n\
+  现在到了我们可以使用 RxJS 的部分了。每次预设设置发生变化时，我都希望更新相关数据，并使用新选择的预设发起一个新的搜索。为了实现这个功能，我们需要对应用代码进行几处修改。\n\
+  \n1. 使用一个新的 `presets` 属性更新 `YoutubeVideos` 组件的 reducer。\n2. 创建一个新的 action 来更新预设。\n\
+  3. 为 `YoutubeVideos` 组件更新相关的预设处理器。\n4. 更新 `YoutubeVideos` 组件副作用类中的 `search()` 方法，以添加预设。\n\
+  5. 当预设改变时触发搜索。\n\n#### 更新 Reducer 和 Actions\n\n为了更新 reducer，我向该 reducer 的接口添加了一个\
+  \ `preset` 条目，并更新了初始状态对象，为新添加的 `preset` 条目设置了一个默认的空字符串。\n\n```\n// app/core/store/youtube-videos/youtube-videos.reducer.ts\n\
+  export interface EchoesVideos {\nresults: GoogleApiYoutubeVideo[];\nquery: string;\n\
+  preset: string;\nisSearching: boolean;\n}\nlet initialState: EchoesVideos = {\n\
+  results: [],\nquery: '',\npreset: '',\nisSearching: false\n};\n```\n\n下面的更新在 `videos`\
+  \ reducer 函数内部添加了一个 case 处理，用于处理新的 action `SEARCH_PRESET`。这段代码简单地更新了状态对象中的 `preset`。我还进行了更新，将新的\
+  \ action 添加到了 `youtube-videos` actions 类中。\n\n```\n// app/core/store/youtube-videos/youtube-videos.reducer.ts\n\
+  ...\ncase YoutubeVideosActions.SEARCH_PRESET:\nreturn Object.assign({}, state, {\n\
+  preset: action.payload\n});\n...\n// app/core/store/youtube-videos/youtube-videos.actions.ts\n\
+  export class YoutubeVideosActions {\nstatic SEARCH_PRESET = '[YoutubeVideos] SEARCH_PRESET';\n\
+  updatePreset(preset: string): Action {\nreturn {\ntype: YoutubeVideosActions.SEARCH_PRESET,\n\
+  payload: preset\n};\n}\n}\n```\n\n\n\n### 处理预设变更\n\n响应式表单会将表单模型暴露为可观察的数据流，我们可以将其作为数据源来观察并响应变更。每个\
+  \ `FormGroup` 对象都有一个 `valueChanges` 可观察属性，它是一个 `RxJS Subject`，可以使用 RxJS 操作符进行操作。需要注意的是，`valueChanges`\
+  \ 可观察对象会为每个表单控件发出完整的更新后模型。\n\n为了响应预设变更，我使用了多个 RxJS 操作符并引入了一个新操作符 `pairwise()`。该操作符允许我们获取之前和当前发出的值，并将它们作为数组一起发出。这对我们很有帮助，因为我们需要区分预设是否已更改，然后调度相关操作。结合\
+  \ `filter()` 操作符，我们可以确保仅在预设表单控件的前一个值和当前值不同时，才会调用 `onPresetChange()`。\n\n`patchValue`\
+  \ 是一个方法，允许我们更新表单控件的值，同时发出关于此变更的通知（就像用户实际修改了它一样）。由于 `pairwise` 操作符会“等待”直到有第二个值出现，因此我使用\
+  \ `patchValue` 来模拟预设的第一个值。如果不调用此方法，当用户选择其他预设之一时，`pairwise` 操作符会阻止数据流继续，直到它收到两个值。\n\
+  \n```\nsetupForm(){\n  ...\n  this.searchForm.valueChanges\n    .map((changes) =>\
+  \ changes.preset)\n    .pairwise()\n    .filter((presets) => presets[0] !== presets[1])\n\
+  \    .map((presets) => presets[1])\n    .subscribe((preset ) => this.onPresetChange(preset));\n\
+  \  this.searchForm.patchValue({ preset: '' });\n}\n\nonPresetChange (preset) {\n\
+  \  this.store.dispatch(this.youtubeVideosActions.updatePreset(preset));\n}\n```\n\
+  \n### 更新副作用\n\n目前，搜索操作仅使用查询参数的值来调用。为了添加预设支持，我需要对 `youtube-videos.effects.ts` 文件进行更新。我使用\
+  \ `withLatestFrom()` 操作符添加了视频状态的最新值。然后，我更新了 `switchMap()` 参数，使其接收一个状态数组。索引 0 处的状态是随\
+  \ `SEARCH_START` 动作一起发送的查询，而索引 1 处的状态是完整的视频状态。我使用这两个状态来构造合适的查询字符串，其中包含查询值和预设值。\n\
+  \n```\n@Effect()\nsearchVideos$ = this.actions$\n  .ofType(YoutubeVideosActions.SEARCH_START)\n\
+  \  .map(toPayload)\n  .withLatestFrom(this.store.select(state => state.videos))\n\
+  \  .switchMap((states: any[]) => this.youtubeSearch.search(`${states[1].query} ${states[1].preset}`))\n\
+  \  .map((mediaItems) => mediaItems.map(video => video.id.videoId))\n  .map((mediaIds)\
+  \ => this.youtubeVideosActions.searchEndedSuccess(mediaIds));\n```\n\n此副作用的实现结果完全达到了我的预期——在已选择“专辑”预设的情况下，向\
+  \ YouTube 数据 API 查询 `chillout`，如图 7-2 所示。\n\n![A431785_1_En_7_Fig2_HTML.jpg](img/A431785_1_En_7_Fig2_HTML.jpg)\n\
+  \n**图 7-2.** 带查询参数向 YouTube API 发送的请求\n\n现在，我们将介绍另一个可以通过副作用处理器处理的用例。\n\n### 预设变更时触发搜索\n\
+  \n此步骤是一个可选功能。但它展示了 ngrx/effects 如何很好地适应此场景，并且可以相当容易地集成到应用程序功能中，而不会影响其核心业务。\n\n为此功能，我为\
+  \ `SEARCH_PRESET` 动作添加了两个副作用：`updatePreset` 和 `searchWithNewPreset`。需要执行以下操作才能正确触发搜索功能：\n\
+  \n1. 由于这实际上是一个新的搜索查询，我们需要重置页面令牌。\n2. （可选）我们需要重置结果数组（如果我们希望只显示与当前查询和预设相关的结果）。\n3.\
+  \ 我们需要使用相同的查询值触发一个搜索动作。\n\n在下面的代码片段中，我添加了两个副作用来反映我刚才描述的操作。第一个副作用实现了前两个操作，而第二个副作用实现了第三个操作和实际的搜索。\n\
+  \n```\n// src/app/core/effects/youtube-videos.effects.ts\n\n@Effect()\nupdatePreset$\
+  \ = this.actions$\n  .ofType(YoutubeVideosActions.SEARCH_PRESET)\n  .map(toPayload)\n\
+  \  .do(() => this.youtubeSearch.resetPageToken())\n  .map(() => this.youtubeVideosActions.reset());\n\
+  \n@Effect()\nsearchWithNewPreset$ = this.actions$\n  .ofType(YoutubeVideosActions.SEARCH_PRESET)\n\
+  \  .map(toPayload)\n  .withLatestFrom(this.store.select(state => state.videos.query))\n\
+  \  .map((states) => this.youtubeVideosActions.searchStart(states[1]));\n```\n\n\
+  下一部分专门介绍可以应用于代码的常见解决方案和增强功能。\n\n## 常见解决方案\n\n我们在本书中已经回顾了很多内容。像每个开发过程一样，总有一些我们可以实现的更优解决方案。这里的“更优”是指它们可能使我们的代码保持\
+  \ DRY、可重用，或者可能更容易开发。\n\n在本节中，我将向您展示几种可以带来更好、可重用代码的解决方案，以及一些可以让开发更轻松、更愉快的技术和工具。\n\
+  \n### ngrx/store 选择器\n\n选择器是一种技术的一部分，该技术涉及通过定义 getter 函数来选择 store 中的某个值。选择器函数接收一个可观察对象作为输入，并从中返回一个“可选择的”可观察对象切片。\n\
+  \n随着应用程序的增长，store 的某个特定切片可能会被多个组件选择和使用的几率会增加。此外，正如我们所看到的，store 的“切片”可能会更改和更新其结构，因此拥有一个用于从\
+  \ store 中获取“切片”的 getter 函数，可以确保返回正确的数据。\n\n在 `youtube-videos` 组件中使用选择器将导致更新 `ngOnInit`\
+  \ 中的代码，使用 `getVideoResults$` 选择器。请注意，为了正确使用它，`youtube-videos` 组件内部的 store 代码现在使用了\
+  \ `let` 操作符，该操作符将 store 的可观察对象“移交”给选择器函数。\n\n```\n// /youtube-videos.component.ts\n\
+  \n// 旧实现\nngOnInit() {\n  this.videos$ = this.store.select(state => state.videos.results);\n\
+  \  this.setupForm();\n}\n\n// 使用选择器的新实现\nimport { EchoesState, getVideoResults$\
+  \ } from '../core/store';\n...\nngOnInit() {\n  this.videos$ = this.store.let(getVideoResults$);\n\
+  \  this.setupForm();\n}\n```\n\n为了实现选择器函数，我将选择 store “切片”的代码移到了函数 `getVideoResults$`\
+  \ 中，该函数从主 `store/index.ts` 文件中导出。目前，您需要从 `@ngrx/core` 包中导入 `select` 操作符（可选地，您可以在\
+  \ `vendor.browser.ts` 文件中添加 `select` 导入）。\n\n```\nimport '@ngrx/core/add/operator/select';\n\
+  \nexport const getVideoResults$ = (store$: Observable) => {\n  return store$.select(state\
+  \ => state.videos.results);\n};\n```\n\n这种选择器期望一个可观察参数，函数在其上操作。您还可以为状态对象创建一个选择器，该选择器可以替代函数箭头选择器表达式\
+  \ `getVideoResults` 的位置。\n\n```\nimport '@ngrx/core/add/operator/select';\n\nconst\
+  \ getVideoResults = (state) => state.videos.results;\nexport const getVideoResults$\
+  \ = (store$: Observable) => {\n  return store$.select(getVideoResults);\n};\n```\n\
+  \n总而言之，最好创建选择器函数来从 store 中选择合适的状态。它可重用、易于测试，并且在 store 结构需要更改时可能变得非常有用。\n\n\n\n###\
+  \ 使用 `take()` 操作符显式获取状态\n\n尽管本书的前提是采用响应式编程，但在某些情况下，我们可能需要从 store 中显式获取一次性值，以便在特定场景中使用。\n\
+  \n为此，我们可以使用 RxJS 的 `take` `(number)` 操作符。该操作符接收一个数字作为参数，表示流应发出的值的数量。因此，在获取一次性值的情况下，我们可以执行以下操作：\n\
+  \n```\nthis.videos$.take(1).subscribe(videos => {\nthis.userService.saveVideosSearchHistory(videos);\n\
+  });\n```\n\n然而，为了持续使用响应式编程，最好从操作和副作用的角度思考任务。由于此操作符运行订阅函数“N”次，因此无需取消对该可观察对象的订阅。\n\
+  \n### 使用 ngrx store-devtools 扩展跟踪状态\n\n此工具对开发非常有用。它依赖于 Redux Devtools，允许您随时查看 store\
+  \ 的状态、观察哪些操作与负载一起被派发、撤销操作等等。\n\n设置好 store-devtool 模块后，您将能够在 devtools 中打开一个新面板，该面板应显示类似于图\
+  \ 7-3 的内容。\n\n![A431785_1_En_7_Fig3_HTML.jpg](img/A431785_1_En_7_Fig3_HTML.jpg)\n\
+  \n图 7-3. ngrx-devtools 面板\n\n在设置此模块之前，您需要先安装 Redux Devtools 作为浏览器扩展，可通过 [`https://github.com/zalmoxisus/redux-devtools-extension`](https://github.com/zalmoxisus/redux-devtools-extension)\
+  \ 获取（内有 Chrome 应用商店链接）。\n\n使用 `npm i @ngrx/store-devtools --save-dev` 安装 store-devtools\
+  \ 包。接下来，将 `StoreDevtoolsModule` 的导入添加到 app/core/store/index.ts 文件中：\n\n```\nimport\
+  \ { StoreDevtoolsModule } from '@ngrx/store-devtools';\n```\n\n为了确保此模块仅在扩展可用时加载，我们可以使用\
+  \ `instrumentOnlyWithExtension()` 方法。请注意，为了仅在开发模式下添加此模块，我创建了一个可选模块导入数组，该数组在 store\
+  \ 导入之后包含。重要的是，仅在 store 模块导入后包含 devtools 模块。\n\n```\nconst optionalImports = [];\n\
+  if ('production' !== ENV) {\n// 注意：您必须在导入 StoreModule 之后进行 instrument\noptionalImports.push(StoreDevtoolsModule.instrumentOnlyWithExtension());\n\
+  }\n@NgModule({\nimports: [\nStoreModule.provideStore(reducers),\n...optionalImports\n\
+  ]\n...\n})\n```\n\n`instrumentOnlyWithExtension()` 方法接受一个可选的 `options` 配置对象作为参数。您可以使用\
+  \ `maxAge` 属性设置记录操作历史记录的“大小”。您还可以使用 `monitor` 属性设置一个 monitor reducer，并创建一个自定义 monitor\
+  \ 来记录和显示数据流。\n\n### 如何使用日志监视器检查 Store\n\n使用 devtools 扩展，我们可以随时检查 store，查看在任何给定时间存储的值。“给定时间”与已派发并可能更改\
+  \ store 的操作相关联。\n\n当扩展面板打开时，我们可以从右上角的下拉菜单中选择“Log monitor ”选项，导航到时间轴操作视图。此视图显示一个操作列表，并附带应用每个操作后\
+  \ store 的快照，同时显示操作的负载（如果存在）。在图 7-4 中，我们可以看到在第一个 `@ngrx/store/init` 操作派发后 store 的初始状态（这是一个内部的\
+  \ ngrx/store 操作）。\n\n![A431785_1_En_7_Fig4_HTML.jpg](img/A431785_1_En_7_Fig4_HTML.jpg)\n\
+  \n图 7-4. 记录到日志监视器的初始状态\n\n在图 7-5 中，我们可以看到响应搜索操作而派发的操作。\n\n![A431785_1_En_7_Fig5_HTML.jpg](img/A431785_1_En_7_Fig5_HTML.jpg)\n\
+  \n图 7-5. 记录到日志监视器的搜索操作和副作用操作\n\n除了显示操作、store 和操作负载之外，日志监视器还相当具有交互性。它对调试非常有用的一项功能是能够禁用过去执行的操作并观察它如何影响\
+  \ UI。\n\n要实现这一点，只需点击操作即可禁用它。这将隐藏该操作的 store 状态快照，并且该操作将被划掉。假设状态正确连接到 store，更改将反映在\
+  \ UI 中。在图 7-6 中，您可以看到我禁用了 `ADD_VIDEOS` 操作，并且 UI 显示为空白视图。\n\n![A431785_1_En_7_Fig6_HTML.jpg](img/A431785_1_En_7_Fig6_HTML.jpg)\n\
+  \n图 7-6. 禁用的操作及其如何影响视图\n\n### 如何使用检查器检查 Store\n\ndevtools 扩展包含另一个用于检查 store 和操作时间轴的视图。“Inspector”选项显示了一个与\
+  \ store 及其操作时间轴截然不同的视图。\n\n首先，它分为两个部分，如图 7-7 所示。左侧部分是一个已记录的操作列表。右侧部分包含四个视图：用于检查\
+  \ store 状态、操作负载、当前操作负载与被替换的先前负载之间的差异，甚至还有一个用于生成单元测试的内嵌代码编辑器。\n\n![A431785_1_En_7_Fig7_HTML.jpg](img/A431785_1_En_7_Fig7_HTML.jpg)\n\
+  \n图 7-7. 检查器视图\n\n此视图也是交互式的，允许您禁用操作、搜索和过滤操作，以及在右侧面板中查看每个选项的原始数据。\n\n### 通过 Store\
+  \ 订阅防止内存泄漏\n\n到目前为止，我们一直在模板中使用 async 操作符订阅 store。在某些情况下，我们可能不得不订阅 store 的更新并执行一些不一定仅与视图相关的操作。在这些情况下，我们需要确保取消我们已建立的任何\
+  \ store 订阅。通常，最佳取消订阅时机是在 `ngOnDestroy` 生命周期钩子中。\n\n为了便于管理，您可以创建一个订阅数组的属性。利用此数组属性，可以轻松遍历订阅元素并取消我们已在组件内进行的任何手动订阅。\n\
+  \n```\nngOnInit() {\nthis.videos$ = this.store.let(getVideoResults$);\nthis.subscriptions.push(this.videos$.subscribe((videos)\
+  \ => {\nthis.logService(videos);\nthis.processVideos(videos);\nthis.notifyService(videos);\n\
+  }));\nthis.setupForm();\n}\nngOnDestroy() {\nthis.subscriptions.forEach(sub => sub.unsubscribe())\n\
+  }\n```\n\n\n\n### 连接 Store 与响应式表单\n\n尽管响应式表单确实提供了订阅表单内部变化的功能性方法，但尚无法将属性绑定到响应式表单，并在该属性值更改后自动更新表单。\n\
+  \n实现这一目标的方法是采用一种更具声明性的方式：我们可以订阅 store 并手动更新表单。在我们的应用中，如果通过另一个 UI 控件更新了预设，目前没有实现来更新预设按钮组。此类功能的一个很好的例子是“撤销”按钮，它可以取消之前的操作并恢复到之前保存的状态（实际上，这可以通过\
+  \ `store-devtools` 扩展实现）。\n\n为了支持这一点，我们可以在 `youtube-videos` 组件的 `ngOnInit` 生命周期中添加以下代码。我添加了一个\
+  \ `select` 语句，该语句订阅了 store 中的视频状态并订阅了每次更改。我使用 `searchForm.patchValue()` 方法来更新“预设”控件。为了防止其触发事件提交，我传递了可选配置\
+  \ `{ emitEvent: false }`。\n\n```\nngOnInit() {\n  this.videos$ = this.store.let(getVideoResults$);\n\
+  \  this.setupForm();\n  this.preset$ = this.store.select(state => state.videos.preset)\n\
+  \    .subscribe(preset => {\n      this.searchForm.patchValue({ preset }, { emitEvent:\
+  \ false });\n    });\n}\n```\n\n请注意，由于我们手动订阅了 store，因此需要记得在 `ngOnDestroy` 生命周期中取消订阅。\n\
+  \n在撰写本书时，`ngrx` 团队正在讨论如何改进响应式表单的使用体验。您可以在 `ngrx/core` 库的 Github 仓库中查看此讨论：[`github.com/ngrx/core/issues/12`](https://github.com/ngrx/core/issues/12)。\n\
+  \n### 将 Store 状态同步到本地存储\n\n由于某些 Web 应用的需求是采用离线优先的方法构建的，将 store 的状态（或部分状态）保存到浏览器的本地存储可能会变得非常有用。有几种方法可以将\
+  \ store 连接到本地存储解决方案——使用 `localstorage` 和 `indexedDb`。\n\n有几个包可以添加对将 store 状态同步到浏览器本地存储的支持。我将使用\
+  \ `npm` 包 `ngrx-store-localstorage`。它的设置非常简单，并且与 store 无缝集成。\n\n要安装该包，请在终端（命令行）中运行以下命令：\n\
+  \n```\nnpm i ngrx-store-localstorage --save-dev\n```\n\n接下来，在 `app/core/store/index.ts`\
+  \ 文件中从此包导入 `localStorageSync` 函数。该函数接收几个参数，如下所示：\n\n1.  Keys 数组 – 一个字符串数组。每个字符串代表我们想要同步到本地存储的一个\
+  \ store“切片”。\n2.  Rehydrate 布尔值 – 如果您希望在启动时从本地存储拉取初始状态，请将其设置为 `true`（默认值为 `false`）。\n\
+  3.  Storage – 您可以提供一个符合 `Local Storage` 接口的存储对象。默认值为 `Local Storage`。\n\n```\nimport\
+  \ { localStorageSync } from 'ngrx-store-localstorage';\nconst composeStore = compose(\n\
+  \  localStorageSync(['videos', 'player', 'nowPlaylist', 'search'], true),\n  combineReducers\n\
+  )(reducers);\n```\n\n这就是将 store 状态同步到本地存储所需做的全部工作。状态会随着每次分发的动作进行同步。\n\n### 更简单的动作创建器\n\
+  \n我们到目前为止定义的 action creator 函数展示了一种创建相同数据结构的模式。\n\n为了保持代码最少并遵循 DRY 原则，我创建了一个 `npm`\
+  \ 模块，允许您以最少的函数声明和类型支持来声明 action creator。\n\n要安装此包，请在终端中运行以下命令：\n\n```\nnpm i ngrx-action-creator-factory\n\
+  ```\n\n接下来，如果您想使用带有依赖管理支持的工厂，请将 `ActionCreatorFactory` 导入到应用的模块管道数组中（或任何其他模块）。否则，您可以直接将工厂函数导入到任何\
+  \ actions 文件中。\n\n要使用它，您应该使用 `ActionCreatorFactory.create()` 方法为一个成员赋值，该方法接受一个动作名称（字符串）作为第一个也是唯一一个参数。您可以使用\
+  \ intersection 类型通过 `create` 方法为载荷定义类型。假定载荷将只有一个参数，该参数可以包含与动作相关的任何数据（这也遵循了 Ecmascript\
+  \ 中事件对象的原则）：\n\n```\nupdateIndexByMedia = ActionCreatorFactory.create(NowPlaylistActions.UPDATE_INDEX);\n\
+  ```\n\n### 使 Reducers 兼容 AOT\n\n预编译（AOT）编译器会生成一份静态就绪的代码，以便在浏览器中运行。这意味着当应用在浏览器中运行时，不需要编译阶段。相反，不使用\
+  \ AOT 的编译是 JIT——即时编译——代码在运行时于浏览器内编译。\n\n使用 AOT 编译有几个好处，如下所示：\n\n1.  最终生产包中的代码更少\n\
+  2.  渲染速度更快，因为代码已准备好使用\n3.  模板错误在编译时被捕获\n4.  安全性更高——由于模板被编译成代码，HTML 注入被阻止。\n\n为了更新我们应用中的代码以使其兼容\
+  \ AOT，我们需要遵循两条准则。\n\n#### 准则 1：为 Reducers 使用函数声明\n\n到目前为止，我们一直使用匿名函数赋给变量的方式来定义 reducer。为了确保\
+  \ reducer 兼容 AOT，需要遵循一些规则。首先，AOT 不支持 ES6 “箭头”函数导出——即函数表达式或“命名”函数表达式。Reducer 必须使用命名“函数”声明来声明：\n\
+  \n```\n// 变量匿名函数赋值\nexport const videos: ActionReducer = (\n  state: EchoesVideos\
+  \ = initialState,\n  action: Action\n) => {\n  ...\n};\n\n// 使用 \"function\" 关键字声明的\
+  \ reducer\nexport function videos (state: EchoesVideos = initialState, action: Action)\
+  \ {...}\n```\n\n这将确保 reducer 能够被 AOT 编译器静态分析。\n\n#### 准则 2：更新 ngrx/effects 定义\n\n\
+  对于更新 `ngrx/effects` 代码，我们需要进行几项更新。使用 “default” 关键字导出与 AOT 编译器不兼容。我们需要更新 `core/effects/index.ts`\
+  \ 文件中的代码：\n\n```\n// 旧代码\nexport default [\n  YoutubeVideosEffects,\n  NowPlaylistEffects\n\
+  ];\n\n// 新代码\nexport const AppEffects = [\n  YoutubeVideosEffects,\n  NowPlaylistEffects\n\
+  ];\n```\n\n下一步是逐个创建 effects 类，而不是动态生成它们。我们需要按如下方式更新 `core/index.ts` 文件中的相关代码：\n\n\
+  ```\n// 旧代码\nimport effects from './effects';\n@NgModule({\n  imports: [\n    InfiniteScrollModule,\n\
+  \    CommonModule,\n    ReactiveFormsModule,\n    CoreStoreModule,\n    ...effects.map(effect\
+  \ => EffectsModule.run(effect)),\n  ],\n  ..\n})\n\n// 新代码\nimport { AppEffects\
+  \ } from './effects';\nconst AppEffectsModules = [\n  EffectsModule.run(AppEffects[0]),\n\
+  \  EffectsModule.run(AppEffects[1])\n];\n@NgModule({\n  imports: [\n    InfiniteScrollModule,\n\
+  \    CommonModule,\n    ReactiveFormsModule,\n    CoreStoreModule,\n    ...AppEffectsModules\n\
+  \  ],\n```\n\n最后一点，应该创建一个 `tsconfig-aot.json` 配置文件。它应包含一个配置，告诉 `compiler-cli`（使用\
+  \ AOT 编译代码的工具）将 AOT 存储在一个专用文件夹中，并阻止编译器随编译后的应用生成元数据文件。在撰写本书时，AngularClass 团队正在更新样板代码以支持\
+  \ AOT 编译。\n\n有关更全面的指南和进一步的解释，我建议您查看 [`angular.io/docs/ts/latest/cookbook/aot-compiler.html`](https://angular.io/docs/ts/latest/cookbook/aot-compiler.html)\
+  \ 上的完整指南。\n\n\n\n### ngrx 代码规范\n\n在使用 Angular 和 ngrx 编写代码时，我遵循一些代码规范。这些规范有助于保持代码的一致性。以下规范仅供参考，您可以选择遵循。\n\
+  \n#### 操作名称\n\n在 reducer 中处理（而**不仅仅**在副作用中处理）的操作，应描述即将发生的操作。这通常由一个动词和一个名词（可选）组成：`VERB_NOUN`，例如\
+  \ `QUEUE_VIDEOS`。\n\n#### 副作用操作名称\n\n在副作用中处理并描述事件（例如“成功”）的操作，可以为动词添加“事件”含义：`VERB_NOUN_EVENT`，例如\
+  \ `SEARCH_ENDED_SUCCESS`。\n\n#### 操作创建函数名称\n\n操作创建函数应遵循操作名称，以便更容易查找或浏览处理相同操作名称的代码：`queueVideos()`\
+  \ 处理 `QUEUE_VIDEOS`。\n\n#### Store 选择器\n\n在本章的前面部分，我讨论了定义可复用的函数选择器，用于从 store 的状态中选取一个“切片”。有两种类型的选择器：\n\
+  \n1.  获取 store 并返回 observable 的函数选择器。\n2.  获取状态对象并返回其切片的函数选择器。\n\n按照惯例，返回 observable\
+  \ 的选择器按以下模式命名：`getNOUN$`，例如 `getVideoResults$`。返回状态切片的择器直接命名，不带“$”后缀：`getNOUN`，例如\
+  \ `getVideoResults`。\n\n您可以使用“reselect”库来优化选择器函数，将“元”选择器组合在一起，并准备好“记忆化”的状态，详情请见\
+  \ `https://github.com/reactjs/reselect`。\n\n### 总结\n\n在本章的开头，我介绍了响应式表单模块，并展示了如何将其连接到我们的应用程序，以及如何替换我们目前使用的常规表单模块。\n\
+  \n在本章的第二节，我讨论了在使用 ngrx 扩展和 Angular 时遇到的各种常见挑战及其解决方案。\n\n至此，我们完成了使用 Angular 和 ngrx\
+  \ 进行响应式编程创建 Web 应用的开发之旅。正如您所见，有各种不同的状态管理方法。现在您应该明白，响应式编程超越了代码实现本身。在编写响应式代码时，您应将应用程序的生命周期视为一个不断变化并实时响应这些变化的连续活体应用。这是另一种视角。\n\
+  \n我给您的一句建议是：在开始编写代码之前，请确保您理解了挑战或问题，设计好解决方案（编写测试可能对此过程大有裨益），运用常识，并规划好实现。\n\n我相信下面这句话描述了人们在面对挑战时的心态——“初学者心中充满可能性，而专家心中却寥寥无几。”（铃木俊隆）\n\
+  \n如果您对本书中的主题有任何疑问，请随时通过 `http://orizens.com` 联系我。您也可以在 Twitter 或 Github 上通过 @orizens\
+  \ 关注我。\n\n请确保您热爱自己所做的事情，享受其中，并不断探索。\n\n### 索引\n\nA  \n`动作创建函数名称`  \n`动作创建函数`  \n\
+  `AfterContentInit()` 生命周期  \n提前编译 (AOT) 编译器  \n`Angular`  \n`动作`  \n`参数`  \n`应用程序`\
+  \  \n`结构`  \n`开发环境`  \n`IDE/代码编辑器`  \n`ngrx/effects` 模块  \n`Angular`  \n`Angular`\
+  \ 应用程序结构  \n`AngularClass` 样板  \n`Angular` 终端与命令行  \n`Angular v2`  \n`app.component.ts`\
+  \  \n`app.module.ts`  \n`Augury`  \n`核心` 目录  \n`ngrx`  \n`ngrx/store`  \n`ngrx/store-log-monitor`\
+  \  \n`RxJS` 库  \n`终端/命令行`  \n`版本控制` 与 `部署`  \n`Augury 开发工具扩展`  \n\nB  \n`beforeEach()`\
+  \ 函数  \n`beforeEach()`  \n`beforeEach()` 生命周期  \n行为驱动开发 (BDD)  \n`BehaviorSubject`\
+  \  \n`样板`  \n`app` 目录  \n`config` 目录  \n`core` 目录  \n目录结构  \n`effects` 目录  \n`module`\
+  \ 设置  \n`node` 设置  \n`output` 设置  \n`package`  \n`插件`  \n`resolve`  \n`services`\
+  \ 目录  \n`store` 目录  \n\nC  \n变更检测策略  \nChrome 开发者工具  \n代码编辑器  \n命令行界面  \n`CoreStoreModule`\
+  \  \n`CreateApi()` 方法  \n`CreatePlayer()` 方法  \n\nD  \n`describe()` 语句  \n`devtool`\
+  \  \n`devtools` 扩展  \n\nE  \n`Echoes Player (Lite)`  \n`Echoes` 项目  \n`EchoesVideos`\
+  \  \n效果流  \n等待填充的空样板  \n\nF, G, H, I  \n`FetchVideoData` 方法  \n获取视频数据  \n微调—管道与视图\
+  \  \nFlux 模式  \n`FormBuilder`  \n`FriendlyDuration` 管道  \n\nJ  \nJavaScript 库  \n\
+  \nK  \n`Karma` 配置  \n文件  \n输出结果  \n支持的框架  \n测试进程模式  \nKarma 支持的框架  \n\nL  \n`LoadPlayerApi()`\
+  \ 方法  \n登录过程  \n日志监视器  \n\nM  \n合并效果  \n\nN  \n`ngrx`  \n`ngrx-devtools` 面板  \n\
+  `ngrx/effects`  \n`describe()` 函数  \n`Echoes Player`  \n`@Effect()` 装饰器  \n`mapTo()`\
+  \ 操作符  \n`元数据和视频`  \n`非 observable 与 observable`  \n`ofType()` 方法  \n`reducer` \
+  \ \n`reset()` 方法  \n`search` 方法  \n`搜索更多` 功能  \n第二个副作用  \n设置和连接副作用  \n效果的测试用例  \n\
+  测试环境搭建  \n测试效果  \n`youTube 搜索服务`  \n`youtube-videos` 组件  \n`youtube-videos.effects`\
+  \  \n`ngrx/effects` 模块  \n`ngrx/store`  \n`状态流`  \n`NgZone` 服务  \n`NgZone.run()`\
+  \ 方法  \n当前播放组件  \n`play`  \n`当前播放` 容器组件  \n当前播放播放列表  \n`当前播放` 智能组件  \n当前播放列表动作 \
+  \ \n`当前播放列表过滤器` 组件  \n`当前播放列表过滤器` 展示型组件  \n当前播放列表服务  \n\nO  \n官方 Angular CLI 工具\
+  \  \n`ofType()` 方法  \n`OnPush` 策略  \n\nP, Q  \n`Pairwise()`  \n`patchValue`  \n\
+  `管道` 数组  \n`玩家搜索` 组件  \n`PlaySelectedVideo(media)`  \n`插件`  \n`Polyfill`  \n`预置`\
+  \ 按钮  \n`预置` 变更  \n\nR  \n响应式组件  \n`AngularJS`  \n`异步管道`  \n`Augury`  \n容器组件  \n\
+  容器/智能组件  \n创建者—函数  \n依赖  \n`HTML`  \n`@Input()` 属性  \n`ngrx/store`  \n非容器组件  \n\
+  `OnPush` 变更检测模式  \n`玩家搜索` 组件  \n展示型组件  \n展示型组件  \n`reducer` 函数  \n`youtube-videos`\
+  \ 组件  \n响应式表单  \n`动作名称`  \n`AOT`  \n`FormBuilder`  \n`检查器` 视图  \n`localStorageSync`\
+  \ 函数  \n`日志监视器`  \n`ngrx/effects`  \n`ngrx/store`  \n`选择器`  \n`预置` 功能  \n`响应式表单`\
+  \  \n`reducer` 与动作  \n`RxJS` store  \n`选择器`  \n`store` 订阅  \n`store-devtools` 扩展\
+  \  \n切换  \n`Reducer`  \n`Reducer` 重构  \n`Redux`  \n`ReplaySubject` observable  \n\
+  `Reset()` 方法  \n`RxJS`  \n`take`  \n\nS  \n`SearchMore` 方法  \n`搜索更多` 按钮  \n服务  \n\
+  `BDD`  \n`类` 构造函数  \n`类` 依赖  \n`类` 属性  \n概念  \n构造函数  \n`createPlayer()` 方法  \n依赖\
+  \  \n`isSearching` 属性  \n`NgZone.run()` 方法  \n`分页`  \n`玩家搜索` 方法  \n测试设置  \n`setupForm`\
+  \ 方法  \n`setupPlayer` 方法  \n状态管理  \n`动作`  \n`BehaviorSubject`  \n概念  \n`开发者工具` \
+  \ \nJavaScript 库  \n`ngrx/store`  \n`性能`  \n`reducer`  \n`Redux`  \n渲染数据  \n`Rx.Observable`\
+  \  \n`Rx.Observer`  \n`store`  \n`store` 解决方案  \n`可测试性`  \n用户界面  \n`视频 reducer`\
+  \  \n`视频 observer`  \n`视频` 属性  \n`流`  \n\nT  \n测试驱动开发 (TDD)  \n测试效果  \n使用动作创建函数\
+  \  \n使用 spy  \n使用 store 和 observables  \n`Transform()` 方法  \n\nU  \n`URLSearchParams`\
+  \  \n\nV  \n供应商库  \n\nW, X  \nWebpack 配置  \n入口设置  \n`Webpack` 配置文件  \nWebpack 的\
+  \ Devtool  \n`withLatestFrom()` 操作符  \n\nY, Z  \nYouTube API 工厂  \n`YoutubeApiFactory`\
+  \ 类  \n`YoutubeApiFactory` 对象  \n`Youtube-list` 组件  \nYouTube 的 API  \nYouTube 搜索结果\
+  \  \nYouTube 搜索服务  \nYouTube 视频信息服务  \n`Youtube-videos`  \n`Youtube-videos` 组件 \
+  \ \n`YoutubeVideosInfo`  \nYouTube 视频 reducer  \n"

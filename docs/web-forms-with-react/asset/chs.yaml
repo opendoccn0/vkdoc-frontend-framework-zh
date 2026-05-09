@@ -1,0 +1,712 @@
+- '
+
+  ![](img/979-8-8688-1224-8_CoverFigure.jpg)
+
+
+  '
+- '# Apress Pocket Guides（口袋指南）
+
+
+  *《Apress 口袋指南》* 系列以简明扼要的方式呈现整个科技行业的前沿发展与实践方法。本系列书籍篇幅较短，旨在提供易于吸收的快速阅读指南，非常适合时间紧张的专业人士。
+
+
+  该系列涵盖了现代行业相关的所有主题，从安全、人工智能、机器学习、云计算、网页开发、产品设计，到编程技巧和商业话题。
+
+
+  典型的主题可能包括：
+
+
+  -   针对特定主题、方法、功能或框架的简明指南
+
+  -   专业最佳实践与行业趋势
+
+  -   热门或新兴主题的概览
+
+  -   行业案例研究
+
+  -   适合学生及有意进入科技行业人士的核心概念简明介绍
+
+  -   概述“必备”概念与实践的简短参考指南
+
+
+  关于本系列的更多信息，请访问 [`link.springer.com/bookseries/17385`](https://link.springer.com/bookseries/17385).
+
+
+  ISSN 3004-927X 电子版 ISSN 3004-9288 Apress 口袋指南 ISBN 979-8-8688-1223-1 电子版 ISBN 979-8-8688-1224-8
+  [`doi.org/10.1007/979-8-8688-1224-8`](https://doi.org/10.1007/979-8-8688-1224-8)
+  © 2025 Usman Abdur Rehman 版权所有。本书的全部权利（整体或部分）均专有授权给出版商，具体包括翻译、转载、插图再利用、朗诵、广播、以微缩胶片或其他物理方式复制、传输或信息存储与检索、电子改编、计算机软件，或现在已知或未来开发的任何类似或不同方法的权利。本书中使用的一般描述性名称、注册商标名称、商标、服务标志等，即使没有明确声明，也并不意味着这些名称不受相关保护性法律法规的约束，因此可供一般使用。出版商、作者及编辑可以假定本书中的建议和信息在出版日期时是真实准确的。对于本书所含内容或可能存在的任何错误或遗漏，出版商、作者或编辑均不提供任何明示或暗示的担保。对于已出版地图中的司法主张及机构归属，出版商保持中立。
+
+
+  本 Apress 印记由注册公司 APress Media, LLC（Springer Nature 的一部分）出版。
+
+
+  注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
+
+
+  *谨以此书献给我了不起的母亲，Waqarunnisa。*
+
+
+  '
+- '# 引言
+
+
+  *《React 网页表单》* 是一本简洁实用的指南，教你如何在 React 中构建健壮、可扩展且可重用的表单。表单是任何软件不可或缺的一部分，也是我们在网络上所见数据的来源。从社交媒体帖子、电子商务网站上的商品销售，到
+  YouTube 视频和博客文章，网络上大多数信息的存在都归功于通过表单输入的数据。因此，了解如何正确处理表单、如何进行合理扩展、如何处理验证等问题至关重要。本书是一站式指南，教你如何从头开始使用当今最流行、最强大的前端框架之一
+  —— React Hook Form 来设置网页表单。
+
+
+  规范与最佳实践对我们所做的一切都至关重要，应当建立适当的规范，以便每个人都能以统一的方式行事，并清楚了解在采用该实践时可能出现的各种利弊。React 中表单的处理方式有成百上千种，本书旨在为如何使用
+  React 处理和设置表单设定标准。一旦标准建立，开发者就能编写出健壮、无 bug 的表单，因为他们知道正在制作的表单被数百万开发者使用，如果遇到问题，也能相当容易地找到解决方案。
+
+
+  在开发任何软件功能时，无论是服务器函数、UI 组件还是其他内容，牢记可扩展性也至关重要。React Hook Form 确保表单不仅性能优异，而且具备可扩展性。大多数情况下，表单的某个部分会在整个应用中重复出现。例如，电子邮件和密码字段经常出现在登录、注册和编辑个人资料等部分，它们具有一组相似的验证规则、约束条件等。因此，我们将探讨如何处理这些情况，以便它们可以在需要的应用程序中重复使用。
+
+
+  验证始终很重要，无论是服务器端验证还是客户端验证。React Hook Form 提供了一个良好的接口，可用于连接验证，既可以使用普通的 HTML 验证，也可以使用第三方验证库（如
+  Yup、Zod 等）。
+
+
+  通过阅读本书，你将获得从零开始构建强大且可重用的网页表单所需的知识和信心。
+
+
+  关于作者 关于技术审校者
+
+
+  '
+- "# 1. React 中的表单\n\n表单是包括网络在内的任何软件不可或缺的一部分，也是你在网络上看到的所有用户数据输入的方式。从社交媒体帖子到电子商务产品，再到\
+  \ YouTube 视频/博客文章，网络上大多数数据的存在都归功于通过表单输入的数据。因此，了解如何正确处理表单、如何进行合理扩展、如何处理验证等问题至关重要。\n\
+  \n本章将讨论新手开发者在 React 中处理表单时通常采用的方法及其缺点。\n\n## 原生表单处理\n\n处理表单需要许多不同的步骤，从状态管理到验证，再到确保表单健壮、可扩展和可重用。我将逐一介绍每个步骤，看看原生\
+  \ React 如何处理所有这些，以及它们存在哪些缺点。\n\n### 状态管理\n\n清单 1-1 向你展示了一个使用原生状态管理（使用 `useState`）的传统表单。\n\
+  \n```jsx\nimport { useState } from \"react\";\nexport const HandlingState = () =>\
+  \ {\nconst [name, setName] = useState(\"\");\nreturn (\n\n setName(e.target.value)}\
+  \ />\n\n);\n};\n```\n\n**清单 1-1** 传统的状态管理方式\n\n当表单中有多个字段时，你应该怎么做？是应该为这两个字段使用两个状态，还是使用一个对象状态来管理整个表单的状态？这没有标准可循。\n\
+  \n此外，这种传统的状态更新方式会在每次按键时触发重新渲染，如果有一个大型表单且没有正确地进行记忆化处理，可能会带来灾难性后果。\n\n### 处理验证\n\n\
+  清单 1-2 向你展示了传统表单验证是如何执行的。\n\n```jsx\nimport { useState } from \"react\";\nexport\
+  \ const HandlingValidation = () => {\nconst [name, setName] = useState(\"\");\n\
+  const [error, setError] = useState(\"\");\nreturn (\n\n setName(e.target.value)}\n\
+  onBlur={(e) => {\nif (!e.target.value) setError(\"The name is required\");\nelse\
+  \ setError(\"\");\n}}\n/>\n{error && {error}}\n\n);\n};\n```\n\n**清单 1-2** 传统的验证处理方式\n\
+  \n同样，原生表单验证也没有标准。也许存在在更改时、聚焦时或表单提交时处理验证的需求；验证的应用方式可能会根据具体场景而有所不同。\n\n另外，假设你想应用一个复杂的验证用例：如果一个字段被访问过（触摸过）并且在更改时验证失败，那么相关的验证错误应该被显示出来。为了处理这类情况而引入更多的状态和条件，可能会给表单带来错误。\n\
+  \n我们需要一个明确的验证标准。\n\n\n\n### 标准\n\n如前两节所述，在 React 中执行验证、管理状态或构建表单并没有统一的标准。在这种情况下，团队中的每个开发者很可能会采用不同的策略来构建表单。由于实现方式五花八门，团队中的每个人都会根据自己的策略来实现某个功能。当将来需要再次处理该功能以修复\
+  \ Bug 或增加新特性时，由于并非所有人都熟悉该开发者当初使用的编码策略，因此这将不是一个理想的解决方案。\n\n### 学习\n\n即使你的公司有特定的自定义表单构建策略/标准，当你遇到问题时，唯一的解决办法就是咨询团队成员。如果遇到问题或需要修复\
+  \ Bug，互联网上也不会有相关学习资料或解决方案。\n\n### 可扩展性和可复用性\n\n如果你使用原生状态管理和自定义验证逻辑来构建表单，它将无法很好地扩展。\n\
+  \n第一个原因是性能。如果你在 React 中构建表单时没有使用广泛使用或公认的标准，那么它可能存在一些性能缺陷。一旦你开始使用这些方法来构建更大的表单，长远来看这会影响你。\n\
+  \n第二个原因则是可复用性。如果你能从现有表单中构建出易于使用、可复用的表单组件，你的扩展能力将更强。React 或任何其他现代框架的核心都是可复用性，如果做不到这一点，那么任何开发方法都将无法奏效。\n\
+  \n### 健壮性\n\n你的 Web 应用程序的每一个部分都必须健壮且不易出错。使用非标准的方式构建表单无法帮助你实现这一目标。\n\n## 解决方案\n\n\
+  针对我们上面遇到的每个缺点，解决方案是使用一个全球数百万开发者都在使用的库。使用库给我们带来了以下优势：\n\n1.  你将拥有一个构建表单的标准。这个标准对于加入你团队的新开发者来说，易于适应和学习。遵循一个标准可以确保团队中的开发者都遵循一套特定的实践，从而也能将出错的几率降到最低。\n\
+  \n2.  这能确保你构建的应用程序是健壮的。一个拥有数百万次下载量、解决过数百个 Issue 的库，理想情况下是没有 Bug 的，并且已经经历了所有软件开发实践都需要的严格开发周期。\n\
+  \n3.  可扩展性/可复用性将开箱即用，因为它能确保你在构建表单时，无论是在性能还是编码方面，都采用了最佳策略之一（即便不是唯一的最佳策略）。\n\n4. \
+  \ 它将拥有一个开发者友好的 API，这样你就能用最少的代码解决复杂的问题，并能够专注于构建应用程序的核心功能，而无需担心表单代码的标准、健壮性等问题。\n\n\
+  ## 总结\n\n在本章中，我们详细讨论了 React 中当前的表单构建策略，以及为什么不建议用那种方式构建表单。\n\n在下一章中，我们将探讨一个非常流行且广泛使用的\
+  \ React 表单库 *React Hook Form*，并了解它如何解决我们在本章讨论的所有问题。\n\n"
+- '# 2. React Hook Form
+
+
+  在上一章中，我们探讨了使用自定义方法来管理表单操作（如状态管理、验证等）的缺点。我们看到了使用传统方式构建表单如何使我们的表单变得不够健壮和可扩展，以及不遵循标准会如何给应用程序带来不统一性。
+
+
+  在本章中，我们将讨论 React Hook Form，一个被数百万开发者用于构建高性能且健壮表单的库。我们将探讨为什么我选择了这个库，以及它带来了什么优势。
+
+
+  ## 为什么选择 React Hook Form？
+
+
+  在寻找那个理想的 React 表单库时，我偶然发现了许多不同的选择，其中一些我之前在工作中也使用过。React Hook Form 满足了很多条件，并且是迄今为止相比
+  Formik、Redux Form 等其他选项的最佳选择。
+
+
+  在本节中，我们将探讨为什么作为 React 开发者，你应该考虑使用这个库来构建表单，以及 React Hook Form 如何相对于其他 React 表单库（如
+  Formik 和 Redux Form）更好。
+
+
+  ### 性能
+
+
+  React 状态在每次更新时都会重新渲染整个组件，这意味着如果没有正确地进行记忆化，每个计算和子组件都会被重新计算和重新渲染。
+
+
+  普通的 React 表单库（如 Formik）使用 React 状态来管理字段值，这意味着，例如，在输入字段中每敲击一次键盘，你都会重新渲染整个表单。这本不应该发生，但状态的工作原理就是这样。如果子表单组件没有正确地记忆化，随着表单规模的增大，性能就会下降。
+
+
+  而 React Hook Form 则使用 refs 来管理表单值。在 React Hook Form 中，表单中的每个输入组件都是一个非受控组件。如果你在 React
+  Hook Form 的输入字段中打字，它不会触发任何重新渲染，只会使用 refs 来跟踪表单值，这使得它比其他表单库快得多。
+
+
+  此外，由于 React Hook Form 拥有非受控表单组件，其开销更小，组件挂载速度非常快。
+
+
+  ### GitHub 统计数据
+
+
+  任何库的 GitHub 统计数据都能很大程度上说明该库在开发者社区中是否流行、维护是否已经停止、是否经常有人对其进行更新等等。在本节中，我们将查看其中一些 GitHub
+  统计数据，这些数据表明 React Hook Form 是最好的 React 表单库。
+
+
+  GitHub Star 数量是衡量一个库的流行度、质量和受欢迎程度的标准。开发者更有可能使用 Star 数量更多的库。在撰写本文时，React Hook Form
+  拥有 39.1k 个 GitHub Star，而 Formik 为 33.4k 个。
+
+
+  React Hook Form 的维护周期非常规律。每当你打开它的 GitHub 页面时，你都会看到最新的提交大约是在一两天前，这意味着它目前仍在为修复 Bug/Issue、增加新功能或改进而工作。而它的竞争对手
+  Formik 和 Redux Form，它们的最后一次提交都在去年，这反映了它们所受到的维护程度。
+
+
+  在撰写本文时，React Hook Form 的 GitHub Issue 数量为 1。这意味着它是一个健壮的库，报告的 Issue 不多，即使有 Issue
+  被报告，团队也会尽快处理。然而，对于 Formik 和 Redux Form，在撰写本文时，它们分别有 690 和 475 个未解决的 Issue，其中很大一部分是
+  Bug。
+
+
+  对于 React Hook Form，未解决的拉取请求（PR）数量非常少，因为拉取请求的合并率非常高。对于 Formik，未解决的拉取请求数量非常高，这意味着其开发者并没有对库进行维护。对于
+  Redux Form，未解决的拉取请求来自 2023 年，意味着并没有很多人在积极使用这个库。你可以在图 2-1 中查看 React Hook Form 和 Formik
+  的 GitHub 统计数据。
+
+
+  ![](img/622788_1_En_2_Fig1_HTML.jpg)
+
+
+  两张 GitHub 仓库截图，显示了两个流行的 React 库：`react-hook-form` 和 `formik`。`react-hook-form` 仓库有
+  39.1k 颗星，2k 个分支，而 `formik` 仓库有 33.4k 颗星，2.8k 个分支。
+
+
+  图 2-1
+
+
+  React Hook Form 和 Formik 的 GitHub 统计数据
+
+
+
+
+  ### npm 安装量
+
+
+  React Hook Form 正逐渐成为最常用的 React 表单库。作为参考，在 2023 年 4 月，`Formik` 和 `React Hook Form`
+  的下载量几乎持平（约 200 万）。然而，在撰写本文时，如图 2-2 所示，`React Hook Form` 的下载量（约 500 万）已是 `Formik`（约
+  270 万）的两倍。
+
+
+  ![显示两个库的 npm 安装部分的截图。第一部分展示了主页链接 www.react-hook-form.com 以及一个显示周下载总量为 4,984,153
+  的图表。第二部分展示了主页链接 formik.org 以及一个周下载总量为 2,735,609 的图表。](img/622788_1_En_2_Fig2_HTML.jpg)
+
+
+  **图 2-2** – 截至 2024 年 3 月 17 日 React Hook Form 和 Formik 的 npm 安装量
+
+
+  使用最流行/最常用的库应该是良好的实践，因为它在很多方面都大有裨益。最流行的库将拥有最多的学习资料和 Stack Overflow 问题，这意味着开发者能够迅速上手。
+
+
+  ### 类型安全
+
+
+  React Hook Form 使用 TypeScript 构建，因此它提供了端到端的类型安全保障。如果我们为表单值指定了一个类型对象，那么 React Hook
+  Form 为该表单提供的每个函数或值都将遵循该类型签名。
+
+
+  如图 2-3 所示，定义了一个 `FormData` 类型，它包含两个属性 `firstName` 和 `lastName`，类型均为 `string`。正因如此，当在
+  `setValue` 函数中与 `lastName` 键一起传入一个字符串参数时，TypeScript 不会报错。然而，当在 `setValue` 函数中为 `firstName`
+  键使用了错误的类型（布尔值）时，以及当我们尝试访问一个不属于传入表单的 `FormData` 类型的属性 `bill` 时，TypeScript 都会抛出错误。
+
+
+  ![代码截图，展示了 TypeScript 定义和 JavaScript 中的按钮元素。代码定义了一个类型 ''FormData''，包含属性 ''firstName''
+  和 ''lastName''，类型为字符串。下方，按钮的 onClick 事件处理程序包含对 ''setValue'' 的调用：正确地为 ''lastName''
+  传入字符串，错误地将 ''firstName'' 设置为布尔值，并附有指示错误的注释。该处理程序还引用了一个不存在的属性 ''bill''，并用错误注释标记。](img/622788_1_En_2_Fig3_HTML.jpg)
+
+
+  **图 2-3** – TypeScript 对错误的字段名和值类型给出错误提示
+
+
+  现在不必担心 `setValue` 和 `errors` 是什么。我们将在后续章节中详细讨论它们。
+
+
+  ### 零依赖
+
+
+  React Hook Form 没有第三方依赖库。通常，像 `Formik` 这样的库有大量的第三方依赖。拥有第三方依赖的问题在于，如果其中一个依赖存在缺陷，这个缺陷也可能引入到被依赖的库中。这使得
+  React Hook Form 比同类库更加健壮。此外，由于没有第三方库会随之安装，其安装时间和模块体积也会小得多。
+
+
+  ### 验证
+
+
+  React Hook Form 有多种方式来验证表单状态。你可以使用 HTML5 验证、流行的第三方验证库（如 `Yup`、`Joi`、`Zod` 等）以及自定义验证解决方案来验证输入。此外，你还可以选择多种验证策略，例如在更改时、失焦时、触碰时、提交时或所有这些时机进行验证，并且能够选择重新验证的策略。
+
+
+  另一方面，`Formik` 只能使用自定义验证解决方案或仅限 `Yup` 进行验证。即使你想应用一些简单的验证，比如必填、最小值、最大值等，如果不借助任何第三方库，你也必须为此编写
+  JavaScript 代码，而不能使用像传递一个包含 required、min 和 max 等属性对象这样简单的解决方案。
+
+
+  ### 订阅
+
+
+  React Hook Form 允许你订阅单个输入状态的变化，而无需在状态变化时重新渲染整个表单。通常，如果你想监控任何状态变化，你需要一个在状态变化时运行的
+  `useEffect`。这意味着你必须为每个输入维护一个状态，该状态会在每次按键时发生变化（就像 `Formik` 和其他库一样）。
+
+
+  尽管 React Hook Form 使用非受控的 React 表单组件（通过 refs），但它依然允许我们订阅单个字段的状态变化，这使得它非常强大。
+
+
+  图 2-4 以一种出色的方式解释了这一点。这四个复选框可以被视为表单的四个独立的子组件。组件 1 和 3 订阅了输入字段，因此每当该字段的值发生变化时，这些组件就会重新渲染并获取更新后的值，它们可以利用该值执行任何操作，比如向后端发起查询、显示或隐藏某些内容等。然而，组件
+  2 和 4 没有订阅该输入字段（这些组件不关心输入字段的数据），所以它们根本不会重新渲染。这就是 React Hook Form 成为一个高性能库的原因。
+
+
+  ![暗色背景上的流程图，展示了由虚线连接的一系列步骤。从左边一个包含文本“Some Text Value”的文本字段开始，线条分支成四条路径。每条路径末端都有一个复选框：最上面的路径末端是一个选中状态的复选框，标签为“Some
+  Text Value”；第二条路径末端是一个未选中的复选框；第三条路径末端是一个选中状态的复选框，标签为“Some Text Value”；最后一条路径末端是一个未选中的复选框](img/622788_1_En_2_Fig4_HTML.jpg)
+
+
+  **图 2-4** – 展示字段订阅在独立组件中生效的图示
+
+
+  ### 跨平台
+
+
+  React Hook Form 适用于移动端和 Web 端（React Native 和 React）。能够使用相同的 API 为这两个主要平台构建表单库，是你技术栈中一个非常酷的工具。
+
+
+  ### 开发者工具
+
+
+  如图 2-5 所示，React Hook Form 拥有出色的开发者工具，可用于监控与表单字段相关的状态变化。如果在开发者工具中点击某个输入的标签，它还可以滚动到该确切的输入位置。这有助于调试表单状态，而无需在代码中到处添加日志语句。
+
+
+  ![网页表单界面的截图，包含“First Name”和“Last Name”字段，分别填写了“Bill”和“Luo”，下方有一个粉色的“SUBMIT”按钮。右侧是一个开发者工具面板（RHF
+  DevTools），显示了输入字段的属性，表明两个字段都已被交互和修改。](img/622788_1_En_2_Fig5_HTML.jpg)
+
+
+  **图 2-5** – 使用 React Hook Form 及其开发者工具构建的示例表单
+
+
+  ### 表单构建器
+
+
+  React Hook Form 在其网站上提供了一个出色的表单构建器。你可以指定你想要添加到表单的输入及其对应的简单验证规则，它会为你生成代码。如果你要创建的表单是通用的，不包含任何额外的复杂功能，你可以使用表单构建器来创建它。它也可以用于为你的表单制作一个模板框架，以便你可以在表单构建器生成的代码中添加其他复杂的功能。
+
+
+
+
+  ### 功能对比
+
+
+  我们讨论的所有功能都汇总在表 2-1 中。
+
+
+  **表 2-1** React Hook Form 与 Formik 的功能对比
+
+
+  | 功能特性 | React Hook Form | Formik |
+
+  | --- | --- | --- |
+
+  | 性能 | 快（使用`refs`） | 中等（使用`state`） |
+
+  | 类型安全 | 所有场景均支持 | 支持，但对 `setFieldValue`、`setFieldError` 等函数无效 |
+
+  | 验证机制 | 内置验证，`Zod`、`Joi`、`Yup`、`Superstruct` + 自定义验证 | `Yup` + 自定义验证 |
+
+  | npm 下载量（截至撰写时） | 约 500 万 | 约 270 万 |
+
+  | GitHub 统计数据（截至撰写时） | 39.1k 星标；极少或没有待处理的 PR；问题解决良好；持续维护与新版本发布 | 33.4k 星标；数百个待处理的
+  PR；问题解决不佳；无维护与新功能开发 |
+
+  | 依赖项 | 0 | 8 |
+
+  | 订阅机制 | 可订阅单个输入字段，无需重新渲染整个表单 | 可订阅单个输入字段，但会重新渲染整个表单 |
+
+  | 开发者工具 | ✅ | ✖ |
+
+  | 表单构建器 | ✅ | ✖ |
+
+
+  ## 本章小结
+
+
+  在本章中，我们讨论了 React Hook Form 库，并通过与 `Formik` 和 `Redux Form` 等库的对比，了解了它在性能、类型安全等方面带来的优势，以及它为何优于其他库。
+
+
+  下一章，我们将探讨 React Hook Form 的基础知识，并在该章结束时构建一个基础表单。
+
+
+  '
+- "# 3. React Hook Form 基础\n\n在上一章中，我将 React Hook Form 与其他 React 表单库（如 `Formik` 和\
+  \ `Redux Form`）进行了比较，并指出了这些库在性能、底层实现、流行度和社区支持等方面的差异。\n\n本章将讨论 React Hook Form 的基础知识。你将了解该库的一些核心\
+  \ API，并学习如何使用它们。\n\n## 核心功能\n\nReact Hook Form 库的核心是 `useForm` 钩子。这个钩子返回了构建表单所需的一切：从用于输入字段的\
+  \ `ref`（可用于执行验证），到各个输入字段的变化和失焦处理函数、表单的提交处理函数，以及验证错误信息等。\n\n本节将详细剖析 `useForm` 钩子，以便你了解它期望的参数、返回值以及整体工作方式。\n\
+  \n### 基本用法\n\n以下是一个使用 React Hook Form 创建表单的基本示例。\n\n```\nimport { useForm, SubmitHandler\
+  \ } from \"react-hook-form\";\ntype Inputs = {\n  name: string;\n  email: string;\n\
+  };\nexport const BasicForm = () => {\n  const { register, handleSubmit } = useForm<Inputs>();\n\
+  \  const onSubmit: SubmitHandler<Inputs> = (data) => console.log(data);\n  return\
+  \ (\n    <form onSubmit={handleSubmit(onSubmit)}>\n      <input {...register(\"\
+  name\")} placeholder=\"名称\" />\n      <input {...register(\"email\")} placeholder=\"\
+  邮箱\" />\n      <input type=\"submit\" />\n    </form>\n  );\n};\n```\n\n*列表 3-1*：使用\
+  \ React Hook Form 构建的基础表单\n\n![一个包含“名称”和“邮箱”两个输入字段以及一个“提交”按钮的表单。](img/622788_1_En_3_Fig1_HTML.jpg)\n\
+  \n*图 3-1*：使用 React Hook Form 构建的示例表单\n\n如图 3-1 所示，该示例表单包含两个输入字段：“名称”和“邮箱”。我使用了 `useForm`\
+  \ 钩子返回的 `register` 和 `handleSubmit` 函数来处理此表单。`register` 函数用于表单状态管理，`handleSubmit`\
+  \ 函数用于表单提交。这些函数将在本章后续的相应章节中详细解释。\n\n### 使用 TypeScript\n\n如前一章所述，React Hook Form\
+  \ 是一个兼容 TypeScript 的库，这意味着你应该使用类型来充分发挥其能力。在列表 3-1 的开头，你可以看到一个包含 `name` 和 `email`\
+  \ 两个属性的 `Inputs` 类型，这两个属性均为字符串类型。这两个类型属性表明，表单中有两个输入字段预期接收字符串类型的值（即文本字段）。\n\n随后，该类型以泛型的形式传递给了\
+  \ `useForm` 钩子。这确保了从 `useForm` 钩子中使用的任何属性或函数都将遵循你提供的类型，并为对象属性提供自动补全功能——这些属性必须与传入\
+  \ `useForm` 钩子的类型中的属性名相对应。此外，如果你使用了不包含在该类型中的字段键，将会触发 TypeScript 错误，这对开发健壮的表单非常有益。\n\
+  \n如果你使用 JavaScript，或者你不想这样做，也可以不向 `useForm` 钩子传递任何类型。在 `useForm` 中传递类型并非强制要求。不过，我建议你为\
+  \ React Hook Form 使用类型，以便在 IDE/文本编辑器中获得适当的代码检查、自动补全和错误提示。\n\n### useForm 的返回值\n\n\
+  在最基本的实现中，`useForm` 钩子可以在不传递任何参数的情况下使用。如上例所示，它为我们提供了一些有用的对象和函数，可用于构建表单。让我们逐一介绍。\n\
+  \n#### register\n\n```\nconst { onChange, onBlur, name, ref } = register(\"firstName\"\
+  );\n```\n\n*列表 3-2*：`register` 函数\n\n如列表 3-2 所示，`register` 函数是 `useForm` 钩子返回的核心函数之一。该函数驱动着表单中的每个输入字段。调用此函数时需要传入一个字符串键作为参数，该键在整个表单中必须是唯一的。调用\
+  \ `register` 函数后，会返回对应字段的 `onChange`、`onBlur`、`name` 和 `ref`。\n\n这个 `ref` 是 React\
+  \ Hook Form 行为的关键。React Hook Form 的核心优势在于它比其他库性能更好，而使用 `ref` 正是其性能更优的原因。如前一章所述，React\
+  \ Hook Form 使用 `ref` 而非状态（state）来管理表单数据。`register` 函数返回的 `ref` 负责在向 `useForm` 钩子提供初始值时将数据写入字段，并负责在\
+  \ `onSubmit` 函数中获取数据等（更多细节将在后续章节介绍）。\n\n`onChange`、`onBlur` 函数以及 `name` 字符串负责追踪正在输入的数据，并进而执行各种操作，例如对数据进行验证（在变化或失焦时）。你将在第\
+  \ 5 章中详细了解验证机制。`name` 字符串的值与传递给 `register` 函数的字符串键值相同。\n\n`register` 函数还接受一个可选的对象作为第二个参数，你可以在其中提供基本的原生验证规则，例如字段是否为必填项、字段是否有长度限制等（更多内容将在后续章节讨论）。\n\
+  \n#### handleSubmit\n\n```\nhandleSubmit(onSubmit)()\n```\n\n*列表 3-3*：`handleSubmit`\
+  \ 函数\n\n如列表 3-3 所示，`handleSubmit` 只是我们传递给 `form` 组件的 `onSubmit` 属性的函数的包装器。该函数仅在验证成功时才会获取表单数据。点击提交按钮后，会执行验证（如果有）。如果所有验证都通过，则会调用\
+  \ `onSubmit` 函数，并将表单数据作为参数传入；否则，该函数不会被调用，验证错误信息会填充到 `formState` 中（将在后续章节讨论）。传入 `handleSubmit`\
+  \ 的函数可以是同步的，也可以是异步的。\n\n\n#### watch\n\n```\nwatch(\"name\");\nwatch([\"name\",\
+  \ \"email\"]);\n```\n\n`watch`函数用于监听字段值的变化。该函数接收一个字符串值或字符串数组（如`[\"name\", \"email\"\
+  ]`）作为参数（见代码清单 3-4），该参数需与表单中的字段名称匹配。如果传入`watch`函数的字段名对应的任意字段发生变化，整个表单将重新渲染，你便可以基于这些字段变化执行任何操作（例如，使用`useEffect`根据表单中下拉菜单的值变化获取新记录）；否则，由于\
+  \ React Hook Form 基于引用模型（ref model），组件不会重新渲染。\n\n这非常棒，因为你可以决定只针对特定输入变化重新渲染表单组件，而非所有输入变化（如同第\
+  \ 2 章讨论的 Formik 那样），从而提升表单性能。\n\n若要根据字段变化仅重新渲染子组件，更好的方式是使用`useWatch`钩子。我将在后续章节讨论该内容。\n\
+  \n#### formState\n\n```\nconst { errors, isLoading, isValid, ...rest } = formState;\n\
+  ```\n\n`formState`是一个包含表单当前状态信息的对象（见代码清单 3-5）。该对象包含当前错误信息、已触发的字段名称（至少被聚焦和失焦一次的字段）、表单状态（是否正在加载、是否已被编辑、是否已成功提交、是否正在验证）等。\n\
+  \n你可以利用这些信息在 UI 上执行特定操作，例如显示错误、禁用提交按钮（若表单字段未被触摸或未输入新数据）、在表单提交时显示加载器等。可能性是无限的。\n\n\
+  #### reset\n\n`reset`函数可将整个表单状态重置为`useForm`钩子中最初通过`defaultValues`参数指定的初始值。如果未通过`defaultValues`参数提供任何值，则该函数将清空所有字段。\n\
+  \n`reset`函数还接收一个可选参数。若希望将表单状态重置为不同于`defaultValues`的值，可将该对象作为参数传递给`reset`函数。\n\n\
+  ### useForm 参数\n\n`useForm`钩子也接收一些参数，这些参数可分为两类：表单值相关参数和验证相关参数。我们将在第 5 章详细讨论验证。现在，我们先只讨论表单值参数。\n\
+  \n#### defaultValues\n\n```\nuseForm({\n  defaultValues: {\n    firstName: '',\n\
+  \    lastName: ''\n  }\n})\nuseForm({\n  defaultValues: async () => fetch('/api-endpoint');\n\
+  })\n```\n\n`defaultValues`参数用于填充表单的初始数据。它接收一个符合`useForm`钩子类型签名的对象，或一个异步函数（该函数返回一个符合该类型签名的对象，例如从后端获取初始值的异步函数），如代码清单\
+  \ 3-6 所示。\n\n#### values\n\n```\nuseForm({\n  values: {\n    firstName: '',\n  \
+  \  lastName: ''\n  }\n})\n```\n\n如代码清单 3-7 所示，该参数会响应变化；每当该参数变化时，`useForm`钩子会将此变化转发到整个表单。此参数在以下场景中非常有用：当你希望基于某些外部变化（例如从其他组件传递的\
+  \ prop 值、某些全局状态或来自支持钩子库（如 TanStack Query）的查询数据）来更改表单状态时。\n\n## 总结\n\n在本章中，我们了解了\
+  \ React Hook Form 的基本工作原理。我们探讨了 React Hook Form 的核心——`useForm`钩子。我们研究了使用该钩子构建的一个基本示例表单，并探索了其\
+  \ API。\n\n在下一章中，我们将通过实际使用 React Hook Form 构建一些表单，更深入地学习它。\n\n"
+- "# 4. 使用 React Hook Form 构建表单\n\n在上一章中，我讨论了 React Hook Form 的核心——`useForm`钩子。我讲解了如何使用`useForm`钩子构建基本表单，以及`useForm`钩子返回的每个对象和函数的作用。\n\
+  \n在本章中，我将使用 React Hook Form 构建几个表单。我将首先描述要构建的内容，然后逐步使用 React Hook Form 构建这些表单，以便你能够透彻理解。\n\
+  \n\n\n## BMI 计算器\n\n在本节中，我将开发一个 BMI 计算器。该表单将具备以下显著特点：\n\n- 一个包含身高和体重两个数字字段的表单。\n\
+  - 身高和体重字段为必填项，因为计算 BMI 需要这两个值。当执行验证时，相应的验证错误信息（例如，身高为必填项等）将显示在每个字段下方。\n- 提交表单后，将根据公式：体重（千克）/\
+  \ 身高（米）² 计算 BMI，计算结果将显示在提交按钮旁边。\n\n首先，我将编写表单的 HTML 代码。它将包含一个 React 组件，该组件返回一个带有两个输入字段和一个提交按钮的\
+  \ `form` 标签，如清单 4-1 所示。\n\n```\nexport default function BMI() {\nreturn (\n\n计算\n\
+  BMI：\n\n);\n}\n```\n\n清单 4-1：BMI 计算器的 HTML 骨架\n\n样式设计不是我们的首要任务，但我仍会为其应用一些基本样式，如清单\
+  \ 4-2 所示。\n\n```\ninput {\nmargin-bottom: 10px;\npadding: 12px;\nborder-radius:\
+  \ 4px;\nborder: 1px solid black;\ndisplay: block;\n}\np {\nmargin: 0;\n}\n.error\
+  \ {\nmargin-bottom: 5px;\ncolor: red;\nfont-size: 14px;\n}\n.footer {\ndisplay:\
+  \ flex;\nalign-items: center;\ngap: 12px;\n}\n.result {\nfont-size: 14px;\n}\n```\n\
+  \n清单 4-2：BMI 表单的 CSS 样式\n\n表单的外观大致如图 4-1 所示。\n\n![](img/622788_1_En_4_Fig1_HTML.jpg)\n\
+  \nBMI 计算器界面的屏幕截图，包含以米为单位的身高和以千克为单位的体重的输入字段，一个“计算”按钮以及一个显示“BMI：”等待结果的标签。\n\n图 4-1：BMI\
+  \ 计算器表单\n\n现在，我们开始向表单中添加与 React Hook Form 相关的代码。首先，我将为 `useForm` Hook 定义类型，如清单 4-3\
+  \ 所示。由于表单中有两个字段（身高和体重），且二者均为 `number` 类型，因此表单的类型如下所示。\n\n```\ninterface FormData\
+  \ {\nheight: number;\nweight: number;\n}\n```\n\n清单 4-3：`useForm` 的 `FormData` 类型\n\
+  \n然后，我将在 BMI 组件内部调用 `useForm` Hook，并将 `FormData` 类型传递给它，如清单 4-4 所示。\n\n```\nimport\
+  \ { useForm } from \"react-hook-form\";\nexport default function BMI() {\nconst\
+  \ {\nregister,\nhandleSubmit,\nformState: { errors },\n} = useForm();\n```\n\n清单\
+  \ 4-4：调用 `useForm` Hook\n\n如前一章所述，`register` 函数是 React Hook Form 运行的关键。`register`\
+  \ 函数会返回特定字段的 `onChange`、`onBlur`、`name` 和 `ref`。\n\n我将把 `register` 函数展开到两个字段中，如清单\
+  \ 4-5 所示。\n\n```\n\n```\n\n清单 4-5：在输入字段中展开 `register` 函数\n\n如你所见，除了 `register` 函数的第一个参数（字段键）外，我还传递了一个对象作为第二个参数，其中包含两个键值对：`required:true`\
+  \ 和 `valueAsNumber:true`。\n\n如果 `required` 属性设为 `true`，则会在表单中为该字段添加一个验证，即如果该字段未输入任何文本，则无法提交表单。\n\
+  \n默认情况下，输入文本字段中的任何值都是字符串类型。但是，对于身高/体重字段中输入的文本，我需要数值类型。设置 `valueAsNumber:true` 会将输入的值解析为数字，因此我可以在\
+  \ `onSubmit` 函数中获取到身高和体重的数值。\n\n现在，我想在表单中显示验证错误。我会在每个字段下方显示各自的验证错误信息。我从 `formState`\
+  \ 对象中获取验证错误，该对象由 `useForm` Hook 返回，如清单 4-4 所示。\n\n`errors` 变量是一个对象。键是字段名，值是以下类型的错误对象，如清单\
+  \ 4-6 所示。\n\n```\n{\nmessage: string;\ntype: string;\nref: React.RefObject;\n}\n\
+  ```\n\n清单 4-6：错误对象的形状\n\n其中，在必填验证的情况下，`type` 属性的值为 `required`。对于这个特定的表单，我将检查 `errors`\
+  \ 对象是否包含与字段对应的字段键（即存在错误）。然后，我将检查该对象的 `type` 属性值是否为 `required`。如果是，我将为该字段在其下方显示相应的错误信息，如清单\
+  \ 4-7 所示。\n\n```\n{errors.height?.type === \"required\" && (\n身高为必填项\n)}\n\n{errors.weight?.type\
+  \ === \"required\" && (\n体重为必填项\n)}\n```\n\n清单 4-7：映射错误信息\n\n现在，我将为表单添加 `onSubmit`\
+  \ 函数。我会将 `handleSubmit` 函数作为 prop 值传递给 `form` 组件的 `onSubmit` 函数，并传入一个自定义的 `onSubmit`\
+  \ 函数作为参数，在其中编写表单提交的代码。该函数会接收表单数据，我将使用我之前在表单描述中提到的公式来计算 BMI 值。\n\n计算完值后，我将设置一个状态，并将其显示在表单底部\
+  \ BMI 标签的旁边，如清单 4-8 所示。\n\n```\nimport { useState } from \"react\"\nimport { useForm,\
+  \ SubmitHandler } from \"react-hook-form\"\nexport default const BMI() {\nconst\
+  \ [bmi, setBMI] = useState();\nconst onSubmit: SubmitHandler = (data) => {\nconst\
+  \ { height, weight } = data;\nconst bmi = (weight / height ** 2).toFixed(1);\nsetBMI(bmi);\n\
+  };\nreturn (\n\n```\n\n清单 4-8：表单提交逻辑\n\n如果你现在输入有效的身高和体重，例如 3 米和 50 千克，然后点击“计算”按钮，你将看到\
+  \ BMI 值为 5.6 显示在“BMI：”标签旁边，如图 4-2 所示。\n\n![](img/622788_1_En_4_Fig2_HTML.jpg)\n\n\
+  BMI 计算器界面的屏幕截图，显示两个输入字段中分别填入了数字 3 和 50，一个“计算”按钮，以及一个显示 BMI 为 5.6 的结果。\n\n图 4-2：通过\
+  \ BMI 计算器计算出的 BMI 值\n\n就是这样。通过这种方式，我使用 React Hook Form 成功地创建了一个基础表单。\n\n\n\n## 注册表单\n\
+  \n在本节中，我将构建一个注册表单。该表单具有以下显著特点：\n\n* 包含四个字段：名字、姓氏、电子邮件和密码。\n* 名字、电子邮件和密码字段为必填项。电子邮件字段将进行电子邮件格式验证，确保文本框中仅能输入有效的邮箱地址。密码字段将进行最小长度验证，要求至少\
+  \ 10 个字符，以确保密码足够长。执行验证时，各字段下方将显示相应的验证错误信息，例如“名字为必填项”等。\n* 提交表单时，表单数据将被发送至一个模拟端点\
+  \ `/signup`。\n* 提交过程中，提交按钮文本将从 `Signup` 变为 `Submitting ...`。在提交过程中，或当没有任何输入字段被修改时，提交按钮将被禁用。\n\
+  * 将集成第三方 UI 组件库（Material UI）。\n\n表单的基本 HTML 结构如代码清单 4-9 所示。\n\n```\nexport default\
+  \ function Signup() {\nreturn (\n\nSignup\n\n);\n}\n代码清单 4-9\n注册表单的 HTML 骨架\n```\n\
+  \n我将应用一些基本样式，如代码清单 4-10 所示。\n\n```\n* {\nbox-sizing: border-box;\n}\n.form-container\
+  \ {\nwidth: 400px;\ndisplay: grid;\ngrid-template-columns: 200px 200px;\ncolumn-gap:\
+  \ 10px;\n}\ninput {\nmargin-bottom: 10px;\npadding: 12px;\nborder-radius: 4px;\n\
+  border: 1px solid black;\ndisplay: block;\nwidth: 100%;\n}\n.error {\nmargin: 0;\n\
+  margin-bottom: 10px;\ncolor: red;\nfont-size: 14px;\n}\n代码清单 4-10\n注册表单的 CSS 样式\n\
+  ```\n\n表单的外观将类似于图 4-3。\n\n![](img/622788_1_En_4_Fig3_HTML.jpg)\n\n一个用于用户注册的数字表单，显示名字、姓氏、电子邮件和密码字段，字段下方有一个\
+  \ `Signup` 按钮。每个字段在矩形框内都有相应的标签。\n\n图 4-3\n\n注册表单\n\n现在我将为 `useForm` 钩子定义类型。由于我有四个字段，且它们都是\
+  \ `string` 类型，因此类型将如代码清单 4-11 所示。\n\n```\ninterface FormData {\nfirstName: string;\n\
+  lastName: string;\npassword: string;\nemail: string;\n}\n代码清单 4-11\nuseForm 钩子的\
+  \ FormData 类型\n```\n\n随后我将调用 `useForm` 钩子，并传入此类型，如代码清单 4-12 所示。\n\n```\nimport {\
+  \ useForm } from \"react-hook-form\";\nexport default function Signup() {\nconst\
+  \ {\nregister,\nhandleSubmit,\nformState: { errors },\n} = useForm();\n代码清单 4-12\n\
+  调用 useForm 钩子\n```\n\n现在我将把 `register` 函数展开到所有字段中。由于我知道名字、电子邮件和密码字段是必填项，因此我会在 register\
+  \ options 对象中添加 `required:true`，如代码清单 4-13 所示。\n\n```\n\n代码清单 4-13\n在输入字段中展开 register\
+  \ 函数\n```\n\n现在我想为电子邮件字段添加模式匹配验证。这可以通过在 register options 参数中传递一个 `pattern` 属性轻松实现，该属性的值是一个正则表达式。如果对应的输入值与该正则表达式不匹配，则会为该模式添加一个验证错误。\n\
+  \n电子邮件正则表达式如代码清单 4-14 所示。\n\n```\n/^[\\w\\-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$/\n代码清单\
+  \ 4-14\n电子邮件的正则模式\n```\n\n其中\n\n* `^[\\w\\-\\.]+` 匹配字符串开头，包括单词字符、`-` 和 `.`，重复一次或多次。\n\
+  * `@` 匹配 `@` 字符。\n* `([\\w-]+\\.)+` 匹配单词字符一次或多次。`\\.` 匹配一个点。\n* `[\\w-]{2,4}$` 匹配字符串结尾，单词字符长度在\
+  \ 2 到 4 之间。\n\n我将把这个模式传递给 register options 的 `pattern` 属性，如代码清单 4-15 所示。\n\n```\n\
+  代码清单 4-15\n在 register options 中传递 pattern 属性\n```\n\n类似地，对于密码，我想添加最小长度验证。这可以通过在\
+  \ register options 的 `minLength` 属性中传入所需长度来轻松实现，如代码清单 4-16 所示。\n\n```\n代码清单 4-16\n\
+  在 register options 中传递 minLength 属性\n```\n\n让我们映射错误。使用 `required` 时，我仅在 type 值为\
+  \ `required` 时映射必填项错误。现在对于其他错误类型，如 `pattern`，我仅在 type 值为 `pattern` 时显示错误，以此类推。代码如代码清单\
+  \ 4-17 所示。\n\n```\n\n{errors.firstName?.type === \"required\" && (\n名字为必填项\n)}\n\
+  \n{errors.email?.type === \"required\" && (\n邮箱为必填项\n)}\n{errors.email?.type ===\
+  \ \"pattern\" && (\n邮箱格式无效\n)}\n\n{errors.password?.type === \"required\" && (\n\
+  密码为必填项\n)}\n{errors.password?.type === \"minLength\" && (\n密码应至少包含 10 个字符\n)}\n\n\
+  代码清单 4-17\n映射错误信息\n```\n\n现在我将为表单添加 `onSubmit` 功能。如最初所述，我会将表单数据发送至模拟端点 `/signup`，如代码清单\
+  \ 4-18 所示。\n\n```\nimport { SubmitHandler } from \"react-hook-form\";\nexport default\
+  \ function Signup() {\nconst onSubmit: SubmitHandler = (data) => {\nfetch(\"/signup\"\
+  , {\nmethod: \"post\",\nbody: JSON.stringify(data),\n});\n};\nreturn (\n\n代码清单 4-18\n\
+  添加表单提交逻辑\n```\n\n现在我想为提交按钮添加一些最初描述的功能。为此，我将从 `formState` 中获取 `isDirty` 和 `isSubmitting`\
+  \ 值，如代码清单 4-19 所示。\n\n```\nconst {\nregister,\nhandleSubmit,\nformState: { errors,\
+  \ isDirty, isSubmitting },\n} = useForm();\n代码清单 4-19\n从 formState 中提取 isDirty 和\
+  \ isSubmitting\n```\n\n利用这些值，如果 `isDirty` 为 `false` 或 `isSubmitting` 为 `true`，我将禁用提交按钮。此外，如果\
+  \ `isSubmitting` 为 true，我会将提交按钮文本从 `Signup` 改为 `Submitting ...`，如代码清单 4-20 所示。\n\
+  \n```\n{isSubmitting ? \"Submitting...\" : \"Signup\"}\n\n代码清单 4-20\n使用 isDirty\
+  \ 和 isSubmitting\n```\n\n为了看到 `isSubmitting` 的效果，我将在 `onSubmit` 函数中添加一个 1 秒的模拟延迟，如代码清单\
+  \ 4-21 所示。\n\n```\nconst sleep = (timeout: number) =>\nnew Promise((resolve) =>\
+  \ {\nsetTimeout(resolve, timeout);\n});\nconst onSubmit: SubmitHandler = async (data)\
+  \ => {\nawait sleep(1000);\nfetch(\"/signup\", {\nmethod: \"post\",\nbody: JSON.stringify(data),\n\
+  });\n};\n代码清单 4-21\n在 onSubmit 函数中添加模拟延迟\n```\n\n现在你将能够看到 `isSubmitting` 的效果。当没有字段被修改时，按钮最初是禁用的。在提交过程中，提交按钮的文本将从\
+  \ `Signup` 改变为 `Submitting ...`，并且按钮将被禁用，以避免多次提交。\n\n\n\n### 集成受控组件\n\n通常，前端开发人员在处理用户界面时，不会自己从头构建组件，而是使用如\
+  \ Material UI 等第三方库中的 UI 组件。\n\n然而，这些库大多提供的是**受控组件**，而你知道 React Hook Form 是以**非受控**方式工作的。为了集成受控组件（无论是你自己开发的还是第三方的），你需要使用\
+  \ React Hook Form 提供的 `Controller` 接口。\n\n我将从 React Hook Form 中导入 `Controller` 组件，然后用它来替代我们通常使用的输入字段。\n\
+  \n这个组件的主要属性是 `control`，它来自 `useForm` 钩子。在 `name` 属性中，你需要传入字段的键名。你可以在 `Controller`\
+  \ 组件的 `rules` 属性中传递注册选项。最后，在 `render` 属性中，我将渲染从 Material UI 获取的受控 `TextField` 组件。\n\
+  \n为了演示，我将使用这个 `Controller` 组件来替换名字输入字段，如清单 4-22 所示。同样的原则也适用于其他需要集成的场景。\n\n```\n\
+  import { Controller, SubmitHandler, useForm } from \"react-hook-form\";\nimport\
+  \ { TextField } from \"@mui/material\";\nexport default function Signup() {\nconst\
+  \ {\nregister,\nhandleSubmit,\ncontrol,\nformState: { errors, isValid, isDirty,\
+  \ isSubmitting },\n} = useForm();\nreturn (\n\n (\n\n)}\n/>\n{errors.firstName?.type\
+  \ === \"required\" && (\nFirst Name is required\n)}\n\n清单 4-22\n在 React Hook Form\
+  \ 中集成受控组件\n```\n\n将名字输入字段替换为 Material UI 的 `TextField` 后的表单，将如图 4-4 所示。\n\n![](img/622788_1_En_4_Fig4_HTML.jpg)\n\
+  \n一张注册表单的截图，包含名字、姓氏、电子邮件和密码字段。名字字段使用了 Material UI 的 `TextField` 组件。输入字段下方有一个“注册”按钮。\n\
+  \n图 4-4\n\n集成 Material UI `TextField` 组件\n\n## 本章小结\n\n在本章中，我使用 React Hook Form\
+  \ 构建了两个表单：一个 BMI 计算器和一个注册表单。你了解了如何利用表单的详细信息，构建带有验证功能以及许多其他自定义功能的表单。\n\n在下一章中，我将深入探讨\
+  \ React Hook Form 的验证功能。\n\n"
+- "# 5. 验证\n\n在上一章中，我使用 React Hook Form 创建了两个表单：一个 BMI 计算器和一个注册表单。在这个过程中，你学习了如何将状态与输入字段集成、如何添加基本验证、如何添加自定义功能（例如在表单提交时禁用提交按钮），以及最后如何将受控组件与\
+  \ React Hook Form 集成。\n\n在本章中，我将详细讨论验证。我将演示如何在特定时机（值变化时、失去焦点时、提交时）验证或重新验证表单。我还将演示如何集成\
+  \ Yup 和 Zod 等第三方模式库来验证表单。\n\n关于样式设置，我将使用与第 4 章注册表单相同的样式表，因为在本章中我们将使用同一个表单来理解不同的验证模式。我将此样式表命名为\
+  \ `Validation.css`，并在本章中全程使用。\n\n## 使用 register 选项\n\n在上一章中，我使用了 `register` 函数中的注册选项，对输入字段应用了一些验证规则，例如必填、模式匹配、最小长度等。\n\
+  \n在本节中，我将再次应用相同的规则，但使用略有不同的方法，以便你了解使用注册选项进行验证的所有方式。\n\n### register 结合验证与错误消息\n\n\
+  在上一章中，我在 `register` 函数中定义验证规则的方式是，直接将验证条件作为值传递给注册选项对象的属性，如下所示。\n\n```\n清单 5-1\n\
+  使用 register 选项进行验证\n```\n\n为了显示错误消息，我检查了错误对象的 `type` 属性是否为 `required`、`pattern`\
+  \ 或其他类型，并基于此映射错误，如清单 5-2 所示。\n\n```\n{errors.email?.type === \"required\" && (\n\
+  Email is required\n)}\n{errors.email?.type === \"pattern\" && (\nEmail is invalid\n\
+  )}\n清单 5-2\n映射错误\n```\n\n另一种方法是在注册选项内部指定错误消息，以便可以直接使用，例如 `errors?.email?.message`。\n\
+  \n对于必填验证，你可以将错误消息作为 `required` 属性的值。对于其他验证选项，你可以将一个对象作为值赋给它，该对象的形状如清单 5-3 所示。\n\n\
+  ```\n{\nvalue: any;\nmessage: string;\n}\n清单 5-3\nregister 选项验证对象的形状\n```\n\n验证条件的值（例如，在清单\
+  \ 5-1 中 `pattern` 的情况下为 `/^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$/`）会放在 `value` 属性中，而错误消息会放在\
+  \ `message` 属性中。做出这些更改后，电子邮件字段的验证将如下所示，如清单 5-4 所示。\n\n```\n\n{errors?.email?.message}\n\
+  \n清单 5-4\n使用 register 选项和验证消息进行验证\n```\n\n同样的原则也适用于其他验证，例如密码字段的 `minLength`。`minLength`\
+  \ 将接收一个对象作为值，其中 `value` 属性的值为 `10`，`message` 属性包含相应的错误消息。\n\n\n\n### 使用 `validate`\
+  \ 函数进行注册\n\n通过使用上述预定义的 `register` 选项（`required`、`pattern`、`minLength`），你可以执行诸如检查值是否存在、模式匹配等基本验证。然而，如果你想在不使用任何第三方库（如\
+  \ `Zod`）的情况下进行复杂验证，可以利用 `validate` 函数。\n\n`register` 选项中的 `validate` 属性可以接受一个函数，或者一个以函数作为值的对象，详见清单\
+  \ 5-5。\n\n```\n{\n  // 函数\n  validate: () => {},\n  // 函数对象\n  validate: {\n   \
+  \ key1: () => {},\n    key2: () => {},\n  },\n};\n清单 5-5\nregister 选项中 validate\
+  \ 属性可接受的值类型\n```\n\n如果仅将一个函数指定为 `validate` 属性的值，那么我在此函数中只能添加一条验证规则。如果此函数返回 `true`，则表示验证通过，且不会显示任何错误。否则，我必须返回一个字符串，该字符串即为验证错误信息。我可以使用\
+  \ `validate` 函数重新实现电子邮件模式匹配验证，详见清单 5-6。\n\n```\n{\n  if (/^[\\w-\\.]+@([\\w-]+\\\
+  .)+[\\w-]{2,4}$/.test(email)) {\n    return true;\n  }\n  return \"Email is invalid\"\
+  ;\n},\n})}\nplaceholder=\"Email\"\n/>\n清单 5-6\nvalidate 属性与函数值\n```\n\n我使用了 JavaScript\
+  \ 中正则表达式的 `test` 函数来测试输入中的电子邮件值是否匹配该特定正则模式。如果匹配，我返回 `true`；否则，我返回错误字符串。\n\n`validate`\
+  \ 函数也可以是 `async` 异步的。假设我想通过向后端发送请求来检查输入的电子邮件是否有效。我可以通过将 `validate` 设为 `async` 函数来实现，详见清单\
+  \ 5-7。\n\n```\n{\n  const isValid = await (\n    await fetch(`/isValidEmail?email=${email}`)\n\
+  \  ).json();\n  return isValid || \"Email is invalid\";\n},\n})}\nplaceholder=\"\
+  Email\"\n/>\n清单 5-7\nvalidate 属性与异步函数值\n\n```\n\n如果我想在 `validate` 函数中为输入（例如电子邮件输入字段的必填和模式匹配验证）添加多条验证规则，我可以在\
+  \ `validate` 属性中传递一个对象，详见清单 5-8。该对象期望一个字符串键作为错误类型，以及一个函数值，其工作方式与之前所示完全相同。\n\n```\n\
+  {\n  required: (email) => {\n    return !!email || \"Email is required\";\n  },\n\
+  \  isEmailValid: (email) => {\n    if (/^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$/.test(email))\
+  \ {\n      return true;\n    }\n    return \"Email is invalid\";\n  },\n},\n})}\n\
+  placeholder=\"Email\"\n/>\n清单 5-8\nvalidate 属性与函数对象值\n\n```\n\n使用这种语法，我能够将必填和模式匹配这两种验证合并到一个\
+  \ `validate` 对象中。\n\n但是，你可能会注意到，到目前为止，我只能一次显示一条验证错误。有时你可能希望为某个字段同时显示多条验证错误。我将在下一节讨论这个问题。\n\
+  \n## 验证选项\n\n有许多验证选项可以传递给 `useForm` 钩子，以改变验证应用于表单字段的方式。在本节中，我将介绍这些选项。\n\n### `mode`\
+  \ / `reValidateMode`\n\nReact Hook Form 中的验证分为两类：验证和重新验证。首次提交表单之前发生的验证称为验证，而首次提交表单之后发生的验证称为重新验证。\n\
+  \n通过使用 `useForm` 钩子中的 `mode` 和 `reValidateMode` 参数，你可以更改表单提交之前和之后的验证策略（用于验证和重新验证）。默认情况下，验证会在\
+  \ `submit` 事件上触发，而重新验证会在 `change` 事件上触发。\n\n`mode` 参数可以包含清单 5-9 中所示的任何值。`mode` 参数的默认值是\
+  \ `onSubmit`。\n\n```\nonChange | onBlur | onSubmit | onTouched | all\n清单 5-9\nmode\
+  \ 参数的类型\n```\n\n根据你传递给 `mode` 参数的值，验证将在表单周期的不同阶段触发。表格 5-1 将帮助你理解这一点。\n\n**表 5-1**\
+  \ `mode` 参数的值描述\n\n| 名称 | 描述 |\n| --- | --- |\n| `onSubmit` | 在提交事件时触发验证。 |\n| `onBlur`\
+  \ | 在失焦事件时触发验证。 |\n| `onChange` | 在变更事件时触发验证。 |\n| `onTouched` | 首次在失焦事件时触发验证。之后，在每次变更事件时触发验证。\
+  \ |\n| `all` | 在失焦和变更事件时都触发验证。 |\n\n`reValidateMode` 参数可以包含清单 5-10 中所示的任何值。`reValidateMode`\
+  \ 参数的默认值是 `onChange`。\n\n```\nonChange | onBlur | onSubmit\n清单 5-10\nreValidateMode\
+  \ 参数的类型\n```\n\n根据你传递给 `reValidateMode` 参数的值，验证将在表单周期的不同阶段触发。表格 5-2 将帮助你理解这一点。\n\
+  \n**表 5-2** `reValidateMode` 参数的值描述\n\n| 名称 | 描述 |\n| --- | --- |\n| `onSubmit`\
+  \ | 在提交事件时触发验证。 |\n| `onBlur` | 在失焦事件时触发验证。 |\n| `onChange` | 在变更事件时触发验证。 |\n\n\
+  你可以根据表单的需求选择这些参数的组合。如果你更注重性能，那么可以尝试在 `blur` 和 `submit` 事件上触发验证。如果你希望持续在每次按键（`change`\
+  \ 事件）时执行验证，因为这是表单的需求，那么你可以在变更事件上触发验证。以此类推……\n\n对于小型表单，这些参数的默认值是可以接受的。然而，对于较大的表单，我建议你为\
+  \ `reValidateMode` 参数选择 `onBlur`，这样仅在 `blur` 事件上发生重新验证。\n\n\n\n### `criteriaMode`\n\
+  \n在之前展示的验证示例中，即使某个输入存在多个验证错误，`errors` 对象也仅包含一个错误。这可以通过 `criteriaMode` 参数进行控制。\n\n\
+  `criteriaMode` 参数的默认值为 `firstError`。这意味着 React Hook Form 只会根据其验证顺序（随机）返回第一个错误。如果你想改变此行为并希望返回所有错误，则需将该值改为\
+  \ `all`。\n\n当 `criteriaMode` 参数值为 `all` 时，另一个属性 `types` 会被添加到相应的字段错误对象中，其结构如下，如清单\
+  \ 5-11 所示。\n\n```\n{\ntype: string;\nref: HTMLInputElement;\nmessage: string;\n\
+  types:{\n[errorKey: string]: string\n};\n}\n清单 5-11\nerrors 对象中 types 属性的结构\n```\n\
+  \n其中，键（key）是一个预定义的错误键，例如在您使用 `required` 和 `minLength` 添加验证时的键名，或者在使用 `validate`\
+  \ 对象添加验证时 `validate` 对象中的键名。值（value）则是您在相应验证中指定的错误字符串。\n\n现在，如果我想展示某个字段（例如 email\
+  \ 字段）的所有当前错误，它将如下所示，如清单 5-12 所示。\n\n```\n{/* 以随机顺序映射错误 */}\n{Object.values(errors?.email?.types\
+  \ || {})?.map((error) => (\n{error}\n))}\n{/* 按您指定的顺序映射错误 */}\n{[\nerrors?.email?.types?.isRequired,\n\
+  errors?.email?.types?.isEmailValid,\n].map((error) => (\n{error}\n))}\n清单 5-12\n\
+  使用 types 属性映射错误\n```\n\n如本例所示，如果你不关心验证错误的显示顺序，可以直接使用 `Object.values` 遍历它们。然而，如果你确实关心顺序，则可以自己创建一个按指定顺序排列的错误数组，然后进行映射。\n\
+  \n### `shouldFocusError`\n\n此参数默认值为 `true`。如果此参数为 `true`，则在提交表单时，第一个存在验证错误的字段将获得焦点，这提供了良好的用户体验。但是，如果你想禁用此行为，可以将此参数设为\
+  \ `false`。\n\n### `delayError`\n\n如果你希望在验证发生时错误不会立即显示，则可以在此参数中传入一个毫秒数，用以延迟错误显示。\n\
+  \n## 使用 Schema 进行验证\n\n验证也可以通过传递一个使用第三方库（如 Yup、Zod、Joi 等）定义的 schema 来完成。如果你已经在项目中使用\
+  \ Yup、Zod 等库进行其他内容的验证，这通常也是首选的验证方法。使用 schema 进行验证可以确保采用标准化的方式进行验证。让我们看看如何将这些库与 React\
+  \ Hook Form 集成。\n\n首先，为了使用 schema 验证，我需要使用清单 5-13 中的安装命令安装一个名为 `@hookform/resolvers`\
+  \ 的包。\n\n```\nnpm install @hookform/resolvers\n清单 5-13\n@hookform/resolvers 库的安装命令\n\
+  ```\n\n之后，我将从这个包中导入对应 schema 库的 resolver 函数。我会用它来根据第三方库生成的 schema 创建一个 resolver，并将其传递给\
+  \ `useForm` 钩子的 `resolver` 参数。\n\n在本节中，我将只讨论 Yup 和 Zod。选择 Yup 是因为它已作为 Formik 的 schema\
+  \ 验证库被广泛使用；选择 Zod 则是因为它是最流行的 schema 验证库。现在，我将沿用上一章的注册（Signup）表单，并使用 Yup 和 Zod 实现其验证。\n\
+  \n### 使用 Yup 进行 Schema 验证\n\n首先，我将按照前述方法导入 `yupResolver`。然后，我将使用 Yup 创建 schema，将该\
+  \ schema 传递给 `yupResolver` 函数，最后将结果传递给 `useForm` 钩子的 `resolver` 属性，如清单 5-14 所示。\n\
+  \n```\nimport { SubmitHandler, useForm } from \"react-hook-form\";\nimport { yupResolver\
+  \ } from \"@hookform/resolvers/yup\";\nimport * as yup from \"yup\";\nimport \"\
+  ./Validation.css\";\ninterface FormData {\nfirstName: string;\nlastName?: string;\n\
+  password: string;\nemail: string;\n}\nconst schema = yup.object().shape({\nfirstName:\
+  \ yup.string().required(\"名字不能为空\"),\nemail: yup.string().email(\"邮箱格式无效\").required(\"\
+  邮箱不能为空\"),\npassword: yup\n.string()\n.required(\"密码不能为空\")\n.min(10, \"密码至少需要 10\
+  \ 个字符\"),\n});\nexport default function Signup() {\nconst {\nregister,\nhandleSubmit,\n\
+  formState: { errors },\n} = useForm({\ncriteriaMode: \"all\",\nresolver: yupResolver(schema),\n\
+  });\nconst onSubmit: SubmitHandler = async () => {};\nreturn (\n\n{Object.values(errors?.firstName?.types\
+  \ || {})?.map((error) => (\n{error}\n))}\n\n{Object.values(errors?.email?.types\
+  \ || {})?.map((error) => (\n{error}\n))}\n\n{Object.values(errors?.password?.types\
+  \ || {})?.map((error) => (\n{error}\n))}\n\n注册\n\n);\n}\n清单 5-14\n使用 Yup 进行 Schema\
+  \ 验证\n```\n\n### 使用 Zod 进行 Schema 验证\n\n对于 Zod，我将执行相同的操作：使用 Zod 创建 schema，将该 schema\
+  \ 传递给 `zodResolver` 函数，最后将结果传递给 `useForm` 钩子的 `resolver` 属性，如清单 5-15 所示。\n\n```\n\
+  import { zodResolver } from \"@hookform/resolvers/zod\";\nimport { z } from \"zod\"\
+  ;\nconst schema = z.object({\nfirstName: z.string().min(1, { message: \"名字不能为空\"\
+  \ }),\nemail: z\n.string()\n.min(1, { message: \"邮箱不能为空\" })\n.email(\"邮箱格式无效\"\
+  ),\npassword: z.string().min(10, \"密码至少需要 10 个字符\"),\n});\nconst {\nregister,\n\
+  handleSubmit,\nformState: { errors },\n} = useForm({\ncriteriaMode: \"all\",\nresolver:\
+  \ zodResolver(schema),\n});\n清单 5-15\n使用 Zod 进行 Schema 验证\n```\n\n## 总结\n\n在本节中，我们详细探讨了验证。我解释了如何显示自定义验证消息、如何使用\
+  \ `validate` 注册选项创建自定义验证函数、如何使用各种 `useForm` 参数更改验证策略，以及最后如何使用 Zod 和 Yup 等第三方库执行验证。\n\
+  \n在下一章中，我将演示如何使用 React Hook Form 实现一些常见的表单场景。\n\n"
+- "# 6. 常见用例\n\n在上一章中，我详细讨论了验证。我讨论了如何在注册选项中为验证添加自定义错误消息、`validate` 函数、与验证相关的 `useForm`\
+  \ 钩子参数，以及如何将 Zod 和 Yup 等第三方 schema 验证库与 React Hook Form 集成以进行验证。\n\n在本章中，我将讨论一些常见的表单用例，例如可复用的字段、嵌套表单等，以及如何使用\
+  \ React Hook Form 实现它们。\n\n对于本章将会讨论的一些表单示例，我将使用一个最小化的样式表，如下方清单 6-1 所示。在代码示例中，我将在使用它的地方将其引用为\
+  \ `Form.css`。\n\n```\n* {\nbox-sizing: border-box;\n}\nform {\nwidth: 200px;\n}\n\
+  select,\ninput[type=\"text\"] {\npadding: 12px;\nmargin-bottom: 10px;\nborder-radius:\
+  \ 4px;\nborder: 1px solid black;\ndisplay: block;\nwidth: 100%;\n}\nlabel {\nfont-size:\
+  \ 14px;\n}\ninput[type=\"checkbox\"] {\nmargin-bottom: 10px;\n}\n.error {\nmargin:\
+  \ 0;\nmargin-bottom: 10px;\ncolor: red;\nfont-size: 14px;\n}\n.name-list-item {\n\
+  display: flex;\ngap: 6px;\nmargin-bottom: 10px;\n}\n.name-list-item > input {\n\
+  margin: 0;\nwidth: 140px;\n}\n清单 6-1\n表单场景示例的 CSS 样式\n```\n\n\n\n## 深度嵌套表单\n\n对于较小的表单，如果某个字段需要使用\
+  \ `useForm` 钩子中的方法或状态，可以直接通过 props 从 `useForm` 钩子中获取。然而，对于包含深度嵌套字段和子表单的大型表单，你需要通过\
+  \ props 层层传递来获取这些属性，这在 React 中并非推荐的做法。\n\n在这种情况下，更好的做法是使用 React Hook Form 的 `FormProvider`\
+  \ 组件。`FormProvider` 组件在底层使用 React 的 Context API，将表单相关的所有方法和数据提供给 `FormProvider`\
+  \ 的每一个子组件。如果你想在 `FormProvider` 的任何子组件中获取任何表单方法或状态，可以使用 `useFormContext` 钩子。它的用法如下所示。\n\
+  \n```\nimport { useForm, FormProvider, useFormContext } from \"react-hook-form\"\
+  ;\nimport \"./Form.css\";\ninterface FormData {\nname: string;\n}\nconst NestedInput\
+  \ = () => {\nconst {\nregister,\nformState: { errors },\n} = useFormContext();\n\
+  return (\n\n{errors.name?.message}\n\n);\n};\nexport default function NestedForm()\
+  \ {\nconst form = useForm();\nconst { handleSubmit } = form;\nconst onSubmit = ()\
+  \ => {};\nreturn (\n\nSignup\n\n);\n}\n列表 6-2\n使用 FormProvider/useFormContext 的深度嵌套表单示例\n\
+  ```\n\n如列表 6-2 所示，`NestedInput` 是 `FormProvider` 组件的子组件，我能够通过 `useFormContext` 钩子在\
+  \ `NestedInput` 内部使用诸如 `register` 和 `errors` 等表单方法和状态，而无需从父组件向子组件进行 props 逐层传递。这种方法对于创建可复用的字段非常有用，我将在后续章节中对此进行讨论。\n\
+  \n## 依赖字段\n\n在前一章中，我讨论了 `watch` 函数。`watch` 函数可用于监听任何字段的变化。但这样做的一个缺点是，每当某个特定字段发生变化时，整个表单都会重新渲染。\n\
+  \n如果你希望只有某个特定的子组件（一个独立的依赖字段组件）在某个字段变化时重新渲染，那么你可以使用 `useWatch` 钩子。\n\n`useWatch`\
+  \ 钩子期望接收某些参数，其中最重要的参数是 `name`。\n\n你可以向 `name` 参数传递一个字符串或一个字符串数组（对应于表单中的字段键）。另一个参数是\
+  \ `control` 参数。如果你正在使用 `FormProvider` 组件，则无需在 `useWatch` 钩子中传递此控制参数；否则，你必须将从 `useForm`\
+  \ 钩子中获取的控制对象传递给 `useWatch` 钩子的 control 参数。\n\n在此示例中，如列表 6-3 所示，我有三个字段：一个文本字段“姓名”，一个复选框“是否已毕业？”，以及一个“专业”选择字段。我仅希望在“是否已毕业？”复选框被选中时才显示“专业”选择字段。我可以通过将“专业”选择字段（依赖字段）提取到一个单独的组件中，然后使用\
+  \ `useWatch` 钩子，在特定复选框被选中（其对应值为 `true`）时渲染该组件来实现这一点。否则，我可以返回 `null`。实现代码大致如下。\n\n\
+  ```\nimport {\nFormProvider,\nSubmitHandler,\nuseForm,\nuseFormContext,\nuseWatch,\n\
+  } from \"react-hook-form\";\nimport \"./Form.css\";\ninterface FormData {\nname:\
+  \ string;\nisGraduated: boolean;\nspecialization: string;\n}\nconst SPECIALIZATIONS\
+  \ = [\"电气工程\", \"软件工程\", \"数据科学\"];\nconst SpecializationField = () => {\nconst\
+  \ isGraduated = useWatch({ name: \"isGraduated\" });\nconst { register } = useFormContext();\n\
+  if (!isGraduated) return null;\nreturn (\n\n{SPECIALIZATIONS.map((specialization)\
+  \ => (\n{specialization}\n))}\n\n);\n};\nexport default function DependentFields()\
+  \ {\nconst form = useForm();\nconst { register, handleSubmit } = form;\nconst onSubmit:\
+  \ SubmitHandler = async (data) => {};\nreturn (\n\n是否已毕业？\n\n提交\n\n);\n}\n列表 6-3\n\
+  使用 useWatch 的依赖字段示例\n```\n\n如 `SpecializationField` 组件所示，我向 `useWatch` 钩子传递了复选框的字段键\
+  \ `isGraduated`，从而获取了该复选框的值。如果该值为 `false`，则返回 `null`，这意味着不会渲染任何内容；否则，我将渲染“专业”选择字段。如果你在\
+  \ `DependentFields` 组件以及 `SpecializationField` 组件中添加 `console.log`，你会发现每当“是否已毕业？”复选框发生变化时，只有\
+  \ `SpecializationField` 组件会重新渲染，而整个表单不会重新渲染，这是一种用于构建依赖字段的高性能方法。\n\n## 可复用字段\n\n\
+  在任何应用程序中，都有许多字段/子表单等可以在多个表单中复用，例如电子邮件和密码字段。对于一个普通的网站，电子邮件和密码字段会出现在登录表单、注册表单、编辑个人资料表单等中。这两个字段及其与注册函数和验证相关的代码可以制作成一个名为\
+  \ `Credentials` 的独立组件，然后该组件可以在任何表单（如登录、注册等）中复用。我将使用 `FormProvider` 组件，这样我就可以在 `Credentials`\
+  \ 组件中直接使用 `useFormContext` 钩子提取 `register` 函数和必要的逻辑，并且该组件在使用时不需要任何 props。实现代码大致如下。\n\
+  \n```\nimport {\nFormProvider,\nSubmitHandler,\nuseForm,\nuseFormContext,\n} from\
+  \ \"react-hook-form\";\nimport \"./Form.css\";\ninterface UserFormData {\nfirstName:\
+  \ string;\nlastName: string;\nbio: string;\nage: number;\nemail: string;\npassword:\
+  \ string;\n}\nconst Credentials = () => {\nconst {\nregister,\nformState: { errors\
+  \ },\n} = useFormContext();\nreturn (\n\n{errors.email?.type === \"required\" &&\
+  \ (\n电子邮件为必填项\n)}\n{errors.email?.type === \"pattern\" && (\n电子邮件格式无效\n)}\n\n{errors.password?.type\
+  \ === \"required\" && (\n密码为必填项\n)}\n{errors.password?.type === \"minLength\" &&\
+  \ (\n密码应至少包含 10 个字符\n)}\n\n);\n};\nexport function ReusableSignup() {\nconst form\
+  \ = useForm();\nconst { register, handleSubmit } = form;\nconst onSubmit: SubmitHandler\
+  \ = async (data) => {};\nreturn (\n\n提交\n\n);\n}\nexport function ReusableSignin()\
+  \ {\nconst form = useForm();\nconst { handleSubmit } = form;\nconst onSubmit: SubmitHandler\
+  \ = async (data) => {};\nreturn (\n\n提交\n\n);\n}\nexport function ReusableProfile()\
+  \ {\nconst form = useForm();\nconst { register, handleSubmit } = form;\nconst onSubmit:\
+  \ SubmitHandler = async (data) => {};\nreturn (\n\n提交\n\n);\n}\n列表 6-4\n使用 FormProvider/useFormContext\
+  \ 的可复用字段/表单示例\n```\n\n如列表 6-4 所示，我运用了在嵌套表单示例中使用的相同原则。我创建了一个 `Credentials` 组件，在其中通过\
+  \ `useFormContext` 钩子获取表单相关的附件，并通过将它们包裹在 `FormProvider` 组件中，无需传递任何 props 即可在三个表单（登录、注册和编辑个人资料）中非常轻松地复用这些字段。\n\
+  \n如果你想使用此示例中的任何组件，你可以使用具名导入来引入它们，例如 `import {ReusableProfile} from …`，因为我在本例中没有使用任何默认导出。\n\
+  \n\n\n### 可复用的受控组件\n\n在之前的章节中，我谈到了为何需要使用 `Controller` 接口来将受控组件与 React Hook Form\
+  \ 集成，因为 React Hook Form 基于 ref 机制以非受控方式工作。\n\n然而，在集成受控组件时会出现大量重复代码，因为表单中的每个受控组件都需要用\
+  \ `Controller` 组件包裹。更好的方法是将这些受控组件抽取成独立的组件，让它们通过 `useController` hook 获取字段相关的方法和数据。\n\
+  \n`useController` hook 与 `useWatch` hook 类似，如果使用了 `FormProvider`，它会通过上下文自动获取控制对象；否则，必须通过\
+  \ props 手动传递。该 hook 的其他参数与之前讨论的 `Controller` 组件相同（如 `name`、`rules` 等）。我将使用 `useController`\
+  \ hook 为 Material UI 的 `TextField` 组件创建一个可复用组件（如代码清单 6-5 所示），然后像使用普通 HTML 输入框一样使用它，例如：\n\
+  \n```\nimport { TextField } from \"@mui/material\";\nimport {\n  FormProvider,\n\
+  \  RegisterOptions,\n  SubmitHandler,\n  useController,\n  useForm,\n} from \"react-hook-form\"\
+  ;\n\ninterface FormData {\n  name: string;\n}\n\nconst Input = ({\n  name,\n  rules,\n\
+  \  label,\n}: {\n  name: string;\n  rules?: RegisterOptions;\n  label?: string;\n\
+  }) => {\n  const { field } = useController({\n    name,\n    rules,\n  });\n  return\
+  \ (\n    <TextField\n      {...field}\n      label={label}\n      error={!!formState.errors[name]}\n\
+  \      helperText={formState.errors[name]?.message}\n    />\n  );\n};\n\nexport\
+  \ const ReusableControlledForm = () => {\n  const form = useForm();\n  const {\n\
+  \    handleSubmit,\n    formState: { errors },\n  } = form;\n  const onSubmit: SubmitHandler<FormData>\
+  \ = async (data) => {};\n\n  return (\n    <FormProvider {...form}>\n      <form\
+  \ onSubmit={handleSubmit(onSubmit)}>\n        <Input name=\"name\" label=\"Name\"\
+  \ rules={{ required: true }} />\n        {errors.name && <p>名字是必填项</p>}\n      \
+  \  <button type=\"submit\">提交</button>\n      </form>\n    </FormProvider>\n  );\n\
+  };\n```\n\n*代码清单 6-5 使用 `useController` 实现可复用受控组件的示例*\n\n### 映射多字段\n\n在表单中，经常需要映射多个相同类型的字段。关键是要有一套标准方法来操作字段数据的数组状态，例如，从字段列表中追加、删除、更新、替换字段等。\n\
+  \nReact Hook Form 为此提供了 `useFieldArray` hook。如果表单没有用 `FormProvider` 包裹，`useFieldArray`\
+  \ 需要传入 `control` 参数；否则会从表单上下文中获取。它还需要一个 `name` 参数，该参数必须与字段 key 匹配。它返回一个 `fields`\
+  \ 变量（一个可用于映射渲染字段的数组），以及大量数组函数（如 `append`、`remove` 等），这些函数可轻松对数组状态执行修改操作。\n\n假设我有一个表单，需要以列表形式输入用户姓名。为此，我将映射一系列字段，每个字段包含一个文本输入框和一个删除按钮，用于从列表中删除对应字段。\n\
+  \n使用 `useFieldArray` hook 的实现如下：\n\n```\nimport { useForm, useFieldArray, SubmitHandler\
+  \ } from \"react-hook-form\";\nimport \"./Form.css\";\n\ninterface FormData {\n\
+  \  users: { name: string }[];\n}\n\nexport default function MultipleFields() {\n\
+  \  const { register, control, handleSubmit } = useForm({\n    defaultValues: { users:\
+  \ [{ name: \"Usman\" }] },\n  });\n  const { fields, append, remove, replace, insert,\
+  \ swap, prepend } =\n    useFieldArray({\n      control,\n      name: \"users\"\
+  ,\n    });\n\n  const onSubmit: SubmitHandler<FormData> = (data) => {};\n\n  return\
+  \ (\n    <form onSubmit={handleSubmit(onSubmit)}>\n      {fields.map((item, index)\
+  \ => (\n        <div key={item.id}>\n          <input {...register(`users.${index}.name`)}\
+  \ />\n          <button type=\"button\" onClick={() => remove(index)}>\n       \
+  \     删除\n          </button>\n        </div>\n      ))}\n      <button type=\"\
+  button\" onClick={() => append({ name: \"\" })}>\n        添加新用户\n      </button>\n\
+  \    </form>\n  );\n}\n```\n\n*代码清单 6-6 使用 `useFieldArray` 映射多字段的示例*\n\n如代码清单 6-6\
+  \ 所示，我使用从 `useFieldArray` hook 获取的 `fields` 变量来映射字段。`fields` 数组中的每个对象都包含一个 `id`，用于唯一标识每个字段。这个\
+  \ `id` 由 `useFieldArray` hook 自动生成，并用作每个字段的 `key`。而 `index` 则用于为每个字段的 `register`\
+  \ 函数创建字段 key。\n\n我还使用了从 hook 中获取的 `append` 和 `remove` 函数来添加和删除字段列表中的字段。`append`\
+  \ 方法要求传入一个对象，其类型与 `FormData` 类型（即 `useForm` hook 中传入的类型）中指定的字段类型一致。调用 `append` 方法会将该对象添加到对应的字段数组状态中。`remove`\
+  \ 函数接受一个数字参数，对应想要从字段列表中删除的项索引。\n\n类似地，`useFieldArray` hook 还提供了许多其他数组函数，如 `replace`、`insert`、`swap`\
+  \ 等，你可以使用它们轻松执行数组操作，无需手动修改状态。\n\n由于此示例中的 `MultipleFields` 函数是默认导出函数，要在另一个组件中渲染此组件，你需要使用默认导入方式，例如\
+  \ `import MultipleFields from ...` 来导入它。\n\n\n\n## 总结\n\n在本章中，我探讨了开发人员在处理表单时常见的一些场景，从可复用字段到嵌套表单、依赖字段、多个字段的映射等。接着我向你展示了\
+  \ `React Hook Form` 是如何让处理这些场景变得非常便捷的。\n\n本书到此结束。希望本书能帮助你提升 React 中的表单技能。祝你在前端职业生涯中好运。\n\
+  \n## 索引\n\n- **A**\n  - `async` 函数\n- **B**\n  - BMI 计算器\n  - CSS 样式\n  - `error`\
+  \ 对象\n  - 表单\n  - HTML 骨架\n  - HTML 结构\n  - `onSubmit` 函数\n  - React 组件\n  - `register`\
+  \ 函数\n  - `required` 属性\n  - 显著特性\n  - `type` 属性\n  - `useForm` 钩子\n  - `valueAsNumber:true`\
+  \ 值\n- **C**\n  - 常见表单用例\n  - CSS 样式\n  - 深度嵌套表单\n  - 依赖字段\n  - 映射多个字段\n  - 可复用的受控组件\n\
+  \  - 可复用字段\n  - 受控组件\n  - 集成可复用组件\n  - Credentials 组件\n  - `criteriaMode` 参数\n \
+  \ - 跨平台\n- **D**\n  - 深度嵌套表单\n  - `defaultValues` 参数\n  - `delayError` 参数\n  - DependentFields\
+  \ 组件\n  - 开发者工具\n- **E**\n  - 电子邮件正则\n- **F**\n  - 表单构建器\n  - Formik\n  - `FormProvider`\
+  \ 组件\n  - `formState` 函数\n  - `formState` 对象\n  - 表单提交逻辑\n- **G**\n  - GitHub 统计数据\n\
+  - **H, I, J, K, L**\n  - `handleSubmit` 函数\n  - 处理验证\n  - HTML5 验证\n- **M**\n  -\
+  \ Material UI 的 TextField\n  - `minLength`\n  - `mode` 和 `reValidateMode` 参数\n \
+  \ - MultipleFields 函数\n- **N**\n  - 原生表单处理\n  - 处理验证\n  - 学习库的优势\n  - 健壮性\n  - 可扩展性与可复用性\n\
+  \  - 标准状态处理\n  - 原生状态处理\n  - NestedInput\n  - npm 安装量\n- **O**\n  - `onChange` 和\
+  \ `onBlur` 函数\n  - `onSubmit` 函数\n  - `onSubmit` 功能\n- **P, Q**\n  - 拉取请求 (PRs)\n\
+  - **R**\n  - React 表单库\n  - React Hook Form 库\n  - 核心基本用法\n  - `useForm` 参数\n  -\
+  \ `useForm` 返回值\n  - 使用 TypeScript\n  - 跨平台\n  - 开发者工具\n  - 表单构建器\n  - *对比* Formik\n\
+  \  - GitHub 统计数据\n  - npm 安装量\n  - 选项\n  - 性能\n  - 订阅机制\n  - 类型安全\n  - `useForm`\
+  \ 钩子\n  - 验证\n  - 零依赖\n  - 正则表达式的 `test` 函数\n  - `register` 和 `handleSubmit` 函数\n\
+  \  - `register` 函数\n  - `reset` 函数\n  - 可复用性\n  - 可复用的受控组件\n  - 可复用字段\n- **S**\n\
+  \  - 可扩展性\n  - `setValue` 函数\n  - (布尔型) `shouldFocusError` 参数\n  - 注册表单\n  - CSS\
+  \ 样式\n  - 电子邮件正则\n  - `FormData` 类型\n  - HTML 结构\n  - `isDirty` 和 `isSubmitting`\
+  \ 值\n  - `isSubmitting` 效果\n  - 布局\n  - 映射错误\n  - 最小长度验证\n  - `onSubmit` 函数\n  -\
+  \ `onSubmit` 功能\n  - 模式匹配验证\n  - `register` 函数\n  - `register` 选项\n  - 显著特性\n  -\
+  \ SpecializationField 组件\n- **T**\n  - TypeScript\n- **U**\n  - `useFieldArray`\
+  \ 钩子\n  - `useFormContext` 钩子\n  - `useForm` 钩子\n  - `useForm` 参数 (`defaultValues`\
+  \ 值)\n  - `useForm` 返回值\n  - `formState` 函数\n  - `handleSubmit` 函数\n  - `register`\
+  \ 函数\n  - `reset` 函数\n  - `watch` 函数\n  - `useWatch` 钩子\n- **V**\n  - `validate`\
+  \ 函数\n  - 验证模式\n  - `criteriaMode` 参数\n  - `delayError`\n  - `mode` 和 `reValidateMode`\
+  \ 参数\n  - `register` 选项\n  - 带 `validate` 函数的 `register`\n  - 带验证和错误消息的 `register`\n\
+  \  - 使用 Yup 进行模式验证\n  - 使用 Zod 进行模式验证\n  - `shouldFocusError`\n  - 验证选项\n  - 使用模式验证\n\
+  \  - `Values` 参数\n- **W, X**\n  - `watch` 函数\n- **Y**\n  - `yupResolver`\n- **Z**\n\
+  \  - `zodResolver` 函数\n"

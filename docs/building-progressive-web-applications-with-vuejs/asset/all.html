@@ -1,0 +1,7699 @@
+<p><img src="images/978-1-4842-5334-2_CoverFigure.jpg"/></p>
+<p></p>
+
+
+
+
+
+
+
+
+<aside class="ArticleNote ArticleNoteESMHint BookFrontmatterArticleNote">
+<p>Any source code or other supplementary material referenced by the
+author in this book is available to readers on GitHub via the book’s
+product page, located at <a href="http://www.apress.com/978-1-4842-5333-5">www.​apress.​com/​978-1-4842-5333-5</a> .
+For more detailed information, please visit <a href="http://www.apress.com/source-code">http://​www.​apress.​com/​source-code</a>
+.</p>
+</aside>
+
+ ISBN 978-1-4842-5333-5e-ISBN 978-1-4842-5334-2
+
+
+<a href="https://doi.org/10.1007/978-1-4842-5334-2">https://doi.org/10.1007/978-1-4842-5334-2</a>
+
+
+© Carlos Rojas 2020
+
+
+Standard Apress
+
+
+Trademarked names, logos, and images may appear in this book. Rather
+than use a trademark symbol with every occurrence of a trademarked name,
+logo, or image we use the names, logos, and images only in an editorial
+fashion and to the benefit of the trademark owner, with no intention of
+infringement of the trademark. The use in this publication of trade
+names, trademarks, service marks, and similar terms, even if they are
+not identified as such, is not to be taken as an expression of opinion
+as to whether or not they are subject to proprietary rights.
+
+
+While the advice and information in this book are believed to be true
+and accurate at the date of publication, neither the authors nor the
+editors nor the publisher can accept any legal responsibility for any
+errors or omissions that may be made. The publisher makes no warranty,
+express or implied, with respect to the material contained herein.
+
+
+Distributed to the book trade worldwide by Springer Science+Business
+Media New York, 233 Spring Street, 6th Floor, New York, NY 10013. Phone
+1-800-SPRINGER, fax (201) 348-4505, e-mail orders-ny@springer-sbm.com,
+or visit www.springeronline.com. Apress Media, LLC is a California LLC
+and the sole member (owner) is Springer Science + Business Media Finance
+Inc (SSBM Finance Inc). SSBM Finance Inc is a Delaware corporation.
+
+
+
+<p><em>To my grandmothers, who always believed in me . . .</em></p>
+
+
+
+Introduction
+
+
+<p>Progressive web apps (PWAs) were initially introduced by Google in
+2015 and proved to bring many advantages to the web platform. In this
+book, we are going to examine how to empower our web apps to be fast and
+reliable, and to provide an immersive user experience with offline
+support.</p>
+<p>In Chapter <a href="#483082_1_En_1_Chapter.xhtml">1</a> , we create our first PWA. I guide
+you in all the steps you need to know to add offline capabilities and to
+make a simple web app a PWA. In Chapter <a href="#483082_1_En_2_Chapter.xhtml">2</a> , we take a look at the web app
+manifest, which is a simple, but powerful, specification that allows the
+browsers when can install a web app like a native app according to the
+operating system. In Chapter <a href="#483082_1_En_3_Chapter.xhtml">3</a> , we study service workers, which
+are an amazing mechanism to handle background events with JavaScript. In
+Chapter <a href="#483082_1_En_4_Chapter.xhtml">4</a> , we examine cache storage and
+good-practice workflows to keep our offline data updated. In Chapter
+<a href="#483082_1_En_5_Chapter.xhtml">5</a> , we look at the main features and
+advantages of using Vue.js, a modern JavaScript framework. In Chapter
+<a href="#483082_1_En_6_Chapter.xhtml">6</a> , we study how to use a database
+supported widely in modern browsers, called<em>IndexedDB</em> , and how
+we can take advantage of its asynchronous capabilities to empower our
+PWAs. In Chapter <a href="#483082_1_En_7_Chapter.xhtml">7</a> , we look at a simple, but
+powerful, application programming interface, called<em>Background
+Sync</em> , that will allow our app to make the user experience easy. In
+Chapter <a href="#483082_1_En_8_Chapter.xhtml">8</a> , we improve our engagement with
+our app and examine how to add push notifications to it. Last, in
+Chapter <a href="#483082_1_En_9_Chapter.xhtml">9</a> , we polish the details of our app
+and make it available to the world.</p>
+
+
+
+
+Acknowledgments
+
+
+<p>To my friends, because they always found time to review my code and
+drafts.</p>
+<p>To my colleagues, because they helped me a lot with their
+feedback.</p>
+<p>To Yogendra, because his attention to detail made this a better
+book.</p>
+<p>To my editors, because their feedback and reviews made this book a
+high-quality guide.</p>
+
+
+
+
+<h3 class="Heading"><code>About the Author</code></h3>
+
+
+
+
+<h3 class="Heading">About the Author</h3>
+
+
+
+
+
+<h3 class="Heading"><code>About the Technical Reviewer</code></h3>
+
+
+
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">1. Making Your First Progressive Web
+App</h1>
+
+
+<!--End Abstract-->
+
+<p>Welcome to this journey of building your first progressive web app (PWA). In this
+chapter, we build VueNoteApp, which is a simple notebook app, and then
+convert it to a PWA, all while discovering some critical concepts along
+the way.</p>
+
+<h2 class="Heading">What Is a PWA?</h2>
+<p>PWAs are a trend that points to where web development is evolving.
+Therefore, it is essential to be exposed to this technology and spend
+some time studying it.</p>
+<p>
+PWAs are the intersection between a web interaction and a mobile app
+user experience. Some of the features you’ll find in
+PWAs are as follows<sup><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></sup>:
+
+</p>
+
+<ul>
+<li><p><em>Progressive</em>: They work for every user.</p></li>
+<li><p><em>Adaptable</em>: Their functionality adapts to the device
+regardless of whether it is a mobile, desktop, tablet, and so
+on.</p></li>
+<li><p><em>Connectivity independent</em>: They support offline
+functions, in addition to low-quality connections or LiFi.</p></li>
+<li><p><em>App style</em>: For users, PWAs are similar to a downloadable
+app from a store.
+</p></li>
+<li><p><em>Fresh</em>: Thanks to their caching strategies, they are
+updated every time a connection is available.</p></li>
+<li><p><em>Secure</em>: They work with HTTPS.</p></li>
+<li><p><em>Discoverable</em>: Search engines are capable of indexing
+PWAs and detecting them as apps.</p></li>
+<li><p><em>Able to be reengaged</em>: They allow push notifications
+after users install them, similar to apps you download from a
+store.</p></li>
+<li><p><em>Installable</em>: They allow users to have the app available
+on their device with an access icon, just like apps that download from a
+store.</p></li>
+<li><p><em>Linkable</em>: They can be shared easily with a URL.</p></li>
+</ul>
+
+<p>To become familiar with the power of PWAs, check out <a href="https://pwa.rocks/"><code>https://pwa.rocks/</code></a>.</p>
+
+
+<h2 class="Heading">Why Build a PWA?</h2>
+<p>
+PWAs open a new universe of possibilities to extend capabilities in web
+apps and provide users with a familiar experience. Some advantages in
+choosing to build PWAs instead of using other technologies are as
+follows:
+
+</p>
+
+<ul>
+<li><p><em>Web platform</em>: Web capabilities are robust and extended
+in the major mobile and desktop operating systems.</p></li>
+<li><p><em>Web developers</em>: Start in web developing is accessible
+and inclusive. All web technologies are open; you don’t have software
+restrictions.</p></li>
+<li><p><em>Distribution</em>: Web browsers are distribution channels.
+PWAs are shared easily with URLs.</p></li>
+<li><p><em>Easy deployment</em>: You don’t need to wait for approval of
+fixes or new features; just push your code to your server and,
+instantly, you have a new version.</p></li>
+<li><p><em>Low friction</em>: App stores are a stressful experience for
+beginning users. With PWAs, you only need a link to install
+them.</p></li>
+</ul>
+
+
+
+<h2 class="Heading">What Is the Structure of a PWA?</h2>
+<p>
+Progressive applications are, in general terms, a regular Single Page
+Aplication. That is, they have the regular structure of a web app or
+single-page application
+(SPA), with an index (<code>index.html</code>) and HTML,
+Cascading Style Sheets (CSS), and JavaScript (JS) files. But, in
+addition to these items, three other things are required to be
+considered a PWA:
+
+</p>
+
+<ol>
+<li>
+
+<p><em>A manifest file</em>: A file that describes the information in
+the PWA</p>
+
+
+ 
+</li>
+<li>
+
+<p><em>An app icon</em>: An image used as an icon on mobile devices when
+installed</p>
+
+
+ 
+</li>
+<li>
+
+<p><em>Service workers</em>: A JS file registered in the browser that
+allows tasks such caching and pushing notifications, among other
+things</p>
+
+
+ 
+</li>
+</ol>
+
+<p>So, this is what we are going to create next, after we go over some
+prerequisites.</p>
+
+
+<h2 class="Heading">Getting Started</h2>
+<p>To start to build our first PWA, we need to examine and install some
+technologies.</p>
+
+<h3 class="Heading">Node.js</h3>
+<p>Node.js is a JS runtime environment. Most of the projects using JS
+use Node to install dependencies and create scripts to automate the
+development workflow.</p>
+<p>You install Node on your machine by downloading it from <a href="https://nodejs.org/en/"><code>https://nodejs.org/en/</code></a>.</p>
+<p>
+After you download the installer, run it (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig1">1-1</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig1_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 1-1</p>
+<p>Node.js installer package</p>
+
+
+<p>
+Follow the instructions. Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig2">1-2</a> shows the welcome page.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig2_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 1-2</p>
+<p>Installer step 1</p>
+
+
+<p>
+When this is complete, open your terminal and run
+
+</p>
+<pre>$node -v</pre>
+<p>
+If everything is okay, you’ll see the Node version in your terminal
+(Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig3">1-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig3_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 1-3</p>
+<p>Terminal node version
+command</p>
+
+
+
+
+<h3 class="Heading">npm</h3>
+<p>When you install Node.js, you install npm, which is a package manager
+for JS. It is the default package manager for Node and it consists of a
+command-line client, called <em>npm</em>, and an online database of
+packages called the <em>npm registry</em>.</p>
+<p>
+Check the version of npm you are running (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig4">1-4</a>):
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig4_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 1-4</p>
+<p>Terminal npm version command</p>
+
+
+<pre>$npm -v</pre>
+
+
+<h3 class="Heading">Google Chrome</h3>
+<p>Chrome is a web browser that provides excellent support to PWAs and
+includes Chrome DevTools, which is a handy feature for developers. You
+can download and install from</p>
+<p><a href="https://www.google.com/chrome/"><code>https://www.google.com/chrome/</code></a></p>
+<p>
+To install, just run the installer and follow the steps. The result is
+shown in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig5">1-5</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig5_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig5_HTML.jpg"/>
+</p>
+
+<p>Figure 1-5</p>
+<p>Google Chrome installed</p>
+
+
+
+
+<h3 class="Heading">Chrome DevTools</h3>
+<p>
+As mentioned, Chrome
+DevTools (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig6">1-6</a>) is a set of web
+developer tools included in the Google Chrome browser. DevTools helps
+developers diagnose problems in their apps and makes their apps faster.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig6_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig6_HTML.jpg"/>
+</p>
+
+<p>Figure 1-6</p>
+<p>Google Chrome DevTools</p>
+
+
+
+
+<h3 class="Heading">Lighthouse</h3>
+<p>
+Lighthouse is an open source, automated tool for improving the quality
+of web pages (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig7">1-7</a>). By default,
+Chrome DevTools comes with Lighthouse in the Audits tab. Learn more
+about Lighthouse at <a href="https://developers.google.com/web/tools/lighthouse/"><code>https://developers.google.com/web/tools/lighthouse/</code></a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig7_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig7_HTML.jpg"/>
+</p>
+
+<p>Figure 1-7</p>
+<p>Google Chrome DevTools Audits tab</p>
+
+
+
+
+<h3 class="Heading">Vue</h3>
+<p>In the examples for each chapter in this book, we are going to use
+the Vue.js framework. Vue.js is a straightforward and refreshing
+framework for JS. Vue is oriented mainly in the view layer, but we can
+add what we need and build powerful PWAs with all the tools that are
+part of its ecosystem.</p>
+<p>
+Using Vue in projects is really easy. Add the following to <code>index.html</code>:
+
+</p>
+<pre>
+</pre>
+<p>
+or
+
+</p>
+<pre>
+</pre>
+
+
+<h3 class="Heading">Vue CLI</h3>
+<p>
+Vue CLI is a full system for rapid Vue.js development. Thanks to Vue CLI, we can avoid
+extra work when dealing with Webpack, ESLint, and other tools, and just
+focus on building business logic in our apps. Install Vue CLI on your
+terminal:
+
+</p>
+<pre>$npm install -g @vue/cli</pre>
+
+
+<h3 class="Heading">Material Design</h3>
+<p>
+Material Design is a visual language that synthesizes the timeless
+principles of good design with the innovation of technology and science.
+It is used on the Web and for Android devices. You can add Material
+Design to your web applications through libraries. These are some of the
+most popular:
+
+</p>
+
+<ul>
+<li><p><a href="https://getmdl.io/"><code>https://getmdl.io/</code></a></p></li>
+<li><p><a href="https://materializecss.com/"><code>https://materializecss.com/</code></a></p></li>
+<li><p><a href="https://www.muicss.com/"><code>https://www.muicss.com/</code></a></p></li>
+</ul>
+
+<p>For our project, we are going to use Vuetify because it is designed
+explicitly for Vue.</p>
+
+
+<h3 class="Heading">Vuetify</h3>
+<p>Vuetify is a
+semantic component framework for Vue. It aims to provide clean,
+semantic, reusable components that make building applications a breeze.
+To learn more about Vuetify, go to <a href="https://github.com/vuetifyjs/vuetify%2523introduction"><code>https://github.com/vuetifyjs/vuetify#introduction</code></a>.
+Briefly, Vuetify is a collection of elements that allows you to apply
+Material Design guidelines to apps.</p>
+<p>
+To use Vuetify in our project, we need to create a project in Vue using
+the Vue CLI. Inside the project, we need to run
+
+</p>
+<pre>$ vue add vuetify</pre>
+
+
+<h3 class="Heading">Workbox</h3>
+<p>
+Workbox is a set of libraries and Node modules that make it easy to
+cache assets and take full advantage of features used to build PWAs. To
+learn more about Workbox, go to <a href="https://developers.google.com/web/tools/workbox/"><code>https://developers.google.com/web/tools/workbox/</code></a>.
+You need to install it on your system:
+
+</p>
+<pre>$npm install workbox-cli --global</pre>
+
+
+<h3 class="Heading">Firebase</h3>
+<p>
+Firebase is a service in the cloud that helps automate back-end
+developer tasks. Firebase is a place where you can save data and assets,
+and authenticate users without having back-end knowledge. Firebase is
+robust, and Google backs it. You need to install Firebase CLI on your
+terminal:
+
+</p>
+<pre>$npm install -g firebase-tools</pre>
+<p>In addition, you need to sign up:</p>
+<p><a href="https://firebase.google.com/"><code>https://firebase.google.com/</code></a></p>
+<p>
+Now we need to create a new project. I created the project <code>appress-book-pwa</code>,
+where I connect all the features with our PWA (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig8">1-8</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig8_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig8_HTML.jpg"/>
+</p>
+
+<p>Figure 1-8</p>
+<p>Firebase web console
+project overview</p>
+
+
+
+
+<h3 class="Heading">Firebase Hosting</h3>
+<p>Firebase Hosting is a hosting service where we can serve all our
+static files, connect our domain, and get a secure sockets layer (or
+SSL) certificate quickly with an easy deploy.</p>
+<p>
+You can find Firebase Hosting in your web console (<a href="https://console.firebase.google.com"><code>https://console.firebase.google.com</code></a>)
+in Develop ➤ Hosting (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig9">1-9</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig9_HTML.jpg" style="height:3.98em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig9_HTML.jpg"/>
+</p>
+
+<p>Figure 1-9</p>
+<p>Firebase web console hosting</p>
+
+
+
+
+<h3 class="Heading">Firebase Database</h3>
+<p>
+Firebase Database is a service that allows us to add a remote database
+to keep our user data. In addition, it is an excellent option for
+handling real-time data in our app—meaning, we can open our app from a
+mobile device and a desktop, and we’ll see the same information (Figure
+<a href="#483082_1_En_1_Chapter.xhtml#Fig10">1-10</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig10_HTML.jpg" style="height:9.1em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig10_HTML.jpg"/>
+</p>
+
+<p>Figure 1-10</p>
+<p>Firebase web console database</p>
+
+
+
+
+<h3 class="Heading">Firebase Cloud Messaging</h3>
+<p>Firebase Cloud Messaging is the service that allows us to send push
+notifications without having to deal with tricky server setups.</p>
+
+
+<h3 class="Heading">Git</h3>
+<p>Git is a version control system designed to handle the different
+changes in our projects. We will use Git to manage our web app project
+and handle the progressive steps we encounter in each chapter. You can
+download and install Git from</p>
+<p><a href="https://git-scm.com/downloads"><code>https://git-scm.com/downloads</code></a></p>
+<p>
+Download the installer and run the wizard (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig11">1-11</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig11_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig11_HTML.jpg"/>
+</p>
+
+<p>Figure 1-11</p>
+<p>Git installer step 1</p>
+
+
+<p>
+Follow the steps. An example is provided in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig12">1-12</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig12_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig12_HTML.jpg"/>
+</p>
+
+<p>Figure 1-12</p>
+<p>Git installer step 3</p>
+
+
+
+
+<h3 class="Heading">Visual Studio Code</h3>
+<p>Visual Studio
+Code is a free code editor that helps us in our development with
+a pack of integrated tools. It also provides the possibility of
+extending through plug-ins. You can download from here:</p>
+<p><a href="https://code.visualstudio.com/"><code>https://code.visualstudio.com/</code></a></p>
+<p>
+Installation is simple on all platforms. Here I demonstrate on macOS.
+Decompress the package on your computer (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig13">1-13</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig13_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig13_HTML.jpg"/>
+</p>
+
+<p>Figure 1-13</p>
+<p>Visual Studio Code Decompress package</p>
+
+
+<p>
+Then, just drag and drop Visual Studio Code to Applications (Figure
+<a href="#483082_1_En_1_Chapter.xhtml#Fig14">1-14</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig14_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig14_HTML.jpg"/>
+</p>
+
+<p>Figure 1-14</p>
+<p>Drag and drop Visual Studio Code to Applications</p>
+
+
+<p>You can find tons of code editors, but we use Visual Studio Code in
+this book mainly because it is free, it works smoothly, and it has a big
+plug-in ecosystem.</p>
+
+
+
+<h2 class="Heading">The App Shell Model</h2>
+<p>The App Shell
+Model includes the minimum required HTML, CSS, and JS needed to
+activate the user interface (UI). The cache is used to increase
+reliability of repeated visits. In this way, the app shell does not load
+from the network during every user visit; it does so from the cache.
+Only the critical content of the network is loaded—usually, the updated
+content.</p>
+<p>
+In our app, we define our application shell as the header, background,
+and main button, which are loaded from the cache each time (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig15">1-15</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig15_HTML.jpg" style="height:33.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig15_HTML.jpg"/>
+</p>
+
+<p>Figure 1-15</p>
+<p>App shell design in VueNoteApp</p>
+
+
+<p>
+Also, the content (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig16">1-16</a>) includes the
+elements loaded dynamically from the network.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig16_HTML.jpg" style="height:35.22em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig16_HTML.jpg"/>
+</p>
+
+<p>Figure 1-16</p>
+<p>Content element
+design in VueNoteApp</p>
+
+
+<p>
+We can think of the App Shell Model as the skeleton of our UI and the
+core components necessary to get our app off the ground. The benefits of
+an app shell architecture are as
+follows:
+
+</p>
+
+<ul>
+<li><p><em>Fast performance</em>: Static HTML, CSS, and JS are cached on
+the first visit, so they load instantly on repeat visits.</p></li>
+<li><p><em>App-like style</em>: We can create experiences with offline
+support similar to native apps downloaded from an app store.</p></li>
+<li><p><em>Minimal use of data</em>: Data are fetched for users only
+when necessary.</p></li>
+</ul>
+
+<p>The App Shell Model is great to use in apps with a service worker. We
+can cache our application shell so that it works offline and populates
+its content using JS.</p>
+
+
+<h2 class="Heading">Our App</h2>
+<p>
+In this book, we are going to build VueNoteApp (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig17">1-17</a>). It is a
+simple notebook app that allows us to collect memos if our phone is also
+connected with Firebase and to update information when we are online.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig17_HTML.jpg" style="height:35.22em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig17_HTML.jpg"/>
+</p>
+
+<p>Figure 1-17</p>
+<p>VueNoteApp design</p>
+
+
+<p>In each chapter, we learn a new skill and extend the functionality of
+VueNoteApp. You can find all the source code at</p>
+<p><a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a></p>
+<p>
+I suggest you clone this repo and use it to unblock when you don’t get
+the expected results as you follow along step-by-step in each chapter. I
+separate the code by steps. You can go to a specific stage using
+
+</p>
+<pre>$git checkout [version]</pre>
+<p>I’ve included <code>[version]</code> for you.
+When I include it in this book, you can go there when you want.</p>
+<p>
+Let’s get started. First, we need to create our project using Vue CLI
+(Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig18">1-18</a>):
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig18_HTML.jpg" style="width:32.48em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig18_HTML.jpg"/>
+</p>
+
+<p>Figure 1-18</p>
+<p>Vue CLI <code>create</code> command </p>
+
+
+<pre>$vue create vue-note-app</pre>
+<p>
+We want a folder called <code>vue-note-app</code> that
+contains a bunch of files that reflect the basic structure in a Vue
+project. Next, we open this project from Visual Studio Code by doing the
+following:
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig19_HTML.jpg" style="height:16.82em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig19_HTML.jpg"/>
+</p>
+
+<p>Figure 1-19</p>
+<p>Visual Studio Code
+Open folder</p>
+
+
+
+<ol>
+<li>
+
+<p>Open Visual Studio Code.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Go to File ➤ Open… (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig19">1-19</a>).</p>
+
+
+ 
+</li>
+</ol>
+
+<p>
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig20_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig20_HTML.jpg"/>
+</p>
+
+<p>Figure 1-20</p>
+<p><em>vue-note-app</em> folder </p>
+
+
+
+<ol>
+<li>
+
+<p>Search for the <code>vue-note-app</code> folder
+in your computer and select it (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig20">1-20</a>).</p>
+
+
+ 
+</li>
+</ol>
+
+<p>
+You should see all the files from the project in your editor (Figure
+<a href="#483082_1_En_1_Chapter.xhtml#Fig21">1-21</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig21_HTML.jpg" style="width:35.45em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig21_HTML.jpg"/>
+</p>
+
+<p>Figure 1-21</p>
+<p>Visual Studio Code <code>explorer</code> folder </p>
+
+
+<p>
+The important thing in this folder is that <code>src</code> is where we write
+our code (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig22">1-22</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig22_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig22_HTML.jpg"/>
+</p>
+
+<p>Figure 1-22</p>
+<p>Visual Studio Code <code>src</code> file </p>
+
+
+<p>
+From the terminal, when Vue CLI finishes, run the following commands in
+your terminal:
+
+</p>
+<pre>$cd vue-note-app
+$npm run serve</pre>
+<p>
+Now visit <code>http://localhost:8080</code>.
+You should see the page shown in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig23">1-23</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig23_HTML.png" style="width:35.4em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig23_HTML.png"/>
+</p>
+
+<p>Figure 1-23</p>
+<p>Vue project <code>npm run serve</code>
+</p>
+
+
+<p>
+Congratulations! You have your first app in Vue.js. You can go there
+from the repo (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.1</pre>
+<p>
+Now we can check out the appearance on mobile screens. To do this, we
+use Chrome DevTools. Right click the Chrome tab and select Inspect (as
+shown in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig24">1-24</a>) or press
+Command+Option+C (Mac) or Control+Shift+C (Windows, Linux, Chrome OS).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig24_HTML.png" style="width:35.43em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig24_HTML.png"/>
+</p>
+
+<p>Figure 1-24</p>
+<p>Google Chrome
+right click ➤ Inspect</p>
+
+
+<p>
+Select “Dock side” at the top right of the screen (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig25">1-25</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig25_HTML.jpg" style="width:35.45em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig25_HTML.jpg"/>
+</p>
+
+<p>Figure 1-25</p>
+<p>Google Chrome DevTools change to dock
+side</p>
+
+
+<p>
+After that, you should see Chrome DevTools docked to the side (Figure
+<a href="#483082_1_En_1_Chapter.xhtml#Fig26">1-26</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig26_HTML.jpg" style="width:35.4em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig26_HTML.jpg"/>
+</p>
+
+<p>Figure 1-26</p>
+<p>Google Chrome DevTools in side
+view</p>
+
+
+<p>
+Choose the toggle device toolbar (the top right icon in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig27">1-27</a>) or press
+Command+Shift+M (Mac).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig27_HTML.jpg" style="height:13.05em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig27_HTML.jpg"/>
+</p>
+
+<p>Figure 1-27</p>
+<p>Google Chrome DevTools toogle device
+toolbar</p>
+
+
+<p>
+And now we can see our app as a mobile app (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig28">1-28</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig28_HTML.jpg" style="width:35.48em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig28_HTML.jpg"/>
+</p>
+
+<p>Figure 1-28</p>
+<p>Google Chrome iPhone 5/SE view</p>
+
+
+<p>
+You can switch the screen resolution by accessing the device drop-down
+menu (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig29">1-29</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig29_HTML.jpg" style="width:14.78em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig29_HTML.jpg"/>
+</p>
+
+<p>Figure 1-29</p>
+<p>Google Chrome DevTools device views</p>
+
+
+<p>
+I prefer to work with iPhone 5/SE screen resolution because it is a good
+point of reference with regard to aspect in the development environment.
+Now let’s add Vuetify to our project:
+
+</p>
+<pre>$npm install vuetify --save</pre>
+<p>
+We need go to the file <code>src/main.js</code>  and add
+
+</p>
+<pre>import Vue from 'vue'
+import App from './App.vue'
+import Vuetify from 'vuetify'
+import 'vuetify/dist/vuetify.min.css'
+Vue.config.productionTip = false
+Vue.use(Vuetify)
+new Vue({
+render: h =&gt; h(App),
+}).$mount('#app')</pre>
+
+<h3 class="Heading">Note</h3>
+<p><code>main.js</code> is
+the main entry JS file that drives our app. If you see this file, you’ll
+notice we are importing the Vue library and the <code>App.vue</code> component.
+Later, we create a <code>Vue</code> instance. A <code>Vue</code> instance is an
+object that represents our root component, which represents our
+application.</p>
+
+<p>Now we can use Vuetify
+components, but we want to use icons too. To do this, we need to
+add the Material Icons fonts to the file <code>public/index.html</code>:</p>
+
+<h3 class="Heading">Note</h3>
+<p>Material Icons fonts are an easy way to add the appearance and the
+styling in Material Design guidelines.</p>
+
+<p>
+
+</p>
+<pre>
+...
+
+...
+</pre>
+<p>In addition, we need make some changes in the file <code>src/App.vue</code>  in <code>&lt;template&gt;&lt;/template&gt;</code>:</p>
+
+<h3 class="Heading">Note</h3>
+<p><code>App.vue</code> is a
+file component in the Vue world. It contains three chunks of code—HTML,
+CSS, and JS—which I mentioned earlier. It can be tricky to understand at
+the beginning, but it is a great way to create self-contained components
+that have all we need in a single file.</p>
+
+<p>
+
+</p>
+<pre>
+
+
+arrow_back
+
+VueNoteApp
+
+
+
+
+
+
+
+
+</pre>
+<p>In the previous code, we added <code>&lt;v-toolbar&gt;</code> and
+<code>&lt;v-content&gt;</code>
+components, which are provided for Vuetify. In Vue.js, we build new
+blocks to show in our browser. These blocks are called <em>Vue
+components</em>, and we name them in a way that makes sense to us. One
+way to understand Vue components is to think of <code>&lt;audio&gt;</code> or
+<code>&lt;video&gt;</code>
+tags in HTML5. You know that when you add them to your HTML, an audio or
+video player is going to show up.</p>
+<p>
+If everything is okay, you should be able to see our app with a Material
+Design user experience/UI (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig30">1-30</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig30_HTML.jpg" style="width:35.45em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig30_HTML.jpg"/>
+</p>
+
+<p>Figure 1-30</p>
+<p>VueNoteApp with Material toolbar</p>
+
+
+<p>
+You can go there from <a href="https://github.com/carlosrojaso/appress-book-pwa"><code>repo</code></a>
+<code>(</code><a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.2</pre>
+
+<h3 class="Heading">Building Our Manifest</h3>
+<p>The manifest file is a way to indicate to web browsers, and
+especially mobile devices, that our web app can be installed and how to
+display it. It is a JSON file in which we specify several properties
+along with their values.</p>
+<p>The manifest is placed at the root of our application in a file
+called <code>manifest.json</code> . In it, we specify
+things such as the name of the application, the icon or icons of the
+application, a name, whether it should be shown vertically or
+horizontally, themes and colors that align with the look and feel of
+your site, and so on.</p>
+<p>To generate the manifest, we use a generator for now. However, in
+Chapter <a href="#483082_1_En_2_Chapter.xhtml">2</a>, we create the manifest from
+scratch.</p>
+<p><a href="https://app-manifest.firebaseapp.com/"><code>https://app-manifest.firebaseapp.com/</code></a></p>
+<p>Our icon to upload is located here:</p>
+<p><a href="https://github.com/carlosrojaso/appress-book-pwa/blob/c9191ea119ecd0d7ebe0053cde0cdc909b877780/public/icons/icon-512x512.png"><code>https://github.com/carlosrojaso/appress-book-pwa/blob/c9191ea119ecd0d7ebe0053cde0cdc909b877780/public/icons/icon-512x512.png</code></a></p>
+<p>
+We place the following options and generate the icons. The generator
+creates the JSON we need and we attach it to our app (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig31">1-31</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig31_HTML.jpg" style="width:35.48em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig31_HTML.jpg"/>
+</p>
+
+<p>Figure 1-31</p>
+<p>Web app manifest generator</p>
+
+
+<p>
+At the end, you should see something similar to the following:
+
+</p>
+<pre>{
+"name": "VueNoteApp",
+"short_name": "VueNoteApp",
+"theme_color": "#36495d",
+"background_color": "#36495d",
+"display": "standalone",
+"orientation": "portrait",
+"Scope": "/",
+"start_url": "/",
+"icons": [
+{
+"src": "./icons/icon-72x72.png",
+"sizes": "72x72",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-96x96.png",
+"sizes": "96x96",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-128x128.png",
+"sizes": "128x128",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-144x144.png",
+"sizes": "144x144",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-152x152.png",
+"sizes": "152x152",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-192x192.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-384x384.png",
+"sizes": "384x384",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-512x512.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+],
+"splash_pages": null
+}</pre>
+<p>When you press the Generate ZIP button, you will have the icon along
+with the JSON file in a compressed file. Just move them to <code>public/folder</code>.</p>
+<p>
+Next we need to tell our web app that a manifest file exists. To do
+this, add the following line to <code>index.html</code> :
+
+</p>
+<pre/>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa"><code>repo</code></a>
+(<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.3
+$npm run serve</pre>
+<p>
+Now to check <code>manifest.json.</code> We
+open Chrome DevTools and select the Application tab. From there, we
+select Manifest. By doing so, information about our app appears on the
+screen (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig32">1-32</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig32_HTML.jpg" style="width:35.45em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig32_HTML.jpg"/>
+</p>
+
+<p>Figure 1-32</p>
+<p>Google Chrome DevTools manifest properties view</p>
+
+
+<p>At this point, we have two of the three requirements needed to
+convert our app to a PWA: a web manifest and an app icon. In the next
+section, we create the service worker.</p>
+
+
+<h3 class="Heading">Creating Our Service Worker</h3>
+<p>A service
+worker is a script (JS file) that runs in the background,
+regardless of whether a web page is open. It is necessary to add
+features such as offline support and push notifications, among
+others.</p>
+<p>To create our service worker, we use a library called <a href="https://developers.google.com/web/tools/workbox/">Workbox</a> (for more information, go to
+<a href="https://developers.google.com/web/tools/workbox/"><code>https://developers.google.com/web/tools/workbox/</code></a>),
+which is the successor of <a href="https://github.com/GoogleChromeLabs/sw-toolbox">sw-toolbox</a> and <a href="https://github.com/GoogleChromeLabs/sw-precache">sw-precache</a> (for more information,
+go to <a href="https://github.com/GoogleChromeLabs/sw-toolbox"><code>https://github.com/GoogleChromeLabs/sw-toolbox</code></a>
+and <a href="https://github.com/GoogleChromeLabs/sw-precache"><code>https://github.com/GoogleChromeLabs/sw-precache</code></a>).
+We installed this in the “Getting Started” section of this chapter.</p>
+<p>
+You can check whether Workbox is working in your machine by running
+
+</p>
+<pre>$ workbox --version</pre>
+<p>The Workbox
+version should show up onscreen.</p>
+<p>
+Now, from the project root, we generate a service worker with the
+command
+
+</p>
+<pre>$ workbox wizard</pre>
+<p>
+This starts a configuration wizard in our terminal. We answer the
+question asked so that it generates a file (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig33">1-33</a>). We select
+<code>public/</code>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig33_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig33_HTML.jpg"/>
+</p>
+
+<p>Figure 1-33</p>
+<p>Workbox wizard step 1</p>
+
+
+<p>
+As shown in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig34">1-34</a>, we select all
+options.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig34_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig34_HTML.jpg"/>
+</p>
+
+<p>Figure 1-34</p>
+<p>Workbox wizard step 2</p>
+
+
+<p>
+Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig35">1-35</a> shows how we
+can select the default value (<code>dist/sw.js</code>) and press
+Enter. Later, we can select the other default value (<code>workbox-config.js</code>)
+and press Enter.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig35_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig35_HTML.jpg"/>
+</p>
+
+<p>Figure 1-35</p>
+<p>Workbox wizard step 3</p>
+
+
+<p>
+Next we need to perform an additional step in <code>public/index.html</code>
+, because we need to register our service worker in our project:
+
+</p>
+<pre>
+if ('serviceWorker' in navigator) {
+window.addEventListener('load', function() {
+navigator.serviceWorker.register('/sw.js');
+});
+}
+</pre>
+<p>
+Then, we generate all the files from the Vue project before generating
+the service worker. This is because <code>generateSW</code> scans all
+the files in the <code>dist/</code> folder. To do
+this, we run the following from the root folder:
+
+</p>
+<pre>$ npm run build</pre>
+<p>
+And then we run
+
+</p>
+<pre>$ workbox generate:sw workbox-config.js</pre>
+<p>
+Now, if you open <code>/dist/sw.js</code>, you
+should see something like
+
+</p>
+<pre>/**
+* Welcome to your Workbox-powered service worker!
+*
+* You'll need to register this file in your web app and you should
+* disable HTTP caching for this file too.
+* See https://goo.gl/nhQhGp
+*
+* The rest of the code is auto-generated. Please don't update this file
+* directly; instead, make changes to your Workbox build configuration
+* and re-run your build process.
+* See https://goo.gl/2aRDsh
+*/
+importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.0/workbox-sw.js");
+self.addEventListener('message', (event) =&gt; {
+if (event.data &amp;&amp; event.data.type === 'SKIP_WAITING') {
+self.skipWaiting();
+}
+});
+/**
+* The workboxSW.precacheAndRoute() method efficiently caches and responds to
+* requests for URLs in the manifest.
+* See https://goo.gl/S9QRab
+*/
+self.__precacheManifest = [
+{
+"url": "favicon.ico",
+"revision": "1ba2ae710d927f13d483fd5d1e548c9b"
+},
+{
+"url": "icons/icon-128x128.png",
+"revision": "ffaadd7090ccc9894c343dc6edcf7d63"
+},
+{
+"url": "icons/icon-144x144.png",
+"revision": "4eb27c4935821238c7bc0ca80a20b63d"
+},
+{
+"url": "icons/icon-152x152.png",
+"revision": "7b77bf7ba95c6157993e8f8d576cbe27"
+},
+{
+"url": "icons/icon-192x192.png",
+"revision": "32c1b8e4c143af7fd3ea577946dc133a"
+},
+{
+"url": "icons/icon-384x384.png",
+"revision": "13c5a5b2b57f768a89cfc71cce51e6bd"
+},
+{
+"url": "icons/icon-512x512.png",
+"revision": "577afa5f8be8a0be114f8f83e14bc73e"
+},
+{
+"url": "icons/icon-72x72.png",
+"revision": "6f7bf21f0a3ddb87395d77d0f77432aa"
+},
+{
+"url": "icons/icon-96x96.png",
+"revision": "60c33f9b23cc43fe1d884a4dfe7b6032"
+},
+{
+"url": "index.html",
+"revision": "ddfe356a2e66115d4924f9e5a1294ba2"
+},
+{
+"url": "manifest.json",
+"revision": "2c956a55ebdeb23295c6ad907fc29b4f"
+}
+].concat(self.__precacheManifest || []);
+workbox.precaching.precacheAndRoute(self.__precacheManifest, {});</pre>
+
+<h3 class="Heading">Note</h3>
+<p><code>sw.js</code> is
+different each time because when we run <code>$npm run build</code>, Vue
+CLI generates new files from our Vue project. Then we run <code>$workbox generate:sw</code>
+each time.</p>
+
+<p>And now we have the last of the three requirements in our web
+app to become a PWA: a service worker</p>
+<p>Because <code>$npm run serve</code> is a development server and we need to test our app in a
+production environment, we need to take some extra steps here. The
+official Vue.js documents suggest installing the package <a href="https://github.com/zeit/serve">serve</a> (<a href="https://github.com/zeit/serve"><code>https://github.com/zeit/serve</code></a>).
+You can find more information at <a href="https://cli.vuejs.org/guide/deployment.html%2523general-guidelines"><code>https://cli.vuejs.org/guide/deployment.html#general-guidelines</code></a>.</p>
+<p>
+serve is a simple way to serve static files. To be ready, we need to run
+
+</p>
+<pre>$npm install -g serve</pre>
+<p>
+and then run
+
+</p>
+<pre>$serve -s dist</pre>
+<p>
+You should now see something like what is shown in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig36">1-36</a>. Next, we test
+our first PWA!
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig36_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig36_HTML.jpg"/>
+</p>
+
+<p>Figure 1-36</p>
+<p>Running our PWA in a production
+environment</p>
+
+
+<p>
+We check the service worker in Chrome DevTools in the Application tab
+(Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig37">1-37</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig37_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig37_HTML.jpg"/>
+</p>
+
+<p>Figure 1-37</p>
+<p>Google Chrome DevTools Application tab</p>
+
+
+<p>
+It’s a good practice to clear our storage each time we test our PWA,
+because we save data in our browser. If we skip this step, we may get
+unexpected results. To do this, we need only go to the Clear storage tab
+(Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig38">1-38</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig38_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig38_HTML.jpg"/>
+</p>
+
+<p>Figure 1-38</p>
+<p>Google Chrome DevTools Application ➤ Clear storage tab</p>
+
+
+<p>
+Now select Service Workers from the Application tab. You
+should see something like what is shown in Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig39">1-39</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig39_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig39_HTML.jpg"/>
+</p>
+
+<p>Figure 1-39</p>
+<p>Google Chrome DevTools Service Workers option</p>
+
+
+<p>
+We can test the offline feature by clicking the Offline check box and
+refreshing our app (Figure <a href="#483082_1_En_1_Chapter.xhtml#Fig40">1-40</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_1_Chapter/483082_1_En_1_Fig40_HTML.jpg" style="width:32.48em" alt="../images/483082_1_En_1_Chapter/483082_1_En_1_Fig40_HTML.jpg"/>
+</p>
+
+<p>Figure 1-40</p>
+<p>Google Chrome DevTools Service Workers offline option</p>
+
+
+<p>This means our PWA is ready. Congratulations!</p>
+<p>
+One last thing. Each time we make changes in our service worker or in
+our app we need to run
+
+</p>
+<pre>$ npm run build
+$ workbox generate:sw workbox-config.js
+$serve -s dist</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa"><code>repo</code></a>
+with
+
+</p>
+<pre>$git checkout v1.0.4</pre>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>PWAs are web applications that provide a native mobile app
+experience. You can install these apps on your devices, access them
+offline, and interact with them without having the app active. Push
+notifications are an example of this.</p>
+<p>Progressive applications are a general web site. That is, they’ll
+have the regular structure of a web app or SPA, with an index (<code>index.html</code>) and HTML,
+CSS, and JS files. In addition to this, to be considered a PWA, it must
+contain a manifest file, an app icon, and service workers.</p>
+
+
+
+Footnotes
+
+
+<a href="#483082_1_En_1_Chapter.xhtml#Fn1_source">1</a>
+
+ 
+
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">2. Web App Manifest</h1>
+
+
+<!--End Abstract-->
+
+<p>The <code>manifest</code>
+file  is a way to
+tell web browsers, and especially mobile devices, how to show your app.
+It is basically a JSON file in which you specify many properties along
+with their values.</p>
+
+<h2 class="Heading">Creating Our Manifest</h2>
+<p>In Chapter <a href="#483082_1_En_1_Chapter.xhtml">1</a>, we created the <code>manifest</code> file with a
+generator. In this chapter, we create it from scratch to acquire an
+understanding of its properties.</p>
+<p>
+To begin, we create a file in the root at the same level of the main
+entry (usually <code>index.html</code>) with the
+name <code>manifest.json</code> and add
+
+</p>
+<pre>{}</pre>
+<p>Our file is now ready, but we need to add some properties so that web
+and mobile browsers understand which properties to use when installing
+our app.</p>
+
+<h3 class="Heading"><code>name</code> </h3>
+<p>
+<code>name</code> provides a
+name for the site when displayed to the user.
+
+</p>
+<pre>"name": "VueNoteApp",</pre>
+
+
+<h3 class="Heading"><code>short_name</code></h3>
+<p>
+<code>short_name</code> 
+provides a short name for the application. This property is similar to
+<code>name</code>, but is
+used when there is insufficient space to display the full name of the
+PWA.
+
+</p>
+<pre>"short_name": "VueNoteApp",</pre>
+
+
+<h3 class="Heading"><code>theme_color</code></h3>
+<p>
+<code>theme_color</code>
+defines the default theme
+color for an application.
+
+</p>
+<pre>"theme_color": "#36495d",</pre>
+
+
+<h3 class="Heading"><code>background_color</code></h3>
+<p>
+<code>background_color</code>
+ defines the expected background color for the web site.
+
+</p>
+<pre>"background_color": "#36495d",</pre>
+
+
+<h3 class="Heading"><code>description</code></h3>
+<p>
+<code>description</code> 
+provides a general description of what the pinned web site does.
+
+</p>
+<pre>"description": "Our first Progressive Web App using VueJS",</pre>
+
+
+<h3 class="Heading"><code>display</code></h3>
+<p>
+<code>display</code> 
+defines the developers’ preferred display mode for the web site.
+
+</p>
+<pre>"display": "standalone",</pre>
+<p>You can use also <code>fullscreen</code>, <code>minimal-ui</code>, and <code>browser</code>. For more
+information, go to <a href="https://developer.mozilla.org/en-US/docs/Web/Manifest%2523display"><code>https://developer.mozilla.org/en-US/docs/Web/Manifest#display</code></a>.
+With <code>standalone</code>, we can
+show our app as a regular native app with an icon.</p>
+
+
+<h3 class="Heading"><code>orientation</code></h3>
+<p>
+<code>orientation</code> 
+defines the default orientation for the web site’s top-level browsing
+contexts.
+
+</p>
+<pre>"orientation": "portrait",</pre>
+<p>You can find more orientation values at <a href="https://developer.mozilla.org/en-US/docs/Web/Manifest/orientation"><code>https://developer.mozilla.org/en-US/docs/Web/Manifest/orientation</code></a>.
+With <code>portrait</code>,
+we can show our app as apps are usually seen in mobile devices.</p>
+
+
+<h3 class="Heading"><code>scope</code></h3>
+<p>
+<code>scope</code> 
+restricts the web pages that can be viewed. If, while you are in your
+app, you navigate to an app that is out of scope, a regular browser
+window is opened. For example, if, in my app, I have <code>/app</code> and <code>/assets</code> from the root
+folder and I choose <code>"scope": "/app"</code> and
+try to call <code>/assets/logo.png</code>,
+this opens a new tab in the web browser because it is out of the context
+of my app.
+
+</p>
+<pre>"scope": "/app",</pre>
+
+
+<h3 class="Heading"><code>start_url</code></h3>
+<p>
+<code>start_url</code> 
+specifies the main entry point (usually <code>index.html</code>) when you
+add to the home screen.
+
+</p>
+<pre>"start_url": "/",</pre>
+
+
+<h3 class="Heading"><code>icons</code></h3>
+<p>
+<code>icons</code> 
+specifies an array of image files that can serve as application icons,
+depending on context.
+
+</p>
+<pre>"icons": [
+{
+"src": "./icons/icon-72x72.png",
+"sizes": "72x72",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-96x96.png",
+"sizes": "96x96",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-128x128.png",
+"sizes": "128x128",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-144x144.png",
+"sizes": "144x144",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-152x152.png",
+"sizes": "152x152",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-192x192.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-384x384.png",
+"sizes": "384x384",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-512x512.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+],</pre>
+
+
+
+<h2 class="Heading">The Final Manifest</h2>
+<p>
+Putting all the parts together, we have a <code>manifest.json</code>
+file  with
+properties and values for VueNoteApp.
+
+</p>
+<pre>{
+"name": "VueNoteApp",
+"short_name": "VueNoteApp",
+"theme_color": "#36495d",
+"background_color": "#36495d",
+"display": "standalone",
+"orientation": "portrait",
+"scope": "/",
+"start_url": "/",
+"icons": [
+{
+"src": "./icons/icon-72x72.png",
+"sizes": "72x72",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-96x96.png",
+"sizes": "96x96",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-128x128.png",
+"sizes": "128x128",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-144x144.png",
+"sizes": "144x144",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-152x152.png",
+"sizes": "152x152",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-192x192.png",
+"sizes": "192x192",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-384x384.png",
+"sizes": "384x384",
+"type": "image/png"
+},
+{
+"src": "./icons/icon-512x512.png",
+"sizes": "512x512",
+"type": "image/png"
+}
+]
+}</pre>
+
+
+<h2 class="Heading">Linking Our Manifest in Our App</h2>
+<p>
+Adding the manifest to our app is easy. We just link it in the main
+entry (usually <code>index.html</code>):
+
+</p>
+<pre/>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.5</pre>
+
+
+<h2 class="Heading">Debugging Our Web App
+Manifest</h2>
+<p>
+To see if everything works fine, we need to open Chrome DevTools and
+locate the Application tab (Figure <a href="#483082_1_En_2_Chapter.xhtml#Fig1">2-1</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_2_Chapter/483082_1_En_2_Fig1_HTML.jpg" style="width:33.9em" alt="../images/483082_1_En_2_Chapter/483082_1_En_2_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 2-1</p>
+<p>Google Chrome DevTools Application tab</p>
+
+
+<p>
+From it, we select Manifest (Figure <a href="#483082_1_En_2_Chapter.xhtml#Fig2">2-2</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_2_Chapter/483082_1_En_2_Fig2_HTML.jpg" style="width:33.7em" alt="../images/483082_1_En_2_Chapter/483082_1_En_2_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 2-2</p>
+<p>Google Chrome DevTools manifest properties view. In this
+tab you can see how the web browser is understanding your properties in
+the web app manifest</p>
+
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>The web app manifest is a JSON file that tells web browsers, and
+especially mobile devices, how to show your app. It delineates the name,
+icons, and background color, among other things.</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">3. Service Workers</h1>
+
+
+<!--End Abstract-->
+
+<p>There are common scenarios in which web applications are limited by
+not having an active window tab in the Web browser. However, if we take
+our app to the mobile world, this limitation does not exists, because
+even though a mobile app is closed, we can interact with the user by
+using, for example, push notifications. Service workers are the
+best option for adding special capabilities to web apps, which make them
+feel natural when they are installed from a mobile device (without users
+having to “enter” an app store or Google Play).</p>
+<p>The Web is evolving. We can now create mechanisms that give users
+similar experiences in both apps and browsers, which led to the
+development of PWAs and service workers.</p>
+
+<h2 class="Heading">What Is a Service Worker?</h2>
+<p>
+A service worker can be thought of as a script (JS file) that executes
+in the background, regardless of whether a web site is open. There are
+some exciting things about service workers: 
+
+</p>
+
+<ul>
+<li><p>Service workers cannot access the document object model (DOM ) directly. Service
+workers communicate with the pages that they control through the <code>PostMessage</code>
+interface, which manipulates the DOM if needed.</p></li>
+<li><p>With service workers, we can control how network requests are
+handled.</p></li>
+<li><p>Service workers store information through IndexedDB, which I
+mentioned earlier. IndexedDB is a transactional database system found in
+web browsers. What do I need to use a service worker?</p></li>
+</ul>
+
+<p>
+Service workers are great, but there are two things we must provide to
+integrate their benefits in our app:
+
+</p>
+
+<ol>
+<li>
+
+<p>Web browser support. You can see the actual support here: <a href="https://caniuse.com/%2523feat%253Dserviceworkers"><code>https://caniuse.com/#feat=serviceworkers</code></a></p>
+
+
+ 
+</li>
+<li>
+
+<p>HTTPS in the server (except in localhost)</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Understanding the Life Cycle</h2>
+<p>
+Service workers have a life cycle independent
+from web apps (Figure <a href="#483082_1_En_3_Chapter.xhtml#Fig1">3-1</a>). Understanding
+the service worker’s life cycle allows us to offer an excellent
+experience to our users.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_3_Chapter/483082_1_En_3_Fig1_HTML.png" style="height:15.22em" alt="../images/483082_1_En_3_Chapter/483082_1_En_3_Fig1_HTML.png"/>
+</p>
+
+<p>Figure 3-1</p>
+<p>The service worker life cycle</p>
+
+
+<p>
+Let’s take a look at the states:
+
+
+</p>
+
+<ul>
+<li><p><em>Installing</em>: This is the first event that occurs. It is
+given just one time per service worker. If the called promise in this
+event fails, the web browser does discard it and won’t let that the
+service worker take control of the client.</p></li>
+<li><p><em>Activated</em>: After the service worker controls the client
+and is ready to handle events, the <code>activated</code> state is
+initiated. The service worker is now active.</p></li>
+<li><p><em>Terminated</em> <em>and</em> <em>Fetch/Message</em> : After the service
+worker is in control of the pages, it can be in one of two states: <code>terminated</code> (to save
+memory) or <code>fetch/message</code> (to
+handle network requests).</p></li>
+</ul>
+
+<pre>self.addEventListener('install', event =&gt; {
+// installing stage code
+});
+self.addEventListener('activate', event =&gt; {
+// activated stage code
+});
+self.addEventListener('fetch', event =&gt; {
+// fetch stage code
+});
+self.addEventListener('message', function(messageEvent) {
+// message stage code
+})</pre>
+
+
+<h2 class="Heading">Adding a Service Worker to an App</h2>
+<p>
+Now let’s add a service worker to our app:
+
+</p>
+
+<ol>
+<li>
+
+<p>Create  a JS
+file, <code>sw.js</code>,
+and locate it in the web project root (normally at the same level of the
+main entry). In Vue projects, we need to move this file to the <code>public/</code> folder,
+because when we make a build, our tool takes this folder as our web app
+root.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Register the service worker by adding the following:</p>
+
+
+ 
+</li>
+</ol>
+
+<p>
+
+</p>
+<pre>if ('serviceWorker' in navigator) {
+window.addEventListener('load', function() {
+navigator.serviceWorker.register('/sw.js').then(function(registration) {
+// Successful
+console.log('SW registered.');
+}, function(err) {
+// Error
+console.log('Something bad happened :(', err);
+});
+});
+}</pre>
+
+
+<h2 class="Heading">Core Technologies</h2>
+<p>Service workers allow adding new functionality thanks to some core
+technologies. We look at them next.</p>
+
+<h3 class="Heading">Promises</h3>
+<p>
+Promises are an upgrade in the web platform to help in asynchronous
+scenarios. A promise is an object that represents a value in an
+asynchronous operation. A promise can take one of the following states:
+
+</p>
+
+<ul>
+<li><p><em>pending</em>: Initial state</p></li>
+<li><p><em>fulfilled</em>: The operation completed successfully</p></li>
+<li><p><em>rejected</em>: The operation failed</p></li>
+</ul>
+
+<p>
+We can create a basic promise using this syntax:
+
+</p>
+<pre>const myPromise = new Promise((resolve, reject) =&gt; {
+// fulfilled
+resolve(someValue);
+// rejected
+reject("failure reason");
+});</pre>
+<p>
+And you can use this promise using <code>then()</code> and <code>catch()</code>:
+
+</p>
+<pre>myPromise.then(
+(response) =&gt; {
+console.log(“success!”, response);
+}
+).catch(
+(error) =&gt; {
+console.log(“error!”, error);
+}
+);</pre>
+<p>We use promises in each application programming interface (API) that
+we integrate into our script, which is why we must have a good
+understanding of this concept.</p>
+
+
+<h3 class="Heading">Fetch
+API</h3>
+<p>The fetch API is a new web interface that seeks to simplify <a href="https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest"><code>XMLHttpRequest</code></a>
+and provides more features that help the resource search through the
+network.</p>
+<p>
+Its use looks like this:
+
+</p>
+<pre>var myImage = document.querySelector('img');
+fetch('someimage.jpg').then(function(response) {
+return response.blob();
+}).then(function(myBlob) {
+var objectURL = URL.createObjectURL(myBlob);
+myImage.src = objectURL;
+});</pre>
+<p>As you can see, it works like a promise and allows for easy response
+management. In addition, thanks to its <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request"><code>request</code></a>
+and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response"><code>response</code></a>
+objects, we have good control over the requests we intercept from the
+network.</p>
+
+
+<h3 class="Heading">Cache</h3>
+<p>Saving files locally is one of the most important advantages offered
+by PWAs. Let's think about that for a moment.</p>
+<p>Mobile phone users often find themselves with very bad connections,
+such as when they are on a subway or when they are in a basement. Users
+just want to have a good experience with our services, which is why we
+need the cache API and the cache storage API to store important files
+locally, and respond with the app shell on all occasions. In this way,
+users don’t have to wait for the PWA UI to load when they have an
+unstable connection.</p>
+<p>
+Cache storage is
+the new storage layer; do not confuse it with the browser cache. To
+interact with cache storage we use the <code>cache</code> object:
+
+</p>
+<pre>caches.open(cacheName).then(function(cache) {
+// Cache code here
+});</pre>
+<p>
+We find cache storage using Chrome DevTools in the Application tab and
+the Cache section (Figure <a href="#483082_1_En_3_Chapter.xhtml#Fig2">3-2</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_3_Chapter/483082_1_En_3_Fig2_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_3_Chapter/483082_1_En_3_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 3-2</p>
+<p>Google Chrome DevTools cache storage section</p>
+
+
+<p>
+The previous code snippet shows the basic usage of <code>cache</code> storage API.
+The <code>cache</code>
+object allows us to carry out important operations. Here are a few:
+
+</p>
+
+<ul>
+<li><p><em>cache.addAll()</em>: Adds an element array to cache
+storage.</p></li>
+<li><p><em>cache.delete()</em>: Deletes an element from cache
+storage.</p></li>
+<li><p><em>cache.match()</em>: Gets the first element that matches the
+sent parameter. If it is unable to find one, it sends an
+undefined.</p></li>
+<li><p><em>cache.put()</em>: Allows for the addition of a new element to
+the cache.</p></li>
+</ul>
+
+<p>
+Let’s implement cache storage in our service worker. To do this, we
+create a version and some assets we want to store. In our new file <code>sw.js</code>, we need a
+variable to identify the service worker version and activate updates in
+the future:
+
+</p>
+<pre>const currentCache = 'cache-v1.0';</pre>
+<p>
+Also, we need an array with the files we are going to store in the
+cache:
+
+</p>
+<pre>const files = [
+"favicon.ico",
+"icons/icon-128x128.png",
+"icons/icon-144x144.png",
+"icons/icon-152x152.png",
+"icons/icon-192x192.png",
+"icons/icon-384x384.png",
+"icons/icon-512x512.png",
+"icons/icon-72x72.png",
+"icons/icon-96x96.png",
+"index.html",
+"manifest.json",
+];</pre>
+<p>
+Moreover, we have to listen for <code>install</code> and <code>activate</code> events in
+the service worker life cycle. We then add our files to cache storage
+when we detect <code>install</code>, and update
+our files when <code>currentCache</code> has
+another version from an <code>activate</code> event:
+
+</p>
+<pre>self.addEventListener('install', event =&gt; {
+event.waitUntil(
+caches.open(currentCache).then(cache =&gt; {
+return cache.addAll(files);
+})
+);
+});
+self.addEventListener('activate', event =&gt; {
+event.waitUntil(
+caches.keys().then(cacheNames =&gt; Promise.all(
+cacheNames.filter(cacheName =&gt; {
+return cacheName !== currentCache
+}).map(cacheName =&gt; caches.delete(cacheName))
+))
+);
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.6</pre>
+
+
+
+<h2 class="Heading">Debugging Our Service
+Worker</h2>
+<p>
+To see if everything works fine, we need to run
+
+</p>
+<pre>$npm run build</pre>
+<p>
+And then run
+
+</p>
+<pre>$serve -s dist</pre>
+<p>
+Next, open Chrome DevTools and locate the Application tab. Select
+Service Workers. You should see information about your service worker
+onscreen (Figure <a href="#483082_1_En_3_Chapter.xhtml#Fig3">3-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_3_Chapter/483082_1_En_3_Fig3_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_3_Chapter/483082_1_En_3_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 3-3</p>
+<p>Google Chrome DevTools service worker status activated and
+running</p>
+
+
+<p>
+At this point, we are saving some files in cache storage (Figure <a href="#483082_1_En_3_Chapter.xhtml#Fig4">3-4</a>), but we don’t
+have offline support because we are getting the files from the network.
+In Chapter <a href="#483082_1_En_4_Chapter.xhtml">4</a>, we learn how to get files from
+cache storage if we are offline.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_3_Chapter/483082_1_En_3_Fig4_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_3_Chapter/483082_1_En_3_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 3-4</p>
+<p>Google Chrome DevTools cache storage section</p>
+
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>A service worker is a JS file that executes in the background,
+regardless of whether a web site is open. Thanks to service workers we
+can add support to a new world of Web APIS like CacheStorage and can use
+offline features to improve the user interaction with our Apps.</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">4. Caching Strategies</h1>
+
+
+<!--End Abstract-->
+
+<p>
+Nowadays, most web apps run without offline capabilities. They depend
+almost totally on a server. We can observe this when, from our browser
+in a web app, we get disconnected and the dinosaur game appears
+onscreen. This is how Google Chrome tells us we are offline (Figure
+<a href="#483082_1_En_4_Chapter.xhtml#Fig1">4-1</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig1_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 4-1</p>
+<p>Chrome dino
+game</p>
+
+
+<p>This is not the only scenario we want to avoid. There is also a
+common scenario in which LiFi shows neither our app nor the dinosaur,
+but leaves users waiting with a white browser window.</p>
+<p>Some solutions work well to handle this nonconnection status, such as
+PouchDB or Firebase. However, with the use of web technologies such as
+service workers, IndexedDB, and the cache API, we can plan our offline
+strategies for our PWAs.</p>
+
+<h2 class="Heading">When to Store Information</h2>
+<p>
+If you remember, a service worker has stages in its life cycle (Figure
+<a href="#483082_1_En_4_Chapter.xhtml#Fig2">4-2</a>), beginning with
+when it is installed until it is terminated in a web app. These moments
+are perfect to start mechanisms that save, update, return, or delete
+data from cache storage. Let’s look at some well-known strategies that
+can be applied to our PWAs.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig2_HTML.png" style="height:15.22em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig2_HTML.png"/>
+</p>
+
+<p>Figure 4-2</p>
+<p>The service worker life
+cycle</p>
+
+
+<p>The <code>install</code>
+event  is the best
+moment to store files for the first time. If you remember the service
+worker life cycle, this stage is reached after it is detected in a web
+app. To reach it, we do something like this:</p>
+<p>
+<em>sw.js</em>
+
+</p>
+<pre>const currentCache = 'cache-v1.0.0';
+const files = [
+"favicon.ico",
+"icons/icon-128x128.png",
+"icons/icon-144x144.png",
+"icons/icon-152x152.png",
+"icons/icon-192x192.png",
+"icons/icon-384x384.png",
+"icons/icon-512x512.png",
+"icons/icon-72x72.png",
+"icons/icon-96x96.png",
+"index.html",
+"manifest.json",
+];
+self.addEventListener('install', event =&gt; {
+event.waitUntil(
+caches.open(currentCache).then(cache =&gt; {
+return cache.addAll(files);
+})
+);
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.7</pre>
+<p>
+As you can see, we have our files to store in the <code>files</code> array in our
+app shell. Next, we go in the <code>install</code> event, which
+brings the app shell elements from the network and stores them in cache
+storage, which then gives way to the <code>activate</code> event of the
+service worker (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig3">4-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig3_HTML.jpg" style="width:35.5em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 4-3</p>
+<p>Saving data in
+an <code>install</code>
+event</p>
+
+
+
+
+<h2 class="Heading">When to Update Files in
+the Cache</h2>
+<p>Although it is supposed that the files in our app shell do not change
+frequently, they could do so, for example, with a user experience
+improvement, a branding change, and so on. We have to prepare for this
+moment and avoid saddling our users with version 1 of our app
+forever.</p>
+<p>To handle a cache storage update, we use a version number in the name
+of our cache or the <code>activated</code> event of
+the service worker life cycle to eliminate older files and replace them
+with the new ones. Updating our service worker, looks something like
+this:</p>
+<p>
+<em>sw.js</em>
+
+</p>
+<pre>const currentCache = 'cache-v1.0.0';
+const files = [
+"favicon.ico",
+"icons/icon-128x128.png",
+"icons/icon-144x144.png",
+"icons/icon-152x152.png",
+"icons/icon-192x192.png",
+"icons/icon-384x384.png",
+"icons/icon-512x512.png",
+"icons/icon-72x72.png",
+"icons/icon-96x96.png",
+"index.html",
+"manifest.json",
+];
+self.addEventListener('install', event =&gt; {
+event.waitUntil(
+caches.open(currentCache).then(cache =&gt; {
+return cache.addAll(files);
+})
+);
+});
+self.addEventListener('activate', event =&gt; {
+let version = 'v1.0.0';
+event.waitUntil(
+caches.keys()
+.then(
+cacheNames =&gt; {
+Promise.all(
+cacheNames
+.map(c =&gt; c.split('-'))
+.filter(c =&gt; c[0] === 'cache')
+.filter(c =&gt; c[1] !== version)
+.map(c =&gt; caches.delete(c.join('-')))
+)
+}
+)
+);
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.8</pre>
+<p>
+If you look at the previous code, you’ll see that we added a series of
+operations when our service worker gets to our <code>activate</code> event. We
+verify whether the name that it brings in <code>cacheNames</code> has the
+same version number that we have in <code>version</code>. If it
+doesn’t, we delete the other cache that is detected (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig4">4-4</a>). This ensures
+that previous versions, such as <code>cache-v0.0.0</code> or <code>cache-v0.0.1</code>, get
+deleted from the client’s cache storage.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig4_HTML.jpg" style="width:35.5em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 4-4</p>
+<p>Update data in <code>activate</code> event</p>
+
+
+<p>These two moments—when we store files in the cache and when we update
+cache storage—are usually common in every app.</p>
+
+
+<h2 class="Heading">Responding to Requests</h2>
+<p>Although there are many strategy mixes to respond to user requests,
+there are some identified patterns that work great with most apps.</p>
+<p>The service worker triggers a <code>fetch</code> event when we
+make a request. It contains information about the fetch, including the
+request and how the receiver will treat the response:</p>
+<p>
+<em>sw.js</em>
+
+</p>
+<pre>self.addEventListener("fetch", (event) =&gt; {
+});</pre>
+
+<h3 class="Heading"><code>cacheFirst</code>
+</h3>
+<p>
+The <code>cacheFirst</code>
+pattern responds to requests with files from cache storage. If the
+response from cache storage fails, it tries to respond with files from
+the network (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig5">4-5</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig5_HTML.jpg" style="width:35.45em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig5_HTML.jpg"/>
+</p>
+
+<p>Figure 4-5</p>
+<p><code>cacheFirst</code>
+strategy flow</p>
+
+
+<p>
+<em>sw.js</em>
+
+
+</p>
+
+<ul>
+<li><p><em>Use case</em>: When your content changes infrequently, such
+as a corporate site. The content is always the same. You can save the
+files in the first use, provide a fast charge in the next uses, and
+update unfrequented changes in the content if this happens.</p></li>
+</ul>
+
+<pre>self.addEventListener('fetch', event =&gt; {
+event.respondWith(
+caches.match(event.request).then(function(response) {
+return response || fetch(event.request);
+})
+);
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.9</pre>
+
+
+<h3 class="Heading"><code>cacheOnly</code> </h3>
+<p>
+The <code>cacheOnly</code>
+pattern responds to all the requests with cache storage files. If it
+does not find them, then it fails (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig6">4-6</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig6_HTML.jpg" style="width:35.48em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig6_HTML.jpg"/>
+</p>
+
+<p>Figure 4-6</p>
+<p><code>cacheOnly</code>
+strategy flow</p>
+
+
+<p>Its implementation is like this:</p>
+<p>
+<em>sw.js</em>
+
+
+</p>
+
+<ul>
+<li><p><em>Use case</em>: When you only want to access static files,
+such as a book that you can read offline. The content is fundamentally
+the same all the time.</p></li>
+</ul>
+
+<pre>self.addEventListener('fetch', event =&gt; {
+event.respondWith(caches.match(event.request));
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.0.10</pre>
+
+
+<h3 class="Heading"><code>networkFirst</code> </h3>
+<p>
+The <code>networkFirst</code> pattern
+responds to all requests with network content. If it fails, it tries to
+respond with content from cache storage (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig7">4-7</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig7_HTML.jpg" style="width:35.48em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig7_HTML.jpg"/>
+</p>
+
+<p>Figure 4-7</p>
+<p><code>networkFirst</code>
+strategy flow</p>
+
+
+<p>Its implementation should look like this:</p>
+<p>
+<em>sw.js</em>
+
+
+</p>
+
+<ul>
+<li><p><em>Use case</em>: When your content is updated frequently, such
+as a blog that can be read offline. The content changes all the time and
+users want to read the latest content. However, if the user is offline,
+you can at least show the last stored content.</p></li>
+</ul>
+
+<pre>self.addEventListener('fetch', event =&gt; {
+event.respondWith(
+fetch(event.request).catch(function() {
+return caches.match(event.request);
+})
+);
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> <code>(</code><a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a><code>)</code> with
+
+</p>
+<pre>$git checkout v1.0.11</pre>
+
+
+<h3 class="Heading"><code>stale-while-revalidate</code> </h3>
+<p>
+The <code>stale-while-revalidate</code>
+pattern responds to all requests with cache content, if available, from
+cache storage; but, it also fetches an update from the network for next
+time (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig8">4-8</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig8_HTML.jpg" style="width:35.5em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig8_HTML.jpg"/>
+</p>
+
+<p>Figure 4-8</p>
+<p><code>stale-while-revalidate</code>
+strategy flow</p>
+
+
+<p>
+<em>sw.js</em>
+
+
+</p>
+
+<ul>
+<li><p><em>Use case</em>: When content is frequently updated but the
+latest version is not critical, such as a news feed app. The content
+changes often, but you can show updated content in the next visit
+without providing a lousy experience for users.</p></li>
+</ul>
+
+<pre>self.addEventListener('fetch', (event) =&gt; {
+event.respondWith(
+caches.open(currentCache)
+.then(function(cache) {
+return cache.match(event.request)
+.then(function(response) {
+var fetchPromise = fetch(event.request)
+.then(function(networkResponse) {
+cache.put(event.request, networkResponse.clone());
+return networkResponse;
+})
+return response || fetchPromise;
+})
+})
+);
+});</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> <code>(</code><a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a><code>)</code> with
+
+</p>
+<pre>$git checkout v1.0.12</pre>
+
+
+
+<h2 class="Heading">Updating  Our App</h2>
+<p>
+At this point, we’ve looked at the manifest, service workers, and cache
+strategies. Now, we can simplify our life with a package that we can
+install using Vue CLI:
+
+</p>
+<pre>$vue add @vue/pwa</pre>
+<p>
+With this package, we add Workbox along with the official plug-in. When
+you run the command, you’ll see something like what is shown in Figure
+<a href="#483082_1_En_4_Chapter.xhtml#Fig9">4-9</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig9_HTML.png" style="width:35.4em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig9_HTML.png"/>
+</p>
+
+<p>Figure 4-9</p>
+<p>Installing <code>@vue/cli-plugin-pwa</code></p>
+
+
+<p>
+And the important thing is that, now when we run
+
+</p>
+<pre>$npm run build</pre>
+<p>we’ll see the new service worker in our <code>dist/</code> folder. Because
+of the previous changes, we need to keep our changes in the <code>icons</code> and <code>manifest</code> files.</p>
+<p>
+Now we run our app:
+
+</p>
+<pre>$serve -s build</pre>
+<p>
+Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig10">4-10</a> shows the
+console.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig10_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig10_HTML.jpg"/>
+</p>
+
+<p>Figure 4-10</p>
+<p>Using <code>@vue/cli-plugin-pwa</code>
+in VueNoteApp</p>
+
+
+<p>
+If we take a look in cache storage, our files are there (Figure <a href="#483082_1_En_4_Chapter.xhtml#Fig11">4-11</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_4_Chapter/483082_1_En_4_Fig11_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_4_Chapter/483082_1_En_4_Fig11_HTML.jpg"/>
+</p>
+
+<p>Figure 4-11</p>
+<p>Cache storage using <code>@vue/cli-plugin-pwa</code>
+in VueNoteApp</p>
+
+
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> <code>(</code><a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a><code>)</code> with
+
+</p>
+<pre>$git checkout v1.0.13</pre>
+
+
+<h2 class="Heading">Summary</h2>
+<p>With service workers, we can save assets and add offline support in
+our web apps. We looked at some patterns and good practices that help us
+deliver a better experience to our users. We also studied the events of
+the service worker life cycle to determine when to use storage
+capabilities effectively and efficiently.</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">5. Working with Vue.js</h1>
+
+
+<!--End Abstract-->
+
+<p>Vue.js is an
+open source, progressive JS framework for building UIs that aim to be
+incrementally adoptable. The core library of Vue.js is focused on the
+view layer only, and is easy to pick up and integrate with other
+libraries or existing projects.</p>
+<p>We’ll see how to take advantage of its features to build fast,
+high-performance PWAs that work offline. We’ll also build our notes app
+and examine key concepts for understanding the components of Vue.js.</p>
+
+<h2 class="Heading">What Are the Major Features of Vue.js?</h2>
+<p>
+Vue.js has all the features that a framework to build SPAs should have,
+but some stand out from all the others:
+
+</p>
+
+<ul>
+<li><p><em>Virtual DOM</em>: Virtual DOM is a lightweight in-memory tree
+representation of the original HTML DOM and is updated without affecting
+the original DOM.</p></li>
+<li><p><em>Components</em>: Components are used to create reusable
+custom elements in Vue.js applications.</p></li>
+<li><p><em>Templates</em>: Vue.js provides HTML-based templates that
+bind the DOM with the Vue instance data.</p></li>
+<li><p><em>Routing</em>: Navigation between pages is achieved through
+<code>vue-router</code>.</p></li>
+<li><p><em>Lightweight</em>: Vue.js is a lightweight library compared to
+other frameworks.</p></li>
+</ul>
+
+
+
+<h2 class="Heading">What Are Components?</h2>
+<p>
+Components are
+reusable elements for which we define their names and behavior. For an
+overview of the concept of components, look at Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig1">5-1</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig1_HTML.jpg" style="width:31.13em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 5-1</p>
+<p>Components in a web
+application</p>
+
+
+<p>
+You can see in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig1">5-1</a> that we have six
+components at different levels. Component 1 is the parent of components
+2 and 3, and the grandparent of components 4, 5, and 6. We can make a
+hierarchical tree with this relationship (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig2">5-2</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig2_HTML.jpg" style="width:25.28em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 5-2</p>
+<p>Hierarchy of
+components</p>
+
+
+<p>Each component can be whatever we want it to be: a list, an image, a
+button, text, or whatever we define.</p>
+<p>
+The fundamental way to define a simple component is
+
+</p>
+<pre>Vue.component('my-button', {
+data: function () {
+return {
+counter: 0
+}
+},
+template: 'Clicks {{ counter }}.'
+})</pre>
+<p>
+We can add it to our app as a new HTML tag:
+
+</p>
+<pre>
+
+</pre>
+
+
+<h2 class="Heading">What Are the Life Cycle Hooks in a Component?</h2>
+<p>
+The process of
+creating and destroying components is called a life cycle. There are
+some methods used to run functions at specific moments. Consider the
+following component:
+
+</p>
+<pre>
+export default {
+name: 'HelloWorld',
+created: function () {
+console.log('Component created.');
+},
+mounted: function() {
+fetch('https://randomuser.me/api/?results=1')
+.then(
+(response) =&gt; {
+return response.json();
+}
+)
+.then(
+(reponseObject) =&gt; {
+this.email = reponseObject.results[0].email;
+}
+);
+console.log('Component is mounted.');
+},
+props: {
+msg: String,
+email:String
+}
+}
+</pre>
+<p>Here, we added an e-mail property; we used <code>created()</code> and <code>mounted()</code>. These
+methods are called <em>life cycle hooks</em>, and we use them to do
+actions at specific moments in our component. For example, we make a
+call to an API when our component is mounted and get the e-mail at that
+moment.</p>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> <code>(</code><a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a><code>)</code> with
+
+</p>
+<pre>$git checkout lifecycles-chapter</pre>
+<p>
+Life cycle hooks are an essential part of any serious component (Figure
+<a href="#483082_1_En_5_Chapter.xhtml#Fig3">5-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig3_HTML.jpg" style="width:32.67em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 5-3</p>
+<p>Component life
+cycle hooks</p>
+
+
+
+<h3 class="Heading"><code>beforeCreate</code></h3>
+<p>
+The <code>beforeCreate</code> 
+hook runs at the initialization of a component.
+
+</p>
+<pre>new Vue({
+beforeCreate: function () {
+console.log('Initialization is happening');
+})</pre>
+
+
+<h3 class="Heading"><code>created</code></h3>
+<p>
+The <code>created</code>
+hook  runs the
+component when it is initialized. You can then access reactive data, and
+events are active.
+
+</p>
+<pre>new Vue({
+created: function () {
+console.log('The Component is created');
+})</pre>
+
+
+<h3 class="Heading"><code>beforeMount</code></h3>
+<p>
+The <code>beforeMount</code> 
+hook runs right before the initial render happens and after the template
+or render functions have been compiled.
+
+</p>
+<pre>new Vue({
+beforeMount: function () {
+console.log('The component is going to be Mounted');
+}
+})</pre>
+
+
+<h3 class="Heading"><code>mounted</code> </h3>
+<p>
+With the <code>mounted</code> hook, you
+have full access to the reactive component, templates, and rendered DOM.
+
+</p>
+<pre>new Vue({
+mounted: function () {
+console.log('The component is mounted');
+}
+})</pre>
+
+
+<h3 class="Heading"><code>beforeUpdate</code> </h3>
+<p>
+The <code>beforeUpdate</code> hook
+runs after data changes in the component and the update cycle begins,
+right before the DOM is patched and rerendered.
+
+</p>
+<pre>new Vue({
+beforeUpdate: function () {
+console.log('The component is going to be updated');
+}
+})</pre>
+
+
+<h3 class="Heading"><code>updated</code> </h3>
+<p>
+The <code>updated</code>
+hook runs after data changes in the component and the DOM rerenders.
+
+</p>
+<pre>new Vue({
+updated: function () {
+console.log('The component is updated');
+}
+})</pre>
+
+
+<h3 class="Heading"><code>beforeDestroy</code> </h3>
+<p>
+The <code>beforeDestroy</code> hooks
+happens right before the component is destroyed. Your component is still
+fully present and functional.
+
+</p>
+<pre>new Vue({
+beforeDestroy: function () {
+console.log('The component is going to be destroyed');
+}
+})</pre>
+
+
+<h3 class="Heading"><code>destroyed</code> </h3>
+<p>
+The <code>destroyed</code>
+hook happens when everything attached to it has been destroyed. You
+might use the <code>destroyed</code> hook to do
+any last-minute cleanup.
+
+</p>
+<pre>new Vue({
+destroyed: function () {
+console.log('The component is destroyed');
+}
+})</pre>
+
+
+
+<h2 class="Heading">Communicating between Components</h2>
+<p>
+Components usually need to share information between them. For basic
+scenarios (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig4">5-4</a>), we can use the
+<code>props</code> or <code>ref</code> attributes if we
+want to pass data to child components, emitters if we want to pass data
+to a parent component, and two-way data binding to have data sync
+between child and parents.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig4_HTML.jpg" style="width:35.48em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 5-4</p>
+<p>A parent component communicating with a
+child component</p>
+
+
+
+<h3 class="Heading">What Are Props?</h3>
+<p>
+Props are custom attributes you can register on a component. When a
+value is passed to a <code>prop</code> attribute, it
+becomes a property on that component instance. The basic structure is as
+follows:
+
+</p>
+<pre>Vue.component('some-item', {
+props: ['somevalue'],
+template: '{{ somevalue }}'
+})</pre>
+<p>
+Now you can pass values like this:
+
+</p>
+<pre/>
+
+
+<h3 class="Heading">What Is a <code>ref</code> attribute?</h3>
+<p>
+<code>ref</code>  is used to register a
+reference to an element or a child component. The reference is
+registered under the parent component’s <code>$refs</code> object. For
+more information, go to <a href="https://vuejs.org/v2/api/%2523ref"><code>https://vuejs.org/v2/api/#ref</code></a>.
+The basic structure is
+
+</p>
+<pre>
+
+const input = this.$refs.email;
+</pre>
+
+
+<h3 class="Heading">Emitting an Event</h3>
+<p>
+If you want a child to communicate with a parent, use <code>$emit()</code>, which is the
+recommended method to pass information or a call (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig5">5-5</a>). A prop
+function is another way to pass information, but it’s considered a bad
+practice and I do not discuss it.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig5_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig5_HTML.jpg"/>
+</p>
+
+<p>Figure 5-5</p>
+<p>A child component communicating with a parent component</p>
+
+
+<p>
+In Vue, we have the method <code>$emit()</code>, which we use
+to send data to parent components. The basic structure for emitting an
+event is
+
+</p>
+<pre>Vue.component('child-custom-component', {
+data: function () {
+return {
+customValue: 0
+}
+},
+methods: {
+giveValue: function () {
+this.$emit('give-value', this.customValue++)
+}
+},
+template: `
+
+Click me for value
+
+`
+})</pre>
+
+
+<h3 class="Heading">Using Two-way Data Binding</h3>
+<p>
+An easy way to maintain communication between components is to use
+two-way data binding. In this scenario, Vue.js makes communication
+between components for us (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig6">5-6</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig6_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig6_HTML.jpg"/>
+</p>
+
+<p>Figure 5-6</p>
+<p>Components communicating both ways</p>
+
+
+<p>
+Two-way data
+binding means that Vue.js syncs data properties and the DOM for
+you. Changes to a data property update the DOM, and changes made to the
+DOM update the data property; data move both ways. The basic structure
+to use two-way data binding is
+
+</p>
+<pre>new Vue({
+el: '#app',
+data: {
+somevalue: 'I am a two-way data value.'
+}
+});
+</pre>
+
+
+<h3 class="Heading">What Is Vue Router?</h3>
+<p>
+Vue Router is an
+official routing plug-in for SPAs designed for use with the Vue.js
+framework. A router is a way to jump from one view to another in an SPA.
+Some of its features include the following:
+
+</p>
+
+<ul>
+<li><p>Nested route/view mapping</p></li>
+<li><p>Modular, component-based router configuration</p></li>
+<li><p>Route parameters, query, wildcards</p></li>
+<li><p>Fine-grained navigation control</p></li>
+<li><p>HTML5 history mode or hash mode, with autofallback in
+IE9</p></li>
+</ul>
+
+<p>
+It is easy to integrate Vue Router in our Vue application.
+
+</p>
+
+<ol>
+<li>
+
+<p>Install the plug-in.</p>
+
+
+ 
+</li>
+</ol>
+
+<p>
+
+
+</p>
+
+<ol>
+<li>
+
+<p>Add <code>VueRouter</code> in <code>main.js</code>.</p>
+
+
+ 
+</li>
+</ol>
+
+<pre>$npm install vue-router</pre>
+<p>
+
+
+</p>
+
+<ol>
+<li>
+
+<p>Create routes in a new <code>routes.js</code> file.</p>
+
+
+ 
+</li>
+</ol>
+
+<pre>...
+import VueRouter from 'vue-router'
+...
+Vue.use(VueRouter);</pre>
+<p>
+
+
+</p>
+
+<ol>
+<li>
+
+<p>Create a <code>VueRouter</code>
+instance.</p>
+
+
+ 
+</li>
+</ol>
+
+<pre>import HelloWorld from './components/HelloWorld.vue'
+export const routes = [
+{path: ", component: HelloWorld}
+];</pre>
+<p>
+
+
+</p>
+
+<ol>
+<li>
+
+<p>Add <code>VueRouter</code> to <code>Vue</code> instance.</p>
+
+
+ 
+</li>
+</ol>
+
+<pre>const router = new VueRouter({routes});</pre>
+<p>
+
+</p>
+<pre>const app = new Vue({
+router
+}).$mount('#app')</pre>
+
+
+
+<h2 class="Heading">Building VueNoteApp</h2>
+<p>
+In Chapter <a href="#483082_1_En_1_Chapter.xhtml">1</a>, we started to develop VueNoteApp (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig7">5-7</a>). In this
+section, we add the features we need in a basic note app using Vue.js.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig7_HTML.jpg" style="height:35.22em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig7_HTML.jpg"/>
+</p>
+
+<p>Figure 5-7</p>
+<p>VueNoteApp design</p>
+
+
+
+<h3 class="Heading">Creating Notes</h3>
+<p>First of all, we need to create a button that allows us to add new
+notes and a view that shows us general information. We also need to show
+these notes in the main view. To do this, we need two extra components:
+<code>Notes.vue</code> and
+<code>About.vue</code>. The
+structure we need to create is</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>components/Notes.vue
+components/About.vue</pre>
+<p>Next we need to modify <code>Apps.vue</code>  and
+tell it we need to use the <code>Notes</code> component
+here.</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+arrow_back
+
+VueNoteApp
+
+
+
+
+
+
+
+
+
+
+import Notes from './components/Notes.vue'
+export default {
+name: 'app',
+components: {
+Notes
+}
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-align: center;
+color: #2c3e50;
+margin-top: 60px;
+}
+</pre>
+<p>Then we must create a new <code>components/Notes.vue</code>
+file  and write
+the necessary things for a component as you can see in the following
+code.</p>
+<p>
+<em>Notes.vue</em>
+
+</p>
+<pre>
+
+{{ msg }}
+
+
+
+export default {
+name: 'Notes',
+props: {
+msg: String
+}
+}
+
+
+
+h3 {
+margin: 40px 0 0;
+}
+ul {
+list-style-type: none;
+padding: 0;
+}
+li {
+display: inline-block;
+margin: 0 10px;
+}
+a {
+color: #42b983;
+}
+</pre>
+<p>Now we are going to use an array (called <code>pages</code>) and save the
+notes there. In addition, We going to use <code>v-for</code> in our template
+to iterate in this array and add the elements in the DOM. In the <code>Notes</code> component, we
+need to emit an Add button to allow users to add a new note.</p>
+<p>
+<em>Notes.vue</em>
+
+</p>
+<pre>
+
+
+
+{{page.title}} tit
+{{page.content}} cont
+
+
+
+add
+
+
+
+
+
+
+export default {
+name: 'Notes',
+props: ['pages'],
+methods: {
+newNote () {
+this.$emit('new-note')
+}
+}
+}
+
+
+
+h3 {
+margin: 40px 0 0;
+}
+ul {
+list-style-type: none;
+padding: 0;
+}
+li {
+display: inline-block;
+margin: 0 10px;
+}
+a {
+color: #42b983;
+}
+</pre>
+<p>Now we need to modify the <code>App.vue</code> component to
+send the <code>pages</code>
+array to the <code>Notes</code> component. Then
+we create a <code>newNote</code> function  to add a new element
+to this array.</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+
+VueNoteApp
+
+
+
+About
+
+
+
+
+
+
+
+
+import Notes from './components/Notes.vue'
+export default {
+name: 'app',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+index:0
+}),
+methods:  {
+newNote () {
+this.pages.push({
+title: ",
+content: "
+});
+console.log(this.pages);
+},
+saveNote () {
+},
+deleteNote () {
+}
+}
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-align: center;
+color: #2c3e50;
+margin-top: 60px;
+}
+</pre>
+<p>
+At this point, use <code>$npm run serve</code> and
+make sure you see something like what is shown in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig8">5-8</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig8_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig8_HTML.jpg"/>
+</p>
+
+<p>Figure 5-8</p>
+<p>VueNoteApp creating notes</p>
+
+
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.0</pre>
+<p>Next we are going to polish the styles in our app using Vuetify components and
+CSS.</p>
+<p>
+<em>Notes.vue</em>
+
+</p>
+<pre>
+
+
+
+
+{{page.title}} tit + {{index}}
+ {{page.content}} tit 
+
+
+
+
+add
+
+
+
+
+export default {
+name: 'Notes',
+props: ['pages'],
+methods: {
+newNote () {
+this.$emit('new-note')
+}
+}
+}
+
+
+
+a {
+color: #42b983;
+}
+</pre>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+
+VueNoteApp
+
+
+
+About
+
+
+
+
+
+
+
+
+import Notes from './components/Notes.vue'
+export default {
+name: 'app',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+index:0
+}),
+methods:  {
+newNote () {
+this.pages.push({
+title: 'Title',
+content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus et elit id purus accumsan lacinia. Suspendisse nulla urna, facilisis ac tincidunt in, accumsan sit amet enim. Donec a ante dolor'
+});
+},
+saveNote () {
+},
+deleteNote () {
+}
+}
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+text-align: center;
+color: #2c3e50;
+margin-top: 60px;
+}
+</pre>
+<p>
+With these small changes, you should now see something like what is
+shown in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig9">5-9</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig9_HTML.jpg" style="height:28.58em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig9_HTML.jpg"/>
+</p>
+
+<p>Figure 5-9</p>
+<p>Polishing
+styling</p>
+
+
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.1</pre>
+
+
+<h3 class="Heading">Adding a Form</h3>
+<p>
+Thus far we’ve provided the capability of adding notes by pushing a
+button, but now we need to allow users to enter their notes. To do this,
+we need to add a form. And to keep our app simple, we are going to use
+<code>v-dialog</code>—which
+is a component that shows us a beautiful modal window where we can put
+the form—in the <code>App.vue</code> component. In
+addition, we need to sync the data in the form with the component. To do
+this, we need to create two variables—<code>newTitle</code> and <code>newContent</code>—and use
+two-way data binding in <code>App.vue</code> using the
+directive <code>v-model</code> with the
+form:
+
+</p>
+<pre>
+
+
+
+
+</pre>
+<p>
+As you can see, we added <code>v-model=</code>“<code>newTitle</code>” and <code>v-model=</code> “<code>newContent</code>”, and
+created two properties with the same name in the component data.
+
+</p>
+<pre>data: () =&gt; ({
+...
+newTitle: ",
+newContent: ",
+...
+}),</pre>
+<p>By adding <code>v-model</code>, Vue.js takes
+care of updating the data and the template for us. Together, all the
+code looks like this:</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+
+VueNoteApp
+
+
+
+About
+
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import Notes from './components/Notes.vue'
+export default {
+name: 'app',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index:0,
+dialog: false
+}),
+methods:  {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+this.pages.push({
+title: this.newTitle,
+content: this.newContent
+});
+this.resetForm();
+this.closeModal();
+},
+closeModal () {
+this.dialog = false;
+},
+deleteNote () {
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+}
+}
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+color: #2c3e50;
+}
+</pre>
+<p>
+<em>Notes.vue</em>
+
+</p>
+<pre>
+
+
+
+
+{{page.title}}
+{{page.content}}
+
+
+
+
+add
+
+
+
+
+export default {
+name: 'Notes',
+props: ['pages'],
+methods: {
+newNote () {
+this.$emit('new-note');
+}
+}
+}
+
+
+
+.floatButton {
+margin: 10px;
+}
+</pre>
+<p>
+Now if you run our app, you can add notes, as shown in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig10">5-10</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig10_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig10_HTML.jpg"/>
+</p>
+
+<p>Figure 5-10</p>
+<p>Form to add a new note</p>
+
+
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.2</pre>
+
+
+<h3 class="Heading">Deleting  a Note</h3>
+<p>Users can now add notes in our app, but we also need to give them the
+ability to delete them as well. To do this, we need to modify our array
+pages where we keep our notes, remove the element that our user select
+to delete, and calculate the new size for our array. JS has two methods
+that can help us with this: <code>splice()</code> and <code>Math.max()</code>.</p>
+<p>
+The <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice"><code>splice</code></a><code>()</code> method  allows us to change
+the content in our array. We use the <code>deleteNote(item)</code>
+method to pass the item index we want delete. We use <code>splice()</code> to remove it
+from the array.
+
+</p>
+<pre>deleteNote (item) {
+this.pages.splice( item, 1);
+...
+}</pre>
+<p>When we remove an item from the array, we need to update <code>this.index</code> data when
+we save the size of our <code>pages</code> array.</p>
+<p>
+The <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/max"><code>Math.max()</code></a>
+method allows us to get the largest value between values. We use it to
+avoid an error when we delete the last item. If we remove the last item,
+our index value will be –1, which results in unexpected behavior in our
+app. With <code>Math.max()</code>, we can
+assign a value of 0 to prevent this from happening.
+
+</p>
+<pre>deleteNote (item) {
+...
+this.index = Math.max(this.index - 1, 0);
+}</pre>
+
+<h3 class="Heading">Challenge</h3>
+<p>Add an action button and accompanying functionality to our app to
+edit a note.</p>
+
+<p>All the code together looks like this:</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+
+VueNoteApp
+
+
+
+About
+
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import Notes from './components/Notes.vue'
+export default {
+name: 'app',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false
+}),
+methods:  {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+this.pages.push({
+title: this.newTitle,
+content: this.newContent
+});
+this.index = this.pages.length - 1;
+this.resetForm();
+this.closeModal();
+},
+closeModal () {
+this.dialog = false;
+},
+deleteNote (item) {
+this.pages.splice( item, 1);
+this.index = Math.max(this.index - 1, 0);
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+}
+}
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+color: #2c3e50;
+}
+</pre>
+<p>
+<em>Notes.vue</em>
+
+</p>
+<pre>
+
+
+
+
+{{page.title}}
+{{page.content}}
+
+
+
+Delete
+
+
+
+add
+
+
+
+
+export default {
+name: 'Notes',
+props: ['pages'],
+methods: {
+newNote () {
+this.$emit('new-note');
+},
+deleteNote (item) {
+this.$emit('delete-note', item++);
+}
+}
+}
+
+
+
+.floatButton {
+margin: 10px;
+}
+</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.3</pre>
+<p>
+Check out Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig11">5-11</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig11_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig11_HTML.jpg"/>
+</p>
+
+<p>Figure 5-11</p>
+<p>Delete button</p>
+
+
+
+
+
+<h2 class="Heading">What Is the PRPL Architecture
+Pattern?</h2>
+<p>PRPL is an experimental web app architecture developed by Google for
+building web sites and apps that work exceptionally well with unreliable
+network connections.</p>
+<p>
+PRPL stands for
+
+</p>
+
+<ul>
+<li><p><em>Push</em> critical resources for the initial URL
+route.</p></li>
+<li><p><em>Render</em> the initial route.</p></li>
+<li><p><em>Precache</em> the remaining routes.</p></li>
+<li><p><em>Lazy-load</em> and create remaining resources on
+demand.</p></li>
+</ul>
+
+<p>
+The main objectives
+of this pattern are
+
+</p>
+
+<ul>
+<li><p>Minimum interaction time</p></li>
+<li><p>Maximum caching efficiency</p></li>
+<li><p>Making development and implementation easy</p></li>
+</ul>
+
+<p>For most web app projects, it is too early to achieve all the PRPL
+requirements because the modern Web APIs aren’t supported in all the
+major browsers.</p>
+<p>
+To apply the <code>PRPL</code> pattern to a
+PWA, the following must be present:
+
+</p>
+
+<ul>
+<li><p>The main entry point</p></li>
+<li><p>The app shell</p></li>
+<li><p>The rest of the fragments of our app loaded with lazy
+loading</p></li>
+</ul>
+
+
+<h3 class="Heading">The Main Entry Point</h3>
+<p>The main entry
+point is in charge of loading the shell and any necessary
+polyfill<sup><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></sup> quickly. It also uses absolute
+paths for all its dependencies. In VueNoteApp, our main entry point is
+<code>index.html</code>.</p>
+
+
+<h3 class="Heading">The App Shell</h3>
+<p>The app shell
+is responsible for routing and includes minimal HTML and CSS code to
+interact with users as quickly as possible. In VueNoteApp, the app shell
+is generated with Workbox and is present in <code>precache-manifest.xxxxxx.js</code>,
+which is the name that is autogenerated each time we run <code>$npm run build</code>.</p>
+
+
+<h3 class="Heading">Fragments Loaded with Lazy Loading</h3>
+<p>When building apps with a bundler, the JS bundle can become quite
+large, and thus affect page load time. It is more efficient if we split
+each route’s components into separate chunks and then load them only
+when the route is visited.</p>
+<p>
+We need to load one fragment on demand in
+our app when users click the About link. To do this, we develop an <code>about</code> view in <code>About.vue</code>, which
+looks something like this:
+
+</p>
+<pre>const About = () =&gt; import('./About.vue')</pre>
+<p>
+Then we add this new route to the router:
+
+</p>
+<pre>export const routes = [
+{path: ", component: HelloWorld},
+{path: '/about', component: About},
+];</pre>
+<p>We add this to our app forward when we create our file <code>routes.js</code>, and
+delegate the lazy loading and bundle responsibility to Vue CLI.</p>
+<p>The <code>PRPL</code>
+pattern is a paradigm designed to alleviate a stressful user experience
+while users browse the Web from their mobile device.</p>
+
+
+<h3 class="Heading">Adding a Router</h3>
+<p>
+Usually in our app, we switch between views. To do this, we need a
+routing mechanism. Vue.js has an official plug-in we need to add:
+
+</p>
+<pre>$npm install vue-router</pre>
+<p>We then follow the steps we took in the section “What Is a Vue
+Router?”</p>
+<p>
+<em>main.js</em>
+
+</p>
+<pre>import Vue from 'vue'
+import App from './App.vue'
+import Vuetify from 'vuetify'
+import VueRouter from 'vue-router'
+import { routes } from "./routes"
+import 'vuetify/dist/vuetify.min.css'
+import './registerServiceWorker'
+Vue.config.productionTip = false
+Vue.use(Vuetify)
+Vue.use(VueRouter);
+const myRouter = new VueRouter({
+routes: routes
+});
+new Vue({
+router: myRouter,
+render: h =&gt; h(App),
+}).$mount('#app')</pre>
+<p>We create a <code>routes.js</code> file  to handle the router
+we are going to use in our app. Something important here is that, if you
+remember the <code>PRPL</code> pattern, we need
+to use lazy loading in our app. Here you can see that we are loading
+<code>About.vue</code> in a
+lazy way:</p>
+<p>
+<em>routes.js</em>
+
+</p>
+<pre>import Dashboard from './components/Dashboard.vue'
+const lazyAbout = () =&gt; import('./components/About.vue')
+export const routes = [
+{path: ", component: Dashboard},
+{path: '/dashboard', component: Dashboard},
+{path: '/about', component: lazyAbout}
+];</pre>
+<p>All the code together looks like this:</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+
+VueNoteApp
+
+
+
+About
+
+
+
+
+
+
+export default {
+name: 'app'
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+color: #2c3e50;
+}
+a {
+text-decoration: none;
+}
+</pre>
+<p>
+<em>components/About.vue</em>
+
+</p>
+<pre>
+
+
+Building PWAs with VueJS.
+repo: https://github.com/carlosrojaso/appress-book-pwa
+2019
+
+
+
+
+export default {
+name: 'About'
+}
+
+
+
+</pre>
+<p>
+<em>components/Dashboard.vue</em>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import Notes from './Notes.vue'
+export default {
+name: 'Dashboard',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false
+}),
+methods:  {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+this.pages.push({
+title: this.newTitle,
+content: this.newContent
+});
+this.index = this.pages.length - 1;
+this.resetForm();
+this.closeModal();
+},
+closeModal () {
+this.dialog = false;
+},
+deleteNote (item) {
+this.pages.splice( item, 1);
+this.index = Math.max(this.index - 1, 0);
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+}
+}
+}
+
+
+
+</pre>
+<p>
+<em>components/Notes.vue</em>
+
+</p>
+<pre>
+
+
+
+
+{{page.title}}
+{{page.content}}
+
+
+
+Delete
+
+
+
+add
+
+
+
+
+export default {
+name: 'Notes',
+props: ['pages'],
+methods: {
+newNote () {
+this.$emit('new-note');
+},
+deleteNote (item) {
+this.$emit('delete-note', item++);
+}
+}
+}
+
+
+
+.floatButton {
+margin: 10px;
+}
+</pre>
+<p>
+Now when we load our app, Vue.js just loads the resources for the main
+view, as shown in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig12">5-12</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig12_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig12_HTML.jpg"/>
+</p>
+
+<p>Figure 5-12</p>
+<p>VueNoteApp with
+router</p>
+
+
+<p>
+Other views, such
+as <code>about</code>, wait
+until the user navigates to the <code>/about</code> route to load
+that resource (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig13">5-13</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig13_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig13_HTML.jpg"/>
+</p>
+
+<p>Figure 5-13</p>
+<p>VueNoteApp <em>/about</em> route</p>
+
+
+<p>
+As you can see in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig13">5-13</a>, we have now
+an additional view. You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.4</pre>
+
+
+<h3 class="Heading">Adding Firebase</h3>
+<p>At this point, if we try to reload our app, we will see that we lost
+all our notes. Therefore, we need an external storage system that keeps
+our data and syncs them among all our clients.</p>
+<p>Firebase Database is a perfect solution for syncing our data in real
+time to all our clients, and we can save the data easily with its JS
+software development kit.</p>
+<p>
+To get started, sign in to <a href="https://firebase.google.com/"><code>https://firebase.google.com/</code></a>
+and use your Google account to log in (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig14">5-14</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig14_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig14_HTML.jpg"/>
+</p>
+
+<p>Figure 5-14</p>
+<p>Firebase web
+site</p>
+
+
+<p>
+Then go to the console (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig15">5-15</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig15_HTML.jpg" style="height:7.8em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig15_HTML.jpg"/>
+</p>
+
+<p>Figure 5-15</p>
+<p>Firebase console link</p>
+
+
+<p>
+We create a new project (as described in Chapter <a href="#483082_1_En_1_Chapter.xhtml">1</a>) and, in just minutes, we can
+start to use our new project (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig16">5-16</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig16_HTML.jpg" style="width:29.52em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig16_HTML.jpg"/>
+</p>
+
+<p>Figure 5-16</p>
+<p>Creating a new project</p>
+
+
+<p>
+When our project is ready in the Firebase console, we must provide
+information that allows us to connect our app and Firebase. Select
+Project Overview ➤ Project settings (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig17">5-17</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig17_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig17_HTML.jpg"/>
+</p>
+
+<p>Figure 5-17</p>
+<p>Firebase project overview</p>
+
+
+<p>
+Select the web app
+button (the third button from the left in Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig18">5-18</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig18_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig18_HTML.jpg"/>
+</p>
+
+<p>Figure 5-18</p>
+<p>Firebase project settings view</p>
+
+
+<p>
+Firebase starts a setup
+wizard (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig19">5-19</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig19_HTML.jpg" style="height:14.38em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig19_HTML.jpg"/>
+</p>
+
+<p>Figure 5-19</p>
+<p>Firebase web app wizard</p>
+
+
+<p>
+At the end, we see our <code>firebaseConfig</code>
+(Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig20">5-20</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig20_HTML.jpg" style="height:25.52em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig20_HTML.jpg"/>
+</p>
+
+<p>Figure 5-20</p>
+<p>Firebase configuration
+summary</p>
+
+
+<p>Copy this information.</p>
+<p>The last thing we need to do in the console is to create a new
+database and open the security rules to be accessed without
+authentication (we do this to keep our app simple).</p>
+<p>
+From Project Overview, select Database (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig21">5-21</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig21_HTML.jpg" style="width:14.78em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig21_HTML.jpg"/>
+</p>
+
+<p>Figure 5-21</p>
+<p>Firebase Database
+link</p>
+
+
+<p>
+Then select Create Realtime Database (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig22">5-22</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig22_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig22_HTML.jpg"/>
+</p>
+
+<p>Figure 5-22</p>
+<p>Firebase security
+rules</p>
+
+
+<p>Make sure “Start in test mode” is selected. In this mode, we can
+write data to our database without having authentication. This is a
+handy feature during development, but it is unsafe during production.
+Now we can go back to our app.</p>
+<p>
+In the terminal, run
+
+</p>
+<pre>$npm install firebase --save</pre>
+<p>Then, create a new file—<code>firebase.js</code>
+—and paste in the data from your Firebase project.</p>
+<p>
+<em>firebase.js</em>
+
+</p>
+<pre>import Firebase from 'firebase';
+let config = {
+apiKey: "AIzaSyDT2_jZiasDK017UicoakK1gn93FIZnJ5o",
+authDomain: "appress-book-pwa.firebaseapp.com",
+databaseURL: "https://appress-book-pwa.firebaseio.com",
+projectId: "appress-book-pwa",
+storageBucket: "",
+messagingSenderId: "217988350403",
+appId: "1:217988350403:web:cd5e278739086fd1"
+};
+export const app = Firebase.initializeApp(config);</pre>
+<p>Next, import in <code>main.js</code> <code>.</code></p>
+<p>
+<em>main.js</em>
+
+</p>
+<pre>import './firebase';
+import Vue from 'vue'
+import App from './App.vue'
+import Vuetify from 'vuetify'
+import VueRouter from 'vue-router'
+import { routes } from "./routes"
+...</pre>
+<p>Now, in <code>Dashboard.vue</code>
+, we need to use the life cycle method <code>mounted()</code> to recover
+all the notes in our real-time database. We also need to update <code>saveNote()</code> and <code>deleteNote()</code> to
+update the new notes in Firebase.</p>
+<p>
+We import <code>fireApp</code> from <code>firebase.js</code> to keep a
+reference in our app with
+
+</p>
+<pre>const db = fireApp.database().ref();</pre>
+<p>With <code>db.push</code>, we can add
+data to Firebase; with <code>remove()</code>, we can
+delete data from Firebase. For more information, go to <a href="https://firebase.google.com/docs/reference/js/firebase.database"><code>https://firebase.google.com/docs/reference/js/firebase.database</code></a><code>.</code></p>
+<p>
+<em>Dashboard.vue</em>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import {fireApp} from'../firebase.js'
+import Notes from './Notes.vue'
+const db = fireApp.database().ref();
+export default {
+name: 'Dashboard',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false
+}),
+mounted() {
+db.once('value', (notes) =&gt; {
+notes.forEach((note) =&gt; {
+this.pages.push({
+title: note.child('title').val(),
+content: note.child('content').val(),
+ref: note.ref
+})
+})
+})
+},
+methods:  {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+const newItem = {
+title: this.newTitle,
+content: this.newContent
+};
+this.pages.push(newItem);
+this.index = this.pages.length - 1;
+db.push(newItem);
+this.resetForm();
+this.closeModal();
+},
+closeModal () {
+this.dialog = false;
+},
+deleteNote (item) {
+let noteRef = this.pages[item].ref;
+if(noteRef) { noteRef.remove(); }
+this.pages.splice( item, 1);
+this.index = Math.max(this.index - 1, 0);
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+}
+}
+}
+
+
+
+</pre>
+<p>
+Now we should be able to see our data store in Firebase (Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig23">5-23</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig23_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig23_HTML.jpg"/>
+</p>
+
+<p>Figure 5-23</p>
+<p>Firebase Database console</p>
+
+
+<p>
+And when we refresh our data, they are saved
+(Figure <a href="#483082_1_En_5_Chapter.xhtml#Fig24">5-24</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_5_Chapter/483082_1_En_5_Fig24_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_5_Chapter/483082_1_En_5_Fig24_HTML.jpg"/>
+</p>
+
+<p>Figure 5-24</p>
+<p>VueNoteApp with the data in Firebase</p>
+
+
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.5</pre>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>The core library of Vue.js is focused on the view layer only, and it
+is easy to pick up and integrate with other libraries or existing
+projects.</p>
+<p>Components are created and destroyed during their life cycle, and
+there are methods we can use to run functions at specific times. These
+methods are called <em>life cycle hooks</em>. Life cycle hooks are an
+essential part of any serious component.</p>
+<p>Components usually need to share information. To effect this, we can
+use props, the <code>ref</code> attribute,
+emitters, and the two-way data binding.</p>
+<p>Vue Router is an official routing plug-in for SPAs. It was designed
+for use with the Vue.js framework. A router is a way to jump from one
+view to another in an SPA.</p>
+<p>We can use Firebase Database to keep our notes synced among all the
+clients.</p>
+
+
+
+Footnotes
+
+
+<a href="#483082_1_En_5_Chapter.xhtml#Fn1_source">1</a>
+
+ 
+
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">6. IndexedDB</h1>
+
+
+<!--End Abstract-->
+
+<p>At some point in our development, we want to save transactional
+information when our app is offline. We could save it in cache storage,
+but this can be complex, such as in scenarios like managing the
+information in a CRUD (Create, Read, Update, Remove). To help in these
+instances, we have technology that has existed in web browsers for a
+very long time: IndexedDB.</p>
+
+<h2 class="Heading">What Is IndexedDB?</h2>
+<p>
+IndexedDB is a transactional database system that, unlike other options
+that we have in browsers, is perfect for storing significant amounts of
+data, such as catalogs or other types that require a quick information
+search. Some terms with which to familiarize yourself about IndexedDB
+are as follows:
+
+</p>
+
+<ul>
+<li><p><em>Object store</em>: Object stores are similar to tables or
+relations in traditional relational databases.</p></li>
+<li><p><em>Database</em>: Databases are where all the object stores are
+kept. You can create as many databases as you want, but usually one per
+app is sufficient.</p></li>
+<li><p><em>Transaction</em>: Every action in IndexedDB works through a
+transaction. To effect any action, you first need to create a
+transaction, then listen for events on completion. Transactions are
+useful for maintaining integrity. If one of the operations fails, the
+whole action is canceled.</p></li>
+</ul>
+
+<p>One feature that
+makes IndexedDB perfect to be used with PWAs is that it is asynchronous.
+Previously, it was both synchronous and asynchronous. The synchronous
+API was intended for use only with web workers, but was removed from the
+spec because it was unclear whether it was needed. For more information
+on the asynchronous API, see <a href="https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB"><code>https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API/Using_IndexedDB</code></a>.</p>
+
+
+<h2 class="Heading">Using IndexedDB</h2>
+<p>
+In general terms, the process of using IndexedDB with our app is shown
+in Figure <a href="#483082_1_En_6_Chapter.xhtml#Fig1">6-1</a>.  
+
+</p>
+
+<p>
+<img src="images/483082_1_En_6_Chapter/483082_1_En_6_Fig1_HTML.png" style="height:27.92em" alt="../images/483082_1_En_6_Chapter/483082_1_En_6_Fig1_HTML.png"/>
+</p>
+
+<p>Figure 6-1</p>
+<p>IndexedDB workflow</p>
+
+
+
+
+<h2 class="Heading">Opening a DB</h2>
+<p>
+The process to open
+IndexedDB using JS is as follows:
+
+</p>
+<pre>var connection;
+connection = window.indexedDB.open("notes", 1);
+connection.onsuccess = (event) =&gt; {
+// data
+let dummyData = [];
+// Opening successful process.
+db = event.target.result;
+writingObjectStore(dummyData);
+readingObjectStore();
+};
+connection.onerror = (event) =&gt; {
+// We handle the opening DB error.
+console.error('error:', event.target.errorCode);
+};</pre>
+
+
+<h2 class="Heading">Initiating Read/Write in the Object Store</h2>
+<p>
+The proccess to write/read from IndexedDB
+using JS is as follows:
+
+</p>
+<pre>function writingObjectStore(dummyData) {
+// It can be read-only or readwrite.
+var transaction = db.transaction(['notes'], 'readwrite');
+// Adding the data in objectStore.
+let objectStore = transaction.objectStore("notes");
+dummyData.forEach(
+(note) =&gt; {
+let request = objectStore.add(note);
+request.onerror = (e) =&gt; {
+// Handle the error.
+};
+request.onsuccess = (e) =&gt; {
+console.log('Item added to indexedDB');
+};
+}
+);
+}
+function readingObjectStore() {
+let transaction = db.transaction(["notes"], "readonly");
+// Adding the data in objectStore.
+let objectStore = transaction.objectStore('notes') ;
+let request = objectStore.getAll();
+request.onsuccess = () =&gt; {
+request.result.forEach((item) =&gt; console.log('Items by name:', item));
+};
+}</pre>
+
+
+<h2 class="Heading">Deleting  from the Object
+Store</h2>
+<p>
+The process to delete from IndexedDB using JS is as follows:
+
+</p>
+<pre>function deletingFromTheObjectStore() {
+// Deleting a registry.
+let request = db.transaction(["notes"], "readwrite")
+.objectStore("notes")
+.delete("title 1");
+request.onsuccess = (event) =&gt; {
+// It was deleted successfully.
+console.log('registry deleted');
+};
+}</pre>
+<p>
+All the code together looks like this:
+
+</p>
+<pre>
+(function() {
+var db;
+var connection;
+connection = window.indexedDB.open("notes", 1);
+connection.onupgradeneeded = (upgradeDb) =&gt; {
+var db = upgradeDb.target.result;
+if (!db.objectStoreNames.contains('notes')) {
+db.createObjectStore('notes', {keyPath: 'title'});
+}
+};
+connection.onsuccess = (event) =&gt; {
+// data
+let dummyData = [
+{
+"title": "title 1",
+"content": "PWA"
+},
+{
+"title": "title 2",
+"content": "Loren Ipsum"
+}
+];
+// Opening successful process.
+db = event.target.result;
+writingObjectStore(dummyData);
+readingObjectStore();
+};
+connection.onerror = (event) =&gt; {
+// We handle the opening DB error.
+console.error('error:', event.target.errorCode);
+};
+function writingObjectStore(dummyData) {
+// It can be read-only or readwrite.
+var transaction = db.transaction(['notes'], 'readwrite');
+// Adding the data in objectStore.
+let objectStore = transaction.objectStore("notes");
+dummyData.forEach(
+(note) =&gt; {
+let request = objectStore.add(note);
+request.onerror = (e) =&gt; {
+};
+request.onsuccess = (e) =&gt; {
+console.log('Item added to indexedDB');
+};
+}
+);
+}
+function readingObjectStore() {
+let transaction = db.transaction(["notes"], "readonly");
+// Adding the data in objectStore.
+let objectStore = transaction.objectStore('notes') ;
+let request = objectStore.getAll();
+request.onsuccess = () =&gt; {
+request.result.forEach((item) =&gt; console.log('Items by name:', item));
+};
+}
+function deletingFromTheObjectStore() {
+// Deleting a registry.
+let request = db.transaction(["notes"], "readwrite")
+.objectStore("notes")
+.delete("title 1");
+request.onsuccess = (event) =&gt; {
+// It was deleted successfully.
+console.log('registry deleted');
+};
+}
+})();
+</pre>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout indexedDB-plain
+$serve -S indexedDB</pre>
+<p>
+Run the server, In your browser open Chrome DevTools and now you can see
+the same like in Figure <a href="#483082_1_En_6_Chapter.xhtml#Fig2">6-2</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_6_Chapter/483082_1_En_6_Fig2_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_6_Chapter/483082_1_En_6_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 6-2</p>
+<p>Using IndexedDB with plain JS</p>
+
+
+
+
+<h2 class="Heading">Using IndexedDB in VueNoteApp </h2>
+<p>As you can see, using IndexedDB is relatively easy, but at some point
+it can get messy with regard to design and implementation. This is the
+reason why there are libraries and wrappers that help us handle
+transactions more easily. I recommend localForage (similar to
+localStorage), but my favorite is Dexie.js. I like it because it allows
+me to use promises easily and is well documented. You can find the
+documentation at <a href="https://dexie.org/docs/"><code>https://dexie.org/docs/</code></a>.</p>
+<p>
+To work with Dexie.js, we have to move to a new branch of IndexedDB in
+git:
+
+</p>
+<pre>$git checkout indexedDB</pre>
+<p>
+And we need to install Dexie.js in our project:
+
+</p>
+<pre>$npm install dexie --save</pre>
+<p>
+Then we create a configuration file for IndexedDB named <code>indexedDB.js</code>:
+
+</p>
+<pre>import Dexie from 'dexie';
+let iDB = new Dexie('Notes');
+const version = 1;
+iDB.version(version).stores({
+notes: '++id, title'
+});
+export let indDB = iDB;</pre>
+<p>
+Later, we update <code>Dashboard.vue</code> to get
+the notes, and save and delete from IndexedDB:
+
+</p>
+<pre>
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import {indDB} from '../indexedDB.js'
+import Notes from './Notes.vue'
+export default {
+name: 'Dashboard',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false
+}),
+mounted() {
+indDB.open().catch(function (e) {
+console.log("Something happened opening indexed DB: " + e.stack);
+});
+this.getAllRows();
+},
+methods:  {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+const newItem = {
+title: this.newTitle,
+content: this.newContent
+};
+this.pages.push(newItem);
+this.index = this.pages.length - 1;
+indDB.transaction('rw',indDB.notes,() =&gt;
+{
+indDB.notes.add(newItem);
+});
+this.resetForm();
+this.closeModal();
+},
+closeModal () {
+this.dialog = false;
+},
+getAllRows () {
+indDB.notes.each(note =&gt; {this.pages.push(note);});
+},
+deleteNote (item) {
+this.deleteRow(this.pages[item]);
+this.pages.splice( item, 1);
+this.index = Math.max(this.index - 1, 0);
+},
+deleteRow (item){
+const criteria = {'title': item.title};
+// Get primaryKey.
+indDB.notes.where(criteria).first(
+(result) =&gt; {
+indDB.notes.delete(result.id);
+}
+);
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+}
+}
+}
+
+
+
+</pre>
+<p>
+You can check the IndexedDB database in Chrome DevTools in the
+Application tab (Figure <a href="#483082_1_En_6_Chapter.xhtml#Fig3">6-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_6_Chapter/483082_1_En_6_Fig3_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_6_Chapter/483082_1_En_6_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 6-3</p>
+<p>Chrome DevTools Application tab</p>
+
+
+<p>
+From the Application tab, select Storage ➤ IndexedDB. You should see
+something like what is presented in Figure <a href="#483082_1_En_6_Chapter.xhtml#Fig4">6-4</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_6_Chapter/483082_1_En_6_Fig4_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_6_Chapter/483082_1_En_6_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 6-4</p>
+<p>Chrome DevTools IndexedDB storage view</p>
+
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>IndexedDB is a transactional database system that is perfect for
+storing significant amounts of data, which makes it a good choice to use
+for our app.</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">7. Background Sync</h1>
+
+
+<!--End Abstract-->
+
+<p>There are scenarios when our users expect an app to react
+automatically during disconnection. If they do something in the app
+while they are offline, the system resumes the state when a connection
+is available. In these cases, Background Sync is useful
+to us.</p>
+<p>Think, for a second, about a chat app. As a user, I hope that, if I
+have a few spare seconds, I can see the messages I get from friends and
+have time to answer each message, close the app, then continue on with
+my life. However, what if I’m in a place with flaky or no connectivity?
+I probably can’t answer the messages because, if I try, a blank page or
+a loader or an error message will show up (if I’m using a regular web
+app). However, with Background Sync in our PWA, users can answer
+messages and let the app handle them when connection returns to the
+device.</p>
+
+<h2 class="Heading">Using Background Sync</h2>
+<p>
+Background Sync, combined with a service worker, grants us great power
+in building PWAs. Using Background Sync is relatively easy. We simply
+register our event with SyncManager and react to
+the sync event:
+
+</p>
+<pre>navigator.serviceWorker.ready
+.then(function(registration){
+registration.sync.register('my-event-sync');
+});</pre>
+<p>
+After we register our event, we can use it from our service worker in
+the <code>sync</code> event:
+
+</p>
+<pre>self.addEventListener("sync",
+function(event) {
+if (event.tag === "my-event-sync") {
+// The logic of our event goes here.
+}
+}
+);</pre>
+
+
+<h2 class="Heading">SyncManager</h2>
+<p>
+SyncManager is the
+service worker API that handles and registers synchronized events
+(Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig1">7-1</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig1_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 7-1</p>
+<p>SyncManager workflow</p>
+
+
+<p>
+A sync event is triggered when
+
+</p>
+
+<ul>
+<li><p>A sync event is registered</p></li>
+<li><p>When the user goes from offline to online</p></li>
+<li><p>Every few minutes if there is a registry that has not been
+completed successfully</p></li>
+</ul>
+
+<p>To work with SyncManager, we use three things: the <code>event</code> tags, the <code>getTags()</code> method, and
+the <code>lastChance()</code>
+method.</p>
+
+<h3 class="Heading">Event Tags</h3>
+<p>
+The <code>event</code>
+tags  allow us to
+register events in SyncManager. They are unique and, if they are
+repeated, SyncManager ignores them.
+
+</p>
+<pre>self.addEventListener('sync', function(event) {
+cont tag = event.tag
+});</pre>
+
+
+<h3 class="Heading">Obtaining the Event List</h3>
+<p>
+We can obtain all registered events in SyncManager using the <code>getTags()</code> method , which returns a
+promise:
+
+</p>
+<pre>navigator.serviceWorker.ready.then(
+(registration) =&gt; {
+registration.sync.getTags().then((tag)=&gt; console.log(tag));
+}
+);</pre>
+
+
+<h3 class="Heading">Obtaining the Last Chance of an Event</h3>
+<p>
+In some cases, SyncManager decides to discard an event that has failed
+multiple times. However, when this occurs, SyncManager allows you to
+react to this event using the <code>lastChance()</code>
+method :
+
+</p>
+<pre>self.addEventListener('sync', function(event) {
+console.log('I am in sync', event.tag);
+if(event.lastChance) {
+// Do something; last opportunity.
+}
+});</pre>
+<p>As you can see, Background Sync is pretty easy to use, and it opens
+an infinite world of possibilities to add a positive experience for our
+users. Also, we can mix it with IndexedDB and make our apps more
+reliable. Continuing with the chat app example I mentioned at the
+beginning of the chapter, we can do something like this:</p>
+<p>
+<em>index.html</em>
+
+
+</p>
+<pre>
+
+
+
+
+
+Background Sync
+
+
+Background Sync Demo
+Open Chrome Dev Tools
+Send Message
+
+if ('serviceWorker' in navigator) {
+// Register a service worker hosted at the root of the
+// site using a more restrictive scope.
+navigator.serviceWorker.register('/sw.js', {scope: './'}).then(
+(registration) =&gt; {
+console.log('Service worker registration succeeded:', registration);
+},
+(error) =&gt; {
+console.log('Service worker registration failed:', error);
+}
+);
+} else {
+console.log('Service workers are not supported.');
+}
+
+
+
+
+</pre>
+<p>
+Next, we simulate a chat app. We add reliability by saving messages in a
+queue in IndexedDB, then send some messages to a fake API (see <a href="https://jsonplaceholder.typicode.com/guide.html"><code>https://jsonplaceholder.typicode.com/guide.html</code></a>
+for more information). When the response is successful, we delete the
+messages from the queue; otherwise, we try sending them later with
+Background Sync (Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig2">7-2</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig2_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 7-2</p>
+<p>Chat app workflow</p>
+
+
+<p>We need a basic IndexedDB implementation to handle the queue
+logic.</p>
+<p>
+<em>indexedDB.js</em>
+
+
+</p>
+<pre>var DB_VERSION = 1;
+var DB_NAME = "messages";
+var db;
+var connection;
+function openDatabase(){
+return new Promise(
+(resolve, reject) =&gt; {
+connection = self.indexedDB.open(DB_NAME, DB_VERSION);
+connection.onupgradeneeded = (upgradeDb) =&gt; {
+var db = upgradeDb.target.result;
+if (!db.objectStoreNames.contains('message-queue')) {
+db.createObjectStore('message-queue', {keyPath: 'title'});
+}
+};
+connection.onsuccess = (event) =&gt; {
+// Opening successful process.
+db = event.target.result;
+resolve(db);
+};
+connection.onerror = (event) =&gt; {
+// We handle the opening DB error.
+reject(event.target.errorCode);
+};
+}
+);
+}
+function writingObjectStore(data) {
+// It can be read-only or readwrite.
+var transaction = db.transaction(['message-queue'], 'readwrite');
+// Adding the data in objectStore.
+let objectStore = transaction.objectStore("message-queue");
+let request = objectStore.add(data);
+request.onerror = (e) =&gt; {
+};
+request.onsuccess = (e) =&gt; {
+console.log('Item added to indexedDB');
+};
+}
+function getAllMessagesFromQueue() {
+return new Promise(
+(resolve, reject) =&gt; {
+let transaction = db.transaction(["message-queue"], "readonly");
+// Adding the data in objectStore.
+let objectStore = transaction.objectStore('message-queue') ;
+let request = objectStore.getAll();
+request.onsuccess = () =&gt; {
+resolve(request.result);
+};
+request.onerror = () =&gt; {
+reject(request.error);
+}
+}
+);
+}
+function deleteMessageFromQueue(item) {
+console.log('deleteMessageFromQueue()');
+return new Promise(
+(resolve, reject) =&gt; {
+// Deleting a registry.
+let request = db.transaction(["message-queue"], "readwrite")
+.objectStore("message-queue")
+.delete(item.title);
+request.onsuccess = () =&gt; {
+// It was deleted successfully.
+console.log('message deleted', item);
+resolve(request.result);
+};
+request.onerror = () =&gt; {
+// It was deleted successfully.
+reject(request.error);
+};
+}
+);
+}</pre>
+<p>Next we add the sync
+event to our service worker.</p>
+<p>
+<em>sw.js</em>
+
+</p>
+<pre>importScripts("/indexedDB.js");
+const url = 'https://jsonplaceholder.typicode.com';
+self.addEventListener('install', function(event) {
+// Perform install steps.
+});
+self.addEventListener('sync', function(event) {
+console.log('I am in sync', event.tag);
+if(event.tag === 'message-queue') {
+event.waitUntil(syncMessages());
+}
+});
+function syncMessages() {
+console.log('syncMessages()');
+openDatabase()
+.then(() =&gt; {
+getAllMessagesFromQueue()
+.then((messages) =&gt; {
+console.log('messages', messages);
+solveMessages(messages);
+});
+})
+.catch((e)=&gt;{console.log(e)});
+}
+function solveMessages(messages) {
+Promise.all(
+messages.map(
+(message) =&gt; {
+console.log('a message', message);
+fetch(`${url}/posts`,
+{
+method: 'post',
+body: JSON.stringify({
+title: message.title,
+body: message.body,
+userId: message.userId
+}),
+headers: {
+"Content-type": "application/json; charset=UTF-8"
+}
+}
+)
+.then((response) =&gt; {
+console.log('response&gt;&gt;&gt;', response);
+return deleteMessageFromQueue(message);
+});
+}
+)
+)
+}</pre>
+<p>In the service worker in the previous code, note the inclusion of
+<code>importScripts()</code>
+(for more information, go to <a href="https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/importScripts"><code>https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/importScripts</code></a>).
+With it, we can find libraries and other scripts in the service worker
+scope—in our case, the <code>indexedDB.js</code> script.
+We separate our code using <code>syncMessages()</code>, where
+we get all the messages in our queue, then call to <code>solveMessages(),</code>
+where we use <code>fetch()</code> to make a
+request to our API. If this call is successful, we delete the messages
+from our queue.</p>
+<p>Last, we need to add functionality to our app.</p>
+<p>
+<em>App.js</em> 
+
+</p>
+<pre>let button = document.getElementById('myButton');
+const messagesToSend = [
+{
+title: 'new Message',
+body: 'Hello there',
+userId: 1
+},
+{
+title: 'new Message 2',
+body: 'Hello there again',
+userId: 1
+},
+{
+title: 'new Message 3',
+body: 'Hello there again again',
+userId: 1
+},
+{
+title: 'new Message 4',
+body: 'Hello there again 4 times',
+userId: 1
+}
+];
+button.addEventListener('click', function(){
+messagesToSend.forEach(
+(item) =&gt; {
+sendMessage(item);
+}
+);
+messageQueueSync();
+});
+// Background Sync Mechanism Functions
+function sendMessage(message) {
+let messageItem = {
+title: message.title,
+body: message.body,
+userId: message.userId
+};
+openDatabase()
+.then(() =&gt; {
+writingObjectStore(messageItem);
+})
+.catch((e)=&gt;{console.log(e)});
+}
+function messageQueueSync() {
+navigator.serviceWorker.ready.then(
+(registration) =&gt; {
+registration.sync.register('message-queue');
+}
+);
+}</pre>
+<p>In the previous code, we simulated sending four messages and
+continuing the process with our queue
+(Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig3">7-3</a>).</p>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$ git checkout backgroundSync-plain
+$ serve -S indexedDB</pre>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig3_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 7-3</p>
+<p>Simulating chat messages online</p>
+
+
+<p>
+Now we can simulate an offline chat by
+selecting the Offline check box from the Service Workers panel (Figure
+<a href="#483082_1_En_7_Chapter.xhtml#Fig4">7-4</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig4_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 7-4</p>
+<p>Simulating chat messages offline</p>
+
+
+<p>
+Then we bring back connectivity, as shown
+in Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig5">7-5</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig5_HTML.jpg" style="height:25.45em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig5_HTML.jpg"/>
+</p>
+
+<p>Figure 7-5</p>
+<p>Connectivity is back</p>
+
+
+
+
+<h3 class="Heading">Using Background Sync in VueNoteApp</h3>
+<p>Workbox makes it easy for us to implement Background Sync in our
+service worker. We need only modify our <code>src/service-worker.js</code>
+file and add <code>workbox.backgroundSync.Plugin()</code>
+(for more information, go to <a href="https://developers.google.com/web/tools/workbox/modules/workbox-background-sync"><code>https://developers.google.com/web/tools/workbox/modules/workbox-background-sync</code></a>).</p>
+<p><img src="images/483082_1_En_7_Chapter/483082_1_En_7_Figa_HTML.gif" style="height:35.31em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Figa_HTML.gif"/></p>
+<p>Now let’s create a notification that shows up when all the pending
+<code>POST</code> requests
+are resolved, which is handled by <code>workbox.backgroundSync.Plugin()</code>
+in the <code>queueDidReplay</code>
+callback.</p>
+<p>In addition, we need to use the <code>NetworkOnly()</code> method
+because our API request call and and we are using <code>workbox.routing. registerRoute(/\/*/, networkWithBackgroundSync, "POST");</code> to catch
+all the <code>POST</code>
+calls.</p>
+<p>Then we add <code>addtoApiNote()</code>  in <code>Dashboard.vue</code>
+  to
+simulate a call to an API.</p>
+<p>
+<em>Dashboard.vue</em>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import {fireApp} from'../firebase.js'
+import Notes from './Notes.vue'
+const db = fireApp.database().ref();
+export default {
+name: 'Dashboard',
+components: {
+Notes
+},
+data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false
+}),
+mounted() {
+db.once('value', (notes) =&gt; {
+notes.forEach((note) =&gt; {
+this.pages.push({
+title: note.child('title').val(),
+content: note.child('content').val(),
+ref: note.ref
+})
+})
+})
+},
+methods: {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+const newItem = {
+title: this.newTitle,
+content: this.newContent
+};
+this.pages.push(newItem);
+this.index = this.pages.length - 1;
+db.push(newItem);
+this.addtoAPINote(newItem);
+this.resetForm();
+this.closeModal();
+},
+addtoAPINote(note) {
+fetch('https://jsonplaceholder.typicode.com/posts',
+{
+method: 'POST',
+body: JSON.stringify({
+title: note.title,
+body: note.body,
+userId: 1
+}),
+headers: {
+"Content-type": "application/json; charset=UTF-8"
+}
+}
+).then(
+(response) =&gt; {
+// eslint-disable-next-line
+console.log('fetch call:', response);
+}
+).catch(
+() =&gt; {
+// eslint-disable-next-line
+console.log('Error sending to API...');
+}
+);
+},
+closeModal () {
+this.dialog = false;
+},
+deleteNote (item) {
+let noteRef = this.pages[item].ref;
+if(noteRef) { noteRef.remove(); }
+this.pages.splice( item, 1);
+this.index = Math.max(this.index - 1, 0);
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+}
+}
+}
+
+
+
+</pre>
+<p>
+With this method, when someone adds a note, the app makes an API call
+(Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig6">7-6</a>). You can go
+there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig6_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig6_HTML.jpg"/>
+</p>
+
+<p>Figure 7-6</p>
+<p>Cleaning and rerunning our app  with Background Sync
+enabled</p>
+
+
+<pre>$ git checkout backgroundSync
+$ npm run build
+$ serve -S dist</pre>
+<p>
+Next we need to go to Chrome DevTools ➤ Application ➤ Background Sync
+and activate recording Background Sync (Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig7">7-7</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig7_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig7_HTML.jpg"/>
+</p>
+
+<p>Figure 7-7</p>
+<p>Activating recording Background Sync activity in Chrome DevTools</p>
+
+
+<p>
+Now we need to turn off the computer network (Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig8">7-8</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig8_HTML.jpg" style="width:36.2em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig8_HTML.jpg"/>
+</p>
+
+<p>Figure 7-8</p>
+<p>Turning off networking in OS X </p>
+
+
+<p>
+Now try to add a note (Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig9">7-9</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig9_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig9_HTML.jpg"/>
+</p>
+
+<p>Figure 7-9</p>
+<p>Background Sync activity</p>
+
+
+<p>
+Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig10">7-10</a> shows that
+Background Sync detects that the API calls were unsuccessful and saves
+then in IndexedDB.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig10_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig10_HTML.jpg"/>
+</p>
+
+<p>Figure 7-10</p>
+<p>IndexedDB
+queue </p>
+
+
+<p>
+Now let’s turn on the computer network  (Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig11">7-11</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig11_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig11_HTML.jpg"/>
+</p>
+
+<p>Figure 7-11</p>
+<p>Turning on networking in OS X</p>
+
+
+<p>
+Figure <a href="#483082_1_En_7_Chapter.xhtml#Fig12">7-12</a> shows the
+notification and the empty queue.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_7_Chapter/483082_1_En_7_Fig12_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_7_Chapter/483082_1_En_7_Fig12_HTML.jpg"/>
+</p>
+
+<p>Figure 7-12</p>
+<p>Empty
+queue </p>
+
+
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>Background Sync, combined with a service worker, grants us the
+ability to build PWAs. Using Background Sync is relatively easy. We
+simply register our event with SyncManager and react to the sync event.
+SyncManager is the service worker API that handles and registers
+synchronized events.</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">8. Push Notifications</h1>
+
+
+<!--End Abstract-->
+
+<p>
+One of the reasons why I think that service workers are starting to be
+used in web apps is to add the push notifications
+capability (Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig1">8-1</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig1_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 8-1</p>
+<p>Allowing push notifications in web and mobile devices</p>
+
+
+<p>Having push notifications allows us to interact with our users even
+when they have closed our app. This is common in the mobile world, but
+inside the web world, it was something that could not be achieved easily
+until now.</p>
+
+<h2 class="Heading">What Is a Push Notification?</h2>
+<p>Think, for a moment, about your chat app on your mobile phone. When
+you use the app, you can see messages and notifications when people
+write to you. However, what happens when you aren’t using the app?
+Although the app is closed, the notification is “pushed” to you without
+you needing to do anything, and you see it in the notification
+center.</p>
+<p>Technically speaking, a push notification is basically an interaction that includes
+a push API and a notification API.</p>
+<p>
+Here is the sequence:
+
+</p>
+
+<ol>
+<li>
+
+<p>Your app requires permission from the user to send notifications.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Your app contacts the push service to create a new subscription for
+the user.</p>
+
+
+ 
+</li>
+<li>
+
+<p>The messenger service returns an object with relevant
+information.</p>
+
+
+ 
+</li>
+<li>
+
+<p>Your app sends that information to the server to be stored for future
+use.</p>
+
+
+ 
+</li>
+<li>
+
+<p>The server sends messages to the user with the stored
+information.</p>
+
+
+ 
+</li>
+<li>
+
+<p>The service worker listens to the messages.</p>
+
+
+ 
+</li>
+<li>
+
+<p>The service worker notifies the user of the message.</p>
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Push API</h2>
+<p>The push API
+gives your app the capacity to receive push messages sent from a server.
+As mentioned previously, for an app to receive push messages, it must
+have an active service worker. Thanks to the active service worker, we
+can use <code>PushManager.subscribe()</code>  to allow users to
+subscribe to our service notifications.</p>
+<p>
+A general use example is as follows:
+
+</p>
+<pre>navigator.serviceWorker.register(sw.js').then(
+(serviceWorkerRegistration) =&gt; {
+var options = {
+userVisibleOnly: true,
+applicationServerKey: applicationServerKey
+};
+serviceWorkerRegistration.pushManager.subscribe(options).then(
+function(pushSubscription) =&gt; {
+console.log(pushSubscription.endpoint);
+}
+);
+});</pre>
+<p>When using <code>applicationServerKey</code>
+(a token we get from our back end or a service such as Firebase Cloud
+Messaging), we allow user subscription. If you want to know more details
+about the push API, go to <a href="https://www.w3.org/TR/push-api/"><code>https://www.w3.org/TR/push-api/</code></a>.</p>
+
+
+<h2 class="Heading">Notifications API</h2>
+<p>
+The notifications
+API allows an app to show a system notification even if the app
+is closed by the user (Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig2">8-2</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig2_HTML.jpg" style="height:26.25em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 8-2</p>
+<p>Notifications
+API</p>
+
+
+
+<h3 class="Heading">Asking for Permission</h3>
+<p>
+If our app has the capacity to send push notifications, the first thing
+we must do is ask permission from the user to send them. To handle this
+scenario, we create the following function:
+
+</p>
+<pre>function showMe() {
+if (!("Notification" in window)) {
+console.log("Does not support notifications");
+}
+else if (Notification.permission === "granted") {
+new Notification("Hello World!");
+}
+else if (Notification.permission !== 'denied') {
+Notification.requestPermission(function (permission) {
+if (permission === "granted") {
+new Notification("Hello World!");
+}
+});
+}
+}</pre>
+<p>With this function, we are ready to handle the permission action from
+our users.</p>
+
+
+<h3 class="Heading">Creating a Notification</h3>
+<p>
+We can create a function using the <code>Notification()</code>
+builder, which allows us to generate notifications easily in the
+following way:
+
+</p>
+<pre>function createNotification(theBody,theIcon,theTitle) {
+var options = {
+body: theBody,
+icon: theIcon
+}
+var n = new Notification(theTitle,options);
+setTimeout(n.close.bind(n), 5000);
+}</pre>
+<p>This function sends parameters to the builder and it generates a new
+notification. If you want to know all the properties, go to <a href="https://developer.mozilla.org/en-US/docs/Web/API/notification"><code>https://developer.mozilla.org/en-US/docs/Web/API/notification</code></a>.</p>
+
+
+
+<h2 class="Heading">Using Push Notifications in VueNoteApp</h2>
+<p>Now that we’ve taken a look at the principle APIs and the process for
+pushing notifications, let’s add this feature to our app.</p>
+
+<h3 class="Heading">Configuring   the App</h3>
+<p>
+In our Firebase project, select Project settings (Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig3">8-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig3_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 8-3</p>
+<p>Firebase project settings</p>
+
+
+<p>
+In Project settings, select Cloud Messaging (Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig4">8-4</a>). Note the
+server key and the sender ID for later use.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig4_HTML.jpg" style="height:29.65em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 8-4</p>
+<p>Firebase Cloud Messaging </p>
+
+
+<p>
+Next we need to add <code>gcm_sender_id</code>, which
+is “103953800507” to all the apps in the world that use the Firebase
+service. We add this property to our <code>manifest.json</code> file:
+
+</p>
+<pre>"gcm_sender_id": "103953800507"</pre>
+<p>Okay. Now we are ready to use cloud messaging in VueNoteApp.</p>
+
+
+<h3 class="Heading">Adding a Push Notification</h3>
+<p>
+Let’s add some values to <code>firebase.js</code>
+ :
+
+</p>
+<pre>import firebase from 'firebase/app';
+import 'firebase/database';
+import 'firebase/messaging';</pre>
+<p>
+First, we import <code>firebase/messaging</code> to
+our app, then we add some code in <code>Dashboard.vue</code>
+ . Next we
+need to add a constant
+
+</p>
+<pre>const messaging = fireApp.messaging();</pre>
+<p>
+and some extra data
+
+</p>
+<pre>data: () =&gt; ({
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false,
+showAlert: false,
+alertContent: 'demo'
+}),</pre>
+<p>We need <code>showAlert</code> and <code>alertContent</code>
+properties to handle when a notification is sent to our PWA.</p>
+<p>
+Then we use <code>retrieveMessaging()</code>   in <code>Dashboard.vue</code> to get
+the permission and the token to identify our device.
+
+</p>
+<pre>retrieveMessaging () {
+// Retrieve Firebase Messaging object.
+messaging.requestPermission()
+.then(() =&gt; {
+//Notification permission granted.
+messaging.getToken()
+.then((currentToken) =&gt; {
+if (currentToken) {
+console.log("token:" + currentToken );
+} else {
+// Show permission request.
+console.log('No Instance ID token available. Request permission to generate one.');
+}
+})
+.catch((err) =&gt; {
+console.log('An error occurred while retrieving token. ', err);
+});
+this.onMessage();
+})
+.catch(function(err) {
+console.log('Unable to get permission to notify.', err);
+});
+}</pre>
+<p>
+We use the token later. We also need to use the <code>onMessage()</code>
+method   to show our
+notification:
+
+</p>
+<pre>onMessage() {
+messaging.onMessage((payload) =&gt; {
+console.log("Message received. ", payload);
+this.showAlert = true;
+this.alertContent = payload.notification.body;
+});
+}</pre>
+<p>
+Here we show the notification and the text in our app. We also need to
+use the <code>v-alert</code>
+component in the template. You can find more information at <a href="https://vuetifyjs.com/es-MX/components/alerts"><code>https://vuetifyjs.com/es-MX/components/alerts</code></a>.
+
+</p>
+<pre>
+{{alertContent}}
+</pre>
+<p>
+Then we add <code>retrieveMessaging()</code>
+in the <code>mounted()</code> life cycle
+hook:
+
+</p>
+<pre>mounted() {
+db.once('value', (notes) =&gt; {
+notes.forEach((note) =&gt; {
+this.pages.push({
+title: note.child('title').val(),
+content: note.child('content').val(),
+ref: note.ref
+})
+})
+});
+this.retrieveMessaging();
+},</pre>
+<p>The next thing we need to do is create a service worker that handles
+messages in the background. To do this, we need to make a <code>firebase-messaging-sw.js</code>
+file (which is the name to use if you are going to use the Firebase
+library) at the same level as <code>index.html</code>. In <code>index.html</code>, we
+implement push notification handling. To do this, we need to modify some
+files.</p>
+<p>
+<em>vue.config.js</em>
+
+</p>
+<pre>module.exports = {
+pwa: {
+// Configure the Workbox plug-in.
+workboxPluginMode: 'InjectManifest',
+workboxOptions: {
+// swSrc is required in InjectManifest mode.
+swSrc: 'src/firebase-messaging-sw.js',
+}
+}
+}</pre>
+<p>
+In <code>src/registerServiceWorker.js</code>:
+
+</p>
+<pre>/* eslint-disable no-console */
+import { register } from 'register-service-worker'
+if (process.env.NODE_ENV === 'production') {
+register(`${process.env.BASE_URL}firebase-messaging-sw.js`, {
+ready () {
+/* console.log(
+'App is being served from cache by a service worker.\n' +
+'For more details, visit https://goo.gl/AFskqB'
+); */
+},
+registered () {
+// console.log('Service worker has been registered.')
+},
+cached () {
+// console.log('Content has been cached for offline use.')
+},
+updatefound () {
+// console.log('New content is downloading.')
+},
+updated () {
+// console.log('New content is available; please refresh.')
+},
+offline () {
+// console.log('No Internet connection found. App is running in offline mode.')
+},
+error (error) {
+console.error('Error during service worker registration:', error)
+}
+})
+}</pre>
+<p>
+Now we need to create a new <code>firebase-messaging-sw.js</code>
+file:
+
+</p>
+<pre>self.__precacheManifest = [].concat(self.__precacheManifest || []);
+workbox.precaching.suppressWarnings();
+workbox.precaching.precacheAndRoute(self.__precacheManifest, {});
+importScripts('https://www.gstatic.com/firebasejs/5.5.6/firebase-app.js');
+importScripts('https://www.gstatic.com/firebasejs/5.5.6/firebase-messaging.js');
+firebase.initializeApp({
+'messagingSenderId': '217988350403'
+});
+const messaging = firebase.messaging();
+messaging.setBackgroundMessageHandler(function(payload) {
+console.log('[firebase-messaging-sw.js] Received background message ', payload);
+// Customize notification here.
+var notificationTitle = 'Background Message Title';
+var notificationOptions = {
+body: 'Background Message body.',
+icon: '/icons/icon-128x128.png'
+};
+return self.registration.showNotification(notificationTitle,
+notificationOptions);
+});</pre>
+<p>With this code, we have added the Workbox offline features and the
+Firebase messaging background features to our app. Also, note that we
+are using <code>senderId</code> in the <code>firebase.initializeApp()</code>
+method.</p>
+
+
+<h3 class="Heading">Run
+ ning the
+App</h3>
+<p>
+Okay. Now we need to run
+
+</p>
+<pre>$npm run build
+$serve -s dist</pre>
+<p>
+Go to <code>http://localhost:5000</code>.
+You should see something similar to what is shown in Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig5">8-5</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig5_HTML.jpg" style="height:30.38em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig5_HTML.jpg"/>
+</p>
+
+<p>Figure 8-5</p>
+<p>Ask for permission in
+VueNoteApp</p>
+
+
+<p>
+After we allow notifications, the user token for this device shows up
+(Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig6">8-6</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig6_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig6_HTML.jpg"/>
+</p>
+
+<p>Figure 8-6</p>
+<p>Device ID
+token</p>
+
+
+<p>
+The thing here is that we need a server to send us push notifications,
+but we can fake this with a curl script. To test that the information is
+being sent from the terminal (in my case, I use a Mac), you can simulate
+a message with the following command:
+
+</p>
+<pre>#!/bin/bash
+curl https://fcm.googleapis.com/fcm/send \
+-H "Content-Type: application/json" \
+-H "Authorization: key=XXXXX" \
+-d '{ "notification": {"title": "Push", "body": "This is a Foreground message.", "click_action" : "https://www.localhost.com"},"to" : "YYYYYY"}'</pre>
+<p>
+We simply have to change <code>XXXXX</code> using the
+server configuration key we found in the Cloud Messaging tab in the
+Project settings of our project in Firebase. We must also change <code>YYYYYY</code> using the
+user’s token. We get the user’s token from the page <code>console.log</code>. Now,
+every time we execute the script, we send a push notification to that
+client (Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig7">8-7</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig7_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig7_HTML.jpg"/>
+</p>
+
+<p>Figure 8-7</p>
+<p>Getting a message in
+VueNoteApp</p>
+
+
+<p>
+Figure <a href="#483082_1_En_8_Chapter.xhtml#Fig8">8-8</a> shows the
+notifications in the app.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_8_Chapter/483082_1_En_8_Fig8_HTML.jpg" style="height:16.35em" alt="../images/483082_1_En_8_Chapter/483082_1_En_8_Fig8_HTML.jpg"/>
+</p>
+
+<p>Figure 8-8</p>
+<p>Getting a push notification in VueNoteApp</p>
+
+
+<p>In the future, the push notification must be sent by a back-end
+server, but we are already handling the push service protocol and the
+notification.</p>
+<p>
+You can go there from the repo (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout PushNotifications</pre>
+<p>
+If you are using a Mac, you can find <code>test.push.sh</code> script
+to make it more easy to simulate a push notification. Update with your
+server key and user token information and run
+
+</p>
+<pre>$./test.push.sh</pre>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>Having push notifications allows us to interact with our users even
+when they have closed our app. In this chapter, we used various methods
+to generate a notification permission and to allow push notifications to
+appear in our PWA.</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">9. Publishing</h1>
+
+
+<!--End Abstract-->
+
+<p>Congratulations! We have now our web app with an app icon, manifest,
+and service worker, which means our PWA can be installed, it works
+offline, and it supports push notifications. Now we need to share our
+app with the world. To do this, we need to send it to a web server with
+an SSL (a requirement for PWAs). Fortunately, Firebase Hosting can help
+us do this. In this chapter, we add a basic authentication system that
+allows users to have their accounts, thanks to the power of Firebase
+authentication.</p>
+
+<h2 class="Heading">Adding Firebase Authentication</h2>
+<p>Firebase  gives
+us an easy way to add authentication to our JS app through its software
+development kit. We need to choose the sign-in providers that we will
+support in our app. We can choose between the most popular, Facebook and
+Google, until we integrate with our custom authentication system. Let’s
+use an e-mail address and a password to keep things simple.</p>
+<p>
+First, we go to go to the Firebase web console and select Authentication
+(Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig1">9-1</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig1_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig1_HTML.jpg"/>
+</p>
+
+<p>Figure 9-1</p>
+<p>Firebase authentication
+in the Firebase web console</p>
+
+
+<p>
+In Authentication, we select “Sign-in method” (Figure
+<a href="#483082_1_En_9_Chapter.xhtml#Fig2">9-2</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig2_HTML.jpg" style="height:10em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig2_HTML.jpg"/>
+</p>
+
+<p>Figure 9-2</p>
+<p>Sign-in method</p>
+
+
+<p>
+Next, we enable Email/Password (Figure
+<a href="#483082_1_En_9_Chapter.xhtml#Fig3">9-3</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig3_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig3_HTML.jpg"/>
+</p>
+
+<p>Figure 9-3</p>
+<p>Enabling email/password authentication in the Firebase web
+console</p>
+
+
+<p>Okay. That’s all in the web console for now. Back to our code. We
+need a new component with a form where we can enter an e-mail address
+and password, and generate the authentication process. Create the new
+file <code>components/Login.vue</code> .</p>
+<p>
+<em>Login.vue</em>
+
+</p>
+<pre>
+
+
+
+
+{{actionText}}
+
+
+
+
+
+Register
+Sign In
+
+
+{{actionButton}}
+clear
+
+
+
+
+
+
+
+import { validationMixin } from 'vuelidate';
+import { required, email } from 'vuelidate/lib/validators';
+import { fireApp } from '../firebase';
+const auth = fireApp.auth();
+export default {
+name: 'Login',
+mixins: [validationMixin],
+validations: {
+email: { required, email },
+},
+data: () =&gt; ({
+actionText: 'Login',
+actionButton: 'Send',
+email: ",
+user: null,
+show1: false,
+password: 'Password',
+rules: {
+required: value =&gt; !!value || 'Required.',
+min: v =&gt; v.length &gt;= 8 || 'Min 8 characters',
+emailMatch: () =&gt; ('The email and password you entered don\'t match')
+}
+}),
+mounted () {
+this.isUserLoggedIn()
+.then(()=&gt; {
+this.goToDashboard();
+this.$root.$emit('USER_LOGGED',true);
+})
+.catch(()=&gt; {})
+;
+},
+computed: {
+emailErrors () {
+const errors = []
+if (!this.$v.email.$dirty) return errors
+!this.$v.email.email &amp;&amp; errors.push('Must be valid e-mail')
+!this.$v.email.required &amp;&amp; errors.push('E-mail is required')
+return errors
+}
+},
+methods: {
+submit () {
+this.$v.$touch()
+},
+isUserLoggedIn () {
+return new Promise(
+(resolve, reject) =&gt; {
+auth.onAuthStateChanged(function(user) {
+if (user) {
+this.user = user;
+resolve(user);
+}
+else {
+reject(user);
+}
+})
+}
+)
+;
+},
+clear () {
+this.$v.$reset()
+this.name = "
+this.email = "
+},
+goToLogin () {
+this.actionText= 'Login';
+this.actionButton= 'Send';
+},
+goToRegister () {
+this.actionText= 'Register';
+this.actionButton= 'Register';
+},
+goToDashboard () {
+this.$router.push('/dashboard');
+},
+signInUser (email, password) {
+auth.signInWithEmailAndPassword(email,password)
+.then(
+() =&gt; {
+this.goToDashboard();
+}
+)
+.catch(
+// eslint-disable-next-line
+(error) =&gt; {console.log('Something happened.', error)}
+);
+},
+signUpUser (email, password) {
+auth.createUserWithEmailAndPassword(email,password)
+.then(
+// eslint-disable-next-line
+(user) =&gt; {console.log('User registered.', user)}
+)
+.catch(
+// eslint-disable-next-line
+(error) =&gt; {console.log('Something happened.', error)}
+);
+},
+submitAction () {
+switch(this.actionText) {
+case 'Login':
+this.signInUser (this.email, this.password);
+break;
+case 'Register':
+this.signUpUser (this.email, this.password);
+break;
+}
+}
+}
+}
+
+
+
+html, body {
+height: 100%;
+}
+body {
+margin: 0;
+}
+.flex-container {
+height: 100%;
+padding: 0;
+margin: 0;
+display: -webkit-box;
+display: -moz-box;
+display: -ms-flexbox;
+display: -webkit-flex;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.row {
+width: 95%;
+}
+.flex-item {
+width: 90%;
+margin: 5%;
+text-align: center;
+}
+</pre>
+<p>
+With this code, we created a form with some validations using <a href="https://github.com/vuelidate/vuelidate">vuelidate</a>. For more information, go
+to <a href="https://github.com/vuelidate/vuelidate"><code>https://github.com/vuelidate/vuelidate</code></a>.
+We install this dependency by running
+
+</p>
+<pre>$ npm install vuelidate --save</pre>
+<p>Then we use the method <code>submitAction()</code> to run
+<code>signInUser()</code> or
+<code>signUpUser()</code>,
+depending on the property <code>actionText</code>. This is
+because we are using the same component to authenticate and register
+users, and <code>actionText</code> is a flag
+that we use when users want to register or sign in to the app. With
+these methods, we use <code>createUserWithEmailAndPassword()</code>
+and <code>signInWithEmailAndPassword()</code>
+from the Firebase JS software development kit, which allows Firebase to
+handle this complexity for us. For more information, go to <a href="https://firebase.google.com/docs/reference/js/firebase.auth.Auth.html%2523createuserwithemailandpassword"><code>https://firebase.google.com/docs/reference/js/firebase.auth.Auth.html#createuserwithemailandpassword</code></a>
+and <a href="https://firebase.google.com/docs/reference/js/firebase.auth.Auth.html%2523signinwithemailandpassword"><code>https://firebase.google.com/docs/reference/js/firebase.auth.Auth.html#signinwithemailandpassword</code></a>.</p>
+<p>
+Another thing we need to take care of is, if users are logged in to our
+app, they don’t have to enter their user name and password again. To do
+this, we use <code>isUserLoggedIn()</code>,
+which returns a promise when a user is logged in already. If the user is
+logged in, we send to the dashboard and emit an event to communicate to
+the header in our app that the user is logged in, then show the logout
+option:
+
+</p>
+<pre>this.$root.$emit('USER_LOGGED',true);</pre>
+<p>
+<code>this.$root</code> is a
+way to use the root reference as a mechanism for sharing information
+between components. When it is something as simple as this value, this
+choice makes sense. However, if sharing information is complicated,
+Vue.js has more sophisticated ways of doing this:
+
+</p>
+<pre>https://vuejs.org/v2/guide/mixins.html</pre>
+<p>Next we modify <code>routes.js</code>  to
+add this new component.</p>
+<p>
+<em>routes.js</em>
+
+</p>
+<pre>import Dashboard from './components/Dashboard.vue'
+import Login from './components/Login.vue'
+const lazyAbout = () =&gt; import('./components/About.vue')
+export const routes = [
+{path: ", component: Login},
+{path: '/login', component: Login},
+{path: '/dashboard', component: Dashboard},
+{path: '/about', component: lazyAbout}
+];</pre>
+<p>
+Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig4">9-4</a> shows the
+results.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig4_HTML.jpg" style="height:29.78em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig4_HTML.jpg"/>
+</p>
+
+<p>Figure 9-4</p>
+<p>Login
+component</p>
+
+
+<p>Now we need to add the logout link in <code>App.vue</code> .</p>
+<p>
+<em>App.vue</em>
+
+</p>
+<pre>
+
+
+
+VueNoteApp
+
+
+
+About
+
+
+Logout
+
+
+
+
+
+
+import { fireApp } from './firebase';
+const auth = fireApp.auth();
+export default {
+name: 'app',
+data: () =&gt; ({
+logged: false,
+}),
+mounted() {
+this.$root.$on('USER_LOGGED', (payload)=&gt;{ this.logged = payload });
+},
+methods: {
+loggedOut () {
+auth.signOut()
+.then(()=&gt;{
+this.$router.push('/login');
+this.logged= false;
+})
+.catch((error)=&gt; {
+// eslint-disable-next-line
+console.log('error', error)
+})
+;
+},
+}
+}
+
+
+#app {
+font-family: 'Avenir', Helvetica, Arial, sans-serif;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
+}
+a, a:visited {
+text-decoration: none;
+color: white;
+}
+</pre>
+<p>
+Next, we listen to <code>this.$root</code> to see if
+the user is logged in, then shows up, the logout link (Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig5">9-5</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig5_HTML.jpg" style="height:30.2em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig5_HTML.jpg"/>
+</p>
+
+<p>Figure 9-5</p>
+<p>User logged in, showing logout link</p>
+
+
+<p>
+And now we update <code>Dashboard.vue</code> 
+to handle our authentication and get only those notes for each user
+using their ID.
+
+</p>
+<pre>
+
+
+
+
+
+
+
+New Note
+
+
+
+
+
+
+
+
+
+
+
+
+*indicates required field
+
+
+
+Close
+Save
+
+
+
+
+
+
+import {fireApp} from'../firebase.js'
+import Notes from './Notes.vue'
+const db = fireApp.database().ref();
+const auth = fireApp.auth();
+export default {
+name: 'Dashboard',
+components: {
+Notes
+},
+data: () =&gt; ({
+user: null,
+pages:[],
+newTitle: ",
+newContent: ",
+index: 0,
+dialog: false
+}),
+computed: {
+},
+mounted() {
+this.isUserLoggedIn()
+.then(
+(user) =&gt; {
+this.user = user;
+this.$root.$emit('USER_LOGGED',true);
+this.getUserNotes();
+}
+)
+.catch(
+() =&gt; {
+this.$router.push('/login');
+}
+)
+;
+},
+methods:  {
+newNote () {
+this.dialog = true;
+},
+saveNote () {
+const newItem = {
+title: this.newTitle,
+content: this.newContent,
+userId: this.user.uid
+};
+this.pages.push(newItem);
+this.index = this.pages.length - 1;
+db.push(newItem);
+this.resetForm();
+this.closeModal();
+},
+closeModal () {
+this.dialog = false;
+},
+getUserNotes () {
+db.orderByChild('userId').equalTo(this.user.uid).once("value")
+.then(
+(notes) =&gt; {
+notes.forEach((note) =&gt; {
+this.pages.push({
+title: note.child('title').val(),
+content: note.child('content').val(),
+ref: note.ref
+})
+})
+}
+)
+.catch(
+(error) =&gt; {
+// eslint-disable-next-line
+console.log('something wrong happened!', error);
+}
+)
+;
+},
+deleteNote (item) {
+let noteRef = this.pages[item].ref;
+if(noteRef) { noteRef.remove(); }
+this.pages.splice( item, 1);
+this.index = Math.max(this.index - 1, 0);
+},
+resetForm () {
+this.newTitle = ";
+this.newContent = ";
+},
+isUserLoggedIn () {
+return new Promise(
+(resolve, reject) =&gt; {
+auth.onAuthStateChanged(function(user) {
+if (user) {
+resolve(user);
+}
+else {
+reject(user);
+}
+})
+}
+)
+;
+},
+}
+}
+
+
+
+</pre>
+<p>In the previous code, we used <code>getUserNotes()</code> to get
+the notes associated with one user using the user ID <code>db.orderByChild('userId').equalTo(this.user.uid).once("value")</code>.</p>
+<p>
+Now we need to go back to the Firebase web console and update our security rules (Figure
+<a href="#483082_1_En_9_Chapter.xhtml#Fig6">9-6</a>).
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig6_HTML.jpg" style="width:32.48em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig6_HTML.jpg"/>
+</p>
+
+<p>Figure 9-6</p>
+<p>Firebase Web console database security rules</p>
+
+
+<p>Now only logged-in sessions can read and write data in our
+database.</p>
+<p>
+You can go there from the <a href="https://github.com/carlosrojaso/appress-book-pwa">repo</a> (<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>)
+with
+
+</p>
+<pre>$git checkout v1.1.6
+$npm run build
+$serve -S dist</pre>
+
+
+<h2 class="Heading">Sending to Firebase Hosting</h2>
+<p>
+Next we need to authenticate our Firebase CLI with our Firebase account.
+To do this, run
+
+</p>
+<pre>$ firebase login</pre>
+<p>After you achieve a successful authentication, we use the Firebase
+tool to connect our app with Firebase.</p>
+<p>
+The next step is to create our production bundle. Run
+
+</p>
+<pre>$ npm run build</pre>
+<p>
+This creates the <code>dist/</code> folder with our
+optimized PWA. Now we need to run the Firebase CLI wizard to connect
+VueNoteApp with Firebase. Run the following and you should see what is
+pictured in Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig7">9-7</a>:
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig7_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig7_HTML.jpg"/>
+</p>
+
+<p>Figure 9-7</p>
+<p>Firebase CLI select service to configure</p>
+
+
+<pre>$ firebase init</pre>
+<p>
+Select  Hosting
+and you should see what is displayed in Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig8">9-8</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig8_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig8_HTML.jpg"/>
+</p>
+
+<p>Figure 9-8</p>
+<p>Firebase CLI select Firebase project</p>
+
+
+<p>
+Select the project you created in <a href="https://firebase.google.com/"><code>https://firebase.google.com/</code></a>—in
+my, case, <code>appress-book-pwa</code>, as
+shown in Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig9">9-9</a>.
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig9_HTML.jpg" style="width:35.62em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig9_HTML.jpg"/>
+</p>
+
+<p>Figure 9-9</p>
+<p>Firebase CLI selecting a Firebase project and public directory</p>
+
+
+<p>The public directory is <code>dist/</code>.</p>
+<p>
+Now we are ready to send our app to Firebase Hosting (Figure <a href="#483082_1_En_9_Chapter.xhtml#Fig10">9-10</a>). To do this,
+run
+
+
+</p>
+
+<p>
+<img src="images/483082_1_En_9_Chapter/483082_1_En_9_Fig10_HTML.jpg" style="height:30.38em" alt="../images/483082_1_En_9_Chapter/483082_1_En_9_Fig10_HTML.jpg"/>
+</p>
+
+<p>Figure 9-10</p>
+<p>Firebase CLI deployment and getting a
+public URL</p>
+
+
+<pre>$ firebase deploy</pre>
+<p>At the end, you get a hosting URL. This is your web URL. Try it now
+with <a href="https://appress-book-pwa.firebaseapp.com"><code>https://appress-book-pwa.firebaseapp.com</code></a>.</p>
+
+
+<h2 class="Heading">Final Thoughts</h2>
+<p>If you have reached this point, I congratulate you! You are now
+capable of implementing the basic features of a PWA in any existing web
+app. If you have any comments or feedback, don’t hesitate to contact me
+at <code>iam@carlosrojas.dev</code>.</p>
+<p>Also, don’t forget to check the status of the service worker in the
+browsers in the “Can I Use” site (<a href="https://caniuse.com/%2523search%253Dservice%2520worker"><code>https://caniuse.com/#search=service%20worker</code></a>).</p>
+<p>If you find something in the code, don’t hesitate to create an issue
+at <a href="https://github.com/carlosrojaso/appress-book-pwa/issues"><code>https://github.com/carlosrojaso/appress-book-pwa/issues</code></a>.</p>
+<p>Last, make sure you update the code from the official repository:
+<a href="https://github.com/carlosrojaso/appress-book-pwa"><code>https://github.com/carlosrojaso/appress-book-pwa</code></a>.</p>
+<p>See you later and keep programming!</p>
+
+
+<p></p>
+
+
+
+<h3 class="Heading">Index</h3>
+
+
+
+<h3 class="Heading">A</h3>
+
+
+
+App Shell model
+
+
+architecture
+
+
+content element design
+
+
+VueNoteApp
+
+
+
+
+
+<h3 class="Heading">B</h3>
+
+
+
+Background Sync
+
+
+sync event
+
+
+SyncManager
+
+
+App.js
+
+
+connectivity screen
+
+
+event tags
+
+
+getTags() method
+
+
+indexedDB.js
+
+
+index.html.
+
+
+lastChance() method
+
+
+message offline
+
+
+online process
+
+
+sync event
+
+
+workflow
+
+
+VueNoteApp
+
+
+addtoApiNote() method
+
+
+Chrome DevTools
+
+
+clean and running app
+
+
+computer network
+
+
+Dashboard.vue
+
+
+empty queue
+
+
+IndexedDB queue
+
+
+note adding
+
+
+OS X
+
+
+service-worker.js
+
+
+
+
+
+<h3 class="Heading">C</h3>
+
+
+
+Caching strategies
+
+
+Chrome dino game
+
+
+respond to user requests
+
+
+cacheFirst
+
+
+cacheOnly
+
+
+networkFirst
+
+
+stale-while-revalidate
+
+
+store information
+
+
+saving data
+
+
+service worker life cycle
+
+
+source code
+
+
+update files
+
+
+updating app
+
+
+
+
+
+<h3 class="Heading">D, E</h3>
+
+
+
+Document object model (DOM)
+
+
+
+
+
+<h3 class="Heading">F, G, H</h3>
+
+
+
+Firebase authentication
+
+
+App.vue
+
+
+components/Login.vue file
+
+
+Dashboard.vue
+
+
+email/password
+
+
+host information
+
+
+CLI selection
+
+
+configuration
+
+
+deployment
+
+
+public directory
+
+
+login component
+
+
+logout link
+
+
+routes.js
+
+
+security rules
+
+
+sign-in method
+
+
+SyncManager workflow
+
+
+
+
+
+<h3 class="Heading">I, J, K, L</h3>
+
+
+
+IndexedDB
+
+
+definition
+
+
+delete option
+
+
+feature
+
+
+opening process
+
+
+storage view
+
+
+VueNoteApp
+
+
+workflow
+
+
+write/read object store
+
+
+
+
+
+<h3 class="Heading">M, N, O</h3>
+
+
+
+Manifest file
+
+
+background_color
+
+
+debugging
+
+
+description
+
+
+display
+
+
+icons
+
+
+link option
+
+
+manifest.json file
+
+
+name
+
+
+orientation
+
+
+properties view
+
+
+scope
+
+
+short_name
+
+
+start_url
+
+
+theme color
+
+
+
+
+
+<h3 class="Heading">P, Q, R</h3>
+
+
+
+Progressive web app (PWA)
+
+
+app shell model
+
+
+Chrome DevTools
+
+
+features
+
+
+Firebase
+
+
+cloud messaging
+
+
+database
+
+
+hosting
+
+
+web console project
+
+
+Git
+
+
+Google Chrome
+
+
+Lighthouse
+
+
+material design
+
+
+Node.js
+
+
+Node.js package
+
+
+terminal node version command
+
+
+welcome page
+
+
+npm
+
+
+structure of
+
+
+technologies
+
+
+Visual Studio code
+
+
+Vue CLI
+
+
+VueNoteApp
+
+
+SeeVueNoteApp
+
+
+Vuetify
+
+
+Workbox
+
+
+
+
+PRPL architecture pattern
+
+
+app shell
+
+
+Firebase database
+
+
+configuration
+
+
+console
+
+
+Dashboard.vue
+
+
+database link
+
+
+firebase.js
+
+
+main.js
+
+
+overview
+
+
+project creation
+
+
+refresh tab
+
+
+security rules
+
+
+setup wizard
+
+
+web app button
+
+
+web site
+
+
+fragment loading
+
+
+main entry point
+
+
+objectives of
+
+
+router
+
+
+features
+
+
+navigation views
+
+
+routes.js file
+
+
+source code
+
+
+VueNoteApp
+
+
+
+
+Push notifications
+
+
+API
+
+
+function creation
+
+
+interaction
+
+
+notifications API
+
+
+permission
+
+
+PushManager.subscribe() method
+
+
+VueNoteApp
+
+
+configuration
+
+
+Dashboard.vue
+
+
+firebase cloud message
+
+
+firebase.js
+
+
+onMessage() method
+
+
+retrieveMessaging() method
+
+
+running app
+
+
+web and mobile devices
+
+
+
+
+
+<h3 class="Heading">S, T, U</h3>
+
+
+
+Service workers
+
+
+benefits of
+
+
+core technologies
+
+
+cache storage
+
+
+fetch API
+
+
+promises
+
+
+creation
+
+
+debugging
+
+
+definition
+
+
+life cycle
+
+
+terminated and fetch/message
+
+
+
+
+Single-page application (SPA)
+
+
+
+
+
+<h3 class="Heading">V, W, X, Y, Z</h3>
+
+
+
+Vue.js
+
+
+component communication
+
+
+data binding
+
+
+event
+
+
+props
+
+
+ref attribute
+
+
+two-way data binding
+
+
+Vue router
+
+
+components
+
+
+hierarchy of
+
+
+HTML tag
+
+
+web application
+
+
+features
+
+
+life cycle hooks
+
+
+beforeCreate
+
+
+beforeDestroy
+
+
+beforeMount
+
+
+beforeUpdate
+
+
+component
+
+
+created hook
+
+
+destroyed
+
+
+mounted
+
+
+process of
+
+
+updated
+
+
+
+
+VueNoteApp
+
+
+Background Sync
+
+
+clean and running app
+
+
+computer network
+
+
+Dashboard.vue
+
+
+empty queue
+
+
+IndexedDB queue
+
+
+note adding
+
+
+OS X
+
+
+service-worker.js
+
+
+create command
+
+
+delete option
+
+
+design
+
+
+explorer folder
+
+
+form creation
+
+
+Google Chrome
+
+
+device views
+
+
+DevTools
+
+
+mobile app
+
+
+src/main.js file
+
+
+toogle device toolbar
+
+
+welcome screen
+
+
+IndexedDB
+
+
+manifest file
+
+
+generator
+
+
+index.html
+
+
+manifest.json file
+
+
+properties view
+
+
+source code
+
+
+material toolbar
+
+
+notes creation
+
+
+Apps.vue
+
+
+array
+
+
+components/Notes.vue file
+
+
+newNote function
+
+
+polishing styling
+
+
+Vuetify components
+
+
+npm run serve
+
+
+push notifications
+
+
+configuration
+
+
+Dashboard.vue
+
+
+device ID token
+
+
+firebase cloud message
+
+
+firebase.js
+
+
+message
+
+
+onMessage() method
+
+
+permission
+
+
+retrieveMessaging() method
+
+
+running app
+
+
+service worker
+
+
+application tab
+
+
+offline option
+
+
+production environment
+
+
+public/index.html
+
+
+requirements
+
+
+storage tab
+
+
+workbox-config.js
+
+
+Workbox version
+
+
+splice() method
+
+
+src/App.vue file
+
+
+src file
+
+
+Visual Studio code open folder
+
+
+vue-note-app folder
+
+
+Vuetify components
+
+
+
+
+
+<aside id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr/>
+<ol>
+<li id="fn1"><p>Pete LePage, “Your First Progressive Web App,” <a href="https://developers.google.com/web/fundamentals/codelabs/your-first-pwapp/"><code>https://developers.google.com/web/fundamentals/codelabs/your-first-pwapp/</code></a><code>,</code> n.d.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://remysharp.com/2010/10/08/what-is-a-polyfill/"><code>https://remysharp.com/2010/10/08/what-is-a-polyfill/</code></a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</aside>

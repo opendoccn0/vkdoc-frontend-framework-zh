@@ -1,0 +1,3392 @@
+- '
+
+  '
+- "# 图书信息\n\n![](img/978-1-4842-9648-6_CoverFigure.jpg)\n\nISBN 978-1-4842-9647-9\
+  \  \n电子版 ISBN 978-1-4842-9648-6  \n[`doi.org/10.1007/978-1-4842-9648-6`](https://doi.org/10.1007/978-1-4842-9648-6)\n\
+  \n© 丘俊涛 2021, 2023  \n本作品受版权保护。所有权利均由出版方独家授权，无论涉及材料的整体或部分，特别是翻译、重印、重新使用插图、背诵、广播、以微缩胶片或任何其他物理形式复制，以及以电子方式改编、计算机软件、或使用目前已知或未来开发的方法进行传输或信息存储与检索。在本出版物中使用通用描述性名称、注册商标、商标、服务标志等，即使未作明确声明，也不意味着这些名称不受相关保护性法律和法规的约束，因此可自由用于一般用途。出版方、作者和编辑均假定，本书中的建议和信息在出版之日被认定为真实准确。出版方、作者或编辑均不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的担保。出版方对于已出版地图中的管辖权主张及机构归属持中立立场。\n\
+  \n本 Apress 印记由 Springer Nature 旗下的注册公司 APress Media, LLC 出版。注册公司地址为：1 New York Plaza,\
+  \ New York, NY 10004, U.S.A.\n\n*献给曼西和露娜。*\n\n"
+- "# 序言一\n\n有时，我很难相信肯特·贝克（Kent Beck）出版《解析极限编程》（*Extreme Programming Explained*）并将在其中将测试驱动开发（TDD）作为核心实践引入，竟然已经是二十多年前的事了。在那之后的岁月里，自动化测试的使用已变得相当普遍，几乎所有开发者都熟悉它——然而，TDD\
+  \ 的“红-绿-重构”循环却常常缺失。现实情况是，在实际的软件开发中，先编写测试来构建软件并非易事或小事，需要有意识的练习，并且通常需要向有经验的人学习。\n\n\
+  在 ThoughtWorks，我的职责是工程主管——负责我们团队为客户以及和客户共同开发的软件质量。我们对自己产出的代码设定了很高的“内部”质量标准，希望其具备可维护性和可扩展性，从而能够充满信心地快速更改。测试驱动开发是\
+  \ ThoughtWorks 的默认实践——我们的经验表明，这种做法能带来更好的软件设计，并通过全面的自动化测试套件带来充分的信心。\n\n在 ThoughtWorks\
+  \ 的多年经历中，我亲眼见证了 JavaScript 和浏览器应用重要性的惊人崛起。2010 年，我们在 ThoughtWorks 技术雷达上建议，行业应将 JavaScript\
+  \ 视为头等语言（[www.thoughtworks.com/radar/languages-and-frameworks/javascript-as-a-first-class-language](http://www.thoughtworks.com/radar/languages-and-frameworks/javascript-as-a-first-class-language)），并应用与其他平台相同的所有工程严谨性。作为技术雷达的作者之一，我目睹并帮助记录了\
+  \ JavaScript 中工具和框架的爆炸式增长，其中许多都与测试自动化领域相关。\n\n*《React 与 TypeScript 测试驱动开发》* 是一本实用且动手操作指南，用于学习使用当今最流行的浏览器应用框架\
+  \ React 进行 TDD。它通过在一个具有一定复杂度的示例应用中实现一系列需求，引导读者掌握 React TDD 的基础知识。这本书节奏紧凑，因此如果你对\
+  \ React 及其相关生态不熟悉，随着示例应用的功能和依赖项增加，你可能需要中途暂停并进行一些研究。沿途，俊涛指出了一些可以改进方法的“代码坏味道”或迹象——例如，杂乱的代码组织或难以维护的测试数据。\n\
+  \n如果你想通过一位擅长使用 TDD 来构建浏览器应用的专家的示例来学习，请阅读本书。\n\n> 埃文·博彻  \n> 2021 年 3 月\n\n"
+- "# 序言二\n\n当我中途加入一个测试覆盖率很低、团队虽有改善意愿却缺乏明确策略的 React 项目时，我很难找到能详细阐述如何着手进行前端项目测试的资源。我找不到关于如何为\
+  \ UI 实现测试驱动开发的清晰解释，更不用说专门针对 React 的。这本书来得正是时候。\n\n仅针对 React，就有大量不同的测试方法和库可供选择。你的选择将取决于许多因素。本书并不规定某种特定的解决方案，而是确立了测试在驱动出规格说明方面的目的，并建议了一种总体方法，同时提供了实践指导和示例。俊涛全面解释了\
+  \ React 测试驱动开发的目的和实现方式，展示了将测试提前到开发过程中带来的益处，从而提升代码的健壮性和设计。\n\n俊涛多年的经验，以及他热衷于学习并以教学相长的方式分享知识的热情，使得这本书成为一份相关、实用且引人入胜的指南，并且让我对自己的测试策略充满了信心。\n\
+  \n> 汉娜·伯克  \n> 2021 年 3 月\n\n"
+- "# 引言\n\n这本全面的书籍是您掌握在 React 和 TypeScript 背景下进行测试驱动开发（TDD）的终极指南。无论您是想精进技能的经验丰富的开发者，还是渴望拥抱行业标准实践的新手，本书都能满足各种专业水平的需求。\n\
+  \n本书涵盖广泛的主题，每一章都经过精心设计，旨在让您深入理解 TDD 原则及其在真实场景中的应用。让我们一窥各章内容及其在您学习之旅中的作用：\n\n- **第\
+  \ 1 章至第 4 章：奠定基础**  \n  在前几章中，我们为您踏上 TDD 之旅铺平道路。我们简要介绍了测试驱动开发的历史，让您掌握其基本概念和动机。接着，您将开始使用\
+  \ `Jest`、`Cypress` 和 `React Testing Library`，为您配备编写有效测试所需的工具。\n\n- **第 5 章至第 10\
+  \ 章：实现功能**  \n  这些章节构成了本书的核心，我们将引导您逐步实现 Bookish 应用中的关键功能。从构建书籍列表和书籍详情视图，到整合搜索功能、状态管理，甚至实现用户评论功能，您将获得宝贵的实践经验，学习应用\
+  \ TDD 原则来构建健壮可靠的 React 应用。\n\n- **第 11 章：描述验收测试**\n\n\n\n"
+- '# 1. 测试驱动开发简史
+
+
+  我撰写本章的目的并非为了从博客中复制粘贴陈词滥调，或试图让人误以为我曾亲身参与那些催生测试驱动开发这一方法论的历史事件（例如敏捷宣言或极限编程活动）——请相信我，我还没那么老。
+
+
+  但我确实认为，为本书即将讨论的主题提供一些背景信息会有所助益。在本章中，我们将探讨 TDD 的基本工作流程，以及不同学派采用的多种实用方法。如果你更想直接切入代码，大可跳过本章，直接进入下一章动手实践。
+
+
+  ## 什么是测试驱动开发？
+
+
+  TDD 是一种软件开发方法论，通过编写测试来驱动应用程序的开发。它由 Kent Beck 在 20 世纪 90 年代末作为[极限编程](https://martinfowler.com/bliki/ExtremeProgramming.html)^(¹)的一部分而开发/重新发现，并在其著名著作《测试驱动开发：实战》中得到了充分讨论。
+
+
+  在书中，Kent Beck 描述了两个基本规则：
+
+
+  -   仅当你先拥有一个失败的自动化测试时，才编写新代码
+
+  -   消除重复
+
+
+  这引出了我们即将讨论的红-绿-重构步骤。这两个规则的最终目标（正如 Ron Jeffries 所描述的）是编写出*能工作的整洁代码*。
+
+
+  ### 红-绿-重构循环
+
+
+  红-绿-重构是测试驱动开发 (TDD) 方法论的核心循环。该循环包含以下步骤：
+
+
+  1.  *红*：编写一个描述特定特性或功能所需行为的失败测试。由于功能尚未实现，该测试目前不应通过。
+
+  2.  *绿*：编写最少的足以使失败测试通过的生产代码。此时应专注于让测试通过，而不必担心代码质量或设计。
+
+  3.  *重构*：在不改变生产代码行为的前提下改进其设计，确保所有测试持续通过。此步骤包括优化代码、消除重复以及提升整体质量。
+
+
+  该循环随着每个新特性或功能的添加而重复，目标是产出满足特定需求且易于长期维护的高质量代码。红-绿-重构循环（图 1-1）强调在编写任何生产代码之前先编写自动化测试，确保代码在不断演进中持续得到测试和优化。
+
+
+  ![](img/510354_2_En_1_Fig1_HTML.jpg)
+
+
+  一张红-绿-重构循环图。它是测试驱动开发方法论的核心。循环中的代码被持续测试和优化。
+
+
+  **图 1-1** 测试驱动开发
+
+
+  乍看之下，这些原则似乎很容易遵循。然而，许多原则面临的挑战在于，它们对初学者可能并不那么奏效。这些原则通常过于高层，且缺乏具体性和详细指导，因此难以实施。
+
+
+  例如，仅仅知道这些原则并不能帮助你回答以下问题：
+
+
+  -   我该如何编写我的第一个测试？
+
+  -   “足够的代码”究竟是什么意思？
+
+  -   我应该在何时以及如何重构？
+
+  -   我需要从哪些重构技术开始？
+
+
+  本书旨在解答这些问题，并为你提供必要的知识和技能，使你能够在日常工作流程中自信地应用这些技术。通过阅读本书，你将能够有效地实施所讨论的技术。
+
+
+
+
+  ### 深入解析红-绿-重构
+
+
+  仔细观察红-绿-重构循环，会发现一个有趣的现象。要将这种方法成功融入我们的日常工作流程，必须考虑几个额外要素。
+
+
+  ![](img/510354_2_En_1_Fig2_HTML.jpg)
+
+
+  双圈图。1\. 测试驱动开发从编写测试开始，仅编写足够的代码，并检查测试是否失败。2\. 重构从检查所有通过的测试开始，更新失败的测试并修正回归问题，然后重构部分代码。
+
+
+  **图 1-2** 测试驱动开发。来源：维基百科 (https://en.wikipedia.org/wiki/Test-driven_development)
+
+
+  传统上，TDD 包含两个主要部分：快速实现和重构。在实践中，快速实现的测试不仅限于单元测试，也可以包括验收测试——这些是更高层次的测试，更关注业务价值和最终用户的使用流程，而不必过多担心技术细节。优先编写验收测试甚至可能是一个更好的主意。
+
+
+  从验收测试开始，可以确保正确的事情优先得到处理，并且在后续阶段开发者想要清理和重构代码时，能为其提供信心。验收测试旨在从最终用户的角度编写；一个通过的验收测试能确保代码满足业务需求。此外，它还能保护开发者不浪费时间去处理错误的假设或无效的需求。
+
+
+  在应用 TDD 时，你需要牢记极限编程中的一条简单原则：YAGNI，即“你不需要它”（You Aren’t Gonna Need It）。YAGNI 对于保护开发者不浪费宝贵时间非常有用。开发者非常擅长对潜在的需求变化做出假设，并基于这些假设提出一些不必要的抽象或优化，试图让代码更通用或更可复用。问题在于，这些假设很少成真。YAGNI
+  强调，在必须做之前，你不应该去做。
+
+
+  然而，在重构阶段，你可以实现这些抽象和优化。由于你已经有了测试覆盖，此时进行清理要安全得多。诸如`更改类名`、`提取方法`、或将`提取类`提升到更高层次等小型重构——任何有助于让代码更通用且符合
+  SOLID^(²)原则的操作，现在都可以更安全、更轻松地进行。
+
+
+  ### TDD 的类型
+
+
+  尽管 TDD 是一个广泛且多样化的概念，包含多种变体和不同流派，如 UTDD、BDD、ATDD 等，但它传统上指的是单元测试驱动开发（UTDD）。然而，本书讨论的
+  TDD 是传统概念的扩展版本，称为验收测试驱动开发（ATDD），它强调从业务角度编写验收测试，并用它们来驱动生产代码的开发。
+
+
+  在不同层次拥有各种测试，可以确保我们始终走在正确的轨道上，并拥有正确的功能。
+
+
+  #### 实施验收测试驱动开发
+
+
+  简而言之，ATDD 通过优先考虑应用的业务价值而非实现细节，从最终用户的角度定义软件的行为。ATDD 并不验证函数是否在特定时间以正确参数被调用，而是确保当用户下单时，他们能准时收到货物。
+
+
+  我们可以将 ATDD 和 UTDD 合并到一个图中，如图 1-3 所示。
+
+
+  ![](img/510354_2_En_1_Fig3_HTML.jpg)
+
+
+  一幅图描绘了验收测试驱动开发和 TDD。TDD 包括红、绿、重构过程。ATDD 包括通过的功能和失败的功能。
+
+
+  **图 1-3** 验收测试驱动开发
+
+
+  该图描述了以下步骤：
+
+
+  1.  编写一个验收测试，并看到它失败。
+
+  2.  编写一个单元测试，并看到它失败。
+
+  3.  编写代码使单元测试通过。
+
+  4.  重构代码。
+
+  5.  重复步骤 2-4，直到验收测试通过。
+
+
+  当你仔细观察这个过程时，会发现开发阶段验收测试可能会失败相当长一段时间。反馈循环变得非常长，并且存在风险：一个总是失败的测试意味着根本没有测试（保护）。
+
+
+  开发者可能会困惑于实现中是否存在缺陷，或者是否根本没有任何实现。
+
+
+  为了解决这个问题，你必须以相对较小的块编写验收测试，一次只测试需求的一小部分。或者，你可以使用本书中将采用的“先假装，后实现”（fake it until you
+  make it）方法。
+
+
+  步骤几乎保持不变，只增加了一个额外的假装步骤：
+
+
+  1.  编写一个失败的验收测试。
+
+  2.  以最简单直接的方式使其通过（一个假装实现）。
+
+  3.  根据代码坏味道（如硬编码数据、魔法数字等）进行重构。
+
+  4.  基于新需求添加另一个新测试（如果我们需要一个新的验收测试，则回到步骤 1；否则，过程与传统 TDD 相同）。
+
+
+  请注意，在第二步中，你可以使用硬编码或一段静态 HTML 来让测试通过。乍一看，这可能显得多余，但在接下来的几章中，你将看到“假装”的力量。
+
+
+  这种变体的好处是，当开发者进行重构时，总有一个通过的验收测试保护你，避免破坏现有的业务逻辑。这种方法的缺点是，当开发者经验不足时，他们可能难以设计出干净的代码——他们可能会以某种方式保留“假装”（例如，魔法数字、缺乏抽象等）。
+
+
+  #### 行为驱动开发
+
+
+  TDD 的另一个重要变体是 BDD，即行为驱动开发。行为驱动开发是一种敏捷实践，鼓励软件开发项目中不同角色（开发者、质量工程师、业务分析师，甚至其他利益相关方）之间的协作。
+
+
+  尽管 BDD 在某种程度上是关于如何通过业务利益和技术洞察来管理软件开发的通用理念，但 BDD 的实践涉及一些专用工具。例如，使用领域特定语言（DSL）以自然语言编写测试，这些测试非技术人员也能轻松理解，并且可以被代码解释并在后台执行。
+
+
+  以下 BDD 测试用例的代码片段展示了如何描述一个需求：
+
+
+  ```
+
+  Given there are `10` books in the library
+
+  When a user visits the homepage
+
+  Then they would see `10` books on the page
+
+  And each book would contain at least `name`, `author`, `price` and `rating`
+
+  ```
+
+
+  我们将在第 10 章详细讨论这一点。
+
+
+
+
+  ## TDD 的前提条件
+
+
+  坦率地说，TDD 可能是一种难以应用的方法论。在有效实施它之前，必须满足几个前提条件。TDD 的一个关键前提是开发者能够识别代码坏味道并对其进行重构，以改进设计。例如，假设你遇到了有坏味道的代码，比如缺少抽象或使用了魔法数字，并且不确定如何改进。在这种情况下，仅靠
+  TDD 可能是不够的。虽然必须遵循 TDD 工作流程，但除了产出低质量代码之外，还存在创建不可维护测试的风险。
+
+
+  ### 了解代码坏味道与重构
+
+
+  Martin Fowler 在他的著作 [*《重构：改善既有代码的设计》*](https://www.goodreads.com/book/show/44936.Refactoring)
+  中，列出了 [68 种重构手法](https://martinfowler.com/articles/refactoring-2nd-changes.html)。我强烈推荐这本书，它几乎是每个重视整洁代码和高质量代码人士的必读之物。不过不必过于担心，他提到的一些重构手法，你可能在日常工作中已经使用过了。
+
+
+  如前所述，一个典型的 TDD 工作流程包含三个步骤：
+
+
+  -   一个描述需求的测试用例（规格说明）
+
+  -   编写一些代码使测试通过
+
+  -   重构实现代码和测试代码
+
+
+  一个常见的误解是，认为测试代码是次要的，或者其重要性不及生产代码。然而，我认为测试代码与生产代码同等重要。对于后续需要修改或新增测试的人来说，可维护的测试至关重要。每次重构时，都要确保生产代码中的变更能反映在测试代码中。
+
+
+  ### 先写测试还是后写测试
+
+
+  在日常工作中应用 TDD 最困难的部分在于，你必须在开始编写任何生产代码之前编写测试。对于大多数开发者来说，这不仅是不同的、违反直觉的，而且会显著打破他们原有的工作方式。
+
+
+  尽管如此，应用 TDD 的关键在于，你应该首先构建**快速反馈机制**。一旦拥有了它，先写测试还是后写测试就显得不那么重要了。我所说的快速反馈是指，一个方法或一个
+  `if-else` 分支能够以非常轻量且轻松的方式进行测试。如果你在所有功能完成后才添加测试，那你绝对不是在实践 TDD。因为你缺失了关键的快速反馈循环——这被认为是开发中最重要的事情——你也可能无法获得
+  TDD 所承诺的好处。
+
+
+  通过实施快速反馈循环，TDD 确保你始终安全地走在正确的轨道上。它还能给你足够的信心去进行进一步的代码清理。而恰当的代码清理可以带来更好的代码设计。当然，代码清理不会自动发生，它需要额外的时间和精力。然而，TDD
+  是一个很好的机制，可以在你进行更改时保护应用程序免于崩溃。
+
+
+  ## 其他有助于实施 TDD 的技术
+
+
+  对于初学者来说，应用 TDD 可能很具挑战性，因为有时先测试会让人感觉违反直觉。在实践中，抵制 TDD 的常见原因有：
+
+
+  -   对于简单的任务，他们不需要 TDD。
+
+  -   对于复杂的任务，设置 TDD 机制本身可能过于困难。
+
+
+  网上有很多教程和文章描述了应该用于执行 TDD 的技术，有些甚至涉及在实施 TDD 之前如何拆分任务。然而，这些教程中讨论的内容通常过于简化，可能难以直接应用到实际项目中。
+
+
+  例如，在一个 Web 应用程序中，交互和相当一部分业务逻辑现在都存在于前端：即 UI 中。传统的编写单元测试来驱动后端逻辑的技术已经过时了。
+
+
+  ### 任务拆分
+
+
+  TDD 所需的另一项关键技能是通过任务拆分将一个大需求分解成更小的块。我建议每个开发者在开始编写他们的第一个测试之前，都应该学习如何拆分需求。
+
+
+  我们将在下一章详细讨论任务拆分的流程。
+
+
+  #### 维护一个简单的检查清单
+
+
+  通常，我们在第二轮拆分后就可以停下来，因为“红-绿-重构”对于任务拆分来说过于细致了。而过于细粒度的任务意味着更多的管理精力（追踪这些任务需要更多精力）。为了使任务可见，我们可以把它写在便利贴上，并在完成时简单地打个勾（图
+  1-4）。
+
+
+  通过使用这个简单的工具，你就能专注于将要做什么，并且在你想向其他团队成员更新进度时（例如，在每日站会上），能让进度更准确。当你说一个任务完成了 50% 时，意味着你之前制作的列表上有一半的项目已经被勾选了。
+
+
+  ![](img/510354_2_En_1_Fig4_HTML.jpg)
+
+
+  一组用于任务驱动测试开发的便利贴。上面包含 S R P 和 Layers。
+
+
+  **图 1-4** 使用便利贴进行任务拆分
+
+
+  ## 总结
+
+
+  重构依赖于识别代码坏味道的感觉和经验。一旦你发现代码坏味道，就可以应用相应的重构技术。然后，我们才有可能沿着这条路获得可维护的、可读性强的、可扩展的且整洁的代码。
+
+
+  在下一章，我们将介绍一个具体示例，演示如何逐步应用 TDD。通过这个示例，我们还将涵盖实施 TDD 所需的基本技能，包括如何使用 `jest` 测试框架以及如何结合实际示例进行任务拆分。
+
+
+  ## 延伸阅读
+
+
+  围绕 TDD 存在着广泛的争论——时不时地，你会看到人们在争论是否需要 TDD，或者实施 TDD 的正确方法。我发现以下文章对于理解其中一些争论非常有帮助：
+
+
+  -   Uncle Bob 有[一篇很棒的文章](https://blog.cleancoder.com/uncle-bob/2016/11/10/TDD-Doesnt-work.html)³
+  讨论了 `先测试` 或 `后测试` 的方法。如果你还没读过，我强烈推荐你读一读。
+
+  -   最近关于 `TDD` 最著名的争论来自 David Heinemeier Hansson (DHH)（Ruby on Rails 的作者）、Kent Beck
+  和 Martin Fowler；你可以[在这里找到更多信息](https://martinfowler.com/articles/is-tdd-dead/)。⁴
+
+
+  此外，我强烈推荐阅读以下书籍，为实施 TDD 打下坚实基础。即使你决定不使用 TDD，这些书仍然被强烈推荐：
+
+
+  -   *《代码整洁之道：敏捷软件工艺手册》* 作者：Robert C. Martin⁵
+
+  -   [*《重构：改善既有代码的设计》* 作者：Martin Fowler](https://martinfowler.com/books/refactoring.html)⁶
+
+
+  脚注 1 2 3 4 5 6
+
+
+  '
+- "# 2. Jest 入门\n\n在本章中，我们将探索 [Jest](https://jestjs.io/)⁷ 的关键概念和特性，Jest 是一个流行的 JavaScript\
+  \ 测试框架。我们将涵盖不同类型的 `匹配器`，以及强大灵活的 `expect` 和用于单元测试的有用 Mock 功能。此外，我们将学习如何以易于维护的方式组织我们的测试套件，并探索从实际项目中总结出的最佳实践。到本章结束时，你将扎实理解\
+  \ Jest 的能力以及如何在你的项目里有效使用它。\n\n本书将使用 `ES6` 作为主要编程语言。\n\n首先，我们将引导您设置环境，以编写您的第一个测试。在本书中，我们将使用\
+  \ ES6 作为主要编程语言。\n\n\n\n## 搭建环境\n\n要跟随本书的示例进行学习，你需要安装 `node.js`，我们将使用它作为主要平台。如果你使用的是安装了\
+  \ `homebrew` 的 `MacOS`，可以通过运行以下命令来安装 `node`：\n\n```\nbrew install node\n```\n\n\
+  如果你使用的是其他操作系统或偏好其他方式，可以从[这里](https://nodejs.org/en/download/)下载 `node`。^(⁸)\n\n\
+  一旦你在本地安装了 `node`，就可以使用 `npm`（Node 包管理器）来安装 Node 包。`npm` 是一个与 `node` 运行时捆绑在一起的二进制程序。\n\
+  \n### 安装并配置 Jest\n\n`Jest` 是来自 `Facebook` 的一个测试框架，它允许开发人员以更易读的语法编写可靠且运行快速的测试。它可以监视测试/源文件的变化，并自动重新运行必要的测试。这让你能够快速获得反馈，而这是\
+  \ `TDD` 中的一个关键因素。反馈的速度甚至能决定 `TDD` 是否适合你。简单来说，测试运行得越快，开发人员的效率就越高。\n\n首先，为我们的实验创建一个文件夹，并用\
+  \ `package.json` 初始化该文件夹，以管理后续的所有包安装：\n\n```\nmkdir jest-101\ncd jest-101\nnpm init\
+  \ -y # 使用默认设置初始化当前文件夹\n```\n\n当你将 `jest` 作为 `development dependency`（开发依赖）安装时，这意味着\
+  \ `jest` 仅在项目的开发阶段需要，而最终的生产包中不需要它。这有助于保持生产包的精简，并专注于用户所需的必要组件。\n\n```\nnpm install\
+  \ --save-dev jest\n```\n\n安装完成后，你可以运行 `jest --init` 来指定一些默认设置，例如 `jest` 应在哪里查找测试文件和源代码，`jest`\
+  \ 应针对哪个环境（有很多种）运行（浏览器或用于后端的 Node），等等。你需要回答一些问题，让 `jest` 了解你的需求；现在，我们只需对所有问题回答 `Yes`\
+  \ 来接受所有默认设置。\n\n请注意，如果你已全局安装了 `jest`（通过 `npm install jest -g`），可以直接使用以下命令来 `init`\
+  \ 配置：\n\n```\njest --init\n```\n\n否则，你将不得不通过 `npx` 使用本地安装，它会在 `node_modules/.bin/`\
+  \ 中查找 `jest` 二进制文件并调用它：\n\n```\nnpx jest --init\n```\n\n为简单起见，我们使用 `node` 作为测试环境，不生成\
+  \ `coverage report`（覆盖率报告），其他所有默认设置如下：\n\n```\nnpx jest --init\n```\n\n以下问题将帮助 Jest\
+  \ 为你的项目创建合适的配置：\n\n```\n✔ 配置文件是否要使用 TypeScript？... 否\n✔ 选择用于测试的测试环境 › node\n✔ 是否需要\
+  \ Jest 添加覆盖率报告？... 否\n✔ 应使用哪个提供程序来检测覆盖率代码？› v8\n✔ 是否在每次测试前自动清除模拟调用、实例、上下文和结果？...\
+  \ 否\n文本内容如下：配置文件已创建在 users、juntao、i code it、ideas、jest 101 以及 jest dot config dot\
+  \ j s。每个词后都有一个斜杠。\n```\n\n要在 `jest-101` 中使用 TypeScript，我们需要先安装并配置 `babel`。如果你不熟悉\
+  \ `babel`，别担心——我们会在下一章介绍。本质上，`babel` 是一个可以将 TypeScript 转换为 JavaScript 运行时（Node）能够理解的\
+  \ JavaScript 的工具。\n\n```\nnpm install --save-dev babel-jest @babel/core @babel/preset-env\n\
+  ```\n\n然后在项目根目录（`jest-101` 文件夹）下创建一个 `babel.config.js` 文件，内容如下：\n\n```\nmodule.exports\
+  \ = {\npresets: [['@babel/preset-env', {targets: {node: 'current'}}]],\n};\n```\n\
+  \n现在，为我们的源代码启用 TypeScript：\n\n```\nnpm install --save-dev @babel/preset-typescript\n\
+  ```\n\n并将 `babel.config.js` 修改为以下内容：\n\n```\nmodule.exports = {\npresets: [\n['@babel/preset-env',\
+  \ {targets: {node: 'current'}}],\n'@babel/preset-typescript',\n],\n};\n```\n\n一切准备就绪。接下来，开始编写我们的第一个\
+  \ Jest 测试。\n\n## 初识 Jest\n\n太棒了，我们现在可以编写一些测试来验证所有部分是否能协同工作了。创建一个名为 `src` 的文件夹，并在其中放入两个文件：`calc.test.ts`\
+  \ 和 `calc.ts`。\n\n文件以 `\"test.ts\"` 结尾，这意味着它是一种 `jest` 能够识别并视为测试的模式，正如我们在之前生成的 `jest.config.js`\
+  \ 中所定义的那样：\n\n```\n// Jest 用于检测测试文件的 Glob 模式\n// testMatch: [\n//   \"**/__tests__/**/*.[jt]s?(x)\"\
+  ,\n//   \"**/?(*.)+(spec|test).[tj]s?(x)\"\n// ],\n```\n\n请注意，以上配置是默认生成的，你可以修改它以支持其他文件名模式。我们保持原样，因为\
+  \ `ts` 已经包含在内了。\n\n现在，向我们的 `calc.test.ts` 文件中添加一些代码：\n\n```\nimport { add } from\
+  \ \"./calc\";\ndescribe(\"calculator\", function () {\nit(\"should be able to add\
+  \ two numbers\", function () {\nexpect(add(1, 2)).toEqual(3);\n});\n});\n```\n\n\
+  在 Jest 中，`describe` 函数用于将相关的测试分组，并在测试套件内创建逻辑结构。它提供了一种基于特定功能、组件或特性来组织和分类测试的方法。而 `it`\
+  \ 函数，也称为测试用例或规范，用于在测试套件内定义一个单独的测试。它代表了你想要在代码中验证的一个特定场景或行为。\n\n`describe` 函数接受两个参数：一个描述字符串和一个回调函数。描述字符串通常是对该组测试目标的简要说明。回调函数则包含实际的测试或嵌套的\
+  \ `describe` 块。\n\n`it` 函数接受两个参数：一个描述字符串和一个回调函数。描述字符串描述了你要测试的行为或结果。回调函数包含实际的测试断言或期望值。\n\
+  \n在我们的示例中，断言 `expect(add(1, 2)).toEqual(3)` 检查了使用参数 `1` 和 `2` 调用 `add` 函数的结果是否等于\
+  \ `3`。\n\n`add` 函数从另一个文件导入，其实现如下：\n\n```\nfunction add(x: number, y: number) {\n\
+  return x + y;\n}\nexport { add };\n```\n\n运行测试并检查结果：\n\n```\nnpm run test\n```\n\
+  \n你会看到类似下面的输出：\n\n```\nnpm run test\n> jest-101@1.0.0 test\n> jest\nPASS  src/calc.test.ts\n\
+  calculator\n✓ add two numbers (1 ms)\nTest Suites: 1 passed, 1 total\nTests:   \
+  \    1 passed, 1 total\nSnapshots:   0 total\nTime:        0.259 s, estimated 1\
+  \ s\nRan all test suites.\n```\n\n太棒了，我们成功运行了第一个测试！\n\n### Jest 中的基本概念\n\n通过利用 `describe`\
+  \ 和 `it` 的强大功能，你可以构建测试套件，增强可读性，并更有效地传达测试意图。这些函数构成了在 Jest 中创建全面且组织良好的测试套件的基石。让我们深入\
+  \ Jest 测试的世界，充分利用 `describe` 和 `it` 的潜能，确保代码的质量和可靠性。\n\n\n\n### Jest API：`describe`\
+  \ 和 `it`\n\n例如，我们可以将所有的算术运算归为一组：\n\n```\ndescribe(\"calculator\", () => {\n  it(\"\
+  should perform addition\", () => {});\n  it(\"should perform subtraction\", () =>\
+  \ {});\n  it(\"should perform multiplication\", () => {});\n  it(\"should perform\
+  \ division\", () => {});\n});\n```\n\n此外，我们还可以像这样嵌套`describe`函数：\n\n```\ndescribe(\"\
+  calculator\", () => {\n  describe(\"should perform addition\", () => {\n    it(\"\
+  adds two positive numbers\", () => {});\n    it(\"adds two negative numbers\", ()\
+  \ => {});\n    it(\"adds one positive and one negative numbers\", () => {});\n \
+  \ });\n});\n```\n\n其核心思想是将相关的测试分组，这样测试描述对于维护者来说更容易理解。如果你能用业务领域的术语来描述`description`（即`describe`和`it`函数的第一个参数），那会更有帮助。这样，测试套件就更容易理解，并且与最终受益于被测试软件的**利益相关者**的需求更加契合。\n\
+  \n### 组织测试，方便维护\n\n例如，当你在开发一个酒店预订应用时，测试读起来就像这样：\n\n```\ndescribe(\"Hotel Sunshine\"\
+  , () => {\n  describe(\"Reservation\", () => {\n    it(\"should make a reservation\
+  \ when there are enough rooms available\", () => {});\n    it(\"should warn the\
+  \ administrator when there are only 5 available rooms left\", () => {});\n  });\n\
+  \  describe(\"Checkout\", () => {\n    it(\"should check if any appliance is broken\"\
+  , () => {});\n    it(\"should refund guest when checkout is earlier than planned\"\
+  , () => {});\n  });\n});\n```\n\n你有时可能会发现测试用例中存在一些重复代码，例如，在每个测试中设置测试对象是很常见的：\n\n\
+  ```\ndescribe(\"addition\", () => {\n  it(\"adds two positive numbers\", () => {\n\
+  \    const options = {\n      precision: 2,\n    };\n    const calc = new Calculator(options);\n\
+  \    const result = calc.add(1.333, 3.2);\n    expect(result).toEqual(4.53);\n \
+  \ });\n  it(\"adds two negative numbers\", () => {\n    const options = {\n    \
+  \  precision: 2,\n    };\n    const calc = new Calculator(options);\n    const result\
+  \ = calc.add(-1.333, -3.2);\n    expect(result).toEqual(-4.53);\n  });\n});\n```\n\
+  \n### 设置与清理\n\n为了减少重复，我们可以利用`Jest`提供的`beforeEach`函数来定义可重用的对象实例。这个函数会在`Jest`运行每个测试用例之前自动调用。在我们的例子中，`calculator`实例可以在同一个`describe`块内的所有测试用例中使用，这是一种方便且高效的方式来减少代码重复：\n\
+  \n```\ndescribe(\"addition\", () => {\n  let calc = null;\n  beforeEach(() => {\n\
+  \    const options = {\n      precision: 2,\n    };\n    calc = new Calculator(options);\n\
+  \  });\n  it(\"adds two positive numbers\", () => {\n    const result = calc.add(1.333,\
+  \ 3.2);\n    expect(result).toEqual(4.53);\n  });\n  it(\"adds two negative numbers\"\
+  , () => {\n    const result = calc.add(-1.333, -3.2);\n    expect(result).toEqual(-4.53);\n\
+  \  });\n});\n```\n\n你可能想知道是否存在一个名为`afterEach`的对应函数，或者是否有办法处理清理任务。答案是肯定的！`Jest`提供了一个`afterEach`函数，可用于在每个测试用例运行后执行任何必要的清理工作：\n\
+  \n```\ndescribe(\"database\", () => {\n  let db = null;\n  beforeEach(() => {\n\
+  \    db.connect(\"localhost\", \"9999\", \"user\", \"pass\");\n  });\n  afterEach(()\
+  \ => {\n    db.disconnect();\n  });\n});\n```\n\n在这个例子中，我们在每个测试用例之前建立数据库连接，并在之后关闭连接。在实际场景中，你可能还需要在`afterEach`步骤中添加一个函数来回滚任何数据库更改或执行其他清理任务。\n\
+  \n此外，如果你需要在所有测试用例开始之前设置某些内容，并在它们全部完成后进行清理，你可以使用`Jest`提供的`beforeAll`和`afterAll`函数：\n\
+  \n```\nbeforeAll(() => {\n  db.connect(\"localhost\", \"9999\", \"user\", \"pass\"\
+  );\n});\nafterAll(() => {\n  db.disconnect();\n});\n```\n\n### 在 Jest 中使用匹配器\n\n\
+  `Jest`提供了各种辅助函数（匹配器），开发人员可以在编写测试时用于断言。这些匹配器允许你在不同场景下测试各种数据类型。我们从一个基础例子开始，然后逐步讲解更高级的用法。\n\
+  \n#### 基本用法\n\n##### 相等性\n\n`toEqual`和`toBe`可能是你在几乎所有测试用例中都会发现和使用的最常见的匹配器。顾名思义，它们用于断言值是否彼此相等（实际值和期望值）。\n\
+  \n例如，它可以用于`字符串`、`数字`或组合对象：\n\n```\nit(\"basic usage\", () => {\n  expect(1 + 1).toEqual(2);\n\
+  \  expect(\"Juntao\").toEqual(\"Juntao\");\n  expect({ name: \"Juntao\" }).toEqual({\
+  \ name: \"Juntao\" });\n});\n```\n\n而对于`toBe`：\n\n```\nit(\"basic usage\", () =>\
+  \ {\n  expect(1 + 1).toBe(2); // 通过\n  expect(\"Juntao\").toBe(\"Juntao\"); // 通过\n\
+  \  expect({ name: \"Juntao\" }).toBe({ name: \"Juntao\" }); // 失败\n});\n```\n\n\
+  最后一次测试将会失败。对于`字符串`、`数字`和`布尔值`这样的原始类型，你可以使用`toBe`来测试相等性。而对于`对象`，`jest`内部使用`Object.is`进行检查，这是严格的，并且通过内存地址比较对象。所以，如果你想确保所有字段都匹配，请使用`toEqual`。\n\
+  \n##### 用于反向匹配的 `.not` 方法\n\n`Jest`还提供了`.not`，你可以用它来断言相反的值：\n\n```\nit(\"basic usage\"\
+  , () => {\n  expect(1 + 2).not.toEqual(2);\n});\n```\n\n有时，你可能不需要精确匹配。比如，你想要一个字符串匹配某个特定的模式。那么你可以改用`toMatch`：\n\
+  \n```\nit(\"match regular expression\", () => {\n  expect(\"juntao\").toMatch(/\\\
+  w+/);\n});\n```\n\n事实上，你可以编写任何有效的正则表达式：\n\n```\nit(\"match numbers\", () => {\n\
+  \  expect(\"185-3345-3343\").toMatch(/^\\d{3}-\\d{4}-\\d{4}$/);\n  expect(\"1853-3345-3343\"\
+  ).not.toMatch(/^\\d{3}-\\d{4}-\\d{4}$/);\n});\n```\n\n`Jest`使得处理`字符串`非常容易。不过，你也可以使用数字进行比较：\n\
+  \n```\nit(\"compare numbers\", () => {\n  expect(1 + 2).toBeGreaterThan(2);\n  expect(1\
+  \ + 2).toBeGreaterThanOrEqual(2);\n  expect(1 + 2).toBeLessThan(4);\n  expect(1\
+  \ + 2).toBeLessThanOrEqual(4);\n});\n```\n\n#### 数组和对象的匹配器\n\n`Jest`还提供了用于`数组`和`对象`的匹配器。\n\
+  \n##### `toContainEqual` 和 `toContain`\n\n例如，测试一个元素是否包含在`数组`中是很常见的：\n\n```\nconst\
+  \ users = [\"Juntao\", \"Abruzzi\", \"Alex\"];\nit(\"match arrays\", () => {\n \
+  \ expect(users).toContainEqual(\"Juntao\");\n  expect(users).toContain(users[0]);\n\
+  });\n```\n\n请注意，`toContain`和`toContainEqual`之间存在差异。基本上，`toContain`通过使用`===`严格比较元素来检查项目是否在列表中。另一方面，`toContainEqual`仅检查值（而非内存地址）。\n\
+  \n例如，如果你想检查一个对象是否在列表中：\n\n```\nit(\"object in array\", () => {\n  const users =\
+  \ [{ name: \"Juntao\" }, { name: \"Alex\" }];\n  expect(users).toContainEqual({\
+  \ name: \"Juntao\" }); // 通过\n  expect(users).toContain({ name: \"Juntao\" }); //\
+  \ 失败\n});\n```\n\n第二个断言将会失败，因为它使用了更严格的比较。由于对象只是其他 JavaScript 原始类型的组合，我们可以使用点符号来测试字段的`存在性`，或者对对象中的字段使用前面的匹配器：\n\
+  \n```\nit(\"match object\", () => {\n  const user = {\n    name: \"Juntao\",\n \
+  \   address: \"Xian, Shaanxi, China\",\n  };\n  expect(user.name).toBeDefined();\n\
+  \  expect(user.age).not.toBeDefined();\n});\n```\n\n\n\n#### 强大的函数 `expect`\n\n\
+  在前面的章节中，我们已经初步见识了 `matcher` 的强大之处。现在，让我们来探索 `Jest` 提供的另一个强大工具：`expect` 对象。\n\n`expect`\
+  \ 对象自带了一些有用的辅助函数，例如：\n\n- `expect.stringContaining`\n- `expect.arrayContaining`\n\
+  - `expect.objectContaining`\n\n使用这些函数，你可以创建自定义的 `matcher`。例如：\n\n```\nit(\"字符串包含\"\
+  , () => {\n  const givenName = expect.stringContaining(\"Juntao\");\n  expect(\"\
+  Juntao Qiu\").toEqual(givenName);\n});\n```\n\n这里的变量 `givenName` 并非一个简单的值，而是一个新的匹配器，用于匹配包含\
+  \ `Juntao` 的字符串。\n\n类似地，你可以使用 `arrayContaining` 来检查数组的一个子集：\n\n```\ndescribe(\"\
+  数组\", () => {\n  const users = [\"Juntao\", \"Abruzzi\", \"Alex\"];\n  it(\"数组包含\"\
+  , () => {\n    const userSet = expect.arrayContaining([\"Juntao\", \"Abruzzi\"]);\n\
+  \    expect(users).toEqual(userSet);\n  });\n});\n```\n\n乍看之下可能有些奇怪，但一旦理解了，这种模式就能帮助你构建更复杂的匹配器。\n\
+  \n例如，假设我们从后端 API 获取了一些数据，其载荷如下所示：\n\n```\ninterface User {\n  name: string;\n  address:\
+  \ string;\n  projects: Project[];\n}\n\ninterface Project {\n  name: string;\n}\n\
+  \nconst user: User = {\n  name: \"Juntao Qiu\",\n  address: \"Xian, Shaanxi, China\"\
+  ,\n  projects: [\n    { name: \"ThoughtWorks University\" },\n    { name: \"ThoughtWorks\
+  \ Core Business Beach\" },\n  ],\n};\n```\n\n无论出于何种原因，在我们的测试中我们完全不关心 `address` 字段。我们关心的是\
+  \ `name` 字段是否包含 `Juntao`，以及 `project.name` 是否包含 `ThoughtWorks`。\n\n##### `containing`\
+  \ 函数族\n\n那么，让我们使用 `stringContaining`、`arrayContaining` 和 `objectContaining` 来定义一个匹配器，如下所示：\n\
+  \n```\nconst matcher = expect.objectContaining({\n  name: expect.stringContaining(\"\
+  Juntao\"),\n  projects: expect.arrayContaining([\n    { name: expect.stringContaining(\"\
+  ThoughtWorks\") },\n  ]),\n});\n```\n\n这个表达式精确地描述了我们期望的结果，然后我们可以使用 `toEqual` 进行断言：\n\
+  \n```\nexpect(user).toEqual(matcher);\n```\n\n正如你所见，这种模式非常强大。基本上，你可以像用自然语言一样定义匹配器。它甚至可以用在前端和后端服务之间的\
+  \ `契约` 中。\n\n#### 构建你自己的匹配器\n\n`Jest` 也允许你扩展 `expect` 对象来定义自己的匹配器。通过这种方式，你可以增强默认的匹配器集，并使测试代码更具可读性。\n\
+  \n在本节中，让我们看一个具体的例子。我们将使用一个名为 `jsonpath` 的包，它可以从 JSON 对象中提取数据，或者使用 JSONPath 表达式转换\
+  \ JSON 数据。\n\nJSONPath 是一种用于搜索和操作 JSON 数据的查询语言。它类似于用于搜索 XML 数据的 XPath，但 JSONPath\
+  \ 是专门为 JSON 数据设计的。\n\n##### 示例：jsonpath 匹配器\n\n首先，让我们将 `jsonpath` 安装到项目根目录 `jest-101`\
+  \ 中：\n\n```\nnpm install jsonpath --save\n```\n\n然后像这样使用它：\n\n```\nimport jsonpath\
+  \ from \"jsonpath\";\n\nconst user = {\n  name: \"Juntao Qiu\",\n  address: \"Xian,\
+  \ Shaanxi, China\",\n  projects: [\n    { name: \"ThoughtWorks University\" },\n\
+  \    { name: \"ThoughtWorks Core Business Beach\" },\n  ],\n};\n\nconst result =\
+  \ jsonpath.query(user, \"$.projects\");\nconsole.log(JSON.stringify(result));\n\
+  ```\n\n你将得到结果：\n\n```\n[\n  [\n    { name: \"ThoughtWorks University\" },\n    {\
+  \ name: \"ThoughtWorks Core Business Beach\" },\n  ],\n]\n```\n\n查询 `$.projects[0].name`\n\
+  \n```\nconst result = jsonpath.query(user, '$.projects[0].name')\n```\n\n将得到\n\n\
+  ```\n[\"ThoughtWorks University\"]\n```\n\n如果路径没有匹配到任何内容，`query` 将返回一个空数组 (`[]`)：\n\
+  \n```\nconst result = jsonpath.query(user, '$.projects[0].address')\n```\n\n#####\
+  \ 扩展 `expect` 函数\n\n让我们使用函数 `expect.extend` 定义一个名为 `toMatchJsonPath` 的扩展匹配器：\n\n\
+  ```\nimport jsonpath from \"jsonpath\";\n\nexpect.extend({\n  toMatchJsonPath(received,\
+  \ argument) {\n    const result = jsonpath.query(received, argument);\n    if (result.length\
+  \ > 0) {\n      return {\n        pass: true,\n        message: () => \"匹配成功\",\n\
+  \      };\n    } else {\n      return {\n        pass: false,\n        message:\
+  \ () =>\n          `期望 ${JSON.stringify(received)} 匹配 jsonpath ${argument}`,\n \
+  \     };\n    }\n  },\n});\n```\n\n在内部，`Jest` 会向自定义匹配器传递两个参数。第一个是实际结果——你传递给 `expect()`\
+  \ 函数的那个值。第二个是传递给匹配器的期望值，在我们的例子中就是 `toMatchJsonPath`。\n\n至于返回值，它是一个简单的 JavaScript\
+  \ 对象，包含 `pass`（一个布尔值，表示测试是否通过）和 `message`（一个描述通过或失败原因的字段）。\n\n定义完成后，你就可以像使用其他内置匹配器一样，在测试中使用它：\n\
+  \n```\ndescribe(\"jsonpath\", () => {\n  it(\"匹配 jsonpath\", () => {\n    const\
+  \ user = {\n      name: \"Juntao\",\n    };\n    expect(user).toMatchJsonPath(\"\
+  $.name\");\n  });\n\n  it(\"不匹配 jsonpath\", () => {\n    const user = {\n      name:\
+  \ \"Juntao\",\n      address: \"ThoughtWorks\",\n    };\n    expect(user).not.toMatchJsonPath(\"\
+  $.age\");\n  });\n});\n```\n\n是不是很令人印象深刻？当你想要使用领域特定语言时，这项技术对于让你的 `matcher` 更具可读性非常有用。\n\
+  \n例如：\n\n```\nconst employee = {};\nexpect(employee).toHaveName(\"Juntao\");\nexpect(employee).toBelongToDepartment(\"\
+  Product Halo\");\n```\n\n## Mocking 与 Stubbing\n\n在单元测试期间，通常需要避免真正调用底层的外部函数。在这种情况下，我们可以使用一种叫做\
+  \ `mocking` 的技术，即模拟函数调用，而不是实际调用它。例如，在测试电子邮件模板功能时，我们可能不希望给真实的客户发送一封邮件。相反，我们可以测试生成的\
+  \ HTML 是否包含正确的内容，或者验证是否向特定地址发送了一封邮件。同样，连接生产数据库来测试删除 API，在大多数场景下也是不可接受的。\n\n而在 Jest\
+  \ 中，有很多方法可以进行 mocking。\n\n### 用于监视的 `jest.fn`\n\n作为开发人员，我们需要建立一种机制来实现这一点。`Jest`\
+  \ 提供了多种方法来实现 `mock`。最简单的方法是使用函数 `jest.fn` 来为一个函数设置监视：\n\n```\nit(\"创建一个可调用的函数\"\
+  , () => {\n  const mock = jest.fn();\n  mock(\"Juntao\");\n  expect(mock).toHaveBeenCalled();\n\
+  \  expect(mock).toHaveBeenCalledWith(\"Juntao\");\n  expect(mock).toHaveBeenCalledTimes(1);\n\
+  });\n```\n\n你可以使用 `jest.fn()` 创建一个可调用的函数，就像其他普通函数一样，只是它提供了可审计的能力。一个 `mock` 可以追踪所有对它的调用。它可以记录调用次数以及每次调用时传入的参数。这非常有用，因为在许多场景中，我们只想确保某个特定函数已经被调用，并且使用了指定的参数和正确的顺序——我们不必真正执行该调用。\n\
+  \n### Mock 实现\n\n前面例子中的哑 `mock` 对象不执行任何有趣的操作。下面这个更有意义：\n\n```\nit(\"模拟实现\", () =>\
+  \ {\n  const fakeAdd = jest.fn().mockImplementation((a, b) => 5);\n  expect(fakeAdd(1,\
+  \ 1)).toBe(5);\n  expect(fakeAdd).toHaveBeenCalledWith(1, 1);\n});\n```\n\n除了定义一个静态的\
+  \ `mock`，你也可以自己定义实现。真实的实现可能非常复杂；也许它基于某个复杂公式对给定的参数进行了一些计算。\n\n\n\n### 桩化远程服务调用\n\n\
+  另外，想象一个调用远程 API 获取数据的函数：\n\n```\nexport const fetchUser = (id: string, process:\
+  \ () => void) => {\nreturn fetch(`http://localhost:4000/users/${id}`);\n};\n```\n\
+  \n在测试代码中，特别是单元测试中，我们不想执行任何远程调用，因此使用`mock`来代替。在这个例子中，我们测试`fetchUser`函数会调用全局`fetch`：\n\
+  \n```\ndescribe(\"mock API call\", () => {\nconst user = {\nname: \"Juntao\",\n\
+  };\nit(\"mock fetch\", () => {\n// given\nglobal.fetch = jest\n.fn()\n.mockImplementation(()\
+  \ => Promise.resolve({ user }));\nconst process = jest.fn();\n// when\nfetchUser(111).then((x)\
+  \ => console.log(x));\n// then\nexpect(global.fetch).toHaveBeenCalledWith(\n\"http://localhost:4000/users/111\"\
+  \n);\n});\n});\n```\n\n我们期望`fetch`被`http://localhost:4000/users/111`调用；注意这里使用的`id`。可以看到用户信息被打印在控制台上：\n\
+  \n```\nPASS  src/advanced/matcher.test.ts\n● Console\nconsole.log src/advanced/matcher.test.js:152\n\
+  { user: { name: 'Juntao' } }\n```\n\n这非常有用。`Jest`还提供了其他`mock`机制，但我们不在此讨论。本书除了前面提到的内容外，不会使用任何高级特性。\n\
+  \n如果你感兴趣，请查阅`jest`帮助文档或主页了解更多信息。\n\n## 总结\n\n本章涵盖了`jest`的基础知识，包括其核心特性，如测试块、匹配器和`expect`对象。以此为基础，下一章将深入探讨使用`jest`进行测试驱动开发（TDD）。TDD\
+  \ 是一种非常高效的技术，能帮助我们编写更高质量的代码，并在早期发现缺陷。通过`jest`，我们将学习在编写代码之前先编写测试，并将其作为整个开发过程中的指导。准备好踏上激动人心的旅程，将你的开发技能提升到新高度吧！\n\
+  \n脚注 1   2\n\n"
+- '# 3. 重构要点：你需要掌握的基础知识
+
+
+  在深入测试驱动开发之前，让我们讨论一些本书中会经常用到的常见重构手法。这些重构手法表面上看可能微不足道，似乎作用不大，但掌握它们能让你成为更高效的开发者。这不仅关乎你打字的速度，更在于你能否快速塑造和调整代码，以免丢失脑海中闪现的想法。
+
+
+  我整理了一份日常工作中最常用的重构手法清单，将在本节中呈现。
+
+
+  ## 十种最常见的重构手法
+
+
+  就像其他许多领域一样，重构也遵循二八法则。如果你好奇的话，Martin Fowler 在他的著作《重构：改善既有代码的设计》中描述了大约 48 种常见重构手法，其中的
+  20%（`20% * 48 = 9.6`）大约是 10 种，这正是本章要涵盖的内容。
+
+
+  ## 我们来谈谈问题——代码坏味道
+
+
+  > *任何傻瓜都能写出计算机能理解的代码。优秀的程序员能写出人类能理解的代码。*
+
+  >
+
+  > —Martin Fowler
+
+
+  以下是我在不同项目中遇到的一些常见代码坏味道或症状：
+
+
+  *   无意义的命名
+
+  *   过长的文件
+
+  *   过大的 Props 列表 (React)
+
+  *   计算逻辑与视图混杂 (React)
+
+  *   过度使用 Mock
+
+  *   不遵循既定原则
+
+
+  消除这些症状能极大提升代码的可读性和可维护性，这对于整洁代码至关重要。在接下来的部分，我们将详细讨论每一种症状。
+
+
+  ### 过长的文件
+
+
+  过长文件这种代码坏味道指的是代码库中单个文件变得异常冗长，通常包含多个函数、类和其他组件。过长的文件难以浏览、理解和维护，并可能导致代码重复、性能下降以及可读性降低等问题。通常，最佳实践是保持文件尽可能小而专注，并在文件变得过大时将其拆分为多个独立文件。
+
+
+  ### 过大的 Props 列表
+
+
+  过大 Props 列表问题指的是 React 组件接收大量 props 时出现的问题。随着时间的推移，这会使组件的代码难以阅读、理解和维护。它很糟糕，因为它违反了单一职责原则，并可能导致组件紧密耦合，难以重用或重构。此外，传递过多
+  props 可能导致性能问题，因为每当任何一个 props 发生变化时，React 都需要重新渲染该组件。
+
+
+  ```
+
+  const BasketContainer = ({
+
+  testID,
+
+  orderData,
+
+  basketError,
+
+  addCoupon,
+
+  voucherSelected,
+
+  validationErrors,
+
+  clearErrors,
+
+  removeLine,
+
+  editLine,
+
+  hideOrderButton,
+
+  hideEditButton,
+
+  loading,
+
+  }: BasketContainerProps)
+
+  ```
+
+
+  程序员倾向于把相关代码放在一起，这看似毫不费力。但根据我的经验，这可能是你能犯的最昂贵的错误。
+
+
+  大文件不好的原因有很多。首先，它难以阅读和理解。我们要明白，大部分开发工作在于理解现有代码，而不是编写新代码。其次，当文件很大时，变更的影响是不可预测的。文件越长，理解起来就越困难。大文件也意味着它试图在一个地方做太多事情，或者你可以称之为缺乏抽象。
+
+
+  ### 计算逻辑与视图混杂
+
+
+  在 React 中将计算逻辑与渲染逻辑混杂在一起会使代码模块化程度降低、更难测试、更不易重用。同时也会让代码更难理解，更难以在不引入新错误的情况下进行修改。此外，它可能导致性能问题，因为重新渲染时额外的计算会拖慢渲染过程（重新渲染的频率可能比你想象的要高）。
+
+
+  ```
+
+  const Order = () => {
+
+  const { t } = useTranslation(''order'');
+
+  const serviceText = serviceMethod === ''Pickup'' ? t(''PickUp'') : t(''Deliver'');
+
+  const storeNameOrDeliveryAddress =
+
+  serviceMethod === ''Pickup''
+
+  ? selectedStore && selectedStore.media.name
+
+  : selectedDeliveryAddress === undefined || '''' || !selectedDeliveryAddress.displayAddress
+
+  ? t(''DeliveryAddressNotAvailable'')
+
+  : selectedDeliveryAddress.displayAddress;
+
+  return
+
+  {...}
+
+
+  }
+
+  ```
+
+
+
+
+  ### 过度使用模拟对象
+
+
+  有时，你可能会在每个测试文件中看到一长串的 `mocks`，或者一个很长的 `beforeEach` 或 `afterEach` 块。在其他情况下，你可能会看到测试是在验证数据结构而非行为，但这些都属于“难以测试”的范畴。
+
+
+  ```
+
+  const mockUseLocation = jest.fn().mockImplementation(() => ({ state: {} }))
+
+  jest.mock(''@reach/router'', () => ({
+
+  ...jest.requireActual(''@reach/router''),
+
+  navigate: jest.fn(),
+
+  useLocation: mockUseLocation,
+
+  }))
+
+  const mockShowAlert = jest.fn()
+
+  jest.mock(''@company/hooks-and-hocs'', () => ({
+
+  ...jest.requireActual(''@company/hooks-and-hocs''),
+
+  useSdkAvailable: jest.fn().mockImplementation(() => ({
+
+  found: true,
+
+  })),
+
+  useAlert: jest.fn().mockImplementation(() => ({
+
+  showAlert: mockShowAlert,
+
+  })),
+
+  //...
+
+  }))
+
+  ```
+
+
+  在测试中使用过多的模拟对象可能产生一些不良后果，原因如下：
+
+
+  - **可能导致误报**：模拟对象用于模拟特定功能，但它们并非真实功能。这意味着，如果真实功能存在问题而模拟对象未能反映出来，你的测试可能会给你一种虚假的安全感。
+
+  - **可能导致脆弱的测试**：如果被测试代码的变更要求模拟对象也相应修改，你可能需要更新大量测试，这既耗时又容易出错。
+
+  - **可能降低测试的可读性和可维护性**：如果模拟对象过多，你的测试会变得难以理解和维护，从而导致错误并浪费时间。
+
+
+  ### 未遵循既定原则
+
+
+  在计算机科学与软件工程行业不算悠久的历史中，我们有许多久经考验的设计原则，例如 SOLID、不要重复自己、你不会需要它等等。通常，只需遵循这些原则或模式，就能避免编写不整洁的代码。
+
+
+  不幸的是，许多开发者并未对这些原则给予足够重视，出于各种原因，他们只是将代码拼凑在一起，试图让应用程序能跑起来。说实话，我在项目中见过的许多软件并非经过设计，而仅仅是拼凑起来，期望它能正常工作。
+
+
+  好了，让我们先从 `ROT13` 的一个现有实现开始。
+
+
+  ## 问题 – ROT13
+
+
+  本章中使用的代码片段实现了 `ROT13`。ROT13，即“旋转 13 个位置”，是一种简单的字母替换密码，它将一个字母替换为字母表中它后面第 13 个字母。因此
+  `A` 变成 `N`，`B` 变成 `O`，以此类推，直到 `M` 变成 `Z`。然后反转方向，所以 `N` 变成 `A`，`O` 变成 `B`，依此类推。
+
+
+  在本章中，我们将专注于 `ROT13` 的一种实现，并尝试应用不同的重构方法（以 WebStorm 快捷键为例进行演示），以得到更好的版本。
+
+
+  ## 初始实现
+
+
+  我们这里已经有了一个实现；它显然有改进空间，但它能工作，并且可以通过所有测试：
+
+
+  ```
+
+  export const convert = (str: string) => {
+
+  const letters = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  return str.split("")
+
+  .map((c) => {
+
+  const index = letters.indexOf(c);
+
+  if (index !== -1) {
+
+  if (index + 13 >= 26) {
+
+  return letters[index + 13 - 26];
+
+  } else {
+
+  return letters[index + 13];
+
+  }
+
+  }
+
+  return c;
+
+  }).join("");
+
+  };
+
+  ```
+
+
+  对应的测试用例是：
+
+
+  - 给定 A 时返回 N
+
+  - 给定 N 时返回 A
+
+  - 给定 AB 时返回 NO（多字母）
+
+  - 给定 NO!! 时返回 AB!!（转换时保持其他符号不变）
+
+
+  在我们修改代码之前，先运行这些测试：
+
+
+  ```
+
+  describe("ROT13", () => {
+
+  it("returns N when given A", () => {
+
+  expect(convert("A")).toEqual("N");
+
+  });
+
+  it("return A when given N", () => {
+
+  expect(convert("N")).toEqual("A");
+
+  });
+
+  it("return NO when given AB", () => {
+
+  expect(convert("AB")).toEqual("NO");
+
+  });
+
+  it("return AB!! when given NO!!", () => {
+
+  expect(convert("NO!!")).toEqual("AB!!");
+
+  });
+
+  });
+
+  ```
+
+
+  现在所有测试都顺利通过。
+
+
+  ![一个输出窗口截图，显示四个单元测试文件的初始实现结果。结果如下：分别通过四个测试文件和八个快照，耗时 0.136 秒，预估时间 1 秒。](img/510354_2_En_3_Fig1_HTML.jpg)
+
+
+  **图 3-1** 单元测试全部通过
+
+
+  在接下来的章节中，我们将审视上述实现，并使用 WebStorm 快捷键应用常用的重构方法，将代码转变为可维护的状态。您可以使用任何偏好的文本编辑器或 IDE 来完成此任务。
+
+
+  ## 十大重构方法
+
+
+  本章将讨论的重构方法包括：
+
+
+  1.  **重命名变量**：更改变量名以提高清晰度和可读性。
+
+  2.  **更改函数声明**：修改函数签名以更好地体现其行为与用途。
+
+  3.  **重命名参数**：更新函数参数名以更好地反映其含义与用法。
+
+  4.  **提取变量**：创建新变量存储中间值，提高可读性与可维护性。
+
+  5.  **提取常量**：创建新常量存储常用值，提高代码清晰度。
+
+  6.  **提取参数**：创建新的函数参数以增加灵活性与复用性。
+
+  7.  **提取函数**：创建新函数以封装一组相关语句，提高模块化。
+
+  8.  **移动语句**：重新排列语句顺序以提高清晰度和可读性。
+
+  9.  **移动字段**：将字段从一个类移动到另一个类，以更好地对齐职责并提高可维护性。
+
+  10. **内联变量**：移除冗余或不必要的变量以简化代码。
+
+  11. **简化逻辑**：简化复杂的逻辑表达式以提高清晰度和可读性。
+
+
+  让我们一起进行代码变换。
+
+
+  ### 第 1 步：移动语句
+
+
+  移动语句可能是你能找到的最简单的重构方法，但有时它能产生巨大的影响。想象一下，整理源码文件中的代码就像整理你书桌上的东西或书架上的书籍一样。试想一下，如果《魔法石》被放在《UNIX
+  网络编程》和《TCP/IP 详解》之间，你会怎么做？没错，把《魔法石》移到它自己的分类中。
+
+
+  我们在代码中也经常看到这种情况，因此移动语句是一种非常有效的技术，能使代码阅读起来更流畅、更连贯。
+
+
+  在 WebStorm 中，只需按 `Command+Shift+向上/向下` 键即可上下移动代码。你可以选择多行、一个代码块（例如一个 `for` 块），甚至一个函数，然后上下移动它们。
+
+
+  ```
+
+  const letters = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  export const convert = (str: string) => {
+
+  return str.split("")
+
+  .map((c) => {
+
+  const index = letters.indexOf(c);
+
+  if (index !== -1) {
+
+  if (index + 13 >= 26) {
+
+  return letters[index + 13 - 26];
+
+  } else {
+
+  return letters[index + 13];
+
+  }
+
+  }
+
+  return c;
+
+  }).join("");
+
+  };
+
+  ```
+
+
+
+
+  ### 第 2 步：提取常量
+
+
+  当你发现某个表达式过长，或者需要一个概念来承载它时，最好为其创建一个变量。在 JavaScript 或 TypeScript 中，我并不将变量、字段和常量视为不同的重构操作。它们唯一的区别在于放置的作用域不同。
+
+
+  对于以下代码片段，空字符串可以被提取为一个名为 `separator` 的变量，因为它正好起到了分隔符的作用。同时，常量 `13` 可以被提取为 `shift`
+  或 `offset`，以表明其含义（我们稍后会这样做）。
+
+
+  在 WebStorm 中按下 `Command+Option+V` 即可完成此操作：
+
+
+  ```
+
+  const letters = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map((c) => {
+
+  const index = letters.indexOf(c);
+
+  if (index !== -1) {
+
+  if (index + 13 >= 26) {
+
+  return letters[index + 13 - 26];
+
+  } else {
+
+  return letters[index + 13];
+
+  }
+
+  }
+
+  return c;
+
+  }).join(separator);
+
+  };
+
+  ```
+
+
+  这并没有什么特别之处。整洁代码的一个重要方面是，它不应该让阅读者感到意外。它应当是简单明了的。
+
+
+  ### 第 3 步：提取函数
+
+
+  函数是许多编程语言中最重要的构建块，也是放置业务逻辑和表达式的理想场所。如果不仔细留意，它很容易变得过于庞大或包含过多内容。
+
+
+  尽管对于函数体应该有多少行代码并没有硬性规定，但我倾向于让函数保持短小。如果函数变得过长，我会从一些语句中提取出子函数，使其更易读、更易修改。这里的关键在于如何命名你提取出来的函数。
+
+
+  例如，`map` 内部的匿名函数可以被提取为一个独立的函数，这样会更易于阅读和测试（或者在其他地方复用）。
+
+
+  提取函数的快捷键是 `Command+Option+M`（在面向对象语言中，M 代表方法）。
+
+
+  ```
+
+  const letters = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const transform = (c: string) => {
+
+  const index = letters.indexOf(c);
+
+  if (index !== -1) {
+
+  if (index + 13 >= 26) {
+
+  return letters[index + 13 - 26];
+
+  } else {
+
+  return letters[index + 13];
+
+  }
+
+  }
+
+  return c;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  ### 第 4 步：重命名参数
+
+
+  重命名函数的参数与重命名其内部的变量同样重要。一个好的参数名应该能说明该参数期望接收什么。你可能有自己的命名约定。例如，`aLetter` 是我在一些旧代码库中常见的一种命名方式。我更喜欢为参数名使用通用且简短的名字。
+
+
+  在 WebStorm 中按下 `Command+Option+P` 可以启动重命名过程。会弹出一个小的提示框，完成编辑后，按 Enter 键确认，所有引用都会自动更新。
+
+
+  ```
+
+  const letters = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const transform = (letter: string) => {
+
+  const index = letters.indexOf(letter);
+
+  if (index !== -1) {
+
+  if (index + 13 >= 26) {
+
+  return letters[index + 13 - 26];
+
+  } else {
+
+  return letters[index + 13];
+
+  }
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  ### 第 5 步：重命名变量
+
+
+  变量的重命名也是如此。很多时候，我想不出一个好名字，就会先用一个相当通用的名字，比如 `x` 或 `segment`，作为占位符。一旦我做出了更改，并对变量所保存的内容有了更好的理解，就会修改变量名。
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  if (index + 13 >= 26) {
+
+  return dict[index + 13 - 26];
+
+  } else {
+
+  return dict[index + 13];
+
+  }
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  旧的变量名 `letters` 有点不清晰，所以我按下 `Shift+F6` 将其重命名为 `dict`。这是一个通用的重命名快捷键，也可以用于重命名函数。
+
+
+  由于函数 `transform` 中还有不少行代码，我们可以再次应用提取函数。
+
+
+  ### 第 6 步：提取函数
+
+
+  再次按下 `Command+Option+M`，在这里提取一个名为 `getLetterWithOffset` 的新函数。这样，我们使 `transform`
+  函数稍微简化了一些。请注意一个通用原则：**函数越小，复用的可能性就越大**。我们的目标不是追求函数短小，而是可复用性很重要。
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index + 13 >= 26) {
+
+  return dict[index + 13 - 26];
+
+  } else {
+
+  return dict[index + 13];
+
+  }
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  请注意，函数是大多数语言中最重要的构建块，因此请多加关注函数的大小和含义。一旦发现函数过于庞大，尝试使用“提取函数”将其分解。
+
+
+  ### 第 7 步：用 `?` 替换 `if-else`
+
+
+  在 WebStorm 中，如果你按下 `Option+Enter`，会弹出一些与上下文相关的建议。例如，如果一个 `if-else` 语句既简短又直接，我倾向于使用三元运算符来替换它。
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return index + 13 >= 26 ? dict[index + 13 - 26] : dict[index + 13];
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  在 WebStorm 中，当你不知道要优化什么时，`Option+Enter` 常常会给你很好的选择。我也用它来修复自动导入问题，比如当它提示某些常量、类型或函数未定义时，或者修复不兼容的类型问题。
+
+
+  ### 第 8 步：提取函数
+
+
+  让我们再次按下 `Command+Option+M` 来执行提取函数操作，将索引计算抽离成一个独立的函数。一旦我们有了 `getIndex`，是不是感觉某种模式即将浮现？
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const getIndex = (index: number) => {
+
+  return index + 13 >= 26 ? index + 13 - 26 : index + 13;
+
+  }
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return dict[getIndex(index)];
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  即使在某些情况下，创建一个新函数看似不必要，但这样做是值得的，因为在很多情况下，一旦你提取了一个新函数，一些重复的代码就会像魔法般地出现。而最坏的情况是，你总可以在
+  WebStorm 中按下 `Command+Option+N`，将提取出的逻辑内联回去。
+
+
+
+
+  ### 步骤 9：提取参数
+
+
+  `提取参数` 通常发生在函数内部进行大型重构时。当你需要某个内部状态从外部传入，并且此时不希望使用全局常量时，可以先提取一个参数，然后在调用处传入一个变量（可以是全局常量）。
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const getIndex = (index: number, offset: number) => {
+
+  return index + offset >= 26 ? index + offset - 26 : index + offset;
+
+  }
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return dict[getIndex(index, 13)];
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  这里，我们先用 `Command+Option+P` 提取一个带有默认值的可选参数，这样就不会破坏任何现有代码。然后我们可以检查所有调用点并修复它们。
+
+
+  ### 步骤 10：提取常量
+
+
+  这里的 `13` 似乎没什么实际意义，所以让我们用 `Command+Option+C` 给它起个更好的名字。请注意，你可以使用一组键盘快捷键来提取常量 (`Command+Option+C`)、提取变量
+  (`Command+Option+V`)、提取参数 (`Command+Option+P`) 和提取方法(函数) (`Command+Option+M`)。
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const getIndex = (index: number, offset: number) => {
+
+  return index + offset >= 26 ? index + offset - 26 : index + offset;
+
+  }
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  const shift = 13;
+
+  return dict[getIndex(index, shift)];
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  ### 步骤 11：滑动语句
+
+
+  然后我们将这个常量上移到变量定义区域，为下一步做准备：
+
+
+  ```
+
+  const dict = "ABCDEFGHIJKLMNOPORSTUVWXYZ";
+
+  const separator = "";
+
+  const shift = 13;
+
+  const getIndex = (index: number, offset: number) => {
+
+  return index + offset >= 26 ? index + offset - 26 : index + offset;
+
+  }
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return dict[getIndex(index, shift)];
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  正如我们之前提到的，你不仅可以滑动一条语句，还可以滑动多条语句、一个代码块或一个函数。选中代码块，然后按 `Command+Shift+Up/Down`。
+
+
+  ### 步骤 12：移动字段
+
+
+  通常，当你将语句上移到更高作用域或提取一些工具函数后，很快会意识到将它们移动到一个地方以便其他模块使用可能是个好主意。此外，我发现即使这些代码不常被复用，将它们移到一个单独的文件中也能使当前文件更加简洁，从而更容易阅读和理解。
+
+
+  按下 `F6` 会弹出一个窗口；然后选择你想要移出的变量和函数，输入一个文件名，就完成了。如果文件不存在，WebStorm 会为你创建一个。否则，内容将被追加到现有文件中。
+
+
+  假设我们想要移动
+
+
+  ```
+
+  export const dict = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  export const separator = "";
+
+  export const shift = 13;
+
+  ```
+
+
+  到文件 `constants.ts` 中，然后在文件 `convert.ts` 中引用这些常量：
+
+
+  ```
+
+  import {dict, separator, shift} from "./constants";
+
+  const getIndex = (index: number, offset: number) => {
+
+  return index + offset >= 26 ? index + offset - 26 : index + offset;
+
+  }
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return dict[getIndex(index, shift)];
+
+  }
+
+  const transform = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  if (index !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  ### 步骤 13：函数转换为箭头函数
+
+
+  现在，箭头函数应该是你的默认选择。一旦你习惯了，它会更简洁、更清晰。我只在极少数情况下使用传统的函数声明（带有 `function` 关键字），例如在 `displayName`
+  很重要的 React 函数名中。
+
+
+  ```
+
+  import {dict, separator, shift} from "./constants";
+
+  const getIndex = (index: number, offset: number) => {
+
+  return index + offset >= 26 ? index + offset - 26 : index + offset;
+
+  }
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return dict[getIndex(index, shift)];
+
+  }
+
+  const transform = (letter: string) => {
+
+  if (dict.indexOf(letter) !== -1) {
+
+  return getLetterWithOffset(letter);
+
+  }
+
+  return letter;
+
+  }
+
+  export const convert = (str: string) => {
+
+  return str.split(separator)
+
+  .map(transform).join(separator);
+
+  };
+
+  ```
+
+
+  这可以通过 `Option+Enter` 完成。WebStorm 会显示一些很棒的建议。在这种情况下，**转换为持有箭头函数的变量** 就能完成工作。
+
+
+  ### 步骤 14：简化逻辑
+
+
+  最后，让我们做一些最终调整，使代码看起来更专业。
+
+
+  例如：
+
+
+  - 简化单语句箭头函数。
+
+  - 使用 `dict.includes` 替代 `dict.indexOf`。
+
+  - 使用 `dict.length` 替代硬编码的 `26`。
+
+  - 当索引超出 `dict` 边界时，使用取模运算 `%` 获取新索引。
+
+
+  ```
+
+  import {dict, separator, shift} from "./constants";
+
+  const getIndex = (index: number, offset: number) =>
+
+  (index + offset) % dict.length;
+
+  const getLetterWithOffset = (letter: string) => {
+
+  const index = dict.indexOf(letter);
+
+  return dict[getIndex(index, shift)];
+
+  }
+
+  const transform = (letter: string) =>
+
+  dict.includes(letter) ? getLetterWithOffset(letter) : letter
+
+  export const convert = (str: string) =>
+
+  str.split(separator)
+
+  .map(transform).join(separator);
+
+  ```
+
+
+  当我们再次运行所有测试时，结果完全符合预期，这并不令人意外。
+
+
+  ## 总结
+
+
+  回顾一下，本章提供了关于如何使用键盘快捷键（在 WebStorm IDE 中）简化代码并使其更易于修改的分步指南。通过掌握这些基本重构技巧，你可以提高编码效率和生产力。随时根据需要回顾本章内容，并可以自由进入下一章，继续构建你的编码技能。
+
+
+  '
+- "# 4. 测试驱动开发基础\n\n在本章中，我们将通过一个分步指南学习如何将 `TDD` 应用到你的日常开发流程中。通过这个演示，你会了解如何将一个大型任务拆分成相对较小的子任务，并在一组通过测试的情况下完成每个子任务，同时学习一些重构技巧。在深入研究代码之前，我们先对如何编写一个恰当的测试有个基本了解。\n\
+  \n## 编写测试\n\n那么，你该如何开始编写一个测试呢？通常，需要三个步骤（即使把大象放进冰箱也得这样）。首先，做一些准备工作，比如设置数据库、初始化待测试的对象或加载一些固定数据。其次，调用待测试的方法或函数，通常将结果赋值给某个变量。最后，进行一些断言，看看结果是否如预期。\n\
+  \n\n### 使用 Given-When-Then 来组织测试\n\n`Given-When-Then` (GWT) 是软件开发中编写测试的一种常见且有效的结构。GWT\
+  \ 结构提供了一种清晰简洁的方式来组织和记录测试，并有助于确保测试的全面性，覆盖所有可能的场景和边界情况。\n\n它包含测试的三个基本组成部分：\n\n1. \
+  \ **Given（给定）**：测试的初始上下文或设置。这包括在执行测试前需要创建或初始化的任何数据或对象。\n\n2.  **When（当）**：正在测试的动作或行为。这是测试中在给定上下文上执行特定操作或运算的部分。\n\
+  \n3.  **Then（那么）**：测试的预期结果。这是定义系统预期行为或状态的地方，并将实际结果与预期结果进行比较。\n\n通过将测试分解为这三个组成部分，GWT\
+  \ 结构有助于确保测试清晰、组织良好且易于理解。它还有助于确保测试的全面性，覆盖所有可能的场景和边界情况。\n\n测试也可以用 3A 格式来描述；3A（`Arrange-Act-Assert`）结构包含测试的三个基本组成部分：\n\
+  \n1.  **Arrange（安排）**：测试的初始上下文或设置\n2.  **Act（执行）**：正在测试的动作或行为\n3.  **Assert（断言）**：测试的预期结果\n\
+  \n它们本质上是同一回事。这里我们以 GWT 为例。\n\n举例来说，假设我们有以下代码片段：\n\n```\n// given（给定）\nconst user\
+  \ = User.create({\n  name: \"Juntao\",\n  address: \"ThoughtWorks Software Technologies\
+  \ (Melbourne)\",\n});\n// when（当）\nconst name = user.getName();\nconst address =\
+  \ user.getAddress();\n// then（那么）\nexpect(name).toEqual(\"Juntao\");\nexpect(address).toEqual(\"\
+  ThoughtWorks Software Technologies (Melbourne)\");\n```\n\n通常，你会将包含多个断言的测试用例拆分成几个独立的测试用例，让每个用例只有一个断言，如下所示：\n\
+  \n```\nit(\"creates user name\", () => {\n  // given（给定）\n  const user = User.create({\n\
+  \    name: \"Juntao\",\n    address: \"ThoughtWorks Software Technologies (Melbourne)\"\
+  ,\n  });\n  // when（当）\n  const name = user.getName();\n  // then（那么）\n  expect(name).toEqual(\"\
+  Juntao\");\n});\nit(\"creates user address\", () => {\n  // given（给定）\n  const user\
+  \ = User.create({\n    name: \"Juntao\",\n    address: \"ThoughtWorks Software Technologies\
+  \ (Melbourne)\",\n  });\n  // when（当）\n  const address = user.getAddress();\n  //\
+  \ then（那么）\n  expect(address).toEqual(\"ThoughtWorks Software Technologies (Melbourne)\"\
+  );\n});\n```\n\n请注意，在开发者之间对于每个测试用例应该只有一个断言还是可以有多个断言存在一些争论。\n\n“每个测试用例一个断言”方法的支持者认为，这有助于使测试更具针对性和具体性，从而更容易确定测试失败的原因。当一个测试用例有多个断言时，可能更难确定是哪个断言导致了测试失败，从而可能减慢调试过程。\n\
+  \n另一方面，“每个测试用例多个断言”方法的支持者认为，这可以带来更高效、更有效的测试，因为它允许用一个测试用例测试代码的多个方面。这也有助于减少测试用例中的重复，并使测试更易于维护。\n\
+  \n最终，每个测试用例是使用一个断言还是多个断言，将取决于项目的具体需求和约束，以及个人偏好和团队标准。无论使用哪种方法，重要的是确保测试设计良好、全面，并能有效捕捉错误和缺陷。\n\
+  \n## 三角测量法\n\n在测试驱动开发（TDD）中，`triangulation`（三角测量）是一种用于指导创建测试的技术。\n\n这种方法包括为特定行为编写一个测试，运行该测试，然后再编写另一个测试来强制代码以不同的方式运行。通过迭代地编写探索不同路径或场景的测试，开发者可以更深入地理解代码的需求和约束，并创建更健壮、更全面的测试。\n\
+  \n想象一下，我们正在用 `TDD` 实现一个计算器。一个 `addition`（加法）的测试可能是一个不错的起点。\n\n### 示例：`addition`\
+  \ 函数\n\n#### `addition` 的第一个测试\n\n`addition` 的规格说明可能是\n\n```\ndescribe('addition',\
+  \ () => {\n  it('returns 5 when adding 2 and 3', () => {\n    const a: number =\
+  \ 2;\n    const b: number = 3;\n    const result: number = add(a, b);\n    expect(result).toEqual(5);\n\
+  \  });\n});\n```\n\n#### 一个快速但粗糙的实现\n\n使测试通过的最简单实现可以是\n\n```\nconst add = () =>\
+  \ 5\n```\n\n乍一看，这样编写函数可能显得很奇怪。但它有几个好处。例如，这是开发者验证一切是否正确连接的好方法。它驱动了 `add` 函数的创建和函数的数据类型。\n\
+  \n一种检查你的测试是否真正与代码关联的典型技巧是制造一个明显的失败。例如，运行前面的测试看到它通过，然后将前面的值 `5` 修改为 `3`，看看测试是否仍然通过。当测试和实现没有正确关联时，你可能会得到误导性的\
+  \ *绿色* 测试结果。\n\n#### 第二个测试用例：让我们的实现不那么具体\n\n现在让我们为 `add` 函数创建另一个测试：\n\n```\nit('returns\
+  \ 6 when adding 2 and 4', () => {\n  const a: number = 2;\n  const b: number = 4;\n\
+  \  const result: number = add(a, b);\n  expect(result).toEqual(6);\n});\n```\n\n\
+  为了使测试通过，最简单的解决方案变成了\n\n```\nconst add = (a: number, b: number): number => 2 + b;\n\
+  ```\n\n其思想是在每一步中编写一个失败但具体的测试，以驱动实现代码变得更加通用。因此，现在的实现比第一步更加通用。然而，仍有改进的空间。\n\n####\
+  \ 最终且简单的实现\n\n第三个测试可能是这样的\n\n```\nit(\"returns 7 when adding 3 and 4\", () => {\n\
+  \  const a: number = 3;\n  const b: number = 4;\n  const result: number = add(a,\
+  \ b);\n  expect(result).toEqual(7);\n});\n```\n\n这次，测试数据中没有可以遵循的模式，因此我们必须编写更复杂的代码才能使其通过。实现变成了\n\
+  \n```\nconst add = (a: number, b: number): number => a + b;\n```\n\n现在实现更加通用，将覆盖大多数\
+  \ `addition`（加法）场景。将来，我们的计算器可能需要支持虚数的 `addition`（加法）；我们可以通过添加更多测试，以同样的方式驱动出解决方案来实现。\n\
+  \n现在你明白为什么这种方法被称为 `Triangulation`（三角测量）了：你编写一个失败的测试，然后编写*刚好足够*的代码使其通过，接着再编写另一个测试从另一个角度驱动变化。而这又会引导你使实现更加通用。你继续以这种方式逐步工作，直到代码足够通用，能够支持业务需求范围内的绝大多数情况。\n\
+  \n虽然这可能看起来是一种简单且耗时的方法，但这种小步快跑的方法为软件开发提供了坚实基础，你可以并且应该依赖它。无论你是在处理简单任务还是复杂项目，相同的基本过程都适用。这是因为\
+  \ TDD 强调将较大的任务分解成更小、更易于管理的部分，从而使整个过程更易于管理，令人生畏感降低。通过采用这种方法，你可以简化任务，并确保你的代码经过良好测试且健壮。\n\
+  \n好的，让我们更进一步，看看如何将 `TDD` 应用于一个更复杂的例子。\n\n\n\n## 如何用 TDD 进行任务分解\n\n在测试驱动开发中，任务分解是指将一个大问题拆解成更小、更易管理的任务。通过将问题分解为更小的部分，可以更容易地识别和解决具体问题，整体开发过程也变得更可控、更少压力。\n\
+  \n任务分解需要定义为了实现预期结果而必须完成的特定任务或子任务。每个任务都应定义清晰、目标明确，并且能在特定时间内完成。通过专注于逐个完成任务，开发者可以逐步构建代码库的功能，并确保每个组件都经过充分测试且能按预期运行。\n\
+  \n任务分解过程还能帮助在开发早期识别潜在问题或障碍，让开发者及时调整方法和优化策略。总的来说，任务分解是 TDD 的重要环节，有助于确保开发过程组织有序、高效且富有成效。\n\
+  \n在我目前参与的项目中，团队采用非常简洁的方式来追踪每个用户故事（可独立完成的小块工作）的工作量。通常，一张卡片在其生命周期中会经历以下状态之一：`analysis`（分析中）、`doing`（进行中）、`testing`（测试中）或`done`（已完成）。如果某个用户故事因依赖未完成或未就绪的内容而无法推进，我们将其标记为`blocked`（受阻）。这套系统让我们能轻松追踪每个用户故事的进度，并发现开发过程中的潜在问题或障碍。\n\
+  \n我们衡量故事工作量的方法非常简单。基本上，我们记录编码耗时天数或受阻天数。项目经理据此了解项目进展情况和整体健康状况，并决定是否需要采取进一步改进措施。\n\
+  \n我们在卡片标题中用**小写`d`**表示已开发半天，**大写`D`**表示开发一整天；同理，**小写`q`**表示 QA 测试半天，**大写`Q`**表示\
+  \ QA 测试一整天。这意味着任何时刻你都会在卡片标题上看到类似这样的内容：`[ddDQbq] Allow user to login to their profile\
+  \ page` —— 其中的`b`代表受阻状态。\n\n### 用于追踪进度的表达式解析器\n\n让我们构建一个解析器，它能读取`ddDQbq`这样的追踪标记，并将其转化为人类可读的格式，例如：\n\
+  \n```json\n{\n\"Dev days\": 2.0,\n\"QA days\": 1,\n\"Blocked\": 0.5\n}\n```\n\n\
+  看起来很简单，对吧？迫不及待要动手写代码了？别急，我们先从测试开始，感受一下如何在此场景中应用`TDD`。\n\n#### 将解析器拆分为子任务\n\n第一个问题可能是：**如何将这样的任务拆解成易于实现和验证的小任务？**\
+  \ 虽然有多种方法，但一个合理的拆分方案可以是：\n\n1.  编写测试，确保能将`d`转换为半个开发日。\n2.  编写测试，确保能将`D`转换为一个开发日。\n\
+  3.  编写测试，处理多个标记，如`dD`。\n4.  编写测试，处理`q`。\n5.  编写测试，处理`qQ`。\n6.  编写测试，处理`ddQ`。\n\n\
+  正如我们在第 1 章中讨论的，这种拆分对于应用 TDD 至关重要。小任务应该具有吸引力，并通过不同方式激励你：\n\n1.  它很有趣（事实证明，当我们取得微小成就时，大脑会释放多巴胺，这种物质与愉悦感、学习能力和动力相关）。\n\
+  2.  它能确保快速反馈。\n3.  它能让你随时轻松了解任务的进度。\n\n## 逐步应用 TDD\n\n### 第一个测试 —— 解析并计算标记 `d`\n\
+  \n好了，理论就到这里，让我们开始动手。根据任务分解步骤的输出结果，第一个测试应该是：\n\n```javascript\nit(\"translates d\
+  \ to half a dev day\", () => {\nexpect(translate(\"d\")).toEqual({ Dev: 0.5 });\n\
+  });\n```\n\n而实现方法也很直接，可以简单写成：\n\n```javascript\nconst translate = () => ({ Dev:\
+  \ 0.5 });\n```\n\n它忽略了输入，直接返回一个虚拟的`{'Dev': 0.5}`，但不可否认，它满足了当前子任务的要求。虽简单粗暴，但确实有效。\n\
+  \n### 第二个测试 —— 针对标记 `D`\n\n让我们从任务列表中划掉第一个待办项，继续前进：\n\n```javascript\nit(\"translates\
+  \ D to one dev day\", () => {\nexpect(translate(\"D\")).toEqual({ Dev: 1.0 });\n\
+  });\n```\n\n你能想到的最直接的解决方案是什么？也许是这样的：\n\n```javascript\nconst translate = (c: string)\
+  \ => (c === \"d\" ? { Dev: 0.5 } : { Dev: 1.0 });\n```\n\n我知道这样写代码看起来很傻。但如你所见，我们的实现是由相关测试驱动的。只要测试通过——这意味着需求得到满足——我们就可以认为代码是合格的。毕竟，我们写代码的唯一原因就是满足某些业务需求，对吧？\n\
+  \n由于测试现在已通过，如果你发现可以改进的地方（比如`魔法数字`或方法体过长），可以做一些重构。目前，我认为可以继续往下进行。\n\n### 标记 `d` 和\
+  \ `D` 的组合\n\n第三个测试可以是：\n\n```javascript\nit(\"translates dD to one and a half dev\
+  \ days\", () => {\nexpect(translate(\"dD\")).toEqual({ Dev: 1.5 });\n});\n```\n\n\
+  嗯，事情变得复杂了；我们必须逐个解析字符串中的字符并求和结果。下面的代码片段应该能解决问题：\n\n```javascript\nconst translate\
+  \ = (input: string) => {\nlet sum: number = 0;\ninput.split(\"\").forEach((c: string)\
+  \ => (sum += c === \"d\" ? 0.5 : 1.0));\nreturn { Dev: sum };\n};\n```\n\n现在，我们的程序可以毫无问题地处理所有`d`或`D`的组合序列，比如`ddd`或`DDdDd`。接下来是任务四：\n\
+  \n```javascript\nit(\"translates q to half a qa day\", () => {\nexpect(translate(\"\
+  q\")).toEqual({ QA: 0.5 });\n});\n```\n\n看起来我们需要为每个状态（如`Dev`中的总和、`QA`中的总和）分别设置一个求和函数。如果能稍作重构，使这种修改更容易实现，会更方便。于是，TDD\
+  \ 最精彩的部分出现了——由于有测试覆盖，你完全不必担心意外破坏任何现有功能。\n\n### 重构 —— 提取函数\n\n让我们将解析部分提取成一个独立的函数，并在`translate`中使用它。\n\
+  \n重构后的`translate`函数可以这样：\n\n```javascript\nconst parse = (c: string) => {\nswitch(c)\
+  \ {\ncase 'd': return {status: 'Dev', effort: 0.5};\ncase 'D': return {status: 'Dev',\
+  \ effort: 1};\n}\n};\nconst translate = (input: string) => {\nconst state: {[key:\
+  \ string]: number} = {\n'Dev': 0,\n'QA': 0\n};\ninput.split('').forEach((c: string)\
+  \ => {\nconst {status, effort} = parse(c);\nstate[status] = state[status] + effort;\n\
+  });\nreturn state;\n};\n```\n\n现在，让新测试通过应该毫不费力。我们只需在`parse`中添加一个`case`：\n\n```javascript\n\
+  const parse = (c: string) => {\nswitch (c) {\ncase \"d\":\nreturn { status: \"Dev\"\
+  , effort: 0.5 };\ncase \"D\":\nreturn { status: \"Dev\", effort: 1 };\ncase \"q\"\
+  :\nreturn { status: \"QA\", effort: 0.5 };\n}\n};\n```\n\n\n\n### 持续重构 —— 将函数提取到文件中\n\
+  \n对于包含不同字符的任务，代码本身无需任何修改。然而，作为负责任的程序员，我们可以持续清理代码，使其达到*理想*状态。例如，我们可以将解析逻辑提取为查找字典：\n\
+  \n```javascript\nconst dict = {\n  d: {\n    status: \"Dev\",\n    effort: 0.5,\n\
+  \  },\n  D: {\n    status: \"Dev\",\n    effort: 1.0,\n  },\n  q: {\n    status:\
+  \ \"QA\",\n    effort: 0.5,\n  },\n  Q: {\n    status: \"QA\",\n    effort: 1.0,\n\
+  \  },\n};\n```\n\n这样就能将 `parse` 函数简化为如下形式：\n\n```javascript\nconst parse = (c: string)\
+  \ => dict[c];\n```\n\n你甚至可以进一步将 `dict` 作为数据提取到名为 `constants` 的单独文件中，并导入到 `translator.js`\
+  \ 中以提高清晰度。对于 `translate` 函数中的 `forEach`，我们可以使用 `Array.reduce` 使其更加简洁：\n\n```javascript\n\
+  const translate = (input: string) => {\n  const items = input.split(\"\");\n  return\
+  \ items.reduce((accumulator, current) => {\n    const { status, effort } = parse(current);\n\
+  \    accumulator[status] = (accumulator[status] || 0) + effort;\n    return accumulator;\n\
+  \  }, {});\n};\n```\n\n从图 4-1 的测试用例可以看出，我们的翻译器代码目前已通过所有测试，既简洁又清晰。\n\n![输出窗口截图显示了六个单元测试文件的初始设置。此处翻译器成功通过了所有六个测试文件，并清理了代码使其趋于完美。URL\
+  \ 为 SRC/translator.test.js。](img/510354_2_En_4_Fig1_HTML.jpg)\n\n**图 4-1** 翻译器的所有测试用例均通过\n\
+  \n值得注意的是，重构过程可以持续进行，你应该继续重构，直到对代码感到满意为止。但要注意，不要因为对潜在变化做过多的假设，或将代码抽象到超出实际帮助的程度，而导致过度设计。\n\
+  \n## 本章小结\n\n在本章中，我们学习了编写有效测试的三个基本步骤，并发现了如何使用 **三角测量法** 来探索测试中的各种路径。我们还熟悉了 **任务分解**\
+  \ ，以此作为结构化测试编写过程的方法。然后，我们将这些概念应用于一个小型程序，并逐步遵循 **测试驱动开发 (TDD)** 方法论。因此，我们对 TDD 如何能够——即使在复杂项目中——促成更具健壮性和可维护性的代码，有了实践性的理解。\n\
+  \n"
+- '# 5. 项目设置
+
+
+  在深入本书核心内容之前，建立必要的基础设施至关重要。在本章中，我们将重点设置关键组件，为项目奠定基础。首先，我们将使用 `create-react-app` 创建项目代码库和骨架结构。其次，我们将集成
+  `Material UI` 框架以简化用户界面的开发。最后，我们将配置 `Cypress` 端到端 UI 测试框架。
+
+
+  这些设置对于确保我们后续讨论的坚实基础，并实现高效的开发和测试流程至关重要。让我们从建立这些基本基础设施开始，为后续章节的成功做好准备。
+
+
+  ## 应用需求
+
+
+  在本书中，我们将从头开始开发一个 Web 应用程序。我们将其命名为 `Bookish`；顾名思义，这是一个关于 **书籍** 的简单应用程序。在该应用中，用户可以拥有一个书籍列表，并可以通过关键字搜索书籍，用户还可以导航到书籍详情页面，查看书籍的
+  **描述**、**评论** 和 **排名**。我们将以迭代的方式完成部分功能，并在过程中应用 **验收测试驱动开发 (ATDD)**。
+
+
+  在该应用中，我们将开发几个典型功能，包括书籍列表和书籍详情页面，以及搜索和评论功能。
+
+
+  ### 功能 1 – 书籍列表
+
+
+  在现实中，一个功能的粒度通常比本书中描述的要大得多。通常，一个功能内会包含多个用户故事，例如书籍列表、分页、书籍列表的样式等。这里我们先假设每个功能只有一个用户故事。
+
+
+  我们可以用以下形式描述用户故事：
+
+
+  > **作为一名** 用户，**我想要** 看到书籍列表，**以便** 我能学到新知识
+
+
+  这种描述用户故事的格式被广泛使用，并且有几个优点。以 "作为一名" 开头，强调了将从这个功能中受益的用户，而 "我想要" 则解释了用户将如何与系统交互。最后一句
+  "以便" 描述了该功能的商业价值。
+
+
+  通过遵循这种格式，我们不得不从利益相关者的角度来看待故事，并向业务分析师和开发人员传达用户故事最重要、最有价值的部分。
+
+
+  验收标准如下：
+
+
+  - 假设系统中有 `10` 本书，用户应该在页面上看到 `10` 个条目。
+
+  - 在每个条目中，应显示以下信息：书名、作者、价格、评分。
+
+
+  验收标准有时可以写成以下格式：
+
+
+  ```
+
+  给定 图书馆中有 `10` 本书
+
+  当 用户访问首页
+
+  那么 他/她将在页面上看到 `10` 本书
+
+  并且 每本书应至少包含 `名称`、`作者`、`价格` 和 `评分`
+
+  ```
+
+
+  `给定` 子句说明了应用程序的当前状态；`当` 意味着用户触发了某个操作，例如点击按钮或导航到页面；`那么` 是一个断言，表明应用程序的预期表现。
+
+
+  ### 功能 2 – 书籍详情
+
+
+  我们的第二个功能是实现书籍详情页面：
+
+
+  > **作为一名** 用户，**我想要** 查看一本书的详细信息，**以便** 我能快速了解它的内容
+
+
+  验收标准如下：
+
+
+  - 用户点击书籍列表中的某个条目，并被重定向到详情页面。
+
+  - 详情页面显示书名、作者、价格、描述以及任何评论。
+
+
+  ### 功能 3 – 搜索
+
+
+  第三个功能是实现按名称搜索，可描述如下：
+
+
+  > **作为一名** 用户，**我想要** 通过名称搜索书籍，**以便** 我能快速找到我感兴趣的书
+
+
+  验收标准如下：
+
+
+  - 用户输入 `Refactoring` 作为搜索词。
+
+  - 书籍列表中只显示名称中包含 `Refactoring` 的书籍。
+
+
+  ### 功能 4 – 书籍评论
+
+
+  然后，我们需要在详情页面的其他部分之外显示评论信息：
+
+
+  > **作为一名** 用户，**我希望能够** 为我之前读过的书添加评论，**以便** 有相同兴趣的人可以决定这本书是否值得一读
+
+
+  对应的验收标准如下：
+
+
+  - 用户可以在详情页面上阅读评论。
+
+  - 用户可以为特定书籍发布评论。
+
+  - 用户可以编辑他们已发布的评论。
+
+
+  所有需求都已明确定义，我们可以开始项目设置了。
+
+
+  ## 创建项目
+
+
+  首先，让我们进行一些必要的软件包安装和配置。确保你已在本地安装了 `node`（至少需要 node >= 8.10 和 npm >= 5.6）。之后，你可以使用
+  `npm` 来安装构建 `Bookish` 应用所需的工具（我们在前一章已经介绍过这部分，如果你还没看，可以去查阅一下）。
+
+
+
+
+  ### 使用 `create-react-app`
+
+
+  安装完成后，我们可以使用 `create-react-app` 包来创建项目：
+
+
+  ```
+
+  npx create-react-app bookish-react --template typescript
+
+  ```
+
+
+  `create-react-app` 默认会安装 `react`、`react-dom` 以及名为 `react-scripts` 的命令行工具。此外，它还会自动下载这些库及其依赖项，包括
+  `webpack`、`babel` 等。使用 `create-react-app`，我们无需进行任何配置即可启动并运行应用程序。
+
+
+  创建过程结束后，按照控制台日志的提示，我们可以进入 `bookish-react` 文件夹并运行 `npm start`，此时应该能看到如图 5-1 所示的界面。
+
+
+  ```
+
+  cd bookish-react
+
+  npm start
+
+  ```
+
+
+  ![](img/510354_2_En_5_Fig1_HTML.jpg)
+
+
+  *输出窗口的截图，显示 `bookish-react` 审查编译成功并运行 `npm start`。其中包含本地和网络 URL。下方有一条注释说明开发构建未优化。*
+
+
+  **图 5-1** – 在终端中启动应用程序
+
+
+  浏览器中会自动打开一个新标签页，地址为：`http://localhost:3000`。用户界面应如图 5-2 所示。
+
+
+  ![](img/510354_2_En_5_Fig2_HTML.jpg)
+
+
+  *标题为 React App 的输出窗口截图。浏览器标签页中的地址是 `http://localhost:3000`。页面中央的 UI 包含一个 URL `Edit
+  src/App.tsx and save to reload.`。URL 下方是带下划线的 `Learn React`。*
+
+
+  **图 5-2** – 在浏览器中运行的应用程序
+
+
+  ### 项目文件结构
+
+
+  我们不需要 `create-react-app` 生成的所有文件，因此先做一些清理工作。可以删除 `src` 文件夹中所有无关的文件，只保留以下文件：
+
+
+  ```
+
+  src
+
+  ├── App.css
+
+  ├── App.test.tsx
+
+  ├── App.tsx
+
+  ├── index.css
+
+  ├── index.tsx
+
+  └── setupTests.ts
+
+  ```
+
+
+  修改 `App.tsx` 文件的内容，使其看起来如下：
+
+
+  ```
+
+  import React from ''react'';
+
+  import ''./App.css'';
+
+  function App() {
+
+  return (
+
+
+  Hello world
+
+
+  );
+
+  }
+
+  export default App;
+
+  ```
+
+
+  `index.tsx` 文件修改如下：
+
+
+  ```
+
+  import React from ''react'';
+
+  import ReactDOM from ''react-dom/client'';
+
+  import ''./index.css'';
+
+  import App from ''./App'';
+
+  const root = ReactDOM.createRoot(
+
+  document.getElementById(''root'') as HTMLElement
+
+  );
+
+  root.render();
+
+  ```
+
+
+  此时用户界面应大致如图 5-3 所示。
+
+
+  ![](img/510354_2_En_5_Fig3_HTML.jpg)
+
+
+  *标题为 React App 的窗口截图。浏览器标签页中的地址是 `localhost:3000`。屏幕显示 `Hello world` 字样。*
+
+
+  **图 5-3** – 清理之后
+
+
+  ### Material UI 库
+
+
+  为了使我们在此演示的应用程序看起来更逼真，并减少代码片段中的 `css` 技巧，我们将使用 Material UI。Material UI 是一个实现了 Google
+  Material Design 的 React UI 组件库。
+
+
+  它包含许多可直接使用的可重用组件，例如 `Tabs`、`ExpandablePanel` 等。这将帮助我们更快、更轻松地构建 `bookish` 应用。
+
+
+  安装过程非常简单，只需执行另一个 `npm install` 命令：
+
+
+  ```
+
+  npm install @mui/material @emotion/react @emotion/styled @mui/icons-material --save
+
+  ```
+
+
+  之后，我们可以在 `public/index.html` 中添加一些字体来改善外观和体验。
+
+
+  ### 字体和图标
+
+
+  请注意，第二行用于 `svg` 图标：
+
+
+  这就是我们目前所需的全部内容。
+
+
+  ### 以 `Typography` 为例
+
+
+  我们可以在代码中使用来自 `Material UI` 的 `Component`，在 `App.js` 中像这样导入模块：
+
+
+  ```
+
+  import Typography from ''@mui/material/Typography'';
+
+  ```
+
+
+  然后将 `h1` 替换为 `<Typography>`：
+
+
+  ```
+
+  function App() {
+
+  return (
+
+
+  Bookish
+
+
+  );
+
+  }
+
+  ```
+
+
+  使用 Material UI 后，我们不再需要单独的 `css` 文件，因为它利用 `css-in-js` 方法使组件封装且独立。然后我们可以删除所有 `.css`
+  文件，并确保同时删除所有对它们的引用。
+
+
+  现在项目结构只剩下两个文件：
+
+
+  ```
+
+  src
+
+  ├── App.tsx
+
+  └── index.tsx
+
+  ```
+
+
+  `index.tsx` 应如下所示：
+
+
+  ```
+
+  import React from ''react'';
+
+  import ReactDOM from ''react-dom/client'';
+
+  import ''./index.css'';
+
+  import App from ''./App'';
+
+  const root = ReactDOM.createRoot(
+
+  document.getElementById(''root'') as HTMLElement
+
+  );
+
+  root.render();
+
+  ```
+
+
+  `App.tsx` 应如下所示：
+
+
+  ```
+
+  import React from "react";
+
+  import Typography from "@mui/material/Typography";
+
+  function App() {
+
+  return (
+
+
+  Bookish
+
+
+  );
+
+  }
+
+  export default App;
+
+  ```
+
+
+  好了，现在我们已经搭建好了基本应用程序。你应该能在浏览器中看到如图 5-4 所示的结果。
+
+
+  ![](img/510354_2_En_5_Fig4_HTML.jpg)
+
+
+  *标题为 React App 的窗口截图。浏览器标签页中的地址是 `localhost:3000`。屏幕显示 `bookish` 字样。*
+
+
+  **图 5-4** – 在浏览器中启动应用程序
+
+
+  接下来，让我们安装本书后续部分将使用的端到端测试框架。
+
+
+  ### 安装 Cypress
+
+
+  在本书的第一版中，我使用 [`puppeteer`](https://github.com/puppeteer/puppeteer) 作为 UI 功能测试的引擎，它是一个很出色的工具。然而，我发现对于大多数初学者来说，它的
+  API 过于底层。从最终用户的角度来看，在查询页面元素时，必须记住许多不必要的细节，例如 `async/await` 配对。而且它不提供基本的辅助工具，例如 `fixtures`
+  或 `stubs`，这些在 `TDD` 中被广泛使用。
+
+
+  因此，这次我将改用 [`Cypress`](https://www.cypress.io/) —— 核心理念大致相同；`Cypress` 提供了更多选项和更好的机制来减少编写测试的工作量。诸如
+  `fixture` 和 `route` 等功能内置于该工具中，可以让我们的生活轻松许多。
+
+
+  好消息是安装很简单，而且完全不需要配置。
+
+
+  ### 设置 Cypress
+
+
+  让我们运行以下命令开始：
+
+
+  ```
+
+  npm install cypress --save-dev
+
+  ```
+
+
+  安装完成后，确保应用程序正在运行，然后我们可以运行 `cypress` 命令来启动 GUI（如图 5-5 所示）以创建我们的第一个测试套件：
+
+
+  ![](img/510354_2_En_5_Fig5_HTML.jpg)
+
+
+  *标题为 Cypress 的窗口截图。页面显示 `Welcome to Cypress`，并包含不同测试类型的概述。它提供了两个文件夹：`E2E Testing`
+  文件夹和 `Component Testing` 文件夹。*
+
+
+  **图 5-5** – 从终端启动 cypress
+
+
+  ```
+
+  npx cypress open
+
+  ```
+
+
+  这将在项目代码之外创建一个名为 `cypress` 的新文件夹。按照 cypress 配置向导，我们可以创建一个新的规范文件（此处即为测试文件），命名为 `bookish.spec.cy.ts`。该文件将位于项目下的
+  `cypress/e2e` 文件夹中：
+
+
+  ```
+
+  cypress
+
+  ├── downloads
+
+  ├── e2e
+
+  │    └── bookish.spec.cy.ts
+
+  ├── fixtures
+
+  │    └── example.json
+
+  └── support
+
+  ├── commands.ts
+
+  └── e2e.ts
+
+  ```
+
+
+  目前，我们只需要关心 `bookish.spec.cy.ts`。我们将在后续章节中研究 `fixtures`。
+
+
+
+
+  #### 我们的第一个端到端测试
+
+
+  还记得我们讨论过 `TDD` 最棘手的地方可能在于如何起步以及写出第一个测试吗？
+
+
+  我们第一个测试的一个可行方案是：
+
+
+  - 确保页面上存在一个 `Heading` 元素，并且其内容为 `Bookish`。
+
+
+  这个测试乍看起来可能毫无意义，但实际上它能确保：
+
+
+  - 前端代码可以编译和转换。
+
+  - 浏览器能正确渲染我们的页面（且没有任何脚本错误）。
+
+
+  因此，在 `bookish.spec.cy.ts` 文件中，只需添加：
+
+
+  ```
+
+  describe(''Bookish application'', function() {
+
+  it(''Visits the bookish'', function() {
+
+  cy.visit(''http://localhost:3000/'');
+
+  cy.get(''h2[data-test="heading"]'').contains(''Bookish'')
+
+  })
+
+  })
+
+  ```
+
+
+  `cy` 是 `cypress` 中的全局对象，它包含了编写测试所需的一切：导航到浏览器、查询页面上的元素以及执行断言。我们刚才编写的测试试图访问 `http://localhost:3000/`，然后确保带有
+  `data-test` 属性值为 `heading` 的 `h2` 元素的内容等于字符串 `Bookish`（图 5-6）。
+
+
+  ![](img/510354_2_En_5_Fig6_HTML.jpg)
+
+
+  *图 5-6* – 我们在 Cypress 中的第一个端到端测试
+
+
+  在日常开发工作流中，尤其是当同时运行多个端到端测试时，你可能不想看到所有细节（如填写表单字段、滚动页面或某些通知），因此你可以将其配置为在无头模式下运行：
+
+
+  ```
+
+  npx cypress run
+
+  ```
+
+
+  #### 定义快捷命令
+
+
+  只需在 `package.json` 的 `scripts` 部分下定义一个任务：
+
+
+  ```
+
+  "scripts": {
+
+  "start": "react-scripts start",
+
+  "build": "react-scripts build",
+
+  "test": "react-scripts test",
+
+  "eject": "react-scripts eject",
+
+  "e2e": "cypress run"
+
+  },
+
+  ```
+
+
+  确保应用正在运行（`npm start`），然后在另一个终端中运行 `npm run e2e`。这将为你完成所有繁琐的工作，并在所有测试完成后提供详细的报告。
+
+
+  ### 将代码提交到版本控制
+
+
+  太棒了！我们现在有了一个验收测试及其对应的实现，我们可以将代码提交到版本控制，以备将来回顾。本书将使用 `git`，因为它是最流行的版本控制系统，你会发现如今几乎所有开发者的电脑上都安装了它。
+
+
+  运行以下命令会将当前文件夹初始化为一个 `git` 仓库：
+
+
+  ```
+
+  git init
+
+  ```
+
+
+  然后在本地提交。当然，你可能还想将其推送到 GitHub 或 GitLab 等远程仓库，以便与同事共享：
+
+
+  ```
+
+  git add .
+
+  git commit -m "make the first e2e test pass"
+
+  ```
+
+
+  #### 需要忽略的文件
+
+
+  如果你有一些不想发布或与他人共享的内容，可以在根目录中创建一个 `.gitignore` 文本文件，并将不想共享的文件名放入其中，如下所示：
+
+
+  ```
+
+  *.log
+
+  .idea/
+
+  debug/
+
+  ```
+
+
+  上述列表将忽略所有扩展名为 `log` 的文件以及 `.idea` 文件夹（该文件夹由 WebStorm 等 JetBrains IDE 自动生成）。
+
+
+  ## 总结
+
+
+  在本章中，我们在项目设置和执行第一个端到端测试方面取得了重大进展。使用 `create-react-app`，我们建立了初始项目结构，为开发提供了坚实的基础。为了增强用户界面，我们集成了
+  `Material UI` 并利用了其可定制组件。
+
+
+  我们引入并配置了 `Cypress`（一个强大的测试工具），使我们能够执行端到端测试。作为第一步，我们创建了第一个端到端测试，验证了应用程序的功能。
+
+
+  这些成果建立了一个健壮的测试框架，并为后续开发奠定了基础。随着项目设置完成、`Material UI` 集成成功以及第一个端到端测试顺利通过，我们现在可以专注于实现核心功能了。
+
+
+  在此基础之上，我们将满怀信心地应对接下来的挑战。我们稳固的项目结构和测试能力确保了能够构建一个健康的应用程序，满足所需的功能特性。
+
+
+  '
+- "# 6. 实现书籍列表\n\n我们的第一个需求是实现一个书籍列表。从验收测试的角度来看，我们只需要确保页面上包含一个书籍列表——无需担心使用什么技术来实现该页面。无论页面是动态生成还是仅包含静态\
+  \ HTML，只要页面上有一个书籍列表即可。\n\n在这一阶段，采取小步快跑的方式至关重要。最初，我们可以模拟功能以使验收测试通过，然后逐步用动态代码替换静态内容。\n\
+  \n## 书籍列表的验收测试\n\n### 一个列表（书籍）\n\n首先，让我们在 `bookish.spec.js` 文件的 `describe` 块中添加一个测试用例：\n\
+  \n```\nit('Shows a book list', () => {\ncy.visit('http://localhost:3000/');\ncy.get('div[data-test=\"\
+  book-list\"]').should('exist');\ncy.get('div.book-item').should('have.length', 2);\n\
+  })\n```\n\n我们期望存在一个 `data-test` 属性值为 `book-list` 的容器，并且该容器包含多个 `.book-item` 元素。如果现在运行测试（`npm\
+  \ run e2e`），测试将会失败，如图 6-1 所示。\n\n![](img/510354_2_En_6_Fig1_HTML.jpg)\n\n*图 6-1*\
+  \ – 失败的端到端测试\n\n按照 `TDD` 的步骤，我们需要实现尽可能简单的代码来让测试通过。我们可以将书籍的 HTML 结构添加到 `App.tsx`\
+  \ 中：\n\n```\nfunction App() {\nreturn (\n\nBookish\n\n);\n}\n```\n\n太棒了，测试成功通过。由此，我们通过测试驱动了\
+  \ HTML 结构的生成，这是一项了不起的成就。请注意，我们在容器 `div` 中硬编码了两个 `book-item` 的 `div` 元素。\n\n### 验证书名\n\
+  \n让我们进入下一步，向测试中添加另一个期望：\n\n```\nit('Shows a book list', () => {\ncy.visit('http://localhost:3000/');\n\
+  cy.get('div[data-test=\"book-list\"]').should('exist');\ncy.get('div.book-item').should((books)\
+  \ => {\nexpect(books).to.have.length(2);\nconst titles = [...books].map(x => x.querySelector('h2').innerHTML);\n\
+  expect(titles).to.deep.equal(\n['Refactoring', 'Domain-driven design']\n)\n})\n\
+  })\n```\n\n为了使这个测试通过，我们可以在 `App.tsx` 中再次硬编码预期的 HTML：\n\n```\n\nRefactoring\n\nDomain-driven\
+  \ design\n\n```\n\n太棒了！我们的测试再次通过了（图 6-2）。\n\n![](img/510354_2_En_6_Fig2_HTML.jpg)\n\
+  \n*图 6-2* – UI 测试现在通过了\n\n现在是时候审查代码，检查是否存在任何代码异味，然后进行必要的重构了。\n\n\n\n### 重构 – 提取函数\n\
+  \n首先，将所有 `.book-item` 元素放在 `render` 方法中可能并非理想方案。我们可以改用 `for loop` 来生成 HTML 内容。\n\
+  \n作为追求代码整洁的开发者，我们深知静态重复是不可取的。为解决此问题，我们可以将重复部分提取为名为 `books` 的变量，并使用 `map` 函数替代。这种方法能实现更高效简洁的代码，提升可维护性与可读性。\n\
+  \n```\nFunction App() {\n+  const books = [{ name: 'Refactoring' }, { name: 'Domain-driven\
+  \ design' }];\n+\nreturn (\n\nBookish\n\n-        \n-          Refactoring\n-  \
+  \      \n-        \n-          Domain-driven design\n-        \n+      {\n+    \
+  \    books.map(book => (\n+          {book.name}\n+        ))\n+      }\n\n);\n\
+  ```\n\n上述代码段展示了 diff 格式，该格式通常用于表示对代码库所做的变更。以下是各部分说明：\n\n- 以 `-` 符号开头的行表示已移除或删除的代码。\n\
+  - 以 `+` 符号开头的行表示已添加或插入的代码。\n- 未更改的行直接显示，无任何前缀。\n\n在给定的代码段中，使用 diff 格式明确展示了修改内容。`-`\
+  \ 行表示已被删除的旧代码，而 `+` 行表示新添加的代码。\n\n之后，我们可以使用 [提取函数](https://refactoring.com/catalog/extractFunction.html)\
+  \ 将 `map` 块提取为一个函数，该函数负责根据任意数量的 `book` 对象渲染书籍。\n\n针对所有公共类型定义，我们可以新建一个 `types.ts`\
+  \ 文件，将所有类型定义在该文件中。让我们在 `types.ts` 文件中定义名为 `Book` 的新类型，内容如下：\n\n```\ntype Book =\
+  \ {\nname: string;\n}\n```\n\n然后，我们可以像这样导入并使用该类型：\n\n```\nimport type {Book} from\
+  \ \"./types\";\nconst renderBooks = (books: Book[]) => {\nreturn \n{\nbooks.map(book\
+  \ => (\n{book.name}\n))\n}\n;\n}\n```\n\n每当调用该方法时，我们可以像这样传入一个书籍数组：\n\n```\nBookish\n\
+  \n-      \n-      {\n-        books.map(book => (\n-          {book.name}\n-   \
+  \     ))\n-      }\n-      \n+      {renderBooks(books)}\n\n);\n```\n\n我们的测试仍然通过。我们在不修改外部行为的情况下改进了内部实现。这很好地展示了\
+  \ `TDD` 提供的诸多好处之一：更轻松、更安全地进行代码清理。\n\n### 重构 – 提取组件\n\n现在代码更加简洁紧凑，但仍有优化空间。一个可能的改进是进一步模块化代码；抽象粒度应基于\
+  \ `component`，而非 `function`。例如，我们使用函数 `renderBooks` 将解析后的数组渲染为书籍列表，我们可以抽象一个名为 `BookList`\
+  \ 的组件来完成相同功能。创建文件 `BookList.ts`，并将函数 `renderBooks` 移入其中。\n\n从 React 16 开始，大多数情况下创建组件不再需要\
+  \ `class`。通过使用纯函数，可以更轻松地实现（且代码更少）：\n\n```\nImport React from 'react';\nimport type\
+  \ {Book} from \"./types\";\nconst BookList = ({books}: {books: Book[]}) => {\nreturn\
+  \ \n{\nbooks.map(book => (\n{book.name}\n))\n}\n;\n}\nexport default BookList;\n\
+  ```\n\n现在，我们可以像使用任何 `React` 内置组件（例如 `div` 或 `h1`）一样使用这个自定义组件：\n\n```\nfunction App()\
+  \ {\nconst books = [\n{ name: 'Refactoring' },\n{ name: 'Domain-driven design' }\n\
+  ];\nreturn (\n\nBookish\n\n);\n}\n```\n\n通过这次重构，我们的代码更具声明性，也更易于理解。此外，我们的测试仍然保持 `green`。你可以放心地修改代码，无需担心破坏现有功能。这让你有信心修改现有代码并提升内部质量。\n\
+  \n## 与后端服务器通信\n\n以下是可行的修订方案。\n\n通常，书籍列表数据不应硬编码在应用程序中。在大多数真实项目中，这些数据远程存储在服务器上，需要在应用程序启动时获取。为此，我们需要执行以下步骤：\n\
+  \n- 配置一个桩服务器来提供必要的书籍数据\n- 使用 `axios` 网络库从服务器获取数据\n- 使用获取到的数据渲染我们的组件\n\n虽然我们可以使用原生的\
+  \ `fetch` API 与服务器通信，但 `axios` 是更优的选择，因为它提供了语义化的 API（如 `axios.get`、`axios.put` 等）以及处理浏览器差异的抽象层，包括同一浏览器不同版本间的差异。\n\
+  \n现在让我们来检视桩服务器。\n\n### 桩服务器\n\n桩服务器是开发过程中常用的工具。我们将使用名为 `json-server` 的包。这是一个 Node\
+  \ 包，允许你通过简单的 JSON 文件作为数据源快速搭建 RESTful API 服务器。它易于使用，提供了 CRUD 操作、分页、排序、过滤等典型 RESTful\
+  \ API 的功能。`json-server` 是用于快速原型开发、模拟和测试 Web 应用程序的绝佳工具。\n\n#### 设置 `json-server`\n\
+  \n首先，我们需要像安装其他工具一样将其安装到全局空间：\n\n```\nnpm install json-server –global\n```\n\n然后，我们将创建一个名为\
+  \ `stub-server` 的空文件夹：\n\n```\nmkdir -p stub-server\ncd stub-server\n```\n\n之后，我们创建一个包含以下内容的\
+  \ `db.json` 文件：\n\n```\n{\n\"books\": [\n{ \"name\": \"Refactoring\" },\n{ \"name\"\
+  : \"Domain-driven design\" }\n]\n}\n```\n\n该文件定义了一个 `路由` 及其对应数据。现在，我们可以通过以下命令启动服务器：\n\
+  \n```\njson-server –watch db.json –port 8080\n```\n\n如果你打开浏览器并访问 `http://localhost:8080/books`，应该能看到类似这样的内容：\n\
+  \n```\n[\n{\n\"name\": \"Refactoring\"\n},\n{\n\"name\": \"Domain-driven design\"\
+  \n}\n]\n```\n\n当然，你也可以在命令行中使用 `curl` 来获取数据。\n\n#### 确认桩服务器正常工作\n\n```\n$ curl http://localhost:8080/books\n\
+  [\n{\n\"name\": \"Refactoring\"\n},\n{\n\"name\": \"Domain-driven design\"\n}\n\
+  ]\n```\n\n我们添加一个脚本来让生活更轻松些。在 `package.json` 的 `scripts` 文件夹下，于 `scripts` 部分添加：\n\
+  \n```\n\"scripts\": {\n\"stub-server\": \"json-server –watch db.json –port 8080\"\
+  \n},\n```\n\n我们可以从根目录运行 `npm run stub-server` 来启动桩服务器。很棒！现在让我们尝试修改 `bookish` 应用程序，通过\
+  \ HTTP 调用来获取这些数据。\n\n\n\n### 应用中的异步请求\n\n回到应用文件夹：`bookish-react`。我们将使用 `axios` 从远程服务获取数据。\n\
+  \n在我们的项目中安装 `axios` 很简单：\n\n```\nnpm install axios –save\n```\n\n然后我们可以像这样在 `App.ts`\
+  \ 中使用它获取数据：\n\n```\nimport React, {useEffect, useState} from 'react';\nimport Typography\
+  \ from '@mui/material/Typography';\nimport axios from 'axios';\nimport BookList\
+  \ from './BookList';\nfunction App() {\nconst [books, setBooks] = useState([]);\n\
+  useEffect(() => {\naxios.get('http://localhost:8080/books').then(res => setBooks(res.data));\n\
+  }, [])\nreturn (\n\nBookish\n\n);\n}\n```\n\n我们使用 React 的 Hook API，`useState` 和\
+  \ `useEffect` 来管理初始状态。`useState` 类似于 `this.setState` API，而 `useEffect` 用于处理副作用，如\
+  \ `setTimeout` 或 `async` 远程调用。在回调中，我们定义了一个 `effect`，它会向 `localhost:8080/books` 发送一个异步调用，一旦数据获取完成，`setBooks`\
+  \ 将被调用并传入该数据，最后 `BookList` 会从状态中接收 `books` 并渲染。\n\n当我们现在运行应用时，可以在桩服务器的控制台中看到一些输出（图\
+  \ 6-3）。\n\n![](img/510354_2_En_6_Fig3_HTML.jpg)\n\n这是一个标题为 stub-server 的输出窗口截图。它显示了资源\
+  \ URL 和主页 URL。命令行中包含五个来自状态的书籍列表。\n\n图 6-3\n命令行中的桩服务器\n\n### 设置与清理\n\n让我们仔细看看我们的代码和测试。如你所见，这里隐含了一个假设：测试*知道*实现会返回\
+  \ `两` 本书。这个假设的问题在于它让测试显得有些神秘：为什么我们期望 `expect(books.length).toEqual(2)`，而不是 `3`？为什么这两本书是\
+  \ `重构` 和 `领域驱动设计`？这种假设应该被避免，或者应该在测试中的某个地方明确解释。\n\n实现这一点的一种方法是创建一些夹具数据，这些数据会在每个测试开始前设置，并在每个测试完成后清理。\n\
+  \n`json-server` 提供了一种编程方式来实现这一点。我们可以通过一些代码来定义桩服务器的行为。\n\n#### 使用 `middleware` 扩展桩图书服务\n\
+  \n要使用自定义逻辑（设置和清理）来定制 `json-server`，我们需要在本地安装 `json-server`。因此，在 `stub-server` 文件夹中从命令行运行\
+  \ `npm install json-server --save-dev`；并创建一个名为 `server.js` 的文件。\n\n然后我们需要添加一个 `middleware`\
+  \ 来处理带有特殊查询字符串 `_cleanup` 的 HTTP `DELETE` 操作：\n\n```\nconst jsonServer = require('json-server')\n\
+  const server = jsonServer.create()\nconst router = jsonServer.router('db.json')\n\
+  const middlewares = jsonServer.defaults()\nserver.use((req, res, next) => {\nif\
+  \ (req.method === 'DELETE' && req.query['_cleanup']) {\nconst db = router.db\ndb.set('books',\
+  \ []).write()\nres.sendStatus(204)\n} else {\nnext()\n}\n})\nserver.use(middlewares)\n\
+  server.use(router)\nserver.listen(8080, () => {\nconsole.log('JSON Server is running')\n\
+  })\n```\n\n这个函数会根据接收到的请求方法和查询字符串执行一些操作。如果请求是 `DELETE` 请求并且查询字符串中包含 `_cleanup` 参数，我们将通过将\
+  \ `req.entity` 设置为空数组来清理实体。因此，当你向 `http://localhost:8080/books?_cleanup=true` 发送\
+  \ `DELETE` 请求时，该函数会将 `books` 数组设置为空。\n\n有了这段代码，你可以使用以下命令启动服务器：\n\n```\nnode server.js\n\
+  ```\n\n桩服务器代码的完整版本托管在[这里](https://github.com/abruzzi/stub-server-for-bookish)（[`https://github.com/abruzzi/stub-server-for-bookish`](https://github.com/abruzzi/stub-server-for-bookish)）。\n\
+  \n一旦我们拥有了这个 `middleware`，我们就可以在我们的测试设置和清理钩子中使用它。在 `bookish.spec.ts` 的顶部，在 `describe`\
+  \ 块内，为我们的测试添加以下设置和清理逻辑：\n\n```\nbefore(() => {\nreturn axios\n.delete('http://localhost:8080/books?_cleanup=true')\n\
+  .catch((err) => err);\n});\nafterEach(() => {\nreturn axios\n.delete('http://localhost:8080/books?_cleanup=true')\n\
+  .catch(err => err)\n})\nbeforeEach(() => {\nconst books = [\n{ 'name': 'Refactoring',\
+  \ 'id': 1 },\n{ 'name': 'Domain-driven design', 'id': 2 }\n]\nreturn books.map(item\
+  \ =>\naxios.post('http://localhost:8080/books', item,\n{ headers: { 'Content-Type':\
+  \ 'application/json' } }\n)\n)\n})\n```\n\n确保在文件顶部也导入了 `axios`。\n\n在所有测试运行之前，我们将通过向端点\
+  \ `'http://localhost:8080/books?_cleanup=true'` 发送 `DELETE` 请求来删除数据库中的任何内容。然后在每个测试运行之前，我们通过向\
+  \ URL `http://localhost:8080/books` 发送 `POST` 请求将两本书插入到桩服务器中。最后，在每个测试之后，我们将它们清理掉。\n\
+  \n在桩服务器运行的情况下，运行测试并观察控制台中的输出。\n\n#### `beforeEach` 和 `afterEach` 钩子\n\n现在我们可以随心所欲地修改设置中的数据。例如，我们可以添加另一本名为《构建微服务》的书：\n\
+  \n```\nbeforeEach(() => {\nconst books = [\n{ 'name': 'Refactoring', 'id': 1 },\n\
+  { 'name': 'Domain-driven design', 'id': 2 },\n{ 'name': 'Building Microservices',\
+  \ 'id': 3 }\n]\nreturn books.map(item =>\naxios.post('http://localhost:8080/books',\
+  \ item,\n{ headers: { 'Content-Type': 'application/json' } }\n)\n)\n})\n```\n\n\
+  并在测试中期望有三本书：\n\n```\nit('Shows a book list', () => {\ncy.visit('http://localhost:3000/');\n\
+  cy.get('div[data-test=\"book-list\"]').should('exist');\ncy.get('div.book-item').should((books)\
+  \ => {\nexpect(books).to.have.length(3);\nconst titles = [...books].map(x => x.querySelector('h2').innerHTML);\n\
+  expect(titles).to.deep.equal(\n['Refactoring', 'Domain-driven design', 'Building\
+  \ Microservices']\n)\n})\n});\n```\n\n太棒了！让我们来看看我们取得了什么成果。我们的 React 应用现在正在与桩服务器通信，获取数据，渲染数据，并构建一个列表。此外，Cypress\
+  \ 测试成功地在设置和清理阶段读写桩服务器，并且我们相应地更新了端到端测试。\n\n## 添加加载指示器\n\n我们的应用正在远程获取数据，并且不能保证数据会立即返回。我们希望有一些加载时间的指示器来改善用户体验。此外，当根本没有网络连接（或超时）时，我们需要显示一些错误消息。\n\
+  \n在我们将其添加到代码之前，让我们想象一下如何模拟这两种场景：\n\n*   慢速请求\n*   失败的请求\n\n不幸的是，这两种场景都不容易模拟，即使我们能够模拟，我们也必须将测试与代码紧密耦合。让我们仔细重新思考我们想要做什么：组件有三种状态（加载中、错误、成功），因此，如果我们能够以隔离的方式测试这三种状态的行为，那么我们就可以确保我们的组件是功能正常的。\n\
+  \n\n\n### 先重构\n\n为了让测试更易编写，我们需要先做一些重构。看一下 `App.ts`：\n\n```\nimport type {Book} from\
+  \ \"./types\";\nimport BookList from \"./BookList\";\nfunction App() {\nconst [books,\
+  \ setBooks] = useState([]);\nuseEffect(() => {\naxios.get('http://localhost:8080/books').then(res\
+  \ => setBooks(res.data));\n}, [])\nreturn (\n\nBookish\n\n);\n}\n```\n\n目前来看，目的似乎很明确，但如果我们想要添加更多状态，职责可能会变得混杂。\n\
+  \n#### 添加更多状态\n\n如果我们需要处理 `loading`（加载中）或 `error`（错误）状态，就需要向组件中引入更多状态：\n\n```\n\
+  const App = () => {\nconst [books, setBooks] = useState([]);\nconst [loading, setLoading]\
+  \ = useState(false);\nconst [error, setError] = useState(false);\nuseEffect(() =>\
+  \ {\nconst fetchBooks = async () => {\nsetError(false);\nsetLoading(true);\ntry\
+  \ {\nconst response = await axios.get('http://localhost:8080/books');\nsetBooks(response.data);\n\
+  } catch (e) {\nsetError(true);\n} finally {\nsetLoading(false);\n}\n}\nfetchBooks();\n\
+  }, [])\n//...\n```\n\n由于并非总是需要在整个页面上显示 `loading` 和 `error`，我们可以将其移入自己的组件 `BookListContainer.ts`\
+  \ 中。\n\n#### 重构：提取组件\n\n我们可以做一个简单的重构：将逻辑从 `App.ts` 中移出，创建一个名为 `BookListContainer`\
+  \ 的新组件：\n\n```\nimport React, {useEffect, useState} from 'react';\nimport axios\
+  \ from 'axios';\nimport BookList from './BookList';\nconst BookListContainer = ()\
+  \ => {\nconst [books, setBooks] = useState([]);\nconst [loading, setLoading] = useState(false);\n\
+  const [error, setError] = useState(false);\nuseEffect(() => {\nconst fetchBooks\
+  \ = async () => {\nsetError(false);\nsetLoading(true);\ntry {\nconst res = await\
+  \ axios.get('http://localhost:8080/books');\nsetBooks(res.data);\n} catch (e) {\n\
+  setError(true);\n} finally {\nsetLoading(false);\n}\n};\nfetchBooks();\n}, []);\n\
+  return \n}\nexport default BookListContainer;\n```\n\n然后应用变为：\n\n```\nconst App\
+  \ = () => {\nreturn (\n\nBookish\n\n);\n}\n```\n\n这是一个好的开始，但缺点是它将网络请求与渲染过程耦合在一起，这会使单元测试变得复杂。为了简化测试，我们需要将网络请求与渲染过程分离开。\n\
+  \n### 定义一个 React Hook\n\n幸运的是，React 允许我们以非常灵活的方式定义我们的 hooks。React hooks 是 React\
+  \ 库的一项新增功能，允许开发者无需编写类组件即可使用状态和其他 React 特性。它为函数式组件中管理状态和生命周期方法提供了一种更简单、更直观的方式。\n\n\
+  我们可以将网络部分提取到一个名为 `useBooks.ts` 文件的 hook 函数中：\n\n```\nconst useBooks = () => {\n\
+  const [books, setBooks] = useState([]);\nconst [loading, setLoading] = useState(false);\n\
+  const [error, setError] = useState(false);\nuseEffect(() => {\nconst fetchBooks\
+  \ = async () => {\nsetError(false);\nsetLoading(true);\ntry {\nconst response =\
+  \ await axios.get('http://localhost:8080/books');\nsetBooks(response.data);\n} catch\
+  \ (e) {\nsetError(true);\n} finally {\nsetLoading(false);\n}\n}\nfetchBooks();\n\
+  }, [])\nreturn {\nloading,\nerror,\nbooks\n}\n}\n```\n\n这里，我们将所有与网络相关的代码拆分到了一个 hook\
+  \ 中。在 `BookListContainer` 中，我们可以这样调用它：\n\n```\nconst BookListContainer = () => {\n\
+  const {loading, error, books} = useBooks();;\n// if(loading) {\n//   return Loading...\n\
+  // }\n// if(error) {\n//   return Error...\n// }\nreturn \n}\n```\n\n看起来很棒，对吧？`useBooks`\
+  \ 唯一需要的参数是 `BookList` 渲染所需的默认值。现在代码简洁而清晰，最重要的是，功能测试仍然通过。\n\n在我们直接进入（关于 loading 和\
+  \ error 的）实现之前，让我们为这些场景编写一些单元测试。\n\n## Bookish 应用的单元测试\n\n区分端到端测试和单元测试非常重要。端到端测试模拟用户与整个应用的交互，而单元测试则隔离并测试应用的单个函数或组件。虽然端到端测试非常适合测试应用的整体功能和流程，但它们运行起来可能缓慢且繁琐。另一方面，单元测试更快、更专注，并且可以在错误进入代码库之前捕获它们。\n\
+  \n在本书中，我们将使用 React Testing Library 进行所有单元测试。通过使用 React Testing Library，我们可以确保每个组件按预期工作，并在开发过程中尽早捕获错误。\n\
+  \n在附录中，有一个额外的章节介绍了各种类型的测试，以及为什么以特定方式组织它们很重要。它全面概述了测试金字塔，区分了端到端测试和单元测试，并解释了每种类型的优缺点。通过遵循本章中概述的最佳实践和指南，你可以确保你的测试策略有效且高效，并且你的代码可靠且可维护。\n\
+  \n\n\n### 使用 React Testing Library 进行单元测试\n\nReact Testing Library 已包含在 `create-react-app`\
+  \ 中，因此我们只需编写几行代码即可验证组件。\n\n#### 测试加载状态\n\n现在在 `src` 目录下创建一个名为 `BookList.test.ts`\
+  \ 的测试文件：\n\n```\nimport React from 'react';\nimport {render, screen, within} from\
+  \ '@testing-library/react';\nimport BookList from './BookList';\ndescribe('BookList',\
+  \ () => {\nit('渲染书籍', async () => {\nconst props = {\nbooks: [\n{ 'name': '重构',\
+  \ 'id': 1 },\n{ 'name': '领域驱动设计', 'id': 2 },\n]\n};\nrender();\nconst headings =\
+  \ await screen.findAllByRole('heading')\nheadings.forEach((heading, index) => {\n\
+  expect(heading).toHaveTextContent(props.books[index].name);\n});\n})\n});\n```\n\
+  \n这是一个测试用例，用于验证 `BookList` 组件的渲染。它创建了一个包含两个书籍对象的模拟 `props` 对象，然后使用 React Testing\
+  \ Library 中的 `render()` 渲染 `BookList` 组件。\n\n之后，它使用 `screen.findAllByRole('heading')`\
+  \ 异步查找渲染组件中的所有 `heading` 元素（这些元素应对应书籍标题）。找到所有标题后，使用 `.forEach()` 遍历它们，并通过 `expect(heading).toHaveTextContent(props.books[index].name)`\
+  \ 验证每个标题是否包含预期的书籍名称。\n\n此测试用例确保 `BookList` 组件能正确渲染通过 props 提供的所有书籍标题。\n\n你可能会想这是否重复——我们不是已经在`验收测试`中测试过这个场景了吗？嗯，*是*也*不是*。单元测试中的用例可以作为文档使用；它明确指出组件所需的参数、字段名称和类型。例如，在\
+  \ `props` 中，我们明确展示了 `BookList` 需要一个包含 `books` 字段的对象，该字段是一个数组。\n\n运行测试时，我们会在控制台看到一条警告：\n\
+  \n```\nconsole.error node_modules/react/cjs/react.development.js:172\nWarning: Each\
+  \ child in a list should have a unique 'key' prop.\nCheck the render method of `BookList`.\
+  \ See https://fb.me/react-warning-keys for more information.\nin div (at BookList.jsx:14)\n\
+  in BookList (at BookList.test.jsx:32)\n```\n\n这告诉我们，在渲染列表时，`React` 要求每个项目都有一个唯一的\
+  \ `key` 属性，例如 `id`。我们可以通过在循环中为每个项目添加 `key` 来快速修复。在我们的场景中，由于每本书都有唯一的 `ISBN`（国际标准书号），我们可以在存根服务器中使用它。现在，我们的`最终`版\
+  \ `BookList` 如下所示：\n\n```\nimport React from 'react';\nconst BookList = ({books})\
+  \ => {\nreturn \n{\nbooks.map(book => (\n{book.name}\n))\n}\n;\n}\nexport default\
+  \ BookList;\n```\n\n所有单元测试（如图 6-4 所示）都通过了，太棒了！\n\n![](img/510354_2_En_6_Fig4_HTML.jpg)\n\
+  \n一个标题为 \"bookish-react-second N P M run test\" 的输出窗口截图。其中包含三个 booklists。所有测试文件在\
+  \ 0.366 秒内通过，预估时间为 1 秒。\n\n**图 6-4**  \n所有单元测试也都通过\n\n## 本章小结\n\n当我们为代码编写测试时，确保测试健壮、可靠且可维护非常重要。然而，有时我们需要测试的代码可能包含大量外部依赖或紧密耦合的依赖关系，导致难以模拟或进行隔离测试。在这种情况下，如果不先对代码进行重构，就很难为其编写良好的测试。\n\
+  \n重构允许我们将依赖关系从代码中分离出来，使代码更具模块化且更易于测试。通过解耦代码与依赖关系，我们可以创建这些依赖的模拟版本，并隔离地测试代码。这有助于我们编写更有效、更高效的测试，同时从长远来看也使代码更易于维护和扩展。因此，当我们遇到包含大量外部依赖的复杂代码时，务必在编写测试之前先考虑重构。\n\
+  \n在下一章中，我们将开始研究书籍详情页面的实现。\n\n"
+- "# 实现书籍详情视图\n\n在本章中，我们将专注于使用 React 实现书籍详情功能。我们的目标是为书籍列表中的每本书创建一个超链接，允许用户点击书籍名称并导航到其专属的详情页面。该详情页面将提供关于书籍的全面信息，例如标题、封面图片、描述、评论等。通过开发此功能，我们旨在通过实现无缝导航并为每本书提供特定内容来增强用户体验。让我们深入探讨书籍详情的实现，为用户创造动态且吸引人的浏览体验。\n\
+  \n## 验收测试\n\n为确保满足此需求，我们将首先在 `bookish.spec.ts` 文件中编写一个验收测试。这个验收测试将作为所需功能的描述，概述预期行为并验证实现是否符合指定要求。通过将验收测试纳入测试套件，我们可以从用户角度验证应用程序的功能，确保其符合预期结果。\n\
+  \n让我们撰写这个验收测试，并巩固对当前需求的理解：\n\n```\nit('跳转到详情页面', () => {\ncy.visit('http://localhost:3000/');\n\
+  cy.get('div.book-item').contains('查看详情').eq(0).click();\ncy.url().should('include',\
+  \ \"/books/1\")\n});\n```\n\n运行测试，它会失败。\n\n### 链接到详情页面\n\n这是因为我们还没有 `/books` 路由，也没有链接。为了让测试通过，在\
+  \ `BookList` 组件中添加一个超链接：\n\n```\n{\nbooks.map(book => (\n{book.name}\n+        查看详情\n\
+  ))\n}\n```\n\n### 验证详情页面上的书籍标题\n\n然后，为了确保导航后页面显示预期内容，我们需要在 `bookish.spec.js` 中添加一行：\n\
+  \n```\nit('跳转到详情页面', () => {\ncy.visit('http://localhost:3000/');\ncy.get('div.book-item').contains('查看详情').eq(0).click();\n\
+  cy.url().should('include', '/books/1');\n+    cy.get('h2.book-title').contains('重构');\n\
+  });\n```\n\n这会检查页面是否具有 `.book-title` 部分，并且其内容为 `重构`。测试再次失败；让我们通过为应用程序添加客户端路由来修复它。\n\
+  \n如你所见，这里存在页面导航：用户点击 `按钮` 时将能够跳转到`详情页面`。这意味着我们需要某种机制来维护路由。\n\n\n\n### 前端路由\n\n我们需要将\
+  \ `react-router` 和 `react-router-dom` 添加为依赖项。`react-router` 和 `react-router-dom`\
+  \ 是管理 React 应用路由的核心库。\n\n`react-router` 是提供路由功能的核心库，允许你定义路由并在应用的不同视图或组件之间导航。它提供了一种灵活且声明式的路由处理方式，使你能够创建动态且无缝的用户体验。\n\
+  \n`react-router-dom` 是一个配套库，它基于 `react-router` 构建，专门为 Web 应用提供了特定的路由组件。它包含了像 `BrowserRouter`\
+  \ 和 `Link` 这样专为浏览器路由设计的组件。\n\n`react-router` 和 `react-router-dom` 共同为 React 应用提供了一个强大且直观的路由解决方案。它们使你能够处理复杂的路由场景，包括嵌套路由、路由参数和查询参数。借助这些库，你可以创建包含多个视图且导航流畅的**单页应用（SPA）**。\n\
+  \n无论是构建简单的个人作品集网站，还是复杂的 Web 应用，`react-router` 和 `react-router-dom` 都是管理导航、打造流畅用户体验不可或缺的工具。通过将这些库集成到你的\
+  \ React 项目中，你可以轻松处理路由，确保应用能够以无缝且直观的方式响应用户操作：\n\n```\nnpm install react-router react-router-dom\
+  \ --save\n```\n\n在 `index.tsx` 中，我们导入 `BrowserRouter` 并将其包裹在 `<App />` 外部。这意味着整个应用都可以共享全局的\
+  \ `Router` 配置：\n\n```\nimport { BrowserRouter as Router } from \"react-router-dom\"\
+  ;\nimport App from \"./App\";\nconst root = ReactDOM.createRoot(\ndocument.getElementById(\"\
+  root\") as HTMLElement\n);\nroot.render(\n<Router>\n  <App />\n</Router>\n);\n```\n\
+  \n然后，我们在 `App.tsx` 中定义两个路由：\n\n```\nimport Typography from \"@mui/material/Typography\"\
+  ;\nimport BookListContainer from \"./BookListContainer\";\nimport BookDetailContainer\
+  \ from \"./BookDetailContainer\";\nimport { Routes, Route } from \"react-router-dom\"\
+  ;\nfunction App() {\nreturn (\n<>\n  <Typography variant=\"h2\" component=\"h1\"\
+  \ gutterBottom>\n    Bookish\n  </Typography>\n  <Routes>\n    <Route path=\"/\"\
+  \ element={<BookListContainer />} />\n    <Route path=\"/books/:id\" element={<BookDetailContainer\
+  \ />} />\n  </Routes>\n</>\n);\n}\n```\n\n有了这些路由，当用户访问根路径 `/` 时，将渲染 `BookListContainer`\
+  \ 组件。当访问 `/books/123` 时，则会显示 `BookDetailContainer`。\n\n#### `BookDetailContainer`\
+  \ 组件\n\n最后，我们需要创建一个新文件 `BookDetailContainer.tsx`。它和最初的 `BookListContainer.tsx` 版本非常相似，区别在于需要通过\
+  \ `react-router` 提供的 `useParams` 钩子来提取书籍的 `id`。一旦我们获得了书籍 id，就可以发送 HTTP 请求从服务器端获取书籍详情：\n\
+  \n```\nimport React, { useEffect, useState } from \"react\";\nimport axios from\
+  \ \"axios\";\nimport { useParams } from \"react-router\";\nimport { Book } from\
+  \ \"./types\";\nconst BookDetailContainer = () => {\nconst { id } = useParams();\n\
+  const [book, setBook] = useState<Book>();\nuseEffect(() => {\nconst fetchBook =\
+  \ async () => {\nconst book = await axios.get(`http://localhost:8080/books/${id}`);\n\
+  setBook(book.data);\n};\nfetchBook();\n}, [id]);\nreturn (\n<div>\n  {book && book.name}\n\
+  </div>\n);\n};\nexport default BookDetailContainer;\n```\n\n太好了，功能测试现在通过了，如图 7-1\
+  \ 所示。\n\n![](img/510354_2_En_7_Fig1_HTML.jpg)\n\n一个标题为“bookish-react-second”的窗口截图。浏览器标签页中包含\
+  \ URL local host 3000。截图包含一个 bookish 应用，访问了 bookish，显示了一个书籍列表，并导航到了右侧屏幕的详情页面。页面显示“bookish”这个短语。\n\
+  \n**图 7-1** 重定向到详情页面\n\n#### 提取 `useBook` 钩子\n\n然而，数据获取过程可以进一步优化。是时候重构 `useBook`\
+  \ 以适应新需求了。因为我们已经有更高级别的测试准备就绪，所以可以自信地进行一些改动：\n\n```\nexport const useBook = () =>\
+  \ {\nconst { id } = useParams();\nconst [book, setBook] = useState({ id: 0, name:\
+  \ \"\" });\nconst [loading, setLoading] = useState(false);\nconst [error, setError]\
+  \ = useState(false);\nuseEffect(() => {\nconst fetchBook = async () => {\ntry {\n\
+  const book = await axios.get(`http://localhost:8080/books/${id}`);\nsetBook(book.data);\n\
+  } catch (e) {\nsetError(true);\n} finally {\nsetLoading(false);\n}\n};\nfetchBook();\n\
+  }, [id]);\nreturn {\nbook,\nloading,\nerror,\n};\n};\n```\n\n我们定义了一个名为 `useBook`\
+  \ 的新钩子来管理数据获取和状态管理。在调用的地方，我们可以简单地使用：\n\n```\nconst {book, loading, error} = useBook();\n\
+  ```\n\n#### 使用新钩子简化 `BookDetailContainer`\n\n对于 `BookDetailContainer`，它可以被简化为：\n\
+  \n```\nimport React from \"react\";\nimport { useBook } from \"./useBook\";\nconst\
+  \ BookDetailContainer = () => {\nconst { book } = useBook();\nreturn (\n<div>\n\
+  \  {book && book.name}\n</div>\n);\n};\nexport default BookDetailContainer;\n```\n\
+  \n现在代码看起来清晰多了。\n\n## 单元测试\n\n在端到端测试中，我们只确保详情页面有一个“标题”。如果我们向页面添加更多细节，例如“描述”和“书籍封面”，我们则在更低层级的测试（即单元测试）中进行检查。单元测试运行速度快，并且比端到端测试更注重检查具体细节，这使得开发人员在出现问题时更容易调试。\n\
+  \n### 重构\n\n#### 提取展示组件 `BookDetail`\n\n尽管 `BookDetailContainer` 中只有一行代码用于渲染详情，但将其提取到一个独立的组件（我们称之为\
+  \ `BookDetail`）仍然是一个好主意：\n\n```\nconst BookDetail = ({ book }: { book: Book }) =>\
+  \ {\nreturn (\n<div>\n  {book.name}\n</div>\n);\n};\nexport default BookDetail;\n\
+  ```\n\n`BookDetailContainer` 随后可以被简化为：\n\n```\nconst BookDetailContainer = () =>\
+  \ {\nconst { book } = useBook();\nreturn <BookDetail book={book} />;\n};\n```\n\n\
+  现在让我们检查所有测试：Cypress 测试全部通过，但你的单元测试可能会变红，并出现以下错误信息：\n\n```\nconsole.error\nError:\
+  \ Uncaught [Error: useRoutes() may be used only in the context of a <Router> component.]\n\
+  ```\n\n该错误信息表明，React Router 的 `useRoutes` 钩子在 `<Router>` 组件的上下文之外被使用了。\n\n`useRoutes`\
+  \ 钩子是 React Router 库的一部分，用于在 React 应用中管理和创建导航。像 `useRoutes` 这样的钩子必须在作为 `<Router>`\
+  \ 组件子级的组件内部使用。这是因为它们需要依赖 `<Router>` 提供的上下文才能正常工作。\n\n此外，如果你使用的是 `react-router` 6\
+  \ 或更高版本，你将会遇到以下错误：\n\n```\n● BookList › render books\nInvariant failed: You should\
+  \ not use <Link> outside a <Router>\n```\n\n`<Link>` 组件用于在你的应用中创建链接，它必须在一个 `<Router>`\
+  \ 组件内部使用，因为它需要依赖路由器的上下文才能工作。\n\n另外，此时你还会看到一些与 `jest` 中的 `axios` 相关的问题：\n\n```\n\
+  Jest encountered an unexpected token\nSyntaxError: Cannot use import statement outside\
+  \ a module\n1 | import {useEffect, useState} from \"react\";\n2 | import {Book}\
+  \ from \"./types\";\n> 3 | import axios from \"axios\";\n```\n\n让我们先快速修复 `axios`\
+  \ 的问题，然后再来看测试中的 `react-router` 问题。你需要修改 `package.json`，并为 `jest` 添加一个新的配置段：\n\n\
+  ```\n\"jest\": {\n\"moduleNameMapper\": {\n\"axios\": \"axios/dist/node/axios.cjs\"\
+  \n}\n},\n```\n\n现在让我们来看看路由器的问题。\n\n\n\n### 用于测试的 `MemoryRouter`\n\n为了解决这个问题，我们需要对\
+  \ `BookList.test.ts` 稍作修改，为其提供一个 `<MemoryRouter>`。在 React Router 中，`MemoryRouter`\
+  \ 是一个专门的路由组件，它允许你在应用的内存中管理路由，而不是依赖浏览器的 URL 历史记录。\n\n`MemoryRouter` 提供了一种路由器实现，它将当前位置和历史记录存储在内存中，因此非常适用于你不需要更新浏览器\
+  \ URL 或以传统方式在页面之间导航的场景。该组件在测试或你希望以编程方式管理路由而不影响浏览器 URL 的场景中尤其有用。它允许你在应用的内存中模拟导航并跟踪位置变化。\n\
+  \n借助 `MemoryRouter`，你可以定义路由、基于这些路由渲染组件，并以编程方式操作当前位置和历史堆栈。这为你需要在应用内存上下文中管理路由的场景提供了更强的控制力和灵活性。无论是编写测试、创建自定义导航逻辑，还是处理非传统路由场景，React\
+  \ Router 中的 `MemoryRouter` 组件都为在应用内存中管理路由提供了宝贵的工具。\n\n我们在 `render` 函数内部添加一个包装器。这会将你传入的任何组件包裹在一个\
+  \ `MemoryRouter` 中。然后，在所有需要渲染 `Link` 的测试中，我们可以调用 `renderWithRouter` 来替代 `render`。\n\
+  \n在 React Testing Library 中，使用自定义渲染函数是一种常见做法，具有多种优点。通过利用自定义渲染函数，你可以增强代码组织性、减少重复并促进测试方法的一致性。\n\
+  \n要正确使用自定义渲染函数，请遵循以下步骤：\n\n1.  创建一个辅助函数，例如 `renderWithRouter`，该函数包装来自 React Testing\
+  \ Library 的 `render` 函数。\n2.  在辅助函数中，应用你希望在测试中一致使用的任何默认配置或设置逻辑。\n3.  返回调用原始 `render`\
+  \ 函数的结果，传入提供的组件和任意额外选项。\n4.  导出自定义渲染函数，以便在你的测试文件中使用。\n\n让我们定义自定义渲染函数 `renderWithRouter`：\n\
+  \n```\nimport { MemoryRouter as Router } from \"react-router-dom\";\nconst renderWithRouter\
+  \ = (component: JSX.Element) => {\nreturn {\n...render({component}),\n};\n};\n```\n\
+  \n在你的测试文件中，你可以导入并使用 `renderWithRouter` 函数，而不是使用 React Testing Library 默认的 `render`\
+  \ 函数。这让你能够从自定义渲染函数提供的额外设置或配置中获益。\n\n```\nit(\"渲染图书列表\", async () => {\nconst props\
+  \ = {\nbooks: [\n{ name: \"重构\", id: 1 },\n{ name: \"领域驱动设计\", id: 2 },\n],\n};\n\
+  renderWithRouter();\nconst headings = await screen.findAllByRole(\"heading\");\n\
+  headings.forEach((heading, index) => {\nexpect(heading).toHaveTextContent(props.books[index].name);\n\
+  });\n});\n```\n\n### 图书详情页面\n\n#### 图书标题\n\n现在我们可以快速地在文件 `BookDetail.test.ts` 中添加单元测试，以驱动实现：\n\
+  \n```\ndescribe(\"BookDetail\", () => {\nit(\"渲染标题\", () => {\nconst props = {\n\
+  book: {\nid: 1,\nname: \"重构\",\n},\n};\nrender();\nconst title = screen.getByRole(\"\
+  heading\");\nexpect(title.innerHTML).toEqual(props.book.name);\n});\n});\n```\n\n\
+  这个测试会通过，因为我们已经在渲染 `name` 字段了。\n\n#### 图书描述\n\n让我们再添加一些字段。这次我们从单元测试开始，并用它来驱动出实现：\n\
+  \n```\nit(\"渲染描述\", () => {\nconst props = {\nbook: {\nid: 1,\nname: \"重构\",\ndescription:\n\
+  \"Martin Fowler 的《重构》定义了核心思想和技术，\" +\n\"这些思想和技术已被成千上万的开发者用于改进他们的软件。\",\n},\n};\n\
+  render();\nconst description = screen.getByText(props.book.description);\nexpect(description).toBeInTheDocument();\n\
+  });\n```\n\n但由于我们修改了 `Book` 类型的接口，我们需要先更新类型定义：\n\n```\nexport type Book = {\nid:\
+  \ number;\nname: string;\ndescription?: string;\n}\n```\n\n一个直接的实现可能如下所示：\n\n```\n\
+  const BookDetail = ({ book }: { book: Book }) => {\nreturn (\n<div>\n<h1>{book.name}</h1>\n\
+  <p>{book.description}</p>\n</div>\n);\n};\n```\n\n现在所有测试都已成功通过，代码库呈现出一片令人愉悦的绿色。然而，是时候退一步思考如何改进项目的整体结构了。我注意到一个现象，随着创建的文件越来越多，项目的结构规模正在急剧膨胀。它似乎超出了理想的范围，有必要进行更仔细的审查和潜在的重构，以提升组织性和可维护性。让我们探索解决这个问题的方法，以确保代码库更加精简和易于管理。\n\
+  \n### 文件结构\n\n我们当前的文件结构缺乏层级，所有文件都位于一个单一的文件夹中。这种扁平结构被认为是一种代码坏味道，并且可能导致查找特定文件变得困难。为了解决这个问题，让我们开始进行一项重构工作，以促进更好的组织和导航便利性。\n\
+  \n目前，我们的文件结构如下：\n\n```\nsrc\n├── App.tsx\n├── BookDetail.tsx\n├── BookDetail.test.tsx\n\
+  ├── BookDetailContainer.tsx\n├── BookList.tsx\n├── BookList.test.tsx\n├── BookListContainer.tsx\n\
+  ├── hooks.ts\n├── types.ts\n└── index.tsx\n```\n\n有多种方法可以将应用拆分为模块并组织它们。在尝试了不同项目中所有可能的组合后，我发现按照\
+  \ `功能` 来拆分应用对我来说最有意义。\n\n#### 模块化\n\n因此，现在我们定义两个独立的文件夹：分别用于功能一和功能二的 `BookDetail`\
+  \ 和 `BookList`。\n\n```\nsrc\n├── App.ts\n├── BookDetail\n│   ├── BookDetail.tsx\n\
+  │   ├── BookDetail.test.tsx\n│   └── BookDetailContainer.tsx\n├── BookList\n│  \
+  \ ├── BookList.tsx\n│   ├── BookList.test.tsx\n│   └── BookListContainer.tsx\n├──\
+  \ hooks.ts\n├── types.ts\n└── index.tsx\n```\n\n这种有组织的文件夹结构显著提升了定位需要修改的特定组件的能力。它增强了可读性，使开发者更容易浏览项目，从而营造更高效、更顺畅的开发体验。\n\
+  \n\n\n## 测试数据\n\n你可能会发现清理所有用于功能测试的数据有些棘手。而且当你想手动检查应用在浏览器中的显示效果时，却根本没有数据。\n\n让我们引入另一个用于\
+  \ `json-server` 的数据库文件来解决这个问题：\n\n```json\n{\n\"books\": [\n{\n\"name\": \"重构\"\
+  ,\n\"id\": 1,\n\"description\": \"Martin Fowler 的《重构》定义了核心思想和技术……\"\n},\n{\n\"name\"\
+  : \"领域驱动设计\",\n\"id\": 2,\n\"description\": \"解释了如何将有效的领域建模融入软件开发过程。\"\n},\n{\n\"\
+  name\": \"构建微服务\",\n\"id\": 3,\n\"description\": \"作者 Sam Newman 为你提供了扎实的概念基础，同时……\"\
+  \n},\n{\n\"name\": \"使用 React 进行验收测试驱动开发\",\n\"id\": 4,\n\"description\": \"本书描述了如何应用验收测试驱动开发……\"\
+  \n}\n]\n}\n```\n\n并将内容保存为 `stub-server` 文件夹中的 `books.json`。现在更新 `package.json` 中的\
+  \ `stub-server` 脚本：\n\n```json\njson-server --watch books.json --port 8080\n```\n\
+  \n然后运行服务器：`npm run stub-server`（图 7-2）。\n\n![](img/510354_2_En_7_Fig2_HTML.jpg)\n\
+  \n一个标题为“react-T D D-mock-server J son-server watch books. J son port 8080”的输出窗口截图。它在命令行中提供了资源\
+  \ URL 和主页 URL。\n\n图 7-2\n\n启动桩服务器\n\n别忘了在此处也运行端到端测试。由于我们正在更改图书列表中预期的数据，因此也需要更改测试所期望的数据。因为服务器承担了模拟所有数据的工作，你会注意到此时我们不再需要\
+  \ `beforeEach` 和 `afterEach`。\n\n## 用户界面优化\n\n在成功完成两个激动人心且要求较高的功能后，是时候将注意力转向用户界面了（如图\
+  \ 7-3 所示，它看起来确实不太出彩），目前它缺乏视觉吸引力。为了解决这个问题，我们将开启一段提升应用样式和美感的旅程。\n\n![](img/510354_2_En_7_Fig3_HTML.jpg)\n\
+  \n一个标题为“react app”的窗口截图。浏览器标签页包含 URL localhost:3000。它中间页面包含了短语“bookish”、重构、领域驱动设计、构建微服务和使用\
+  \ React 进行验收测试驱动开发。\n\n图 7-3\n\nUI 不够吸引人\n\n在 Material UI 的领域中，拥有大量既提供基础又提供高级功能的\
+  \ UI 组件。在这些组件中，有一个名为 `responsive` 网格系统的出色补充。这个网格系统为创建灵活且自适应布局的应用提供了宝贵的帮助。借助 Material\
+  \ UI 的工具集，我们可以访问广泛的 UI 组件和便捷的工具，从而设计出复杂且视觉上吸引人的用户界面。\n\n### 使用 `Grid` 系统\n\n在我们的案例中，让我们在\
+  \ `BookList` 中实现 `Grid` 和 `Card` 组件：\n\n```jsx\nconst BookList = ({ books }: { books:\
+  \ Book[] }) => {\nreturn (\n\n{books.map((book) => (\n\n{book.name}\n\n{book.description}\n\
+  \n查看详情\n\n))}\n\n);\n};\n```\n\n这里涉及以下几个方面：\n\n1.  使用 Material UI 的 `Grid` 组件来创建网格布局。它有一个\
+  \ `container` 属性来指定其作为网格项目的容器。`spacing` 属性定义了网格项目之间的间距。\n\n2.  在 `Grid` 组件内部，使用\
+  \ `map` 函数遍历 `books` 数组。对于数组中的每本书，都会渲染一个 `Grid` 项目。\n\n3.  每个 `Grid` 项目的大小是固定的，基于\
+  \ `xs`（特小）和 `sm`（小）屏幕断点。在这种情况下，每个项目在特小屏幕和小屏幕上占据四列。\n\n4.  在每个 `Grid` 项目内部，使用 Material\
+  \ UI 的 `Card` 组件来展示图书信息。它包含一个 `CardActionArea`、`CardContent` 和 `CardActions`。\n\n\
+  5.  使用 Material UI 的 `Typography` 组件来显示书名和描述。\n\n6.  `CardActions` 组件包含一个 `Button`\
+  \ 组件，带有一个查看图书更多详情的链接。该链接被包裹在 React Router 的 `Link` 组件中，并根据图书的 `id` 动态生成。\n\n## 处理默认值\n\
+  \n我们有一个新的需求需要解决：后端服务的数据中，某些字段偶尔可能包含意外的空值。为了确保无缝的用户体验，我们必须优雅地处理这些情况。例如，`description`\
+  \ 字段可能并不总是存在，可能包含空字符串或空值。\n\n在这种情况下，我们应该通过使用书名作为描述的回退值来优雅地处理这种情况。通过实现这种回退机制，即使后端数据出现意外的空值，我们也能确保内容呈现的一致性和信息性。\n\
+  \n### 一个因 `undefined` 导致的失败测试\n\n我们可以添加一个测试来描述这种情况，注意 props 对象根本不包含 `description`\
+  \ 字段：\n\n```javascript\nit(\"当没有提供描述时显示书名\", () => {\nconst props = {\nbook: {\n\
+  id: 1,\nname: \"重构\",\n},\n};\nrender();\nconst description = screen.getByTestId(\"\
+  book-description\");\nexpect(description).toHaveTextContent(props.book.name);\n\
+  });\n```\n\n然后我们的测试又失败了，如图 7-4 所示。\n\n![](img/510354_2_En_7_Fig4_HTML.jpg)\n\n一个标题为“bookish-react-N\
+  \ P M run test”的输出窗口截图。它包含 2 个测试套件，1 个通过，1 个失败。4 个测试文件，1 个失败，3 个通过，在 1.478 秒内没有快照。\n\
+  \n图 7-4\n\n找不到图书描述\n\n我们可以使用条件运算符来修复它：\n\n```jsx\nconst BookDetail = ({ book }:\
+  \ { book: Book }) => {\nreturn (\n\n{book.name}\n\n{book.description ? book.description\
+  \ : book.name}\n\n);\n};\n```\n\n这里值得注意的是 `条件运算符`。目前它相当直接明了。但它可能会很快变得复杂。更好的选择是将该表达式提取为一个独立的函数。例如，我们可以使用一个提取函数来将该潜在变化隔离到一个纯计算函数中：\n\
+  \n```typescript\nconst getDescriptionFor = (book: Book) => {\nreturn book.description\
+  \ ? book.description : book.name;\n};\nconst BookDetail = ({ book }: { book: Book\
+  \ }) => {\nreturn (\n\n{book.name}\n\n{getDescriptionFor(book)}\n\n);\n};\n```\n\
+  \n在这个特定案例中，并没有必要提取一个函数。然而，警惕并留意此类场景是很重要的。当在渲染过程中进行计算时，建议要格外谨慎，因为这需要更多的关注。目标是保持渲染逻辑尽可能简单直接。通过保持警惕并留意此类情况，我们可以维护一个干净高效的渲染过程，有助于提升代码的整体性能和可维护性。\n\
+  \n\n\n## 最后一次修改？\n\n现在让我们考虑另一项修改：如果 `description` 的长度超过 300 个字符，我们需要将内容截断至 300 个字符，并显示一个\
+  \ `Show more...` 链接。当用户点击该链接时，将显示完整内容。\n\n我们可以为此情况添加一个新测试：\n\n```\nit('当描述过长时显示“*更多*”链接',\
+  \ () => {\nconst props = {\nbook: {\nid: 1,\nname: '重构',\ndescription: '一本关于如何进行重构的书....'\n\
+  }\n};\nrender();\nconst link = screen.getByText('Show more...');\nexpect(link).toBeInTheDocument();\n\
+  const description = screen.getByTestId(\"book-description\");\nexpect(description).toHaveTextContent('一本关于如何进行重构的书....');\n\
+  })\n```\n\n这会迫使我们编写或修改代码以满足需求。在确保所有测试成功通过后，我们可以继续进行重构。这包括提取方法、创建新文件、重组方法或类、重命名变量、调整文件夹结构等。\n\
+  \n重构是一个持续且迭代的过程。它为我们提供了无数优化代码库的机会。只要时间允许，我们就可以多次重复这个过程，不断改进代码，直到代码变得整洁且能够自我说明。\n\
+  \n通过致力于重构，我们可以优化代码的可读性、可维护性和整体质量。通过持续的迭代，我们力求创建不仅功能完善，而且清晰、富有表现力且易于理解的代码。\n\n##\
+  \ 总结\n\n在本章中，我们踏上了实现书籍详情部分的旅程，确保用户获得无缝体验。我们首先编写了一个 Cypress 测试，从高层次验证功能。这个测试在整个实现过程中充当了我们的指导性需求。\n\
+  \n接着，我们利用 React Testing Library 的强大功能来定义额外的边界情况，从更低层次验证行为。通过彻底测试不同的场景，我们确保了功能的健壮性，并捕获了任何潜在问题。\n\
+  \n为了提升用户界面的视觉吸引力，我们引入了 Material UI，利用其丰富的组件库和样式功能。这使得我们能够为显示书籍详情创建出美观且协调的设计。\n\n\
+  此外，我们认识到维护一个组织有序、便于导航的项目结构的重要性。为此，我们着手重组了文件夹层次结构，以提高导航的便捷性和代码的可发现性。这种重组促进了高效协作，并增强了项目的整体可维护性。\n\
+  \n在本章中，我们专注于交付一个精良且全面的书籍详情部分，使其符合用户期望并提供增强的阅读体验。通过结合 Cypress 测试、React Testing Library、Material\
+  \ UI 以及改进的文件夹结构，我们创建了一个视觉上令人愉悦的书籍详情部分。让我们满怀信心地前进，因为我们的实现既功能完备又赏心悦目。\n\n"
+- "# 8. 按关键字搜索\n\n欢迎来到我们旅程中的第三个功能——实现按书名搜索的功能。该功能在提升用户体验方面起着至关重要的作用，尤其是在处理大量图书列表时。随着列表增长到超出单个屏幕或页面，用户找到特定书籍的难度越来越大。因此，让用户能够轻松地按书名搜索书籍，将成为我们应用中的一个宝贵功能。\n\
+  \n在本章中，我们将重点实现搜索功能，让用户只需输入书籍名称即可快速找到所需书籍。通过加入这一功能，我们旨在简化书籍发现过程，为用户提供无缝且高效的浏览体验。\n\
+  \n有了搜索功能，用户不再需要滚动浏览冗长的图书列表，试图找到他们寻找的书籍。相反，他们可以轻松输入书名，相关结果便会立即显示，从而节省时间并提升整体满意度。\n\
+  \n\n\n## 验收测试\n\n与之前一样，我们首先编写一个 `验收测试`：\n\n```\nit('按书名搜索', () => {\n  cy.visit('http://localhost:3000/');\n\
+  \  cy.get('div.book-item').should('have.length', 4);\n  cy.get('[data-test=\"search\"\
+  ] input').type('design');\n  cy.get('div.book-item').should('have.length', 1);\n\
+  \  cy.get('div.book-item').eq(0).contains('Domain-driven design');\n});\n```\n\n\
+  在此测试场景中，我们模拟了在搜索输入框中输入关键词“design”的操作，并验证了书籍列表仅显示名为“Domain-driven design”的书籍。通过执行此测试，我们旨在确保搜索功能能够根据提供的关键词准确过滤书籍列表，仅显示相关结果。让我们继续进行此测试，验证搜索功能的预期行为，并确保其能够有效地向用户提供精确的搜索结果。\n\
+  \n实现此功能的最简单方法是修改 `BookListContainer`，为其增加一个来自 `Material UI` 的 `TextField`：\n\n```\n\
+  return (\n  <TextField\n    value={term}\n    onChange={(e: any) => setTerm(e.target.value)}\n\
+  \    margin='normal'\n    variant='outlined'\n  />\n);\n```\n\n我们需要为组件引入 `state`——在\
+  \ `return` 语句之前添加以下代码行，并记得从 `react` 中导入 `useState`：\n\n```\nconst [term, setTerm]\
+  \ = useState('');\n```\n\n当 `term`（搜索词）发生变化时，我们希望触发一次新的搜索。我们可以利用 `useEffect` 钩子，像这样：\n\
+  \n```\nuseEffect(() => {\n  performSearch(`http://localhost:8080/books?q=${term}`)\n\
+  }, [term]);\n```\n\n等一下，这个逻辑看起来很熟悉。我们在 `useBooks` 中已经包含了类似的逻辑，对吗？我们修改 `useBooks`\
+  \ 使其更通用以支持搜索功能会容易得多。\n\n`useBooks` 的定义如下：\n\n```\nconst useBooks = () => {\n  const\
+  \ [books, setBooks] = useState([]);\n  const [loading, setLoading] = useState(false);\n\
+  \  const [error, setError] = useState(false);\n  useEffect(() => {\n    const fetchBooks\
+  \ = async () => {\n      setError(false);\n      setLoading(true);\n      try {\n\
+  \        const response = await axios.get(\n          \"http://localhost:8080/books?_sort=id\"\
+  \n        );\n        setBooks(response.data);\n      } catch (e) {\n        setError(true);\n\
+  \      } finally {\n        setLoading(false);\n      }\n    };\n    fetchBooks();\n\
+  \  }, []);\n  return {\n    loading,\n    error,\n    books,\n  };\n};\n```\n\n\
+  因此，我们需要将 `term` 或 `keyword` 状态引入到该钩子中，并暴露 `setter`，以便每当用户输入内容时，我们都能触发重新获取数据：\n\n\
+  ```\nconst [term, setTerm] = useState('');\nuseEffect(() => {\n  const fetchBooks\
+  \ = async (term: string) => {\n    setError(false);\n    setLoading(true);\n   \
+  \ try {\n      const response = await axios.get(`http://localhost:8080/books?q=${term}&_sort=id`);\n\
+  \      setBooks(response.data);\n    } catch (e) {\n      setError(true);\n    }\
+  \ finally {\n      setLoading(false);\n    }\n  }\n  fetchBooks(term);\n}, [term])\n\
+  ```\n\n请注意，我们使用 `books?q=${e.target.value}` 作为获取数据的 URL。`json-server` 提供了一个全文搜索\
+  \ API；你可以向后端发送 `books?q=domain`，它将返回所有包含 domain 的内容。\n\n你可以像这样在命令行中验证该 API：\n\n\
+  ```\ncurl http://localhost:8080/books?q=domain\n```\n\n因此，`BookListContainer` 中唯一的变化是我们使用了来自\
+  \ `useBooks` 钩子的 `term` 和 `setTerm`：\n\n```\nconst BookListContainer = () => {\n\
+  \  const { books, term, setTerm } = useBooks();\n  return (\n    <div>\n      <TextField\n\
+  \        value={term}\n        onChange={(e: any) => setTerm(e.target.value)}\n\
+  \        margin='normal'\n        variant='outlined'\n      />\n    </div>\n  );\n\
+  };\n```\n\n现在我们的测试再次通过了（如图 8-1 所示）。让我们进入 `红-绿-重构` 循环的下一步。\n\n![一个标题为 bookish-react-second\
+  \ 的窗口截图。浏览器标签页包含 local host 3000。右侧是一个书呆子应用程序，访问书呆子网站，显示一个书籍列表，以及搜索标题。左侧是带有搜索选项和\
+  \ domain-driven design 的书呆子应用程序。](img/510354_2_En_8_Fig1_HTML.jpg)\n\n**图 8-1**\
+  \ – 按书名搜索\n\n### 更进一步\n\n假设其他人也想在这个页面上使用我们刚刚完成的搜索框，我们该如何复用这个组件？这很困难，因为目前搜索框与 `BookListContainer`\
+  \ 中的其余代码紧密耦合，但我们可以将其提取到另一个名为 `SearchBox` 的组件中：\n\n```\nimport { TextField } from\
+  \ \"@mui/material\";\n\nconst SearchBox = ({\n  term,\n  onSearch,\n}: {\n  term:\
+  \ string;\n  onSearch: (term: string) => void;\n}) => {\n  return (\n    <TextField\n\
+  \      value={term}\n      onChange={(e) => onSearch(e.target.value)}\n      margin=\"\
+  normal\"\n      variant=\"outlined\"\n    />\n  );\n};\n\nexport default SearchBox;\n\
+  ```\n\n提取之后，`BookListContainer` 变为：\n\n```\nconst BookListContainer = () => {\n\
+  \  const { books, term, setTerm } = useBooks();\n  return (\n    <div>\n      <SearchBox\
+  \ term={term} onSearch={setTerm} />\n    </div>\n  );\n};\n```\n\n现在让我们添加一个单元测试：\n\
+  \n```\ndescribe(\"SearchBox\", () => {\n  it(\"渲染输入框\", () => {\n    const props\
+  \ = {\n      term: \"\",\n      onSearch: jest.fn(),\n    };\n    render(<SearchBox\
+  \ {...props} />);\n    const input = screen.getByRole(\"textbox\");\n    userEvent.type(input,\
+  \ \"domain\");\n    expect(props.onSearch).toHaveBeenCalled();\n  });\n});\n```\n\
+  \n我们使用 `jest.fn()` 创建一个 `spy` 对象，它可以记录调用的迹。我们使用 `userEvent.type` API 来模拟一个 `change`\
+  \ 事件，其负载为 `domain`。然后我们可以断言 `onChange` 方法已经被调用。\n\n我们再添加一个需求：执行搜索时，我们不希望 `空白字符`\
+  \ 成为请求的一部分。因此，在将字符串发送到服务之前，我们对其执行 `trim` 操作。让我们先编写一个测试：\n\n```\nit('修剪空字符串', ()\
+  \ => {\n  const props = {\n    term: '',\n    onSearch: jest.fn()\n  }\n  render(<SearchBox\
+  \ {...props} />);\n  const input = screen.getByRole(\"textbox\");\n  userEvent.type(input,\
+  \ '  ');\n  expect(props.onSearch).not.toHaveBeenCalled();\n})\n```\n\n这个测试会失败，因为当前我们将所有\
+  \ `值` 都发送给了 `books` API。为了修复它，我们可以在 `SearchBox` 中定义一个函数，该函数将在事件到达上层之前 `拦截` 它：\n\n\
+  ```\nconst performSearch = (event: any) => {\n  const value = event.target.value;\n\
+  \  if (value && value.trim().length === 0) {\n    return;\n  }\n  onSearch(value);\n\
+  }\n```\n\n并使用该函数作为 `onChange`，而不是直接调用 `onSearch`：\n\n```\nreturn (\n  <TextField\n\
+  \    value={term}\n    onChange={performSearch}\n    margin=\"normal\"\n    variant=\"\
+  outlined\"\n  />\n);\n```\n\n成功的结果如图 8-2 所示。\n\n![一个标题为 bookish-react-N P M run\
+  \ test 的输出窗口截图。其中包含四个通过的测试文件，四个通过且总计的测试套件，七个通过的测试，以及 0 个快照，耗时 1.547 秒。](img/510354_2_En_8_Fig2_HTML.jpg)\n\
+  \n**图 8-2** – 搜索按预期工作\n\n在我们的开发过程中，我们采用了全面的测试方法，涵盖了端到端测试和较低级别的测试。我们从一个端到端测试开始测试阶段，重点关注快乐路径场景的成功执行。这个测试使我们能够确保应用程序的关键功能按预期运行，提供无缝的用户体验。\n\
+  \n基于这个基础，我们精心构建了较低级别的测试，涵盖各种场景和边界情况，以确认我们的组件即使在困难条件下也能按预期工作。这些测试增加了我们的测试覆盖深度，并帮助我们识别和修复意外问题。通过结合端到端测试和较低级别测试，我们创建了一个全面的测试环境，能够处理典型和异常场景，确保应用程序的性能，并增强其应对意外挑战的韧性。\n\
+  \n我们的测试工作成为了一个宝贵的质量保证工具，有助于识别潜在的弱点和需要改进的领域。有了全面的测试套件，我们可以自信地部署应用程序，因为它已经过严格评估，能够提供可靠且令人满意的用户体验。\n\
+  \n\n\n#### 我们完成了什么？\n\n太棒了！我们已成功实现全部三个功能，是时候快速回顾一下我们的成果：\n\n-   我们开发了三个纯组件，即 `BookDetail`、`BookList`\
+  \ 和 `SearchBox`，以及它们对应的单元测试。这些组件构成了应用程序的基础，提供了核心功能，并通过彻底的测试确保了代码质量。\n-   此外，我们还实现了两个容器组件\
+  \ `BookDetailContainer` 和 `BookListContainer`。这些容器组件在纯组件与数据层之间搭建了桥梁，简化了数据管理和状态操作。\n\
+  -   为了高效处理数据获取，我们创建了一个专用于此目的的自定义 Hook。这个 Hook 简化了数据检索流程，提升了代码的可重用性和可维护性。\n-   为确保应用程序的整体功能，我们设计了四个验收测试。这些测试涵盖了最有价值的路径，包括列表查看、图书详情和搜索。通过覆盖这些关键区域，我们提供了全面的测试覆盖，保证了应用程序的可靠性和准确性。\n\
+  \n通过完成这些里程碑，我们为应用程序的成功奠定了坚实的基础。我们可以自信地继续前进，因为我们创建了一套健壮的组件，集成了高效的数据获取机制，并通过严格的测试验证了我们的功能。让我们庆祝取得的成就，并满怀自豪地在这个坚实的框架上继续构建。\n\
+  \n## 展望未来——测试代码同样重要\n\n你可能已经注意到我们 `端到端` 测试中有些代码异味。我们使用了许多花哨的 `命令`，但没有精确表达出我们正在做的事情的业务价值：\n\
+  \n```\nit(\"显示图书列表\", () => {\ncy.visit(\"http://localhost:3000/\");\ncy.get('div[data-test=\"\
+  book-list\"]').should(\"exist\");\ncy.get(\"div.book-item\").should((books) => {\n\
+  expect(books).to.have.length(4);\nconst titles = [...books].map((x) => x.querySelector(\"\
+  h2\").innerHTML);\nexpect(titles).to.eql([\n\"重构\",\n\"领域驱动设计\",\n\"构建微服务\",\n\"\
+  使用 React 进行验收测试驱动开发\",\n]);\n});\n});\n```\n\n通过引入几个函数，我们可以显著提高可读性：\n\n```\nconst\
+  \ 进入应用 = () => {\ncy.visit('http://localhost:3000/');\n}\nconst 检查应用标题 = () => {\n\
+  cy.get('h2[data-test=\"heading\"]').contains('Bookish');\n}\n```\n\n在测试用例中，我们可以这样使用它们：\n\
+  \n```\nit('访问 Bookish', () => {\n进入应用();\n检查应用标题();\n});\n```\n\n对于复杂函数，我们可以进行更多抽象：\n\
+  \n```\nconst 检查图书列表包含 = (预期列表 = []) => {\ncy.get('div[data-test=\"book-list\"]').should('exist');\n\
+  cy.get('div.book-item').should((books) => {\nexpect(books).to.have.length(预期列表.length);\n\
+  const titles = [...books].map(x => x.querySelector('h2').innerHTML);\nexpect(titles).to.deep.equal(预期列表)\n\
+  })\n}\n```\n\n并像这样使用它：\n\n```\n检查图书列表包含([\n\"重构\",\n\"领域驱动设计\",\n\"构建微服务\",\n\"\
+  使用 React 进行验收测试驱动开发\",\n]);\n```\n\n或者\n\n```\nconst 检查搜索结果 = () => {\n检查图书列表包含(['领域驱动设计'])\n\
+  }\n```\n\n在提取了几个函数之后，一些模式浮现出来。我们可以进行进一步的重构：\n\n```\ndescribe('Bookish 应用', () =>\
+  \ {\nbeforeEach(() => {\n准备虚拟数据();\n进入应用();\n});\nafterEach(() => {\n清理虚拟数据();\n\
+  });\nit('访问 Bookish', () => {\n检查应用标题();\n});\nit('显示图书列表', () => {\n检查图书列表包含(['重构',\
+  \ '领域驱动设计', '构建微服务']);\n});\nit('进入详情页面', () => {\n进入列表中第 0 本书();\n检查图书详情();\n});\n\
+  it('搜索标题', () => {\n检查图书列表包含(['重构',\n'领域驱动设计',\n'构建微服务',\n'使用 React 进行验收测试驱动开发']);\n\
+  执行搜索('设计');\n检查图书列表包含(['领域驱动设计']);\n});\n});\n```\n\n结果不仅在视觉上令人愉悦，而且展示了业务价值与实现细节之间的显著分离。这种分离对于未来的工作具有潜在的好处，例如可能迁移到另一个测试框架或重写特定组件。\n\
+  \n这些方面有了清晰的区别后，对任何读者或开发者来说都一目了然，使得未来的修改和适配更加直接。这种有意为之的关注点分离方法，不仅有助于代码库的整体整洁，还确保了其长期的维护性和适应性。\n\
+  \n## 总结\n\n在前三章中，我们沉浸式地为我们名为 Bookish 的应用程序开发了三个核心功能。在此过程中，我们获得了关于在实际项目中实施验收测试驱动开发（ATDD）的宝贵见解。\n\
+  \n我们首先快速搭建了 React 环境，确保了无缝的开发体验。利用 mock 服务器，我们成功启动了一项 mock 服务，使我们能够模拟各种场景以进行测试。\n\
+  \n借助 Cypress，我们精心编写了验收测试，构成了测试策略的骨干。通过遵循经典的红-绿-重构循环，我们采用了迭代方法，确保代码通过了定义的验收测试，并通过持续重构进行优化。在重构阶段，我们关注代码异味，采用负责任的代码拆分、方法提取、类重命名和文件夹重组来提高代码的可读性和可维护性。\n\
+  \n此外，我们还探索了 `json-server` 的扩展，通过在测试执行前后便利化数据准备和清理来增强测试能力。这简化了测试场景，使其更具可读性、自包含性和独立性。\n\
+  \n最后，我们发现了将 Cypress 命令重构为有意义的函数的力量，提升了整个测试套件的可读性和理解性。\n\n通过本章，我们不仅获得了 ATDD 的实践知识，还磨练了创建干净、可维护代码的技能。凭借新的理解，我们有能力在坚持测试和代码组织最佳实践的同时，应对未来的开发挑战。\n\
+  \n"
+- "# 9. 状态管理入门\n\n欢迎学习使用 `@reduxjs/toolkit` 配合 Redux 进行状态管理的章节。在这里，我们将探讨 Redux 如何简化和精简\
+  \ React 应用程序的状态管理。在本章中，我们将涵盖基本的 Redux 概念，如 action、reducer 和 Redux store。我们将重点利用\
+  \ `@reduxjs/toolkit` 提供的功能来编写干净简洁的代码。\n\n你将学习如何使用 `createSlice` 函数来定义 action 和 reducer，这极大地简化了过程。此外，我们将深入探讨如何使用\
+  \ `createAsyncThunk` 处理异步操作，确保与 API 和数据获取的平滑集成。\n\n测试 Redux slice 也是本章的关键部分。我们将探索如何使用\
+  \ Jest 等流行框架编写全面的测试，保证状态管理逻辑的可靠性。\n\n本章结束时，你将牢固掌握使用 `@reduxjs/toolkit` 配合 Redux\
+  \ 进行状态管理。你将能够高效处理 React 应用程序中的复杂状态变化，从而编写出更有组织、更易于维护的代码。准备好解锁 Redux 的力量，提升你的状态管理水平吧！\n\
+  \n\n\n## 状态管理\n\n随着时间的推移，前端开发一直在应对跨各种组件同步状态这一复杂任务。在诸如搜索框、标签页状态和路由等场景下管理状态，已被证明是令人困惑且要求严苛的，尽管出现了像\
+  \ `Backbone` 这样的 MVVM（模型-视图-视图模型）库，或者 `Angular` 提供的双向数据绑定。在早期，我们今天所熟知的“组件”概念尚不存在，在\
+  \ `jQuery` 领域内，仅仅存在 DOM（文档对象模型）片段。\n\n然而，在当今的 Web 开发格局中，我们面临着全新的领域，交互和数据处理日益复杂。因此，处理这些复杂问题的方法也经历了重大变革。\n\
+  \n### 构建 UI 的典型场景\n\n我们以图 9-1 所示的页面为例。\n\n![](img/510354_2_En_9_Fig1_HTML.jpg)\n\
+  \n一张标题为“网络弹性平台”的网页截图。屏幕左侧包含地图、图表和矩阵选项。图表选项已被选中。它在页面中间提供了一个 KPI 的图表视图，并在右侧提供了智能城市仪表和实体。\n\
+  \n图 9-1\n\n一个网络监控应用\n\n页面中间有一个图表组件，右侧有一个树形组件。当点击树形组件上的一个节点时，它应根据其之前的状态折叠或展开，并且该状态变化应与图表同步。\n\
+  \n如果你不使用外部库，使用自定义 DOM 事件可能会导致`死循环`——当你必须为 `graph` 注册一个监听器来监听 `tree` 的变化时，同时也要为 tree\
+  \ 做同样的事情。当一个事件被触发时，它会在这两个组件之间来回弹跳。当你拥有两个以上的组件时，情况很快就会变得糟糕。\n\n一个更可靠的方法是提取底层数据并使用发布-订阅模式：树形组件和图表组件都监听数据的变化；一旦数据发生变化，组件应该重新渲染自身。\n\
+  \n### 发布-订阅模式\n\n发布-订阅（Pub-Sub）模式是一种消息传递模式，常用于软件架构中，以促进不同组件或模块之间的通信。它提供了一种解耦消息发送者（发布者）和接收者（订阅者）的方法，使它们能够在不需要相互了解的情况下进行交互。\n\
+  \n在发布-订阅模式中，称为发布者的实体生成消息或事件。这些消息被发送到一个中央枢纽，该枢纽充当调解者，将这些消息传递给所有已表明对此类消息感兴趣的相应订阅者。\n\
+  \n另一方面，订阅者通过订阅发布-订阅系统中的相关主题或频道来表达对特定消息类型的兴趣。当发布者向发布-订阅系统发送消息时，该消息会被广播给所有已表明对该特定主题感兴趣的订阅者。\n\
+  \n发布-订阅模式的主要优势在于其解耦特性。发布者和订阅者可以独立运行，彼此之间没有直接依赖关系。这种松耦合实现了更好的可扩展性，因为可以动态添加或移除新的发布者或订阅者，而不会影响整个系统。\n\
+  \n此外，发布-订阅模式促进了灵活性和可扩展性。发布者和订阅者可以独立演进，这使得在不破坏整个系统的情况下，更容易引入新功能或修改现有组件。\n\n通过利用发布-订阅模式，软件架构可以实现松耦合、可扩展性和灵活性，从而实现组件之间的高效通信，并增强系统的整体韧性和可维护性。\n\
+  \n现如今，这种模式在前端页面中的实现非常普遍。你几乎在每个网页上都能找到它。你可以实现自己的发布-订阅库。但是，你可能会发现它繁琐且难以维护。幸运的是，我们还有其他选择。\n\
+  \n当底层数据发生改变时，无论是通过浏览器中的用户事件、定时器还是异步服务调用，我们都需要一种简单的方法来管理这些更改，并确保数据模型始终在所有组件中反映最新数据。\n\
+  \n### Redux 简述\n\n`Redux` 是 JavaScript 应用的一个可预测的状态容器。它提供了一种以可预测且集中的方式来管理和更新应用状态的方法。它常用于状态管理可能变得复杂的大规模应用，但也可以在希望更好地控制状态管理方式的任何应用中使用。\n\
+  \n使用 `Redux` 的主要原则是将 UI 组件和应用状态的关注点分离。UI 组件只应负责渲染数据，而不应负责管理数据。所有状态更改都应由 `Redux`\
+  \ 处理，UI 组件应根据状态的变化进行更新。这种分离使得代码库更具模块化和可重用性，并且更容易理清应用的状态。\n\n`Redux` 通过拥有一个保存整个应用状态的单一\
+  \ store 来实现这一点。这个 store 只能通过派发 action 来更新，action 是描述要对状态进行的更改的对象。这些 action 由 reducer\
+  \ 处理，reducer 是纯函数，它接收当前状态和 action 作为输入，并基于 action 返回一个新的状态。更新后的状态随后会传播到所有依赖它的组件，触发\
+  \ UI 的重新渲染。\n\n它提供了一种简单有效的方式来测试和调试你的应用，以及追踪其状态。虽然它不特定于任何特定的库或框架，但最常见的用法是与 `React`\
+  \ 结合使用。\n\n#### Redux 的三个原则\n\n在 `Redux` 中，有三个构成其基础的原则：\n\n*   所有状态都存储在一个全局的单一数据源中。\n\
+  *   状态是不可变或只读的。\n*   使用纯函数来进行更改。\n\n每当发生更改时，例如用户点击按钮或从后端接收数据，都会以 JavaScript 对象的形式创建一个\
+  \ action 来描述该更改。然后，这个 action 会经过一个 reducer 函数，该函数指定应用状态将如何响应 action 而改变。reducer\
+  \ 函数接收先前的状态和 action，并返回新的状态。遵循这些原则，测试和调试变得直接明了，因为状态可以轻松地追踪和追溯。\n\n尽管 `Redux` 不绑定到任何特定的库或框架，但它最常与\
+  \ `React` 一起使用。\n\n`React` 和 `Redux` 配合得很好，因为 `React` 提供了一种高效渲染视图的方式，而 `Redux` 提供了一种简单且可预测的方式来管理应用状态。通过结合使用它们，开发者可以轻松构建复杂应用，并保持代码库的条理性和可维护性。\n\
+  \n\n好的，作为高级文档工程师和翻译员，我将严格按照您提供的注意事项和示例，将以下英文文本翻译成中文。\n\n\n### 解耦数据与视图\n\n如果你仔细观察我们的\
+  \ `useBooks` 钩子，你会发现它实际上做了很多事情：\n\n```javascript\nconst useBooks = () => {\n  const\
+  \ [books, setBooks] = useState([]);\n  const [loading, setLoading] = useState(false);\n\
+  \  const [error, setError] = useState(false);\n  const [term, setTerm] = useState('');\n\
+  \  useEffect(() => {\n    const fetchBooks = async (term: string) => {\n      setError(false);\n\
+  \      setLoading(true);\n      try {\n        const response = await axios.get(`http://localhost:8080/books?q=${term}&_sort=id`);\n\
+  \        setBooks(response.data);\n      } catch (e) {\n        setError(true);\n\
+  \      } finally {\n        setLoading(false);\n      }\n    }\n    fetchBooks(term);\n\
+  \  }, [term])\n  return {\n    loading,\n    error,\n    books,\n    term,\n   \
+  \ setTerm\n  }\n}\n```\n\n在这个钩子代码中：\n\n1.  它向外部服务发起数据请求。\n2.  它负责处理 URL 的变化。\n3.\
+  \  它管理多个状态，包括 `loading` 和 `error`。\n\n其中一些状态总是会一起更新，例如：\n\n```javascript\n{\n  books:\
+  \ [],\n  loading: false,\n  error: false\n}\n```\n\n或者\n\n```javascript\n{\n  error:\
+  \ true\n}\n```\n\n这些状态会因各种因素而变化。例如，网络请求会改变 `loading` 和 `error` 状态，页面上的用户交互决定了 `term`\
+  \ 状态的值，而 `books` 状态则通过异步函数调用填充。\n\n通过使用 Redux，我们可以建立一个能够准确反映应用程序状态的全局 store。此外，我们使用\
+  \ reducer 来处理来自不同来源的状态修改。当 UI 中触发一个 action 导致状态修改时，更新后的数据会被传播到相关组件以进行重新渲染。\n\n这就是状态管理容器发挥关键作用的地方。该容器负责监控变化、分发\
+  \ action、规约状态和广播变更等关键任务。通过抽象这些细节，容器简化了整个状态管理过程，确保了组件之间的顺畅同步和无缝交互。\n\n### 公式：`view\
+  \ = f(state)`\n\n公式 `view = f(state)` 代表了软件应用中状态与视图之间的关系。它表示视图（即用户界面）由应用程序的当前状态决定。随着状态的变化，视图会相应地更新以反映新状态。\n\
+  \n在这个公式中，`f` 代表将状态转换为适当视图表示的函数或逻辑。该函数接收当前状态作为输入，并生成相应的视图输出。\n\n通过遵循此公式，开发人员可以确保用户界面准确地反映应用程序的底层状态。随着状态的变化，视图会动态更新，为用户提供响应式和交互式的体验。\n\
+  \n`view = f(state)` 公式是响应式和声明式编程范式中的一个基本概念，它允许进行高效且可维护的 UI 开发。它促进了状态管理与视图渲染之间的清晰分离，从而有助于简化调试、测试以及未来的应用增强。\n\
+  \n```javascript\nconst state = {\n  books: [\n    {\n      'name': 'Refactoring',\n\
+  \      'id': 1,\n      'description': 'Refactoring'\n    },\n    {\n      'name':\
+  \ 'Domain-driven design',\n      'id': 2,\n      'description': 'Domain-driven design'\n\
+  \    },\n    {\n      'name': 'Building Microservices',\n      'id': 3,\n      'description':\
+  \ 'Building Microservices'\n    }\n  ],\n  term: ''\n}\n```\n\n当用户在搜索框中输入 `Domain`\
+  \ 时，状态快照变为：\n\n```javascript\nconst state = {\n  books: [\n    {\n      'name':\
+  \ 'Domain-driven design',\n      'id': 2,\n      'description': 'Domain-driven design'\n\
+  \    }\n  ],\n  term: 'Domain'\n}\n```\n\n这两条数据（`state`）可以代表某个时刻的整个应用程序。由于 `view\
+  \ = f(state)`，对于任何给定的 `state`，`view` 总是可预测的，因此应用程序开发人员唯一关心的是如何操作数据，因为 `UI` 会自动渲染。\n\
+  \n## 实现状态管理\n\n### 环境搭建\n\n首先，我们需要添加一些包以便能够使用 `redux`：\n\n```bash\nnpm install @reduxjs/toolkit\
+  \ react-redux --save\n```\n\n在过去，Redux 需要非常冗长和重复的代码。后来 Redux 团队决定将几个最常用的库打包在一起，并称之为\
+  \ `@reduxjs/toolkit`。\n\n`@reduxjs/toolkit` 通过提供诸如 `configureStore`（用于轻松配置 store\
+  \ 并提供合理的默认值）等工具来简化 Redux 开发。它引入了“切片”（slices）用于简洁地创建 reducer 和 action。它使用 `immer`\
+  \ 处理不可变更新，并内置了对 Redux DevTools Extension 的支持。其他工具如 `createAsyncThunk`、`createSelector`\
+  \ 和 `createEntityAdapter` 增强了其功能。\n\n我们可以从状态设计开始。\n\n首先，我们定义一个新类型：\n\n```typescript\n\
+  type AppStateType = {\n  books: Book[];\n  loading: boolean;\n  error: boolean;\n\
+  \  term: string;\n};\n```\n\n这个类型将作为我们的应用状态，并且一开始我们可能有以下数据用于初始化应用：\n\n```typescript\n\
+  const initialState: AppStateType = {\n  books: [],\n  loading: false,\n  error:\
+  \ false,\n  term: \"\",\n};\n```\n\n页面上没有任何书籍，`loading` 和 `error` 都被定义为 `false`，并且也没有设置关键字。在某个时候，我们需要触发一个事件来从后端获取数据——现在，这个任务是由\
+  \ `useBooks` 钩子完成的。\n\n### 定义一个切片\n\n使用 `@reduxjs/toolkit`，我们可以定义一个切片。切片是与应用中特定功能或领域相对应的\
+  \ Redux 状态的一部分。它封装了与该特定功能相关的状态、action 和 reducer。\n\n创建一个 `bookListSlice.ts` 文件，内容如下：\n\
+  \n```typescript\nexport const bookListSlice = createSlice({\n  name: \"books\",\n\
+  \  initialState: initialState,\n  reducers: {\n    setTerm: (state, action) => {\n\
+  \      state.term = action.payload;\n    },\n  }\n});\nexport const { setTerm }\
+  \ = bookListSlice.actions;\nexport default bookListSlice.reducer;\n```\n\n这段代码定义了一个用于管理书籍列表的\
+  \ Redux 切片。该切片名为 `\"books\"`，并具有定义为 `initialState` 的初始状态。\n\n在 `reducers` 对象中，有一个名为\
+  \ `\"setTerm\"` 的 action。该 action 关联了一个 reducer 函数，该函数接收当前状态和 action 载荷作为参数。当 `\"\
+  setTerm\"` action 被分发时（例如，在 UI 中调用），它会将状态的 `term` 属性更新为 action 载荷中提供的值。\n\n`bookListSlice.actions`\
+  \ 对象包含了所定义 action 的 action 创建器。在这个例子中，它包含了 `setTerm` action 创建器。而 `bookListSlice.reducer`\
+  \ 代表了该切片的 reducer 函数。\n\n通过导出 `setTerm` action 创建器和 reducer 函数，应用程序的其他部分可以导入并使用它们来分发\
+  \ action，并处理与 `\"books\"` 切片相关的状态更新。\n\n\n\n### 从远程获取数据\n\n容器组件需要做一些改动。因此，我们不再使用用于图书列表的\
+  \ `useBooks` 钩子，而是需要在 Redux 中定义一个异步 action。这可以通过 `createAsyncThunk` API 来完成：\n\n\
+  ```\nexport const fetchBooks = createAsyncThunk(\n\"books/search\",\nasync (term:\
+  \ string = \"\") => {\nconst response = await axios.get(\n`http://localhost:8080/books?q=${term}&_sort=id`\n\
+  );\nreturn response.data;\n}\n);\n```\n\n`fetchBooks` 函数使用了 Redux Toolkit 提供的 `createAsyncThunk`\
+  \ 函数：\n\n- 它接受两个泛型类型参数：`Book[]` 指定了 action payload 的类型，`string` 指定了 `term` 参数的类型。\n\
+  - `createAsyncThunk` 的第一个参数是 action 的类型，这里设置为 `\"books/search\"`。\n- 第二个参数是一个处理异步逻辑的\
+  \ async 函数。它接收 `term` 参数，并使用提供的 term 作为查询参数发起 HTTP GET 请求，从服务器获取图书数据。\n- 然后，返回的响应数据作为\
+  \ action 的 fulfilled 值。\n\n这个 action 会产生三种可能的结果：一个包含图书列表的 fulfilled 承诺（fulfilled\
+  \ promise）、发生错误时的 rejected 状态（rejected state），以及表示进程正在进行的 pending 状态（pending state）。\n\
+  \n我们需要为 `bookListSlice` 扩展一个新的部分，名为 `extraReducers`：\n\n```\nexport const bookListSlice\
+  \ = createSlice({\n//...\nextraReducers: (builder) => {\nbuilder.addCase(fetchBooks.fulfilled,\
+  \ (state, action) => {\nstate.books = action.payload;\nstate.loading = false;\n\
+  });\nbuilder.addCase(fetchBooks.pending, (state) => {\nstate.loading = true;\n});\n\
+  builder.addCase(fetchBooks.rejected, (state) => {\nstate.error = true;\nstate.loading\
+  \ = false;\n});\n},\n});\n```\n\n对于上面的代码片段：\n\n- `extraReducers` 字段允许你定义额外的 reducer\
+  \ 逻辑，以响应特定的 action 类型。\n- 在 `extraReducers` 内部，使用 `builder` 来为不同的 action 类型添加 case\
+  \ reducer。\n- 为每个 action 类型调用 `addCase` 函数，后跟相应的 case reducer 函数。\n- 在这个示例中，`fetchBooks.fulfilled`\
+  \ 是一个 action 类型，表示 `fetchBooks` 异步 action 成功完成。\n- `fetchBooks.fulfilled` 的 case\
+  \ reducer 通过将 `action.payload`（获取到的图书数据）赋值给 `books` 属性，并将 `loading` 设置为 `false`\
+  \ 来更新 `state`。\n- 类似地，为 `fetchBooks.pending` 和 `fetchBooks.rejected` 动作定义了 case\
+  \ reducer，它们会根据异步动作的 pending 和 rejected 状态相应地更新 `state`。\n\n通过包含这些额外的 reducer，Redux\
+  \ 将自动处理 `fetchBooks` 中定义的异步 action。异步 action 不同阶段（如 pending、fulfilled 或 rejected）的状态更新将由\
+  \ Redux 负责。这使我们能够方便地访问并在我们的应用程序中使用这些状态。\n\n### 定义 Store\n\n在一个 store 中，你可以将多个 slice\
+  \ 组合在一起来配置全局状态（在文件 `store.ts` 中）：\n\n```\nimport { configureStore } from '@reduxjs/toolkit'\n\
+  import bookListReducer from './bookListSlice';\nconst store = configureStore({\n\
+  reducer: {\nlist: bookListReducer\n}\n});\nexport default store;\n```\n\n这段代码演示了如何使用\
+  \ `@reduxjs/toolkit` 配置和设置 Redux store。我们对代码进行分解：\n\n1.  `configureStore` 函数从 `@reduxjs/toolkit`\
+  \ 中导入。它用于创建和配置 Redux store。\n2.  `bookListReducer`（从 `'./bookListSlice'` 导入）作为 reducer\
+  \ 对象中 `\"app\"` 键的 reducer 传入。\n3.  调用 `configureStore` 函数并传入配置了 reducer 的对象来创建\
+  \ Redux store。\n\n通过以这种方式配置 store，Redux store 被设置好，并在 `\"app\"` 键下拥有一个单一的 reducer（`bookListReducer`）。\n\
+  \n同时，我们还需要导出这些类型供 React 组件引用，以便在整个应用程序中类型安全地使用 Redux store 和 actions：\n\n```\nexport\
+  \ type RootState = ReturnType\nexport type AppDispatch = typeof store.dispatch;\n\
+  ```\n\n一旦配置好 store，我们就可以在应用程序的根目录中使用它。这意味着除了在前一章中介绍的 Router 之外，我们将使用 `react-redux`\
+  \ 中的 `Provider` 包裹整个应用程序。Provider 唯一必需的 prop 就是 store，这样所有子节点都可以通过 hooks 访问 store：\n\
+  \n```\nimport { Provider } from \"react-redux\";\nimport store from \"./store\"\
+  ;\nconst root = ReactDOM.createRoot(\ndocument.getElementById('root') as HTMLElement\n\
+  );\nroot.render(\n\n);\n```\n\n太棒了，现在我们所有必要的部分都准备好了。我们的应用程序目前仍在运行，hooks 正在被使用，并且定义了一个空的\
+  \ store。所有测试也都能通过。\n\n### 迁移应用程序\n\n在将 Redux 集成到我们的容器组件之前，我们需要对测试进行一些修改。这是因为组件中使用的\
+  \ hooks 依赖于访问一个 provider 来访问状态：\n\n```\nimport { Provider } from \"react-redux\"\
+  ;\nimport store from \"./store\";\nconst customRender = (component: JSX.Element)\
+  \ => {\nreturn {\n...render(\n\n{component}\n\n)\n}\n}\n```\n\n并且 `App.test.tsx`\
+  \ 将被更新为：\n\n```\nit('renders bookish', () => {\ncustomRender();\nconst heading =\
+  \ screen.getByText(/Bookish/i);\nexpect(heading).toBeInTheDocument();\n});\n```\n\
+  \n### 图书列表容器\n\n```\nimport { useDispatch, useSelector } from \"react-redux\";\n\
+  import { fetchBooks } from \"../bookListSlice\";\nimport type { AppDispatch, RootState\
+  \ } from \"../store\";\nconst BookListContainer = () => {\nconst { term, setTerm\
+  \ } = useBooks();\nconst { books } = useSelector((state: RootState) => ({\nbooks:\
+  \ state.list.books,\n}));\nconst dispatch = useDispatch();\nuseEffect(() => {\n\
+  dispatch(fetchBooks(\"\"));\n}, [dispatch]);\nreturn (\n\n);\n};\nexport default\
+  \ BookListContainer;\n```\n\n更新后的代码片段展示了使用 Redux 和 React 的 `BookListContainer` 组件：\n\
+  \n- 使用 `useSelector` 钩子从 Redux store 中选择 `books` 状态。选中的状态被赋值给 `books` 变量。\n- 使用\
+  \ `useDispatch` 钩子获取 dispatch 函数，并传入 `AppDispatch` 类型。\n- 使用 `useEffect` 钩子创建一个副作用，以空字符串作为\
+  \ term 来 dispatch `fetchBooks` action。这将在组件挂载时触发异步 action 来获取图书。\n\n注意，来自 `react-redux`\
+  \ 的 `useSelector` 钩子允许 React 组件从 Redux store 中选择和检索特定数据。它会自动订阅所选数据的变更，并在数据发生更改时触发重新渲染。\n\
+  \n上述代码混合使用了 `useBooks` 钩子和 `useSelector`，由于我们已经将逻辑从钩子迁移到了 Redux，这种情况应该避免。\n\n\n\n\
+  ### 优化 SearchBox\n\n`SearchBox` 组件的修改略有不同。我们需要从 `SearchBox` 触发 `setTerm` 动作，因此这相当于让\
+  \ `SearchBox` 了解外部世界的存在。\n\n我们应该先考虑修改测试。让我们定义一个 `mockStore`，这样我们就可以向其 `dispatch`\
+  \ 动作，并验证 `state`：\n\n```\nimport { configureStore } from \"@reduxjs/toolkit\";\n\
+  import bookListReducer from \"../bookListSlice\";\nconst mockStore = configureStore({\n\
+  reducer: {\nlist: bookListReducer,\n},\n});\n```\n\n然后在每个测试中，我们将 `SearchBox` 组件包裹在传入\
+  \ `mockStore` 的 Provider 中：\n\n```\nit(\"renders input\", () => {\nconst mockStore\
+  \ = configureStore({\nreducer: {\nlist: bookListReducer,\n},\n});\nrender(\n<Provider\
+  \ store={mockStore}>\n<SearchBox />\n</Provider>\n);\nconst input = screen.getByRole(\"\
+  textbox\");\nact(() => {\nuserEvent.type(input, \"domain\");\n});\nconst state =\
+  \ mockStore.getState();\nexpect(state.list.term).toEqual(\"domain\");\n});\n```\n\
+  \n现在确保 `SearchBox` 正在使用我们新的 Redux 来触发 reducers：\n\n```\nconst SearchBox = () =>\
+  \ {\nconst dispatch = useDispatch();\nconst performSearch = (event: any) => {\n\
+  const value = event.target.value;\nif (value && value.trim().length === 0) {\nreturn;\n\
+  }\ndispatch(setTerm(value));\ndispatch(fetchBooks(value));\n};\nreturn (\n<div>\n\
+  <input\ntype=\"text\"\nplaceholder=\"Search for books\"\nonChange={performSearch}\n\
+  />\n</div>\n);\n};\n```\n\n注意这里，当关键字非空时，我们将 dispatch 两个动作：`setTerm` 和 `fetchBooks`。`fetchBooks`\
+  \ 是一个异步动作，如前所述，Redux 将处理这一切，并相应地控制 `loading` 和 `error`。\n\n### 测试独立的 Reducers\n\n\
+  你可能已经注意到，之前的测试类似于**集成测试**，因为它们与应用程序的各个组件交互，包括状态管理、UI 组件和 reducers。然而，在某些场景下，你可能更倾向于关注更低层级的测试，特别是单元测试。\n\
+  \n在这些情况下，重点在于测试 reducers 内部的逻辑，而不考虑 UI 方面：\n\n```\nimport bookListReducer, { setTerm\
+  \ } from \"./bookListSlice\";\ndescribe(\"bookListReducer\", () => {\nconst initialState\
+  \ = {\nterm: \"\",\nbooks: [],\nloading: false,\nerror: false,\n};\nit(\"should\
+  \ handle setTerm action\", () => {\nconst action = setTerm(\"Refactoring\");\nconst\
+  \ newState = bookListReducer(initialState, action);\nexpect(newState.term).toEqual(\"\
+  Refactoring\");\n});\n});\n```\n\n这个测试用例确保了 `bookListReducer` 通过使用提供的 payload 更新状态中的\
+  \ `term` 属性，从而正确处理 `setTerm` 动作。\n\n### Book Details Slice\n\n类似于 book list slice，我们可以为书籍详情定义一个独立的\
+  \ slice：\n\n```\nexport const fetchBookDetails = createAsyncThunk(\n\"bookDetails/fetch\"\
+  ,\nasync (id) => {\nconst response = await axios.get(`http://localhost:8080/books/${id}`);\n\
+  return response.data;\n}\n);\n```\n\n此外，我们还需要定义 slice 的数据类型以及 slice 本身：\n\n```\n\
+  type BookDetailType = {\nbook: Book;\nloading: boolean;\nerror: boolean;\n};\nconst\
+  \ initialState: BookDetailType = {\nbook: {\nid: 0,\nname: \"\",\n},\nloading: false,\n\
+  error: false,\n};\nconst bookDetailsSlice = createSlice({\nname: \"bookDetails\"\
+  ,\ninitialState: initialState,\nreducers: {},\nextraReducers: (builder) => {\nbuilder\n\
+  .addCase(fetchBookDetails.pending, (state) => {\nstate.loading = true;\nstate.error\
+  \ = false;\n})\n.addCase(fetchBookDetails.fulfilled, (state, action) => {\nstate.book\
+  \ = action.payload;\nstate.loading = false;\n})\n.addCase(fetchBookDetails.rejected,\
+  \ (state, action) => {\nstate.loading = false;\nstate.error = true;\n});\n},\n});\n\
+  ```\n\n一旦我们定义并导出 reducers，就可以在 `store.ts` 中将这两个 reducers 合并在一起：\n\n```\nimport {\
+  \ configureStore } from '@reduxjs/toolkit'\nimport bookListReducer from './bookListSlice';\n\
+  import bookDetailsReducer from './bookDetailSlice';\nconst store = configureStore({\n\
+  reducer: {\nlist: bookListReducer,\ndetail: bookDetailsReducer\n}\n});\n```\n\n\
+  相应的 `BookDetailsContainer` 组件将被修改为类似这样：\n\n```\nconst BookDetailContainer = () =>\
+  \ {\nconst { id = \"\" } = useParams();\nconst { book } = useSelector((state: RootState)\
+  \ => ({\nbook: state.detail.book,\n}));\nconst dispatch = useDispatch();\nuseEffect(()\
+  \ => {\ndispatch(fetchBookDetails(id));\n}, [dispatch]);\nreturn <div>{/* Book details\
+  \ UI */}</div>;\n};\nexport default BookDetailContainer;\n```\n\n### 你需要一个状态管理库吗？\n\
+  \n在考虑你的应用是否需要状态管理库时，评估状态管理需求的复杂性至关重要。像 Redux 这样的状态管理库对于具有复杂状态交互的大型应用程序非常有用，在这些应用中，维护数据一致性和跨多个组件管理状态变得具有挑战性。\n\
+  \n如果你的应用程序涉及需要被多个组件访问和修改的共享状态，或者你发现自己需要通过多个组件层级传递 props，那么状态管理库可以帮助简化你的代码并提高可维护性。\n\
+  \n状态管理库在处理诸如缓存数据、管理全局应用状态、处理异步操作或实现撤销/重做功能等场景时表现出色。这些库提供了以可预测和集中的方式组织、更新和访问状态的工具和模式。\n\
+  \n另一方面，对于状态需求较简单的小型应用程序，引入状态管理库可能会增加不必要的复杂性。React 内置的状态管理能力，如组件状态和 `Context`，可能就足以满足状态管理需求。\n\
+  \n对于像 Bookish 这样的应用程序，正如我们目前所展示的，状态管理库可能不是必需的。利用 hooks，最多加上 `Context` API，就能提供足够的状态管理能力。然而，当需求出现时，理解使用状态管理库的优势和考虑因素，以及如何有效测试应用中的相关组件，是至关重要的。\n\
+  \n许多遗留系统目前使用 Redux 作为其状态管理方案，并通过全面的测试覆盖提供了宝贵的错误防护。虽然 Redux 是一个强大的工具，但根据项目的具体需求和复杂性来评估其实现是否合理是很重要的。通过权衡利弊，你可以就何时何地使用像\
+  \ Redux 这样的状态管理库做出明智的决策。\n\n\n\n## 摘要\n\n在本章中，我们成功地将 `Redux` 集成到应用中，用 Redux 状态管理取代了\
+  \ `useBooks` 自定义 Hook。这一转变使我们能够更高效地集中管理和控制应用状态。\n\n我们重构了 `SearchBox` 和 `BookListContainer`\
+  \ 组件，使其通过 `useSelector` 和 `useDispatch` Hook 分发动作并访问状态，从而使用 Redux。这种重构改善了代码库的整体组织结构和可维护性。\n\
+  \n此外，我们通过编写全面的测试来确保 Redux 实现的可靠性。通过覆盖各种场景，我们验证了动作、Reducer 和状态管理逻辑的正确运行。所有测试均顺利通过，这让我们对应用的稳定性充满信心。\n\
+  \n通过采用 Redux，我们获得了一种更加结构化和可扩展的状态管理方法。分离组件与状态管理逻辑的职责，带来了更简洁的代码和更高的可维护性。借助 Redux，我们可以自信地处理复杂的状态变化，并在\
+  \ React 应用中提供更好的用户体验。\n\n总之，我们成功地将 Redux 集成到项目中，重构了组件以使用 Redux 状态管理，并通过全面的测试验证了我们的实现。有了坚实的\
+  \ Redux 基础，我们的应用现在已准备好应对复杂的状态需求，并适应未来的发展与增强。\n\n"
+- "# 10. 图书评论\n\n欢迎来到在应用中实现评论功能的章节。在本章中，我们将探讨如何让用户能够创建和更新图书的评论。评论提供了宝贵的见解和反馈，使用户能够与他人分享自己的观点和体验。\n\
+  \n为了实现这一目标，我们将对后端和前端组件进行修改。我们将使用 `json-server` 修改后端，以支持将评论作为图书的子资源进行创建和更新。这将涉及定义路由并相应地处理请求。\n\
+  \n在前端，我们将通过添加一个新的切片（slice）将评论功能集成到 Redux 存储中。该切片将包含必要的动作和 Reducer，以管理与评论相关的状态，例如创建、更新和获取评论。\n\
+  \n在本章中，我们将重点编写测试，以确保评论实现的正确性和可靠性。我们将涵盖各种测试技术，包括针对动作和 Reducer 的单元测试，以及验证组件之间交互的集成测试。\n\
+  \n到本章结束时，您将扎实掌握如何实现评论功能、有效测试代码，并让用户能够在您的应用中对图书提供有价值的反馈。让我们开始吧，马上进入正题！\n\n在任何实际项目中，您通常都需要处理某种类型的资源管理。广告管理系统通过在业务限制下创建、修改或删除项目来管理\
+  \ `schedule`（日程）或 `campaign`（活动）。人力资源系统会通过创建（公司有新员工时）、修改（升职时）和删除（退休时）来帮助 HR 管理 `employee\
+  \ records`（员工记录）。如果您审视这些系统试图解决的问题，就会发现一个相似的模式：它们都在对某些资源应用 `CRUD`（创建、读取、更新、删除）操作。\n\
+  \n然而，并非所有系统都必须涉及全部四种操作；对于关键系统，数据不会被删除——程序员只需在记录中设置一个标记，将其标记为已删除。记录仍然存在，但用户无法再从图形用户界面中检索到它。\n\
+  \n在本章中，我们将学习如何通过扩展我们的应用 `bookish`，在 `review`（评论）资源上实现一组经典的 `CRUD` 操作，当然，我们会应用 `ATDD`（验收测试驱动开发）。\n\
+  \n## 业务需求\n\n图书详情页面展示了重要细节，如书名、描述和封面图片。然而，为了丰富用户体验并提供更深入的见解，我们希望集成用户评论。评论提供了读者宝贵的视角，表达了他们对图书的观点。这些评论可以从正面到负面不等，通常还附有评分，使用户能够评估图书的整体反响和质量。\n\
+  \n让我们从最简单的场景开始：没有评论。我们需要渲染一个空的容器——我们称它为 `reviews-container`。\n\n### 从空列表开始\n\n```\n\
+  describe(\"ReviewList\", () => {\n  it(\"renders an empty list\", () => {\n    const\
+  \ reviews = [\n      {\n        id: 1,\n        bookId: 1,\n        name: \"Juntao\
+  \ Qiu\",\n        date: \"2023/06/01\",\n        content: \"Excellent work, really\
+  \ impressed by your efforts\",\n      },\n    ];\n    render();\n    expect(screen.getByTestId(\"\
+  reviews-container\")).toBeInTheDocument();\n  });\n});\n```\n\n让测试通过应该很简单：\n\n```\n\
+  type Review = {\n  id: number;\n  bookId: number;\n  name: string;\n  date: string;\n\
+  \  content: string;\n}\n\nconst ReviewList = ({reviews}: {reviews: Review[]}) =>\
+  \ {\n  return <div data-testid=\"reviews-container\"></div>\n}\n\nexport default\
+  \ ReviewList;\n```\n\n### 渲染静态列表\n\n我们的第二个测试用例可以涉及一些静态数据：\n\n```\nit(\"renders a\
+  \ list when data is passed\", () => {\n  const reviews = [\n    {\n      id: 1,\n\
+  \      bookId: 1,\n      name: \"Juntao Qiu\",\n      date: \"2023/06/21\",\n  \
+  \    content: \"Excellent work, really impressed by your efforts\",\n    },\n  \
+  \  {\n      id: 2,\n      bookId: 1,\n      name: \"Abruzzi Kim\",\n      date:\
+  \ \"2023/06/22\",\n      content: \"What a great book\",\n    },\n  ];\n  render(<ReviewList\
+  \ reviews={reviews} />);\n  const items = screen.getAllByTestId(\"review\");\n \
+  \ expect(items.length).toBe(2);\n});\n```\n\n这里，我们演示了如何从外部使用该组件（传入一个评论数组，每个评论都包含\
+  \ `name`、`date` 和 `content` 字段）。这样，其他程序员无需查看我们的实现细节就能重用我们的组件。\n\n简单的 `map` 方法就能满足我们的需求。由于\
+  \ `map` 需要为 `key` 属性提供唯一标识，让我们结合 `name` 和 `date` 来生成一个 key；在下一节中，当我们与后端 API 集成时，会创建一个\
+  \ `id`。\n\n```\nconst ReviewList = ({ reviews }: { reviews: Review[] }) => {\n \
+  \ return (\n    <div data-testid=\"reviews-container\">\n      {reviews.map((review)\
+  \ => (\n        <div data-testid=\"review\" key={`${review.name}-${review.date}`}>\n\
+  \          <p>{review.content}</p>\n        </div>\n      ))}\n    </div>\n  );\n\
+  };\n```\n\n### 在 BookDetail 中使用 Review 组件\n\n为了开始我们的首次集成，我们将从实现 `ReviewList` 和 `BookDetail`\
+  \ 之间集成的测试开始。您可能已经猜到，我们的方法遵循测试优先的原则。\n\n我们可以在 `BookDetail.test.tsx` 中添加一个新的测试用例，因为我们想验证\
+  \ `BookDetail` 是否包含一个 `ReviewList`：\n\n```\nit(\"renders reviews\", () => {\n  const\
+  \ props = {\n    book: {\n      id: 1,\n      name: \"Refactoring\",\n      description:\n\
+  \        \"Martin Fowler's Refactoring defined core ideas and techniques...\",\n\
+  \      reviews: [\n        {\n          id: 1,\n          bookId: 1,\n         \
+  \ name: \"Juntao\",\n          date: \"2023/06/21\",\n          content: \"Excellent\
+  \ work, really impressed by your efforts\",\n        },\n      ],\n    },\n  };\n\
+  \  render(<BookDetail book={props.book} />);\n  const reviews = screen.getAllByTestId(\"\
+  review\");\n  expect(reviews.length).toBe(1);\n  expect(reviews[0].innerHTML).toEqual(\n\
+  \    \"Excellent work, really impressed by your efforts\"\n  );\n});\n```\n\n在实现阶段，我们引入了\
+  \ `ReviewList` 组件，它接收 `reviews` 属性作为 prop。借助组件化的能力，这种集成变得非常简单，只需最少的额外代码：\n\n```\n\
+  const BookDetail = ({ book }: { book: Book }) => {\n  return (\n    <div>\n    \
+  \  <h1>{book.name}</h1>\n      <p>{getDescriptionFor(book)}</p>\n      {book.reviews\
+  \ && <ReviewList reviews={book.reviews} />}\n    </div>\n  );\n};\n```\n\n\n\n###\
+  \ 填写书籍评价表单\n\n我们可以生成一些静态数据显示在 `BookDetail` 组件中，但如果能展示来自最终用户的真实数据会更好。我们需要一个简单的表单供用户分享他们对这本书的看法。目前，我们可以提供两个输入框和一个提交按钮。第一个输入框用于填写用户名（或邮箱地址），第二个输入框（`textarea`）用于填写评价内容。\n\
+  \n我们可以在 `BookDetail` 组件中添加一个新的测试用例：\n\n```\nit(\"renders review form\", () => {\n\
+  \  const props = {\n    book: {\n      id: 1,\n      name: \"Refactoring\",\n  \
+  \    description:\n        \"Martin Fowler's Refactoring defined core ideas and\
+  \ techniques...\",\n    },\n  };\n  render();\n  const nameInput = screen.getByTestId(\"\
+  name\");\n  const contentInput = screen.getByTestId(\"content\");\n  const button\
+  \ = screen.getByTestId(\"submit\");\n  expect(nameInput).toBeInTheDocument();\n\
+  \  expect(contentInput).toBeInTheDocument();\n  expect(button).toBeInTheDocument();\n\
+  });\n```\n\n确保 `<form>` 显示在书籍描述部分的下方和 `reviews` 的上方。`TextField` 和 `Button` 组件都可以从\
+  \ Material UI 导入：\n\n```\nimport { Button, TextField } from \"@mui/material\";\n\
+  ```\n\n接下来，我们需要将其连接到 `state`：\n\n```\nconst BookDetail = ({ book }: { book: Book\
+  \ }) => {\n  const [name, setName] = useState(\"\");\n  const [content, setContent]\
+  \ = useState(\"\");\n  const dispatch = useDispatch();\n  return (\n    <div>\n\
+  \      {book.name}\n      {getDescriptionFor(book)}\n      <TextField\n        onChange={setName(e.target.value)}\n\
+  \      />\n      <TextField\n        onChange={setContent(e.target.value)}\n   \
+  \   />\n      <Button\n      >\n        Submit\n      </Button>\n      {book.reviews\
+  \ && <ReviewList reviews={book.reviews} />}\n    </div>\n  );\n};\n```\n\n为确保数据持久化，我们需要在后端服务中进行相应修改。这可能涉及修改\
+  \ API 端点或新增专门处理评价数据的端点。通过协调前后端，我们可以建立无缝连接，确保评价数据的成功存储与检索。\n\n### 端到端测试\n\n你可能已经注意到，这个功能中我们是从\
+  \ `ReviewList` 组件的单元测试开始入手的。选择这种方式是因为此时的改动属于静态性质，不涉及任何行为交互。在这种情况下，你可以选择从顶层的端到端测试开始，也可以从底层的单个组件开始。我个人认为从组件本身入手更有益处，因为它能提供更快速的反馈，从而推进实现流程。\n\
+  \n端到端测试的流程可概括为：导航到详情页面，找到输入字段，输入相关内容，然后点击提交按钮。完成操作后，我们预期提交的内容会显示在页面上。\n\n```\nit('Write\
+  \ a review for a book', () => {\n  gotoNthBookInTheList(0);\n  checkBookDetail('Refactoring');\n\
+  \  cy.get('input[name=\"name\"]').type('Juntao Qiu');\n  cy.get('textarea[name=\"\
+  content\"]').type('Excellent work!');\n  cy.get('button[name=\"submit\"]').click();\n\
+  \  cy.get('div[data-test=\"reviews-container\"] .review').should('have.length',\
+  \ 1);\n});\n```\n\n点击后该测试将会失败，因为它既没有向服务器发送数据，也没有收到响应并重新渲染（图 10-1）。\n\n![](img/510354_2_En_10_Fig1_HTML.jpg)\n\
+  \n一张名为 bookish-react-second 的窗口截图。浏览器标签页中输入的地址是本地主机 3000。Cypress 测试失败，并在单元测试文件下方显示了\
+  \ Cypress 错误信息。左侧显示“bookish refactoring”字样及提交按钮。\n\n图 10-1\n\nCypress 测试目前失败\n\n\
+  为了让测试通过，我们需要向后端发送一个 POST 请求，然后刷新页面以获取该本书的最新数据。我们可以从添加一个新的 Redux 切片开始。\n\n### 定义评价切片\n\
+  \n我们已经了解到，在 `redux` 中，所有网络活动和其他事务都由 `action` 处理。那么，我们先定义一个用于创建 `review` 的 action：\n\
+  \n```\ntype AddReviewRequest = {\n  id: number;\n  name: string;\n  content: string;\n\
+  };\n\nexport const addReview = createAsyncThunk(\n  \"reviews/addReview\",\n  async\
+  \ ({ id, name, content }: AddReviewRequest) => {\n    try {\n      const response\
+  \ = await axios.post(\n        `http://localhost:8080/books/${id}/reviews`,\n  \
+  \      {\n          name,\n          content,\n        }\n      );\n      return\
+  \ response.data;\n    } catch (error) {\n      throw error;\n    }\n  }\n);\n```\n\
+  \n在这段代码中，我们使用 Redux Toolkit 的 `createAsyncThunk` 定义了一个异步 thunk `addReview`。它的第一个参数是一个\
+  \ `AddReviewRequest` 对象，表示添加评价所需的数据。\n\n`AddReviewRequest` 类型定义了该对象的结构，包含 `id`（书籍\
+  \ ID）、`name`（评论者姓名）和 `content`（评价内容）等属性。\n\n在 `addReview` 异步 thunk 内部，使用 `axios.post`\
+  \ 向指定的 URL 端点（`http://localhost:8080/books/${id}/reviews`）发起请求，并携带提供的 `name` 和 `content`\
+  \ 数据。如果请求成功，则返回响应数据。\n\n该异步 thunk 使用 `<Review, AddReviewRequest>` 的类型注解创建。这表示 `addReview`\
+  \ 的 fulfilled action 将返回一个类型为 `Review` 的值，代表新添加的评价对象。\n\n如果 API 调用过程中出现任何错误，代码中包含了错误处理块，用于捕获和处理潜在异常。`throw\
+  \ error` 语句会在必要时重新抛出错误，以便进一步传递。\n\n通过使用 `createAsyncThunk` 并定义 `addReview` 异步 thunk，你可以轻松处理添加评价的异步操作，并在\
+  \ Redux 应用中管理相关状态更新。\n\n我们假设当向端点 `http://localhost:8080/books/1/reviews` 发送 POST\
+  \ 数据时，将为 id 为 `1` 的书籍创建一条新评价：\n\n```\n{\n  \"name\": \"Juntao Qiu\",\n  \"content\"\
+  : \"Excellent work!\"\n}\n```\n\n然后我们在 `BookDetail` 组件的表单中添加一个 `onClick` 事件处理程序：\n\
+  \n```\n<Button onClick={() => dispatch(addReview({ id: book.id, name, content }))}>\n\
+  \  Submit\n</Button>\n```\n\n现在 `BookDetail` 的单元测试会失败，因为 `useDispatch` 只能在 `Provider`\
+  \ 内部使用。我们可以通过以下方式修复：\n\n```\nimport { Provider } from \"react-redux\";\nimport store\
+  \ from \"../redux/store\";\n\nconst renderWithProvider = (component: JSX.Element)\
+  \ => {\n  return {\n    ...render({component}),\n  };\n};\n```\n\n并在所有使用 `render`\
+  \ 的地方改用 `renderWithProvider`：\n\n```\nrenderWithProvider(<BookDetail />);\n```\n\
+  \n\n\n### 为书评调整桩服务器\n\n我们一直在使用 `json-server` 作为便捷的后端 API 工具。为了满足新需求，需要进一步定制它。具体来说，我们希望通过将\
+  \ `review` 视为 `book` 的子资源，来建立两者之间的关联。这样，我们就能通过向 `/books/1/reviews` 发送请求，来获取特定书籍的所有评论。\n\
+  \n此外，我们还希望将所有 `reviews` 作为嵌入资源包含在 `/books/1` 的响应中。这能简化书籍详情页面的渲染过程。为了实现这一点，我们必须使用以下配置在\
+  \ `json-server` 中定义相应的 `route`：\n\n```\nserver.post('/books/:id/reviews', (req,\
+  \ res) => {\n  const { id } = req.params;\n  const { name, content } = req.body;\n\
+  \  const book = router.db.get('books').find({ id: parseInt(id) }).value();\n  if\
+  \ (book) {\n    if(!book.reviews) {\n      book.reviews = [];\n    }\n    const\
+  \ review = { id: book.reviews.length+1, bookId: parseInt(id), name, content };\n\
+  \    book.reviews.push(review);\n    router.db.write();\n    res.status(201).json(review);\n\
+  \  } else {\n    res.status(404).json({ error: 'Book not found' });\n  }\n});\n\
+  ```\n\n上述代码片段是 `json-server` 中 `POST /books/:id/reviews` 端点的自定义路由处理器。它执行了以下步骤：\n\
+  \n1. 从请求参数和请求体中提取 `id`、`name` 和 `content`\n2. 根据 `id` 从 JSON 文件中的 `books` 集合里检索对应的书籍\n\
+  3. 如果书籍存在，则为评论生成一个新 ID，并创建一个包含所提供细节的评论对象\n4. 检查书籍是否拥有 `reviews` 数组，若无则初始化一个空数组\n\
+  5. 将新评论添加到书籍的 `reviews` 数组中\n6. 将更新后的数据写回 JSON 文件\n7. 如果成功，发送包含新创建评论的响应；如果未找到书籍，则发送错误消息\n\
+  \n请注意，为了解码请求体中的 JSON 对象，我们需要一个中间件 `body-parser`。因此，在桩服务器文件夹中，我们可以先安装 `body-parser`\
+  \ 包，然后在 `server.js` 中进行以下修改：\n\n```\nconst bodyParser = require('body-parser');\n\
+  server.use(bodyParser.json());\nserver.use(bodyParser.urlencoded({ extended: true\
+  \ }));\n```\n\n每当你访问 `/books/1` 时，它都会将评论连同响应一起返回。例如，如果我们在命令行中通过 `curl` 发送如下请求：\n\
+  \n```\ncurl http://localhost:8080/books/1\n```\n\n我们将得到类似如下的响应：\n\n```\n{\n  \"\
+  name\": \"Refactoring\",\n  \"id\": 1,\n  \"description\": \"Martin Fowler's Refactoring\
+  \ defined core ideas...\",\n  \"reviews\": [\n    {\n      \"id\": 1,\n      \"\
+  bookId\": 1,\n      \"name\": \"Juntao\",\n      \"content\": \"Great book!\"\n\
+  \    }\n  ]\n}\n```\n\n干得漂亮！此外，当我们向 `http://localhost:8080/books/1/reviews` 发送带有评论数据的\
+  \ `POST` 请求时，它会在 id 为 `1` 的书籍下创建一条 `review`。现在，我们可以通过图 10-2 所示的表单来创建评论了。\n\n![一个窗口截图显示四个标签页：Headers,\
+  \ preview, response, and timing。其中 Headers 选项卡被选中。左侧包括了请求 URL、方法、状态码、远程地址和 Referrer\
+  \ 策略的常规信息。](img/510354_2_En_10_Fig2_HTML.jpg)\n\n**图 10-2** 桩服务器支持添加评论\n\n当然，提交后我们需要刷新页面才能看到新创建的评论：\n\
+  \n```\nconst dispatch = useDispatch();\nconst handleSubmit = () => {\n  dispatch(addReview({\
+  \ id: book.id, name, content }));\n  dispatch(fetchBookDetails(book.id));\n};\n\
+  //...\nSubmit\n//...\n```\n\n`useDispatch` 钩子用于访问 Redux store 的 dispatch 函数。当点击提交按钮（`onClick`\
+  \ 事件）时，会触发 `addReview` action，并传入书籍 ID、姓名和评论内容。此外，还会触发 `fetchBookDetails` action\
+  \ 来获取更新后的书籍详情。\n\n然后，我们可以像之前一样使用 `afterEach` 来进行所有的清理工作：\n\n```\nafterEach(() =>\
+  \ {\n  cy.request('DELETE', 'http://localhost:8080/books/1/reviews');\n})\n```\n\
+  \n当然，我们需要在桩服务器中定义一个新端点：\n\n```\nserver.delete('/books/:id/reviews', (req, res) =>\
+  \ {\n  const { id } = req.params;\n  const book = router.db.get('books').find({\
+  \ id: parseInt(id) }).value();\n  book.reviews = [];\n  router.db.write();\n  res.sendStatus(204);\n\
+  });\n```\n\n这个端点通过将书籍的 `reviews` 属性设置为空数组，来删除与特定书籍关联的所有评论。现在我们不必担心单个失败的测试会给其他测试带来问题了。\n\
+  \n### 重构\n\n我们现在已经完成了 `Review` 的创建和检索功能。测试覆盖率仍然很高，这很棒。有了这些测试保障，我们可以自信且无畏地进行重构。对于\
+  \ `BookDetail` 组件，`form` 是自包含的，应该拥有自己的文件：\n\n```\nconst ReviewForm = ({ book }:\
+  \ { book: Book }) => {\n  const [name, setName] = useState(\"\");\n  const [content,\
+  \ setContent] = useState(\"\");\n  const dispatch = useDispatch();\n  const handleSubmit\
+  \ = () => {\n    dispatch(addReview({ id: book.id, name, content }));\n    dispatch(fetchBookDetails(book.id));\n\
+  \  };\n  return (\n    <div>\n      <TextField value={name} onChange={(e) => setName(e.target.value)}\
+  \ />\n      <TextField value={content} onChange={(e) => setContent(e.target.value)}\
+  \ />\n      <Button onClick={() => handleSubmit()}>Submit</Button>\n    </div>\n\
+  \  );\n};\nexport default ReviewForm;\n```\n\n请注意，这里我去掉了 `TextField` 和 `Button`\
+  \ 的一些繁琐属性。执行提取操作后，`BookDetail` 组件变得更加精简和简洁：\n\n```\nimport ReviewForm from \"./ReviewForm\"\
+  ;\nconst BookDetail = ({ book }: { book: Book }) => {\n  return (\n    <div>\n \
+  \     <h1>{book.name}</h1>\n      <p>{getDescriptionFor(book)}</p>\n      {book.reviews\
+  \ && <ReviewForm book={book} />}\n    </div>\n  );\n};\n```\n\n对于 `cypress` 中的功能测试，我们可以提取一些辅助函数来简化测试用例：\n\
+  \n```\nit('Write a review for a book', () => {\n  gotoNthBookInTheList(0);\n  checkBookDetail();\n\
+  \  composeReview('Juntao Qiu', 'Excellent work!');\n  checkReview();\n});\n```\n\
+  \n函数 `composeReview` 和 `checkReview` 定义如下：\n\n```\nconst composeReview = (name:\
+  \ string, content:string) => {\n  cy.get('input[name=\"name\"]').type(name);\n \
+  \ cy.get('textarea[name=\"content\"]').type(content);\n  cy.get('button[name=\"\
+  submit\"]').click();\n};\n\nconst checkReview = () => {\n  cy.get('div[data-testid=\"\
+  reviews-container\"] .review').should('have.length', 1);\n}\n```\n\n\n\n## 添加更多字段\n\
+  \n如果仔细查看 `Review` 组件，你会发现缺少一些重要信息：用户名和创建时间。我们需要补充这些字段：\n\n```\nit(\"renders book\
+  \ review detailed information\", () => {\n  const reviews = [\n    {\n      id:\
+  \ 1,\n      bookId: 1,\n      name: \"Juntao Qiu\",\n      date: \"2023/06/21\"\
+  ,\n      content: \"Excellent work, really impressed by your efforts\",\n    },\n\
+  \  ];\n  render();\n  expect(screen.getByTestId(\"name\")).toHaveTextContent(\"\
+  Juntao Qiu\");\n  expect(screen.getByTestId(\"review-content\")).toHaveTextContent(\n\
+  \    \"Excellent work, really impressed by your efforts\"\n  );\n});\n```\n\n实现起来应该毫不费力：\n\
+  \n```\n{reviews.map((review) => (\n  <div>\n    {review.name}\n    {review.content}\n\
+  \  </div>\n))}\n```\n\n随着 `map` 中的代码不断增长，我们可以将其提取到一个单独的文件中——`Review`：\n\n```\nconst\
+  \ ReviewItem = ({review}: { review: Review }) => {\n  return (\n    <div>\n    \
+  \  {review.name}\n      {review.content}\n    </div>\n  );\n};\n```\n\n并将其用作一个纯粹的\
+  \ `presentational` 组件：\n\n```\nimport ReviewItem from \"./ReviewItem\";\n\nconst\
+  \ ReviewList = ({ reviews }: { reviews: Review[] }) => {\n  return (\n    <div>\n\
+  \      {reviews.map((review) => (\n        <ReviewItem review={review} />\n    \
+  \  ))}\n    </div>\n  );\n};\n```\n\n由于渲染评论的所有逻辑都已移至其自身组件，因此我们也可以移动相应的测试：\n\n```\n\
+  describe(\"ReviewItem\", () => {\n  it(\"renders\", () => {\n    const review =\
+  \ {\n      id: 1,\n      bookId: 1,\n      name: \"Juntao Qiu\",\n      date: \"\
+  2023/06/21\",\n      content: \"Excellent work, really impressed by your efforts\"\
+  ,\n    };\n    render();\n    expect(screen.getByTestId(\"name\")).toHaveTextContent(\"\
+  Juntao Qiu\");\n    expect(screen.getByTestId(\"review-content\")).toHaveTextContent(\n\
+  \      \"Excellent work, really impressed by your efforts\"\n    );\n  });\n})\n\
+  ```\n\n通过这种方法，测试不同数据变体会变得更加简单。例如，如果要求以相对格式（例如“5 分钟前发布”或“昨天发布”）而非绝对日期显示日期，则无需修改 `ReviewList`\
+  \ 组件。\n\n所有测试均已成功通过，这证明了我们代码的健壮性，如图 10-3 所示。\n\n![](img/510354_2_En_10_Fig3_HTML.jpg)\n\
+  \n一个标题为 `bookish-react-N-P-M` 测试的输出窗口截图。它显示了代码修改后 8 个通过的测试文件。它有 8 个通过的测试套件，0 个快照，耗时\
+  \ 1.645 秒，预计时间 2 秒。\n\n**图 10-3** 所有代码更改后所有测试均通过\n\n现在它更加精简，每个组件都有清晰明确的用途。全面的测试覆盖确保了任何重构或修改都不会意外引入错误。我们可以自信地继续，因为我们知道代码既可靠又可维护。\n\
+  \n## 编辑评论\n\n`Review` 组件现在提供了基本的呈现。然而，在现实世界中，用户可能在评论中留下了输入错误，或者想要完全重写内容。我们需要允许用户编辑他们已发布的\
+  \ `Review`。\n\n我们需要添加一个 `Edit` 按钮，该按钮在点击后会变为 `Submit` 按钮（等待用户提交）。当用户点击 `Submit`\
+  \ 时，文本会再次变回 `Edit`。因此，第一个测试可以是：\n\n```\nit('edit a review item', () => {\n  const\
+  \ review = {\n    id: 1,\n    bookId: 1,\n    name: \"Juntao Qiu\",\n    date: \"\
+  2023/06/21\",\n    content: \"Excellent work, really impressed by your efforts\"\
+  ,\n  };\n  render();\n  const button = screen.getByRole('button');\n  expect(button).toHaveTextContent('Edit');\n\
+  \  act(() => {\n    userEvent.click(button);\n  })\n  expect(button).toHaveTextContent('Submit');\n\
+  })\n```\n\n通过使用 `userEvent.click`，我们可以模拟在 `Edit` 按钮上的点击事件，并验证按钮上的文本变化。我们可以通过向组件引入\
+  \ `state` 来实现这一点：\n\n```\nconst [editing, setEditing] = useState(false);\n```\n\n\
+  我们需要做的就是切换 `editing` 的状态。对于渲染，我们可以像这样通过 `editing` 状态来决定显示哪个文本：\n\n```\nconst ReviewItem\
+  \ = ({ review }: { review: Review }) => {\n  const [editing, setEditing] = useState(false);\n\
+  \  return (\n    <div>\n      {review.name}\n      {review.content}\n      <button\
+  \ onClick={() => setEditing(!editing)}>\n        {!editing ? \"Edit\" : \"Submit\"\
+  }\n      </button>\n    </div>\n  );\n};\n```\n\n我们希望当用户点击 `Edit` 时显示一个 `textarea`，并将所有评论内容复制到\
+  \ `textarea` 中供编辑：\n\n```\nit(\"copy content to a textarea for editing\", () =>\
+  \ {\n  const review = {\n    id: 1,\n    bookId: 1,\n    name: \"Juntao Qiu\",\n\
+  \    date: \"2023/06/21\",\n    content: \"Excellent work, really impressed by your\
+  \ efforts\",\n  };\n  render();\n  const button = screen.getByRole(\"button\");\n\
+  \  const content = screen.getByTestId(\"review-content\");\n  expect(content).toBeInTheDocument();\n\
+  \  act(() => {\n    userEvent.click(button);\n  });\n  const editingContent = screen.getByRole(\"\
+  textbox\");\n  expect(content).not.toBeInTheDocument();\n  expect(editingContent).toBeInTheDocument();\n\
+  \  expect(editingContent).toHaveValue(\n    \"Excellent work, really impressed by\
+  \ your efforts\"\n  );\n});\n```\n\n为了实现这一点，我们也需要在 `state` 中维护该内容：\n\n```\nconst\
+  \ [content, setContent] = useState(review.content);\n```\n\n并根据 `editing` 状态渲染 `textarea`\
+  \ 和 `static text`：\n\n```\n{!editing ? (\n  <div>{review.content}</div>\n) : (\n\
+  \  <textarea value={content} onChange={(e) => setContent(e.target.value)} />\n)}\n\
+  ```\n\n`Review` 组件现在有两种不同的状态：“查看”和“编辑”，可以通过点击“编辑”按钮进行切换。为了将更新后的内容持久化到后端，我们需要定义一个操作。\n\
+  \n\n\n### 保存评论——动作与归约器\n\n与创建评论的过程类似，要保存评论，我们需要向后端发送请求。好消息是 `json-server` 已经提供了此功能。我们发送一个\
+  \ `PUT` 请求到 `http://localhost:8080/books/<book-id>/reviews/<id>` 来更新评论。\n\n在 RESTful\
+  \ 风格的 API 中，当你更新某个已有资源时，你会使用 `PUT` 作为 HTTP 动词。让我们用一个新的异步动作来更新 `reviewSlice.ts`：\n\
+  \n```\ntype UpdateReviewRequest = {\n  bookId: number;\n  reviewId: number;\n  content:\
+  \ string;\n};\n\nexport const updateReview = createAsyncThunk(\n  \"reviews/updateReview\"\
+  ,\n  async ({ bookId, reviewId, content }: UpdateReviewRequest) => {\n    try {\n\
+  \      const response = await axios.put(\n        `http://localhost:8080/books/${bookId}/reviews/${reviewId}`,\n\
+  \        { name, content }\n      );\n      return response.data;\n    } catch (error)\
+  \ {\n      throw error;\n    }\n  }\n);\n```\n\n相应地，我们可以为更新动作编写两个不同的单元测试：\n\n```\n\
+  it(\"updates a review\", async () => {\n  const mockStore = configureStore({\n \
+  \   reducer: {\n      reviewSliceReducer,\n    },\n  });\n\n  const review = {\n\
+  \    id: 1,\n    content: \"Good work\",\n  };\n\n  const putSpy = jest.spyOn(axios,\
+  \ \"put\").mockResolvedValue({ data: review });\n\n  await mockStore\n    .dispatch(\n\
+  \      updateReview({\n        bookId: 1,\n        reviewId: 1,\n        content:\
+  \ \"Good work\",\n      })\n    )\n    .then((response) => {\n      expect(response.payload).toEqual(review);\n\
+  \    });\n\n  expect(putSpy).toHaveBeenCalledWith(\n    \"http://localhost:8080/books/1/reviews/1\"\
+  ,\n    {\n      content: \"Good work\",\n    }\n  );\n});\n```\n\n这段代码测试了“更新评论”的场景。它创建了一个模拟\
+  \ store，监视 `axios.put` 函数以追踪其调用，并派发了 `updateReview` 动作。该测试断言此动作以预期的载荷成功解析，并验证 `axios.put`\
+  \ 是否以正确的参数被调用。\n\n`jest.spyOn` 是 Jest 的一个工具函数，用于创建对函数的模拟或监视。它允许你追踪对函数的调用，并为函数定义自定义行为。在上述代码片段中，`jest.spyOn(axios,\
+  \ \"put\")` 用于监视 `axios.put` 函数，这使我们能够监控其使用情况并在测试中控制其行为。\n\n通过使用 `jest.spyOn`，我们可以断言\
+  \ `axios.put` 以预期的参数被调用，并使用 `mockResolvedValue` 为该函数提供一个已解析的值。这允许我们在测试异步动作时模拟来自服务器的成功响应。\n\
+  \n对于错误处理的情况，我们需要确保监视模拟的是拒绝操作：\n\n```\nit(\"handles network error\", async () =>\
+  \ {\n  const mockStore = configureStore({\n    reducer: {\n      reviewSliceReducer,\n\
+  \    },\n  });\n\n  const error = new Error(\"Network error\");\n  const putSpy\
+  \ = jest.spyOn(axios, \"put\").mockRejectedValueOnce(error);\n\n  await mockStore\n\
+  \    .dispatch(\n      updateReview({\n        bookId: 1,\n        reviewId: 1,\n\
+  \        content: \"Good work\",\n      })\n    )\n    .then((response) => {\n \
+  \     expect(response.type).toEqual(\"reviews/updateReview/rejected\");\n    });\n\
+  \n  expect(putSpy).toHaveBeenCalledWith(\n    \"http://localhost:8080/books/1/reviews/1\"\
+  ,\n    {\n      content: \"Good work\",\n    }\n  );\n});\n```\n\n代码中的错误模拟部分使用 `jest.spyOn`\
+  \ 创建了对 `axios.put` 函数的监视。通过使用 `mockRejectedValueOnce`，它设置了监视，以便在测试期间调用 `axios.put`\
+  \ 函数时返回一个包含指定错误对象的拒绝承诺。这允许我们模拟网络错误并测试代码如何处理它。\n\n### 整合所有部分\n\n既然编辑评论的所有部分都已准备就绪，是时候将它们整合在一起了。我们需要确保当点击“提交”（Submit）时，会调用远程服务：\n\
+  \n```\nit(\"update the content\", () => {\n  const review = {\n    id: 1,\n    bookId:\
+  \ 1,\n    name: \"Juntao Qiu\",\n    date: \"2023/06/21\",\n    content: \"Excellent\
+  \ work, really impressed by your efforts\",\n  };\n\n  renderWithProvider();\n\n\
+  \  const putSpy = jest.spyOn(axios, \"put\").mockResolvedValue({ data: review });\n\
+  \  const button = screen.getByRole(\"button\");\n\n  // 进入编辑模式\n  act(() => {\n\
+  \    userEvent.click(button);\n  });\n\n  const editingContent = screen.getByRole(\"\
+  textbox\");\n  expect(editingContent).toBeInTheDocument();\n\n  act(() => {\n  \
+  \  userEvent.clear(editingContent);\n    userEvent.type(editingContent, \"I mean\
+  \ this is fantastic\");\n  });\n\n  // 提交表单\n  act(() => {\n    userEvent.click(button);\n\
+  \  });\n\n  expect(putSpy).toHaveBeenCalledWith(\n    \"http://localhost:8080/books/1/reviews/1\"\
+  ,\n    { content: \"I mean this is fantastic\" }\n  );\n});\n```\n\n上述代码使用提供的评论数据渲染了\
+  \ `ReviewItem` 组件。通过 `jest.spyOn` 监视 `axios.put` 函数，并在调用时设置为使用更新后的评论数据解析。测试通过点击按钮进入编辑模式、清除现有内容并输入新内容与组件进行交互。然后，点击另一个按钮提交表单。测试断言\
+  \ `axios.put` 函数已使用正确的 URL 和更新后的内容被调用。\n\n对于用户交互，使用 `userEvent.clear` 函数清除文本框中的现有内容，并使用\
+  \ `userEvent.type` 模拟输入新内容。做出更改后，点击另一个按钮提交表单并更新评论。通过模拟这些用户交互，测试确保组件调用了正确的 API 端点。\n\
+  \n对于 `ReviewItem` 组件，我们可以非常直接地实现它：\n\n```\n// ...\nconst dispatch = useDispatch();\n\
+  \nconst updateReviewContent = () => {\n  if (editing) {\n    dispatch(\n      updateReview({\
+  \ reviewId: review.id, bookId: review.bookId, content })\n    );\n  }\n  setEditing((editing)\
+  \ => !editing);\n};\n// ...\n\n{!editing ? \"Edit\" : \"Submit\"}\n```\n\n## 总结\n\
+  \n在本章中，我们重点实现了为图书创建和更新评论的功能。我们使用 `json-server` 在后端进行了必要的更改以支持这些操作，使我们能够在特定图书下创建和更新评论。\n\
+  \n在前端方面，我们向 Redux 存储中添加了 `reviewSlice`，其中包含处理评论相关状态所需的动作和归约器。我们还更新了组件以与 `reviewSlice`\
+  \ 交互，允许用户添加和更新评论。\n\n为确保实现的正确性，我们讨论了各种测试技术。我们涵盖了如何使用 Redux Toolkit 的 `createAsyncThunk`\
+  \ 和 `jest.spyOn` 来模拟网络请求并模拟 `axios`，以测试动作和归约器。我们还探讨了如何使用 React Testing Library 和\
+  \ `userEvent` 通过模拟事件和用户输入来测试用户交互。\n\n在本章结束时，我们成功实现了为图书创建和更新评论的功能。我们还了解了如何有效地测试代码以确保其正确性和可维护性。\n\
+  \n\n\n"
+- "# 11. 行为驱动开发\n\n行为驱动开发（BDD）方法由 Dan North 提出。其目标是改善业务团队与技术团队之间的沟通，以帮助创建具有业务价值的软件。业务团队与技术团队之间的沟通不畅通常是软件项目交付中最大的瓶颈，开发人员经常误解业务目标，而业务团队也难以理解技术团队的能力范围。\n\
+  \n> *BDD 是一个旨在通过改善工程师与业务专业人员之间的沟通来辅助软件开发项目管理与交付的流程。通过这种方式，BDD 确保所有开发项目始终专注于交付业务实际所需的内容，同时满足用户的所有需求。*\n\
+  > \n> ——摘自 Konstantin Kudryashov、Alistair Stead 和 Dan North 的博文 *《BDD 初学者指南》*\n\n\
+  这一概念源于成熟的敏捷实践，实现 BDD 有多种不同的实践方式，但其核心在于使用人类可读的语言编写自动化测试，使得业务团队和开发团队都能轻松理解每个测试的目标。这鼓励跨角色协作，以形成对所要解决问题的共同理解，并最终生成能够根据实际系统行为自动进行测试的系统文档。\n\
+  \n在实践 BDD 时，你可能会接触到一些相关方法，包括[*通过示例进行规格说明*](https://en.wikipedia.org/wiki/Specification_by_example)和[*活文档*](https://cucumber.io/blog/podcast/living-documentation/)。这些方法提供了具体的技术，可以改善团队中不同角色之间的协作。它们能够帮助开发人员理解业务目标，并促使他们在业务限制下做出更优决策。`Live\
+  \ Document` 确保当因业务需求更新而实施变更时，软件行为符合预期。其目的在于防止出现所有测试都通过，但系统行为却不正确的情况。\n\n在团队中实施 BDD\
+  \ 时，有许多工具可供选择，我们将在此展示其中一种：Cucumber。Cucumber 是一个强大的工具，它利用领域特定语言（DSL）让开发人员创建人类可读的文档，并通过一些巧妙的机制（我们稍后会讨论）作为副产品生成可执行代码。\n\
+  \nCucumber 可用作业务分析师与将业务规则翻译成代码的开发人员之间的沟通工具。由于沟通不畅常导致缺陷，为这一过程配备专用工具将大有裨益。虽然 Cucumber\
+  \ 生成的活文档可能并非始终可执行，或定期运行的成本过高，但它在 QA 流程中作为进行手动测试的出色指南仍极具价值。\n\n## 上手使用 Cucumber\n\
+  \n鉴于我们已经熟悉 Cypress，将这部分知识与 Cucumber 结合使用将会非常有利。好消息是，存在一个优秀的 Cypress Cucumber 插件，使我们能够将这两个工具配合使用。\n\
+  \n### 安装并配置 `cucumber` 插件\n\n只需几个步骤即可配置好并让它们协同工作：\n\n```\nnpm install @badeball/cypress-cucumber-preprocessor\
+  \ \\\n@bahmutov/cypress-esbuild-preprocessor esbuild --save-dev\n```\n\n在 Cypress\
+  \ 配置文件 `cypress.config.ts` 中，我们需要告诉 Cypress 将 `feature` 文件作为输入，并调用预处理器来解析和执行它们：\n\
+  \n```\nimport { defineConfig } from \"cypress\";\nimport createBundler from \"@bahmutov/cypress-esbuild-preprocessor\"\
+  ;\nimport { addCucumberPreprocessorPlugin } from \"@badeball/cypress-cucumber-preprocessor\"\
+  ;\nimport createEsbuildPlugin from \"@badeball/cypress-cucumber-preprocessor/esbuild\"\
+  ;\nexport default defineConfig({\ne2e: {\nspecPattern: \"cypress/e2e/**/*.feature\"\
+  ,\nasync setupNodeEvents(\non: Cypress.PluginEvents,\nconfig: Cypress.PluginConfigOptions\n\
+  ): Promise {\nawait addCucumberPreprocessorPlugin(on, config);\non(\n\"file:preprocessor\"\
+  ,\ncreateBundler({\nplugins: [createEsbuildPlugin(config)],\n})\n);\nreturn config;\n\
+  },\n},\n});\n```\n\n上述代码为 Cypress 导出了一个默认配置，专门用于与 Cucumber 配合运行端到端（e2e）测试。该配置包含以下内容：\n\
+  \n*   `specPattern` 属性定义了查找 feature 文件的模式。它使用 glob 模式匹配 `cypress/e2e/` 目录及其子目录中的所有\
+  \ `.feature` 文件。\n*   `setupNodeEvents` 函数是一个异步函数，用于为 Cypress 设置额外的 Node 事件。它接受两个参数：`on`\
+  \ 和 `config`。\n*   在 `setupNodeEvents` 函数内部，调用了 `addCucumberPreprocessorPlugin`\
+  \ 函数，为 Cypress 添加了一个 Cucumber 预处理器插件。该插件确保 feature 文件得到正确的预处理和解析。\n*   使用 `createBundler`\
+  \ 函数和一个包含插件列表的对象配置了 `file:preprocessor` 事件。其中 `createEsbuildPlugin` 是其中一个插件，可能负责使用\
+  \ Esbuild 插件来转译或打包测试文件。\n*   随后返回修改后的配置。\n\n我们需要修改的最后一件事是 TypeScript 配置文件 `tsconfig.json`（请查看托管在\
+  \ [`https://github.com/Apress/Test-Driven-Development-with-React-second-edition-by-Juntao-Qiu`](https://github.com/Apress/Test-Driven-Development-with-React-second-edition-by-Juntao-Qiu)\
+  \ 的代码库），我们需要确保 `target` 为 `ES2017`，并且 `nodeResolution` 为 `node16`。`\"target\": \"\
+  ES2017\"` 表示生成的 JavaScript 代码将与 ECMAScript 2017 兼容。在 `\"moduleResolution\": \"node16\"\
+  ` 中，值 `node16` 指示编译器使用 Node.js 风格的模块解析算法，专门针对 Node.js 16 版本及其模块解析行为。\n\n## 使用 `cucumber`\
+  \ 创建活文档\n\n### 文件结构\n\n默认情况下，`cypress-cucumber-preprocessor` 会在 `cypress/e2e` 文件夹下查找\
+  \ `feature` 文件：\n\n```\ncypress\n├── e2e\n│   ├── bookish.feature\n│   ├── bookish.spec.cy.ts\n\
+  │   ├── bookish.ts\n│   └── helpers.ts\n```\n\n因此，在运行时，`cypress-cucumber-preprocessor`\
+  \ 会加载 `*.feature` 文件并尝试执行它们。\n\n### 第一个功能规格\n\n由于你可以用纯英语描述测试，因此将我们在第 3 章中描述的验收标准转换为\
+  \ `cucumber` 所需的格式应该很简单：\n\n```\nFeature: 书籍列表\n作为读者\n我想看到正在流行的书籍\n以便我知道接下来该读什么\n\
+  Scenario: 标题\nGiven 我是一名图书爱好者用户\nWhen 我打开列表页面\nThen 我能看到标题 \"Bookish\" 被列出\n```\n\
+  \n请注意所提供的文本中使用的缩进和特定关键字，例如 `Scenario`、`Given`、`When` 和 `Then`。文本中某些部分，例如以 `As a\
+  \ , I want to , So that ,` 开头的部分，是供人类阅读的，不会被 `Cucumber` 框架解释。这部分可以看作是其他编程语言中的注释，`Cucumber`\
+  \ 不会识别它们。`Cucumber` 的实际执行从 `Scenario` 部分开始。\n\n\n\n### 定义步骤\n\n`Scenario` 段落中的语句被称为`step`定义，需要在后台被翻译成可执行代码。Cucumber\
+  \ 使用正则表达式来匹配这些语句并提取参数，然后将这些参数传入对应的`step`函数中执行。\n\n首先，让我们把当前端到端测试中使用的一些辅助函数移入 `helpers.ts`\
+  \ 文件中：\n\n```\nexport const gotoApp = () => {\ncy.visit(\"http://localhost:3000/\"\
+  );\n};\nexport const checkAppTitle = (title: string) => {\ncy.get('h2[data-test=\"\
+  heading\"]').contains(title);\n};\n//...\n```\n\n#### 通过步骤定义解释语句\n\n我们可以使用 cypress-cucumber-preprocessor\
+  \ 中的 `Given`、`When` 和 `Then` 函数来定义正则表达式，并在这些函数中执行一些有趣的操作。\n\n例如：\n\n```\nimport\
+  \ { When, Then, Given } from \"@badeball/cypress-cucumber-preprocessor\";\nimport\
+  \ {\ncheckAppTitle,\ngotoApp,\n} from \"./helpers\";\nGiven(/^我是一个爱书的用户$/, function\
+  \ () {\n//...\n});\nWhen(/^我打开\"([^\"]*)\"页面$/, function (page: string) {\ngotoApp();\n\
+  });\nThen(/^我可以看到标题\"([^\"]*)\"已被显示$/, function (title: string) {\ncheckAppTitle(title);\n\
+  });\n```\n\n传递给 `Given`、`When` 和 `Then` 函数的`参数`非常相似：第一个是正则表达式，用于匹配`.feature`文件中的句子；第二个也是类似的正则表达式，它返回一个回调函数，一旦匹配成功该回调就会被调用。如果正则表达式中包含某些模式，则会提取对应的值并传递给回调函数（请参见\
+  \ `Then` 示例）。这是一种简单但强大的机制，使我们能够执行一些有趣的操作——包括启动浏览器并检查特定元素是否显示在页面上（图 11-1）。\n\n![](img/510354_2_En_11_Fig1_HTML.jpg)\n\
+  \n输出屏幕截图，标题为 bookish-react-second juntaoqiu at unknown-Z S H-100 cross 32。句子由 cypress-cucumber\
+  \ preprocessor 解释，包括特性解释、参数提取、传递给方法及结果。\n\n**图 11-1** 在终端中结合 Cypress 运行 Cucumber\n\
+  \n因此，我们的 `Feature` 被正确地解释了，参数也被提取出来并相应地传递给了方法。请注意，我们可以复用在前几章中提取的函数，比如 `gotoApp`\
+  \ 和 `checkAppTitle`。\n\n### 书籍列表\n\n所有部分都已连接起来后，我们现在可以开始使用现有的 `helper` 函数来定义步骤定义。\n\
+  \n#### 定义书籍列表 `scenario`\n\n```\nScenario: 书籍列表\nGiven 我是一个爱书的用户\nWhen 我打开\"列表\"\
+  页面\nAnd 存在一个书籍列表\n| name                                          |\n| 重构      \
+  \                                    |\n| 领域驱动设计                               \
+  \    |\n| 构建微服务                                      |\n| 使用 React 进行验收测试驱动开发  \
+  \                |\n```\n\n如果你曾使用 `markdown` 编写文档，你应该能认出来我们刚才定义的 `表格`。没错，在 `feature`\
+  \ 文件中，你可以通过使用 `表格` 来定义更复杂的数据结构：由竖线 `|` 包围的结构。这是一种在测试中组织可重复数据的更好方式，既便于人类阅读，也便于代码解析。\n\
+  \n#### 使用数据表格接口\n\n每一行都会被当作表格中的一行，而且你实际上可以为每一行定义多个列：\n\n```\nAnd 存在\n| name    \
+  \               | price |\n| 重构                   | $100  |\n| 领域驱动设计          \
+  \   | $120  |\n| 构建微服务              | $80   |\n```\n\nCucumber 提供了一个强大的 `DTI`（数据表格接口），帮助开发者解析和使用数据表格。例如，如果我们希望在\
+  \ `step` 中获取在 `feature` 文件中定义的 BookList，只需像下面这样使用函数 `table.rows()`：\n\n```\nAnd(/^存在一个书籍列表$/,\
+  \ function (table: DataTable) {\nconsole.log(table.rows())\n});\n```\n\n你将在控制台中看到如下形状的数据：\n\
+  \n```\n[ [ '重构' ],\n[ '领域驱动设计' ],\n[ '构建微服务' ],\n[ '使用 React 进行验收测试驱动开发' ]\n]\n\
+  ```\n\n或者，如果你更喜欢 JSON 格式，可以改用 `table.hashes()`：\n\n```\n[ { name: '重构' },\n{ name:\
+  \ '领域驱动设计' },\n{ name: '构建微服务' },\n{ name: '使用 React 进行验收测试驱动开发' } ]\n```\n\n因此，在步骤定义中，我们可以使用\
+  \ `DTI` 来进行断言：\n\n```\nAnd(/^存在一个书籍列表$/, function (table: DataTable) {\nconst actual\
+  \ = table.rows().map((row) => row[0]);\ncheckBookListWith(actual);\n});\n```\n\n\
+  ### 搜索\n\n接下来我们可以测试的另一个场景是`搜索`功能。我们可以用简单的英语描述业务需求：\n\n```\nScenario: 按关键词搜索\nGiven\
+  \ 我是一个爱书的用户\nWhen 我打开列表页面\nAnd 我输入\"设计\"进行搜索\nThen 我应该看到\"领域驱动设计\"被匹配到\n```\n\n\
+  #### 步骤定义\n\n只要我们所有辅助函数都就位，实现这些步骤就非常简单：\n\n```\nimport { checkBookListWith, performSearch\
+  \ } from './helpers';\nimport {\nWhen,\nThen\n} from \"@badeball/cypress-cucumber-preprocessor\"\
+  ;\nWhen(/^我输入\"([^\"]*)\"进行搜索$/, function (keyword: string) {\nperformSearch(keyword);\n\
+  });\nThen(/^我应该看到\"([^\"]*)\"被匹配到$/, function (title: string) {\ncheckBookListWith([title]);\n\
+  });\n```\n\n简洁明了！这些 `step` 函数几乎不言自明。请注意我们如何在步骤定义中复用了现有的 `helper` 函数。\n\n### 评论页面\n\
+  \n同样地，我们可以用以下英文句子重写 `评论` 功能测试：\n\n```\nScenario: 写一条评论\nGiven 我是一个爱书的用户\nWhen 我打开第一本书的详情页\n\
+  And 我为那本书添加一条评论\n| name       | content          |\n| Juntao Qiu | 出色的作品！      |\n\
+  Then 我可以看到它显示在描述部分下方，并包含文本\"出色的作品！\"\n```\n\n再次强调，我们可以复用很多之前定义的步骤，注意这里我们使用了 `数据表格接口`\
+  \ 来提取传入的多个参数：\n\n```\nimport {\nWhen,\nThen,\nGiven,\nDataTable,\n} from \"@badeball/cypress-cucumber-preprocessor\"\
+  ;\nimport {\ncheckReview,\ncomposeReview,\ngotoApp,\ngotoNthBookInTheList\n} from\
+  \ \"./helpers\";\nWhen(/^我打开第一本书的详情页$/, function () {\ncy.request(\"DELETE\", \"\
+  http://localhost:8080/books/1/reviews\");\ngotoApp();\ngotoNthBookInTheList(0);\n\
+  });\nWhen(/^我为那本书添加一条评论$/, function (table: DataTable) {\nconst reviews = table.hashes();\n\
+  const review = reviews[0];\ncomposeReview(review.name, review.content);\n});\nThen(\n\
+  /^我可以看到它显示在描述部分下方，并包含文本\"([^\"]*)\"$/,\nfunction (content: string) {\ncy.get('div[data-testid=\"\
+  reviews-container\"] .review').should(\n\"have.length\",\n\n);\ncheckReview(content);\n\
+  }\n);\n```\n\n通过将行为抽象成辅助函数，我们可以显著提升 `step` 函数中文本的清晰度和相关性。此外，将相关代码整合起来还能增强代码的可读性和未来修改的可维护性。这种方法使得我们可以无缝地修改特定文件（如\
+  \ UI 元素），而不会影响其他部分，因为我们可以轻松地导航到对应的文件中。\n\n\n\n## 总结\n\n在本章中，我们探讨了`Cucumber`测试和行为驱动开发（BDD）的概念与优势。`Cucumber`是一种工具，允许创建以接近业务领域的语言编写的可执行规范。我们讨论了将`Cucumber`测试置于示例末尾如何提高可读性，使利益相关者和非技术团队成员能够轻松验证系统行为。\n\
+  \n`Cucumber`的关键优势之一在于其促进技术与非技术团队成员协作的能力。通过使测试与业务目标保持一致，并使用高度贴近业务领域的语言，`Cucumber`促进了有效的沟通和对需求的共同理解。\n\
+  \n我们了解了`Cucumber`测试的可重用性，这减少了测试代码的重复并简化了维护工作。`Cucumber`测试的自动化实现了回归测试，并能更快地反馈系统行为，从而增强了整体测试流程。\n\
+  \n最后，我们讨论了`Cucumber`如何与行为驱动开发（BDD）的原则保持一致。通过专注于协作、共同理解和需求的清晰性，`Cucumber`鼓励团队共同努力为利益相关者创造价值。\n\
+  \n总而言之，`Cucumber`测试和 BDD 提供了宝贵的方法，以确保技术实现与业务需求保持一致。通过利用`Cucumber`的特性，团队可以在整个开发过程中增强协作、提高测试质量并实现有效沟通。\n\
+  \n索引 A：验收测试，验收测试驱动开发（ATDD），`add`函数，广告管理系统，`axios.put`函数\n\nB：`beforeAll`和`afterAll`函数，行为驱动开发（BDD）`Cucumber`书籍列表功能规范文件结构审查页面搜索步骤函数开发者沟通不畅\n\
+  \n书籍详情视图：验收测试，详情页面功能默认值前端路由`BookDetailContainer`，`BookDetailContainer.tsx`，`index.tsx`，`react-router`，`useBook`钩子描述长度测试数据单元测试书籍详情页面文件结构重构用户界面优化\n\
+  \n书籍列表：验收测试，添加列表提取组件，提取函数，验证书籍名称后端服务器异步请求设置/拆卸存根加载指示器网络连接`react`钩子重构首个单元测试`BookListContainer`\n\
+  \n书评：添加更多字段业务需求\n\n`BookDetail`，`BookDetail`组件空列表静态数据端到端测试`cypress`测试详情页面重构书评切片存根服务器书评编辑编辑集成保存书评\n\
+  \n《构建微服务》\n\nC：`createAsyncThunk`函数，`create-react-app`包，增删改查（CRUD），`createSlice`函数，`Cucumber`，`Cypress`，`Cypress`端到端\
+  \ UI 测试框架\n\nD：`describe`函数，领域驱动设计，领域特定语言（DSL）\n\nE，F：端到端（E2E）测试\n\nG：Given-When-Then（GWT）\n\
+  \nH：辅助函数\n\nI：集成测试\n\nJ，K，L：JavaScript 测试框架`Jest`，`calc.test.ts`示例文件命名模式`function\
+  \ add`匹配器数组/对象相等性`expect.extend`，`expect`对象`jsonpath`，`.not`模拟/桩实现`jest.fn`远程服务调用设置环境设置/拆卸测试维护者友好`jest.fn()`，`jest.spyOn`，`Jest`测试框架\n\
+  \nM，N，O：Material UI，MVVM 库\n\nP，Q：项目设置应用需求，`create-react-app`包，安装`Cypress`，`async/await`端到端测试设置快捷命令版本控制，Material\
+  \ UI，发布-订阅（Pub-Sub）模式\n\nR：React 函数，React 钩子，`react-router`，React 测试库，红-绿-重构，Redux，重构箭头函数代码坏味大属性列表设计原则长文件混合计算、视图与模拟项目提取常量提取函数提取参数`if-else`实现精通模拟字段重命名参数重命名变量简化逻辑滑动语句，重构技术`render`方法，`ReviewList`组件\n\
+  \nS：`SearchBox`，搜索功能验收测试`BookListContainer`书籍标题组件钩子需求`SearchBox`测试代码`TextField`\
+  \ `useBooks` `useEffect`钩子发现过程`useBooks` `setupNodeEvents`函数，`Slice`间距属性`specPattern`属性，状态管理构建\
+  \ UI 解耦数据/视图公式`view = f(state)`实现环境搭建从远程切片存储库获取数据迁移应用书籍详情切片书籍列表容器 Redux `SearchBox`组件测试独立\
+  \ reducer 发布-订阅模式 Redux，步骤函数，存根服务器\n\nT：测试驱动开发（TDD），ATDD，BDD 首个测试，Mark d Notes d\
+  \ and D 实用方法前提条件，红-绿-重构重构任务解析器，跟踪进度子任务系统技术测试类型编写测试，测试策略敏捷测试象限 E2E 测试集成测试单元测试测试金字塔`totalPrice`方法`translate`函数，三角测量法`function\
+  \ addition`编写测试，TypeScript 自定义类型类定义接口 React 组件类型别名定义特性原始类型静态类型检查\n\nU，V，W，X：单元测试，`userEvent.clear`函数\n\
+  \nY，Z：YAGNI\n"

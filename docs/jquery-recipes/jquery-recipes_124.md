@@ -1,2 +1,0 @@
-# `toUpperCase()` 方法
-

@@ -1,5 +1,5 @@
 +   [VueJS2 高级教程](README.md)
-+   [您的第一个 Vue.js 应用](01_fmt.md)
++   [一、您的第一个 Vue.js 应用](01_fmt.md)
 +   [二、了解 Vue.js](02_fmt.md)
 +   [三、HTML 和 CSS 入门](03_fmt.md)
 +   [四、基本 JavaScript 入门](04_fmt.md)

@@ -1,6 +1,6 @@
 +   [jQuery 2.0 开发秘籍](README.md)
 +   [零、序言](00_fmt.md)
-+   [文档对象模型操作](01_fmt.md)
++   [一、文档对象模型操作](01_fmt.md)
 +   [二、利用 jQuery 事件与用户交互](02_fmt.md)
 +   [三、使用 AJAX 和 JSON 加载和操作动态内容](03_fmt.md)
 +   [四、通过 jQuery 效果添加有吸引力的视觉效果](04_fmt.md)

@@ -3,7 +3,7 @@
 +   [一、使用 KnockoutJS 自动刷新 UI](01_fmt.md)
 +   [二、KnockoutJS 模板](02_fmt.md)
 +   [三、定制绑定和组件](03_fmt.md)
-+   [KnockoutJS 事件的管理](04_fmt.md)
++   [四、KnockoutJS 事件的管理](04_fmt.md)
 +   [五、从服务器获取数据](05_fmt.md)
 +   [六、模块模式——RequireJS](06_fmt.md)
 +   [七、Durandal——KnockoutJS 框架](07_fmt.md)

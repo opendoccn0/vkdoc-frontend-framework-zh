@@ -1,4 +1,4 @@
-# 逐部分的 jQuery
+# 一、逐部分的 jQuery
 
 jQuery 是互联网上最流行的 JavaScript 库。根据 [http://builtwith.com](http://builtwith.com)，超过 87% 的网站使用 JavaScript 库。这是一个惊人的渗透量。很难相信 jQuery 自 2006 年才出现。
 

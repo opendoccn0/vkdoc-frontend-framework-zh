@@ -5,7 +5,7 @@
 +   [四、服务工作器](04_fmt.md)
 +   [五、服务工作器缓存数据](05_fmt.md)
 +   [六、升级应用](06_fmt.md)
-+   [IndexedDB 简介](07_fmt.md)
++   [七、IndexedDB 简介](07_fmt.md)
 +   [八、创建实体用例](08_fmt.md)
 +   [九、离线创建数据](09_fmt.md)
 +   [十、将 Dexie.js 用于 IndexedDB](10_fmt.md)

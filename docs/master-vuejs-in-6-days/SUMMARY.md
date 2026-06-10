@@ -1,6 +1,6 @@
 +   [Master Vue.js in 6 Days](README.md)
 +   [引言](master-vuejs-in-6-days_01_fmt.md)
-+   [第一天：掌握 Vue.js 中的组件](master-vuejs-in-6-days_02_fmt.md)
++   [1. 第一天：掌握 Vue.js 中的组件](master-vuejs-in-6-days_02_fmt.md)
 +   [2. 第二天：掌握 Vue.js 中的指令](master-vuejs-in-6-days_08_fmt.md)
 +   [3. 第三天：掌握 Vue.js 中的事件](master-vuejs-in-6-days_09_fmt.md)
 +   [4. 第 4 天：在 Vue.js 中构建应用](master-vuejs-in-6-days_10_0_fmt.md)

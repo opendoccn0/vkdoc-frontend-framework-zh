@@ -1,7 +1,7 @@
 +   [精通 jQuery](README.md)
 +   [零、序言](00_fmt.md)
 +   [一、安装 jQuery](01_fmt.md)
-+   [定制 jQuery](02_fmt.md)
++   [二、定制 jQuery](02_fmt.md)
 +   [三、组织代码](03_fmt.md)
 +   [四、使用表单](04_fmt.md)
 +   [五、集成 AJAX](05_fmt.md)
